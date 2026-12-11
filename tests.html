@@ -4,7 +4,37 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
     <title>Rajan Path Lab | Premium Diagnostic Price List with Vial Colour Guide</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" />
     <style>
+        /* ═══════════════ MAIN HEADER CSS (SITE WALA) ═══════════════ */
+        header{background:#fff;padding:12px 5%;display:flex;justify-content:space-between;align-items:center;gap:18px 24px;position:sticky;top:0;z-index:1000;box-shadow:0 2px 14px rgba(10,37,64,.07);border-bottom:1px solid #eef2f7;flex-wrap:wrap; font-family:'Segoe UI',Roboto,system-ui,sans-serif;}
+        .header-logo{display:flex;align-items:center;gap:12px;text-decoration:none;flex-shrink:0}
+        .header-logo .logo-icon{width:46px;height:46px;background:linear-gradient(135deg,#008080,#20b2aa);border-radius:13px;display:flex;align-items:center;justify-content:center;font-size:24px;font-weight:800;color:#fff;flex-shrink:0;box-shadow:0 6px 16px rgba(0,128,128,.32)}
+        .header-logo .logo-text-group{display:flex;flex-direction:column;line-height:1.1}
+        .header-logo .logo-main{font-size:1.5rem;font-weight:800;letter-spacing:-.5px;color:#0a2540}
+        .header-logo .logo-main span{color:#008080}
+        .header-logo .logo-tagline{font-size:.6rem;font-weight:600;letter-spacing:1.4px;text-transform:uppercase;color:#94a3b8;margin-top:2px}
+        .header-logo .logo-tagline i{margin-right:3px;color:#d4af37;font-size:.55rem}
+        .header-search{flex:1;min-width:220px;max-width:520px;display:flex;background:#f1f5f9;border:1.5px solid #e2e8f0;border-radius:11px;overflow:hidden;transition:.2s}
+        .header-search:focus-within{border-color:#008080;background:#fff;box-shadow:0 0 0 4px rgba(0,128,128,.09)}
+        .header-search input{flex:1;border:none;background:transparent;padding:11px 16px;font-size:14px;outline:none;color:#2d3748;min-width:0}
+        .header-search button{background:#008080;color:#fff;border:none;padding:0 20px;cursor:pointer;font-size:15px;transition:.2s}
+        .header-search button:hover{background:#006666}
+        header nav{display:flex;align-items:center;gap:2px;flex-wrap:wrap}
+        header nav a{color:#334155;text-decoration:none;font-weight:600;font-size:14px;padding:8px 12px;border-radius:8px;transition:.2s;white-space:nowrap}
+        header nav a:hover{background:#f1f5f9;color:#008080}
+        .patient-portal-btn,.admin-login-btn{color:#fff;border:none;padding:9px 16px;border-radius:9px;font-weight:600;font-size:13px;cursor:pointer;transition:.2s;white-space:nowrap;display:inline-flex;align-items:center;gap:7px;margin-left:4px;text-decoration:none}
+        .patient-portal-btn{background:#25D366}
+        .patient-portal-btn:hover{background:#1a8d4a}
+        .admin-login-btn{background:#0a2540}
+        .admin-login-btn:hover{background:#143a5e}
+        @media (max-width:768px){
+            header{flex-direction:column;text-align:center;padding:12px 16px}
+            .header-search{max-width:100%;width:100%;order:3}
+            header nav{justify-content:center;margin-top:6px;order:4;width:100%}
+        }
+
+        /* ═══════════════ PRICE LIST CSS (Aapka Diya Hua) ═══════════════ */
         * {
             margin: 0;
             padding: 0;
@@ -27,14 +57,14 @@
             transition: all 0.2s;
         }
 
-        .header {
+        .header-title {
             background: linear-gradient(135deg, #0a3b4b 0%, #116b7c 100%);
             padding: 2rem 2rem 1.8rem 2rem;
             text-align: center;
             border-bottom: 4px solid #f5c842;
         }
 
-        .header h1 {
+        .header-title h1 {
             font-size: 2.4rem;
             letter-spacing: -0.3px;
             font-weight: 800;
@@ -42,7 +72,7 @@
             text-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
         }
 
-        .header h1 span {
+        .header-title h1 span {
             font-weight: 500;
             font-size: 1.1rem;
             background: #f5c842;
@@ -54,7 +84,7 @@
             vertical-align: middle;
         }
 
-        .header p {
+        .header-title p {
             color: #d9f0f5;
             margin-top: 10px;
             font-weight: 500;
@@ -155,30 +185,13 @@
             background-color: #fef9ef;
         }
 
-        .test-table th:nth-child(1) {
-            width: 5%;
-            text-align: center;
-        }
-        .test-table th:nth-child(2) {
-            width: 28%;
-        }
-        .test-table th:nth-child(3) {
-            width: 10%;
-            text-align: right;
-        }
-        .test-table th:nth-child(4) {
-            width: 14%;
-        }
-        .test-table th:nth-child(5) {
-            width: 14%;
-        }
-        .test-table th:nth-child(6) {
-            width: 12%;
-            text-align: center;
-        }
-        .test-table th:nth-child(7) {
-            width: 17%;
-        }
+        .test-table th:nth-child(1) { width: 5%; text-align: center; }
+        .test-table th:nth-child(2) { width: 28%; }
+        .test-table th:nth-child(3) { width: 10%; text-align: right; }
+        .test-table th:nth-child(4) { width: 14%; }
+        .test-table th:nth-child(5) { width: 14%; }
+        .test-table th:nth-child(6) { width: 12%; text-align: center; }
+        .test-table th:nth-child(7) { width: 17%; }
 
         .test-table td:nth-child(3) {
             text-align: right;
@@ -284,31 +297,41 @@
         }
 
         @media (max-width: 1000px) {
-            body {
-                padding: 1rem;
-            }
-            .test-table th,
-            .test-table td {
-                padding: 12px 8px;
-                font-size: 0.8rem;
-            }
-            .vial-colour-badge {
-                font-size: 0.68rem;
-                padding: 3px 8px;
-            }
-            .test-code-badge {
-                font-size: 0.55rem;
-                padding: 1px 7px;
-                margin-right: 4px;
-            }
+            body { padding: 1rem; }
+            .test-table th, .test-table td { padding: 12px 8px; font-size: 0.8rem; }
+            .vial-colour-badge { font-size: 0.68rem; padding: 3px 8px; }
+            .test-code-badge { font-size: 0.55rem; padding: 1px 7px; margin-right: 4px; }
         }
     </style>
 </head>
 <body>
 
-    <div class="container">
-        <div class="header">
-            <h1>🔬 RAJAN PATH LAB <span>premium diagnostics</span></h1>
+    <!-- MAIN HEADER -->
+    <header>
+        <a href="index.html" class="header-logo">
+            <div class="logo-icon">R</div>
+            <div class="logo-text-group">
+                <div class="logo-main">RAJAN <span>PATH LAB</span></div>
+                <div class="logo-tagline"><i class="fas fa-heartbeat"></i> SOLUTION OF YOUR HEALTHY LIFE</div>
+            </div>
+        </a>
+        <div class="header-search">
+            <input type="text" id="headerSearchInput" placeholder="Search tests, packages..." />
+            <button onclick="const h=document.getElementById('headerSearchInput').value; document.getElementById('searchInput').value=h; document.getElementById('searchInput').dispatchEvent(new Event('keyup'));"><i class="fas fa-search"></i></button>
+        </div>
+        <nav>
+            <a href="index.html">Home</a>
+            <a href="tests.html" style="background:#f1f5f9; color:#008080;"><i class="fas fa-flask"></i> Tests</a>
+            <a href="book.html">Book Test</a>
+            <a href="index.html#about">About</a>
+            <a href="index.html" class="patient-portal-btn"><i class="fas fa-file-pdf"></i> My Reports</a>
+            <a href="index.html" class="admin-login-btn"><i class="fas fa-lock"></i> Admin</a>
+        </nav>
+    </header>
+
+    <div class="container" style="margin-top: 20px;">
+        <div class="header-title">
+            <h1><i class="fas fa-flask"></i> RAJAN PATH LAB <span>premium diagnostics</span></h1>
             <p>Precision Health · Advanced Technology · Transparent Pricing</p>
             <div class="effective">✅ Revised Price List w.e.f. 01 January 2026 | Complete Vial Colour Guide | 65+ Advanced Tests</div>
         </div>
@@ -348,216 +371,74 @@
     </div>
 
     <script>
-        // ============================================================
-        // 65 TESTS with unique codes TC001 – TC065
-        // ============================================================
         const testsData = [
-            // === ORIGINAL TESTS (1–46) ===
-            { sno: 1, code: "TC001", name: "LIVER FUNCTION TEST", price: 700, volume: "3-4 ml Fasting serum (8-10 hrs)",
-                vial: "Gold SST (Serum Separator Tube)", vialColour: "Gold", colourHex: "#D4AF37",
-                desc: "Evaluates liver enzymes, proteins, bilirubin; screens for hepatitis, cirrhosis." },
-            { sno: 2, code: "TC002", name: "KIDNEY FUNCTION TEST (Fasting)", price: 600,
-                volume: "2-3 ml Fasting serum", vial: "Red top / Gold SST", vialColour: "Gold / Red",
-                colourHex: "#D4AF37,#E34234", desc: "Measures Urea, Creatinine, Uric acid – renal health marker." },
-            { sno: 3, code: "TC003", name: "LIPID PROFILE (Fasting)", price: 600, volume: "3 ml Fasting (12hrs)",
-                vial: "Red top / SST", vialColour: "Red / Gold", colourHex: "#E34234,#D4AF37",
-                desc: "Total Cholesterol, HDL, LDL, Triglycerides – cardiac risk." },
-            { sno: 4, code: "TC004", name: "THYROID PROFILE", price: 550, volume: "2 ml Serum (non-fasting)",
-                vial: "Gold SST", vialColour: "Gold", colourHex: "#D4AF37",
-                desc: "T3, T4, TSH – regulates metabolism." },
-            { sno: 5, code: "TC005", name: "BETA HCG", price: 1000, volume: "3 ml Serum",
-                vial: "Gold / Plain red", vialColour: "Gold / Red", colourHex: "#D4AF37,#E34234",
-                desc: "Quantitative pregnancy & tumor marker." },
-            { sno: 6, code: "TC006", name: "HBA1C (3 Month Sugar)", price: 600, volume: "2 ml Whole blood",
-                vial: "Lavender top (EDTA)", vialColour: "Lavender (Purple)", colourHex: "#967BB6",
-                desc: "Avg glucose over 3 months – diabetes monitoring." },
-            { sno: 7, code: "TC007", name: "C-REACTIVE PROTEIN (CRP)", price: 400, volume: "2 ml Serum",
-                vial: "Gold SST", vialColour: "Gold", colourHex: "#D4AF37",
-                desc: "Inflammation marker – infection, autoimmune." },
-            { sno: 8, code: "TC008", name: "ANTISTREPTOLYSIN O (ASO)", price: 400, volume: "2 ml Serum",
-                vial: "Gold SST", vialColour: "Gold", colourHex: "#D4AF37",
-                desc: "Detects past strep infection; rheumatic fever." },
-            { sno: 9, code: "TC009", name: "R A FACTOR", price: 400, volume: "2 ml Serum",
-                vial: "Gold SST", vialColour: "Gold", colourHex: "#D4AF37",
-                desc: "Rheumatoid arthritis marker." },
-            { sno: 10, code: "TC010", name: "HCG PREGNANCY TEST", price: 100, volume: "Urine (mid-stream)",
-                vial: "Sterile container", vialColour: "Plain container", colourHex: "#FFFFFF",
-                desc: "Rapid qualitative pregnancy detection." },
-            { sno: 11, code: "TC011", name: "URINE ROUTINE", price: 100, volume: "10-15 ml Urine",
-                vial: "Sterile universal container", vialColour: "Transparent", colourHex: "#F0F4F5",
-                desc: "Microscopic & chemical analysis for UTI, diabetes." },
-            { sno: 12, code: "TC012", name: "URINE CULTURE", price: 400, volume: "Mid-stream urine",
-                vial: "Sterile container", vialColour: "Sterile cup", colourHex: "#D9E0E5",
-                desc: "Identifies bacterial infection & sensitivity." },
-            { sno: 13, code: "TC013", name: "SEMEN ANALYSIS", price: 250, volume: "Whole ejaculate",
-                vial: "Sterile wide-mouth", vialColour: "Sterile cup", colourHex: "#D9E0E5",
-                desc: "Fertility assessment: count, motility, morphology." },
-            { sno: 14, code: "TC014", name: "MANTOUX TEST", price: 200, volume: "Intradermal (0.1ml)",
-                vial: "Tuberculin syringe", vialColour: "Syringe", colourHex: "#AAAAAA",
-                desc: "TB screening (PPD skin test)." },
-            { sno: 15, code: "TC015", name: "HBSAG", price: 150, volume: "2 ml Serum",
-                vial: "Gold SST", vialColour: "Gold", colourHex: "#D4AF37",
-                desc: "Hepatitis B surface antigen screening." },
-            { sno: 16, code: "TC016", name: "VDRL", price: 100, volume: "1 ml Serum",
-                vial: "Plain red / Gold", vialColour: "Red / Gold", colourHex: "#E34234,#D4AF37",
-                desc: "Syphilis screening test." },
-            { sno: 17, code: "TC017", name: "HIV", price: 300, volume: "2 ml Serum/Plasma",
-                vial: "Gold or EDTA", vialColour: "Gold / Lavender", colourHex: "#D4AF37,#967BB6",
-                desc: "HIV I & II antibody detection." },
-            { sno: 18, code: "TC018", name: "HCV", price: 200, volume: "2 ml Serum",
-                vial: "Gold SST", vialColour: "Gold", colourHex: "#D4AF37",
-                desc: "Hepatitis C antibody test." },
-            { sno: 19, code: "TC019", name: "BLOOD UREA", price: 150, volume: "2 ml Serum/Plasma",
-                vial: "Red / Green top", vialColour: "Red / Green", colourHex: "#E34234,#3A9B5E",
-                desc: "Kidney function nitrogen waste marker." },
-            { sno: 20, code: "TC020", name: "SERUM CREATININE", price: 150, volume: "2 ml Serum",
-                vial: "Gold SST", vialColour: "Gold", colourHex: "#D4AF37",
-                desc: "Kidney filtration marker." },
-            { sno: 21, code: "TC021", name: "URIC ACID (Fasting)", price: 150, volume: "2 ml Fasting Serum",
-                vial: "Gold SST", vialColour: "Gold", colourHex: "#D4AF37",
-                desc: "Gout & renal assessment." },
-            { sno: 22, code: "TC022", name: "BLOOD SUGAR", price: 50, volume: "1 ml Fluoride",
-                vial: "Grey top (Sodium Fluoride)", vialColour: "Grey", colourHex: "#A9B7C0",
-                desc: "Glucose level – diabetes screening." },
-            { sno: 23, code: "TC023", name: "COMPLETE BLOOD COUNT (CBC)", price: 350, volume: "2 ml Whole blood",
-                vial: "Lavender top (EDTA)", vialColour: "Lavender (Purple)", colourHex: "#967BB6",
-                desc: "Hb, TLC, RBC indices, platelets – general health." },
-            { sno: 24, code: "TC024", name: "PLATELETS TEST", price: 150, volume: "1 ml EDTA blood",
-                vial: "Lavender top", vialColour: "Lavender", colourHex: "#967BB6",
-                desc: "Platelet count – dengue, bleeding disorders." },
-            { sno: 25, code: "TC025", name: "DENGUE NS1 IGG IGM", price: 650, volume: "3 ml Serum",
-                vial: "Gold SST", vialColour: "Gold", colourHex: "#D4AF37",
-                desc: "Early dengue antigen & antibodies." },
-            { sno: 26, code: "TC026", name: "TYPHIDOT IGG IGM", price: 250, volume: "2 ml Serum",
-                vial: "Gold SST", vialColour: "Gold", colourHex: "#D4AF37",
-                desc: "Typhoid fever antibodies detection." },
-            { sno: 27, code: "TC027", name: "WIDAL", price: 100, volume: "2 ml Serum",
-                vial: "Plain red / Gold", vialColour: "Red / Gold", colourHex: "#E34234,#D4AF37",
-                desc: "Salmonella typhi antibody test." },
-            { sno: 28, code: "TC028", name: "OPTIMAL", price: 200, volume: "2 ml Serum",
-                vial: "Gold SST", vialColour: "Gold", colourHex: "#D4AF37",
-                desc: "Thyroid/wellness marker panel (custom)." },
-            { sno: 29, code: "TC029", name: "TC DC", price: 120, volume: "1 ml EDTA blood",
-                vial: "Lavender top", vialColour: "Lavender", colourHex: "#967BB6",
-                desc: "Total & differential leukocyte count." },
-            { sno: 30, code: "TC030", name: "BT CT", price: 120, volume: "Capillary blood",
-                vial: "Capillary tube", vialColour: "Capillary tube", colourHex: "#D3D3D3",
-                desc: "Bleeding time & Clotting time – hemostasis." },
-            { sno: 31, code: "TC031", name: "ESR", price: 130, volume: "2 ml Sodium citrate",
-                vial: "Black top (Citrate)", vialColour: "Black", colourHex: "#2C2C2C",
-                desc: "Inflammation marker (Westergren method)." },
-            { sno: 32, code: "TC032", name: "SMEAR OF MP", price: 100, volume: "Thick/thin smear",
-                vial: "EDTA blood / slide", vialColour: "Lavender / slide", colourHex: "#967BB6",
-                desc: "Malarial parasite detection." },
-            { sno: 33, code: "TC033", name: "HB", price: 50, volume: "Capillary / 1ml EDTA",
-                vial: "Lavender top", vialColour: "Lavender", colourHex: "#967BB6",
-                desc: "Hemoglobin level – anemia screen." },
-            { sno: 34, code: "TC034", name: "BLOOD GROUP", price: 50, volume: "1 ml EDTA blood",
-                vial: "Lavender top", vialColour: "Lavender", colourHex: "#967BB6",
-                desc: "ABO & Rh typing." },
-            { sno: 35, code: "TC035", name: "TOTAL PARASITE", price: 250, volume: "2 ml EDTA blood",
-                vial: "Lavender top", vialColour: "Lavender", colourHex: "#967BB6",
-                desc: "Malaria & filaria parasite count." },
-            { sno: 36, code: "TC036", name: "SMEAR OF MP (Repeat)", price: 100, volume: "Blood smear",
-                vial: "Slide / EDTA", vialColour: "Lavender / slide", colourHex: "#967BB6",
-                desc: "Malaria parasite microscopy." },
-            { sno: 37, code: "TC037", name: "BILIRUBIN TEST", price: 200, volume: "2 ml Serum",
-                vial: "Gold SST", vialColour: "Gold", colourHex: "#D4AF37",
-                desc: "Jaundice assessment (total/direct)." },
-            { sno: 38, code: "TC038", name: "MP WIDAL HB", price: 250, volume: "2 ml + smear",
-                vial: "EDTA & gold", vialColour: "Lavender + Gold", colourHex: "#967BB6,#D4AF37",
-                desc: "Malaria + Widal + Hb combo." },
-            { sno: 39, code: "TC039", name: "OPTIMAL WIDAL HB", price: 350, volume: "2 ml Serum",
-                vial: "Gold SST/EDTA", vialColour: "Gold / Lavender", colourHex: "#D4AF37,#967BB6",
-                desc: "Wellness combo: liver/thyroid/ widal." },
-            { sno: 40, code: "TC040", name: "CBC MP WIDAL", price: 550, volume: "3 ml EDTA",
-                vial: "Lavender + gold", vialColour: "Lavender + Gold", colourHex: "#967BB6,#D4AF37",
-                desc: "Complete triple infection panel." },
-            { sno: 41, code: "TC041", name: "CBC WIDAL", price: 450, volume: "3 ml EDTA + Serum",
-                vial: "Lavender & Gold", vialColour: "Lavender + Gold", colourHex: "#967BB6,#D4AF37",
-                desc: "CBC plus typhoid screen." },
-            { sno: 42, code: "TC042", name: "HB WIDAL", price: 150, volume: "2 ml EDTA",
-                vial: "Lavender top", vialColour: "Lavender", colourHex: "#967BB6",
-                desc: "Hemoglobin + Widal test." },
-            { sno: 43, code: "TC043", name: "MP WIDAL", price: 200, volume: "2 ml EDTA",
-                vial: "Lavender top", vialColour: "Lavender", colourHex: "#967BB6",
-                desc: "Malaria smear + Widal combo." },
-            { sno: 44, code: "TC044", name: "OPTIMAL WIDAL", price: 300, volume: "3 ml Serum",
-                vial: "Gold SST", vialColour: "Gold", colourHex: "#D4AF37",
-                desc: "Optimal wellness + typhoid." },
-            { sno: 45, code: "TC045", name: "Sodium", price: 200, volume: "1 ml Serum/Plasma",
-                vial: "Green top (Heparin) / Gold", vialColour: "Green / Gold", colourHex: "#3A9B5E,#D4AF37",
-                desc: "Electrolyte balance – hyponatremia." },
-            { sno: 46, code: "TC046", name: "Potassium", price: 200, volume: "1 ml Serum/Plasma",
-                vial: "Green top / Gold", vialColour: "Green / Gold", colourHex: "#3A9B5E,#D4AF37",
-                desc: "Cardiac & muscle function electrolyte." },
-
-            // === NEWLY ADDED TESTS (47–65) ===
-            { sno: 47, code: "TC047", name: "CBC + WIDAL + OPTIMAL", price: 650,
-                volume: "3 ml EDTA + Serum", vial: "Lavender & Gold SST", vialColour: "Lavender + Gold",
-                colourHex: "#967BB6,#D4AF37",
-                desc: "Comprehensive wellness: CBC, typhoid antibodies, liver/thyroid markers (Optimal)." },
-            { sno: 48, code: "TC048", name: "URINE CULTURE (Advanced)", price: 100,
-                volume: "Mid-stream urine", vial: "Sterile container", vialColour: "Sterile cup",
-                colourHex: "#D9E0E5", desc: "Urine culture & sensitivity at discounted rate." },
-            { sno: 49, code: "TC049", name: "PLATELET COUNT", price: 150, volume: "1 ml EDTA blood",
-                vial: "Lavender top", vialColour: "Lavender", colourHex: "#967BB6",
-                desc: "Rapid platelet count monitoring for dengue/thrombocytopenia." },
-            { sno: 50, code: "TC050", name: "KIDNEY COMPLETE (KFT + Electrolytes)", price: 900,
-                volume: "3 ml Fasting serum", vial: "Gold SST / Green (Heparin)", vialColour: "Gold / Green",
-                colourHex: "#D4AF37,#3A9B5E",
-                desc: "Urea, Creatinine, Uric acid + Sodium, Potassium, Chloride – full renal panel." },
-            { sno: 51, code: "TC051", name: "PREGNANCY COMBO (HCG + CBC + Urine)", price: 650,
-                volume: "2 ml EDTA + 2 ml Urine", vial: "Lavender + Sterile container",
-                vialColour: "Lavender + Plain", colourHex: "#967BB6,#FFFFFF",
-                desc: "Pregnancy confirmation combo: HCG (serum/urine), CBC & routine urine analysis." },
-            { sno: 52, code: "TC052", name: "DENGUE COMPLETE (NS1 + IgG/IgM + CBC)", price: 950,
-                volume: "3 ml EDTA + Serum", vial: "Lavender + Gold SST", vialColour: "Lavender + Gold",
-                colourHex: "#967BB6,#D4AF37",
-                desc: "Full dengue panel: NS1 antigen, antibodies (IgG/IgM) & platelet monitoring via CBC." },
-            { sno: 53, code: "TC053", name: "HS-CRP (High Sensitivity CRP)", price: 600,
-                volume: "2 ml Serum", vial: "Gold SST", vialColour: "Gold", colourHex: "#D4AF37",
-                desc: "Cardiac risk assessment – low-grade inflammation marker for heart disease." },
-            { sno: 54, code: "TC054", name: "VITAMIN B12", price: 450, volume: "2 ml Serum",
-                vial: "Gold SST", vialColour: "Gold", colourHex: "#D4AF37",
-                desc: "Evaluates B12 deficiency – anemia, neuropathy, fatigue." },
-            { sno: 55, code: "TC055", name: "VITAMIN D3 (25-Hydroxy)", price: 800, volume: "2 ml Serum",
-                vial: "Gold SST (protect from light)", vialColour: "Gold / Amber wrap", colourHex: "#D4AF37",
-                desc: "Bone health, immunity – deficiency screening." },
-            { sno: 56, code: "TC056", name: "TSH (Thyroid Stimulating Hormone)", price: 200,
-                volume: "2 ml Serum", vial: "Gold SST", vialColour: "Gold", colourHex: "#D4AF37",
-                desc: "First-line thyroid screening – hyper/hypothyroidism." },
-            { sno: 57, code: "TC057", name: "T3 (Triiodothyronine)", price: 250, volume: "2 ml Serum",
-                vial: "Gold SST", vialColour: "Gold", colourHex: "#D4AF37",
-                desc: "Thyroid hormone (T3) – metabolic assessment." },
-            { sno: 58, code: "TC058", name: "T4 (Thyroxine)", price: 200, volume: "2 ml Serum",
-                vial: "Gold SST", vialColour: "Gold", colourHex: "#D4AF37",
-                desc: "Thyroxine level – thyroid function core marker." },
-            { sno: 59, code: "TC059", name: "FREE T3", price: 350, volume: "2 ml Serum",
-                vial: "Gold SST", vialColour: "Gold", colourHex: "#D4AF37",
-                desc: "Free T3 – active thyroid hormone, more precise." },
-            { sno: 60, code: "TC060", name: "FREE T4", price: 350, volume: "2 ml Serum",
-                vial: "Gold SST", vialColour: "Gold", colourHex: "#D4AF37",
-                desc: "Free T4 – accurate thyroid status." },
-            { sno: 61, code: "TC061", name: "PROLACTIN", price: 600, volume: "2 ml Serum",
-                vial: "Gold SST", vialColour: "Gold", colourHex: "#D4AF37",
-                desc: "Pituitary hormone – lactation disorders, infertility workup." },
-            { sno: 62, code: "TC062", name: "LH (Luteinizing Hormone)", price: 570, volume: "2 ml Serum",
-                vial: "Gold SST", vialColour: "Gold", colourHex: "#D4AF37",
-                desc: "Reproductive health – ovulation, gonadal function." },
-            { sno: 63, code: "TC063", name: "FSH (Follicle Stimulating Hormone)", price: 580,
-                volume: "2 ml Serum", vial: "Gold SST", vialColour: "Gold", colourHex: "#D4AF37",
-                desc: "Ovarian/testicular reserve & menopause evaluation." },
-            { sno: 64, code: "TC064", name: "TESTOSTERONE (Total)", price: 700, volume: "2 ml Serum",
-                vial: "Gold SST", vialColour: "Gold", colourHex: "#D4AF37",
-                desc: "Male hormone & hypogonadism, PCOS workup." },
-            { sno: 65, code: "TC065", name: "IRON STUDIES (Iron/TIBC/Ferritin)", price: 850,
-                volume: "3 ml Fasting serum", vial: "Gold SST", vialColour: "Gold", colourHex: "#D4AF37",
-                desc: "Iron deficiency anemia panel: serum iron, TIBC, ferritin, transferrin saturation." }
+            { sno: 1, code: "TC001", name: "LIVER FUNCTION TEST", price: 700, volume: "3-4 ml Fasting serum (8-10 hrs)", vial: "Gold SST (Serum Separator Tube)", vialColour: "Gold", colourHex: "#D4AF37", desc: "Evaluates liver enzymes, proteins, bilirubin; screens for hepatitis, cirrhosis." },
+            { sno: 2, code: "TC002", name: "KIDNEY FUNCTION TEST (Fasting)", price: 600, volume: "2-3 ml Fasting serum", vial: "Red top / Gold SST", vialColour: "Gold / Red", colourHex: "#D4AF37,#E34234", desc: "Measures Urea, Creatinine, Uric acid – renal health marker." },
+            { sno: 3, code: "TC003", name: "LIPID PROFILE (Fasting)", price: 600, volume: "3 ml Fasting (12hrs)", vial: "Red top / SST", vialColour: "Red / Gold", colourHex: "#E34234,#D4AF37", desc: "Total Cholesterol, HDL, LDL, Triglycerides – cardiac risk." },
+            { sno: 4, code: "TC004", name: "THYROID PROFILE", price: 550, volume: "2 ml Serum (non-fasting)", vial: "Gold SST", vialColour: "Gold", colourHex: "#D4AF37", desc: "T3, T4, TSH – regulates metabolism." },
+            { sno: 5, code: "TC005", name: "BETA HCG", price: 1000, volume: "3 ml Serum", vial: "Gold / Plain red", vialColour: "Gold / Red", colourHex: "#D4AF37,#E34234", desc: "Quantitative pregnancy & tumor marker." },
+            { sno: 6, code: "TC006", name: "HBA1C (3 Month Sugar)", price: 600, volume: "2 ml Whole blood", vial: "Lavender top (EDTA)", vialColour: "Lavender (Purple)", colourHex: "#967BB6", desc: "Avg glucose over 3 months – diabetes monitoring." },
+            { sno: 7, code: "TC007", name: "C-REACTIVE PROTEIN (CRP)", price: 400, volume: "2 ml Serum", vial: "Gold SST", vialColour: "Gold", colourHex: "#D4AF37", desc: "Inflammation marker – infection, autoimmune." },
+            { sno: 8, code: "TC008", name: "ANTISTREPTOLYSIN O (ASO)", price: 400, volume: "2 ml Serum", vial: "Gold SST", vialColour: "Gold", colourHex: "#D4AF37", desc: "Detects past strep infection; rheumatic fever." },
+            { sno: 9, code: "TC009", name: "R A FACTOR", price: 400, volume: "2 ml Serum", vial: "Gold SST", vialColour: "Gold", colourHex: "#D4AF37", desc: "Rheumatoid arthritis marker." },
+            { sno: 10, code: "TC010", name: "HCG PREGNANCY TEST", price: 100, volume: "Urine (mid-stream)", vial: "Sterile container", vialColour: "Plain container", colourHex: "#FFFFFF", desc: "Rapid qualitative pregnancy detection." },
+            { sno: 11, code: "TC011", name: "URINE ROUTINE", price: 100, volume: "10-15 ml Urine", vial: "Sterile universal container", vialColour: "Transparent", colourHex: "#F0F4F5", desc: "Microscopic & chemical analysis for UTI, diabetes." },
+            { sno: 12, code: "TC012", name: "URINE CULTURE", price: 400, volume: "Mid-stream urine", vial: "Sterile container", vialColour: "Sterile cup", colourHex: "#D9E0E5", desc: "Identifies bacterial infection & sensitivity." },
+            { sno: 13, code: "TC013", name: "SEMEN ANALYSIS", price: 250, volume: "Whole ejaculate", vial: "Sterile wide-mouth", vialColour: "Sterile cup", colourHex: "#D9E0E5", desc: "Fertility assessment: count, motility, morphology." },
+            { sno: 14, code: "TC014", name: "MANTOUX TEST", price: 200, volume: "Intradermal (0.1ml)", vial: "Tuberculin syringe", vialColour: "Syringe", colourHex: "#AAAAAA", desc: "TB screening (PPD skin test)." },
+            { sno: 15, code: "TC015", name: "HBSAG", price: 150, volume: "2 ml Serum", vial: "Gold SST", vialColour: "Gold", colourHex: "#D4AF37", desc: "Hepatitis B surface antigen screening." },
+            { sno: 16, code: "TC016", name: "VDRL", price: 100, volume: "1 ml Serum", vial: "Plain red / Gold", vialColour: "Red / Gold", colourHex: "#E34234,#D4AF37", desc: "Syphilis screening test." },
+            { sno: 17, code: "TC017", name: "HIV", price: 300, volume: "2 ml Serum/Plasma", vial: "Gold or EDTA", vialColour: "Gold / Lavender", colourHex: "#D4AF37,#967BB6", desc: "HIV I & II antibody detection." },
+            { sno: 18, code: "TC018", name: "HCV", price: 200, volume: "2 ml Serum", vial: "Gold SST", vialColour: "Gold", colourHex: "#D4AF37", desc: "Hepatitis C antibody test." },
+            { sno: 19, code: "TC019", name: "BLOOD UREA", price: 150, volume: "2 ml Serum/Plasma", vial: "Red / Green top", vialColour: "Red / Green", colourHex: "#E34234,#3A9B5E", desc: "Kidney function nitrogen waste marker." },
+            { sno: 20, code: "TC020", name: "SERUM CREATININE", price: 150, volume: "2 ml Serum", vial: "Gold SST", vialColour: "Gold", colourHex: "#D4AF37", desc: "Kidney filtration marker." },
+            { sno: 21, code: "TC021", name: "URIC ACID (Fasting)", price: 150, volume: "2 ml Fasting Serum", vial: "Gold SST", vialColour: "Gold", colourHex: "#D4AF37", desc: "Gout & renal assessment." },
+            { sno: 22, code: "TC022", name: "BLOOD SUGAR", price: 50, volume: "1 ml Fluoride", vial: "Grey top (Sodium Fluoride)", vialColour: "Grey", colourHex: "#A9B7C0", desc: "Glucose level – diabetes screening." },
+            { sno: 23, code: "TC023", name: "COMPLETE BLOOD COUNT (CBC)", price: 350, volume: "2 ml Whole blood", vial: "Lavender top (EDTA)", vialColour: "Lavender (Purple)", colourHex: "#967BB6", desc: "Hb, TLC, RBC indices, platelets – general health." },
+            { sno: 24, code: "TC024", name: "PLATELETS TEST", price: 150, volume: "1 ml EDTA blood", vial: "Lavender top", vialColour: "Lavender", colourHex: "#967BB6", desc: "Platelet count – dengue, bleeding disorders." },
+            { sno: 25, code: "TC025", name: "DENGUE NS1 IGG IGM", price: 650, volume: "3 ml Serum", vial: "Gold SST", vialColour: "Gold", colourHex: "#D4AF37", desc: "Early dengue antigen & antibodies." },
+            { sno: 26, code: "TC026", name: "TYPHIDOT IGG IGM", price: 250, volume: "2 ml Serum", vial: "Gold SST", vialColour: "Gold", colourHex: "#D4AF37", desc: "Typhoid fever antibodies detection." },
+            { sno: 27, code: "TC027", name: "WIDAL", price: 100, volume: "2 ml Serum", vial: "Plain red / Gold", vialColour: "Red / Gold", colourHex: "#E34234,#D4AF37", desc: "Salmonella typhi antibody test." },
+            { sno: 28, code: "TC028", name: "OPTIMAL", price: 200, volume: "2 ml Serum", vial: "Gold SST", vialColour: "Gold", colourHex: "#D4AF37", desc: "Thyroid/wellness marker panel (custom)." },
+            { sno: 29, code: "TC029", name: "TC DC", price: 120, volume: "1 ml EDTA blood", vial: "Lavender top", vialColour: "Lavender", colourHex: "#967BB6", desc: "Total & differential leukocyte count." },
+            { sno: 30, code: "TC030", name: "BT CT", price: 120, volume: "Capillary blood", vial: "Capillary tube", vialColour: "Capillary tube", colourHex: "#D3D3D3", desc: "Bleeding time & Clotting time – hemostasis." },
+            { sno: 31, code: "TC031", name: "ESR", price: 130, volume: "2 ml Sodium citrate", vial: "Black top (Citrate)", vialColour: "Black", colourHex: "#2C2C2C", desc: "Inflammation marker (Westergren method)." },
+            { sno: 32, code: "TC032", name: "SMEAR OF MP", price: 100, volume: "Thick/thin smear", vial: "EDTA blood / slide", vialColour: "Lavender / slide", colourHex: "#967BB6", desc: "Malarial parasite detection." },
+            { sno: 33, code: "TC033", name: "HB", price: 50, volume: "Capillary / 1ml EDTA", vial: "Lavender top", vialColour: "Lavender", colourHex: "#967BB6", desc: "Hemoglobin level – anemia screen." },
+            { sno: 34, code: "TC034", name: "BLOOD GROUP", price: 50, volume: "1 ml EDTA blood", vial: "Lavender top", vialColour: "Lavender", colourHex: "#967BB6", desc: "ABO & Rh typing." },
+            { sno: 35, code: "TC035", name: "TOTAL PARASITE", price: 250, volume: "2 ml EDTA blood", vial: "Lavender top", vialColour: "Lavender", colourHex: "#967BB6", desc: "Malaria & filaria parasite count." },
+            { sno: 36, code: "TC036", name: "SMEAR OF MP (Repeat)", price: 100, volume: "Blood smear", vial: "Slide / EDTA", vialColour: "Lavender / slide", colourHex: "#967BB6", desc: "Malaria parasite microscopy." },
+            { sno: 37, code: "TC037", name: "BILIRUBIN TEST", price: 200, volume: "2 ml Serum", vial: "Gold SST", vialColour: "Gold", colourHex: "#D4AF37", desc: "Jaundice assessment (total/direct)." },
+            { sno: 38, code: "TC038", name: "MP WIDAL HB", price: 250, volume: "2 ml + smear", vial: "EDTA & gold", vialColour: "Lavender + Gold", colourHex: "#967BB6,#D4AF37", desc: "Malaria + Widal + Hb combo." },
+            { sno: 39, code: "TC039", name: "OPTIMAL WIDAL HB", price: 350, volume: "2 ml Serum", vial: "Gold SST/EDTA", vialColour: "Gold / Lavender", colourHex: "#D4AF37,#967BB6", desc: "Wellness combo: liver/thyroid/ widal." },
+            { sno: 40, code: "TC040", name: "CBC MP WIDAL", price: 550, volume: "3 ml EDTA", vial: "Lavender + gold", vialColour: "Lavender + Gold", colourHex: "#967BB6,#D4AF37", desc: "Complete triple infection panel." },
+            { sno: 41, code: "TC041", name: "CBC WIDAL", price: 450, volume: "3 ml EDTA + Serum", vial: "Lavender & Gold", vialColour: "Lavender + Gold", colourHex: "#967BB6,#D4AF37", desc: "CBC plus typhoid screen." },
+            { sno: 42, code: "TC042", name: "HB WIDAL", price: 150, volume: "2 ml EDTA", vial: "Lavender top", vialColour: "Lavender", colourHex: "#967BB6", desc: "Hemoglobin + Widal test." },
+            { sno: 43, code: "TC043", name: "MP WIDAL", price: 200, volume: "2 ml EDTA", vial: "Lavender top", vialColour: "Lavender", colourHex: "#967BB6", desc: "Malaria smear + Widal combo." },
+            { sno: 44, code: "TC044", name: "OPTIMAL WIDAL", price: 300, volume: "3 ml Serum", vial: "Gold SST", vialColour: "Gold", colourHex: "#D4AF37", desc: "Optimal wellness + typhoid." },
+            { sno: 45, code: "TC045", name: "Sodium", price: 200, volume: "1 ml Serum/Plasma", vial: "Green top (Heparin) / Gold", vialColour: "Green / Gold", colourHex: "#3A9B5E,#D4AF37", desc: "Electrolyte balance – hyponatremia." },
+            { sno: 46, code: "TC046", name: "Potassium", price: 200, volume: "1 ml Serum/Plasma", vial: "Green top / Gold", vialColour: "Green / Gold", colourHex: "#3A9B5E,#D4AF37", desc: "Cardiac & muscle function electrolyte." },
+            { sno: 47, code: "TC047", name: "CBC + WIDAL + OPTIMAL", price: 650, volume: "3 ml EDTA + Serum", vial: "Lavender & Gold SST", vialColour: "Lavender + Gold", colourHex: "#967BB6,#D4AF37", desc: "Comprehensive wellness: CBC, typhoid antibodies, liver/thyroid markers (Optimal)." },
+            { sno: 48, code: "TC048", name: "URINE CULTURE (Advanced)", price: 100, volume: "Mid-stream urine", vial: "Sterile container", vialColour: "Sterile cup", colourHex: "#D9E0E5", desc: "Urine culture & sensitivity at discounted rate." },
+            { sno: 49, code: "TC049", name: "PLATELET COUNT", price: 150, volume: "1 ml EDTA blood", vial: "Lavender top", vialColour: "Lavender", colourHex: "#967BB6", desc: "Rapid platelet count monitoring for dengue/thrombocytopenia." },
+            { sno: 50, code: "TC050", name: "KIDNEY COMPLETE (KFT + Electrolytes)", price: 900, volume: "3 ml Fasting serum", vial: "Gold SST / Green (Heparin)", vialColour: "Gold / Green", colourHex: "#D4AF37,#3A9B5E", desc: "Urea, Creatinine, Uric acid + Sodium, Potassium, Chloride – full renal panel." },
+            { sno: 51, code: "TC051", name: "PREGNANCY COMBO (HCG + CBC + Urine)", price: 650, volume: "2 ml EDTA + 2 ml Urine", vial: "Lavender + Sterile container", vialColour: "Lavender + Plain", colourHex: "#967BB6,#FFFFFF", desc: "Pregnancy confirmation combo: HCG (serum/urine), CBC & routine urine analysis." },
+            { sno: 52, code: "TC052", name: "DENGUE COMPLETE (NS1 + IgG/IgM + CBC)", price: 950, volume: "3 ml EDTA + Serum", vial: "Lavender + Gold SST", vialColour: "Lavender + Gold", colourHex: "#967BB6,#D4AF37", desc: "Full dengue panel: NS1 antigen, antibodies (IgG/IgM) & platelet monitoring via CBC." },
+            { sno: 53, code: "TC053", name: "HS-CRP (High Sensitivity CRP)", price: 600, volume: "2 ml Serum", vial: "Gold SST", vialColour: "Gold", colourHex: "#D4AF37", desc: "Cardiac risk assessment – low-grade inflammation marker for heart disease." },
+            { sno: 54, code: "TC054", name: "VITAMIN B12", price: 450, volume: "2 ml Serum", vial: "Gold SST", vialColour: "Gold", colourHex: "#D4AF37", desc: "Evaluates B12 deficiency – anemia, neuropathy, fatigue." },
+            { sno: 55, code: "TC055", name: "VITAMIN D3 (25-Hydroxy)", price: 800, volume: "2 ml Serum", vial: "Gold SST (protect from light)", vialColour: "Gold / Amber wrap", colourHex: "#D4AF37", desc: "Bone health, immunity – deficiency screening." },
+            { sno: 56, code: "TC056", name: "TSH (Thyroid Stimulating Hormone)", price: 200, volume: "2 ml Serum", vial: "Gold SST", vialColour: "Gold", colourHex: "#D4AF37", desc: "First-line thyroid screening – hyper/hypothyroidism." },
+            { sno: 57, code: "TC057", name: "T3 (Triiodothyronine)", price: 250, volume: "2 ml Serum", vial: "Gold SST", vialColour: "Gold", colourHex: "#D4AF37", desc: "Thyroid hormone (T3) – metabolic assessment." },
+            { sno: 58, code: "TC058", name: "T4 (Thyroxine)", price: 200, volume: "2 ml Serum", vial: "Gold SST", vialColour: "Gold", colourHex: "#D4AF37", desc: "Thyroxine level – thyroid function core marker." },
+            { sno: 59, code: "TC059", name: "FREE T3", price: 350, volume: "2 ml Serum", vial: "Gold SST", vialColour: "Gold", colourHex: "#D4AF37", desc: "Free T3 – active thyroid hormone, more precise." },
+            { sno: 60, code: "TC060", name: "FREE T4", price: 350, volume: "2 ml Serum", vial: "Gold SST", vialColour: "Gold", colourHex: "#D4AF37", desc: "Free T4 – accurate thyroid status." },
+            { sno: 61, code: "TC061", name: "PROLACTIN", price: 600, volume: "2 ml Serum", vial: "Gold SST", vialColour: "Gold", colourHex: "#D4AF37", desc: "Pituitary hormone – lactation disorders, infertility workup." },
+            { sno: 62, code: "TC062", name: "LH (Luteinizing Hormone)", price: 570, volume: "2 ml Serum", vial: "Gold SST", vialColour: "Gold", colourHex: "#D4AF37", desc: "Reproductive health – ovulation, gonadal function." },
+            { sno: 63, code: "TC063", name: "FSH (Follicle Stimulating Hormone)", price: 580, volume: "2 ml Serum", vial: "Gold SST", vialColour: "Gold", colourHex: "#D4AF37", desc: "Ovarian/testicular reserve & menopause evaluation." },
+            { sno: 64, code: "TC064", name: "TESTOSTERONE (Total)", price: 700, volume: "2 ml Serum", vial: "Gold SST", vialColour: "Gold", colourHex: "#D4AF37", desc: "Male hormone & hypogonadism, PCOS workup." },
+            { sno: 65, code: "TC065", name: "IRON STUDIES (Iron/TIBC/Ferritin)", price: 850, volume: "3 ml Fasting serum", vial: "Gold SST", vialColour: "Gold", colourHex: "#D4AF37", desc: "Iron deficiency anemia panel: serum iron, TIBC, ferritin, transferrin saturation." }
         ];
 
-
-        // --- Helper: render colour dot + name ---
         function renderVialColourCell(colourName, colourHexRaw) {
             const hexList = colourHexRaw.split(',');
             let dotsHtml = '';
@@ -567,8 +448,6 @@
             return `<div class="vial-colour-badge">${dotsHtml}<span class="vial-text">${colourName}</span></div>`;
         }
 
-
-        // --- Render table with optional filter ---
         function renderTable(filterText = '') {
             const tbody = document.getElementById('tableBody');
             const noResultsDiv = document.getElementById('noResults');
@@ -597,8 +476,7 @@
             let html = '';
             filteredTests.forEach(test => {
                 const fastingHtml = test.volume.toLowerCase().includes('fasting') ?
-                    `<div class="fasting-tag">🌙 Fasting required</div>` :
-                    '';
+                    `<div class="fasting-tag">🌙 Fasting required</div>` : '';
                 let quickDesc = test.desc.split('.')[0].substring(0, 68);
                 if (quickDesc.length < 5) quickDesc = test.desc.substring(0, 65);
 
@@ -625,16 +503,12 @@
             tbody.innerHTML = html;
         }
 
-
-        // --- Live search ---
         const searchInput = document.getElementById('searchInput');
         searchInput.addEventListener('keyup', function() {
             renderTable(this.value);
         });
 
-        // --- Initial render ---
         renderTable('');
     </script>
-
 </body>
 </html>
