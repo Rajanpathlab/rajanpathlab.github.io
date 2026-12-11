@@ -110,6 +110,12 @@
         .hero-float-card.fc-2{bottom:26px;right:-22px;animation-delay:1.4s}
         @keyframes floatY{0%,100%{transform:translateY(0)}50%{transform:translateY(-11px)}}
 
+        /* STRIP (PURANA WALA) */
+        .strip{background:#fff;border-bottom:1px solid #e2e8f0;padding:15px 20px;text-align:center}
+        .strip-content{display:flex;justify-content:center;gap:40px;flex-wrap:wrap}
+        .strip-item{font-weight:600;display:flex;align-items:center;color:var(--primary-blue)}
+        .strip i{color:var(--accent-teal);margin-right:10px}
+
         /* TRUST STRIP */
         .trust-strip{background:#fff;border-bottom:1px solid var(--border);padding:0 5%}
         .trust-strip-inner{max-width:1200px;margin:0 auto;display:grid;grid-template-columns:repeat(4,1fr);gap:0}
@@ -127,6 +133,13 @@
         .section-head .eyebrow{display:inline-flex;align-items:center;gap:8px;background:rgba(0,128,128,.08);color:var(--accent-teal);font-size:12px;font-weight:700;letter-spacing:1.2px;text-transform:uppercase;padding:6px 16px;border-radius:30px;margin-bottom:14px}
         .section-head h2{font-size:2.1rem;font-weight:800;color:var(--primary-blue);letter-spacing:-.7px;margin:0 0 12px;line-height:1.2}
         .section-head p{color:var(--muted);font-size:15px;margin:0;line-height:1.65}
+
+        /* ABOUT SECTION (PURANA WALA) */
+        .about-container{display:flex;align-items:center;gap:40px;text-align:left;flex-wrap:wrap}
+        .about-text{flex:1;min-width:300px}
+        .about-features{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:15px}
+        .feature-item{display:flex;align-items:center;gap:10px;font-weight:600}
+        .feature-item i{color:var(--accent-teal)}
 
         /* CATEGORIES */
         .cat-grid{display:grid;grid-template-columns:repeat(8,1fr);gap:14px}
@@ -500,6 +513,7 @@
             .hero-trust strong{font-size:1.1rem}
             .hero-trust span{font-size:10.5px}
             .section-head h2{font-size:1.35rem}
+            .strip-content{flex-direction:column;gap:10px}
         }
     </style>
 </head>
@@ -557,27 +571,32 @@
             <input type="text" id="heroSearchInput" placeholder="Search tests, packages, health checkups..." />
             <button id="heroSearchBtn"><i class="fas fa-search"></i></button>
         </div>
+        
+        <!-- NAVIGATION UPDATED AS REQUESTED -->
         <nav>
+            <a href="#">Home</a>
             <a href="#tests">Tests</a>
-            <a href="#packages">Packages</a>
-            <a href="#centers">Centers</a>
-            <a href="#visit">Contact</a>
+            <a href="book.html">Book Test</a>
+            <a href="#about">About</a>
             <button class="patient-portal-btn" id="openPatientPortalBtn"><i class="fas fa-file-pdf"></i> My Reports</button>
             <button class="admin-login-btn" id="openLoginBtn"><i class="fas fa-lock"></i> Admin</button>
         </nav>
     </header>
 
-    <!-- HERO -->
+    <!-- HERO SECTION -->
     <section class="hero-new">
         <div class="hero-inner">
             <div class="hero-left">
                 <div class="hero-badge"><i class="fas fa-shield-alt"></i> Trusted by 50,000+ Patients</div>
                 <h1>Reliable Diagnostics with <span>Advanced Technology</span></h1>
                 <p>Book blood tests, health packages &amp; full-body checkups from the comfort of your home. Get accurate reports delivered digitally within 24 hours.</p>
+                
+                <!-- HERO BUTTONS UPDATED AS REQUESTED -->
                 <div class="hero-cta">
-                    <a class="btn-hero-primary" href="#tests"><i class="fas fa-calendar-check"></i> Book Test Now</a>
+                    <a class="btn-hero-primary" href="book.html"><i class="fas fa-calendar-check"></i> Book Test</a>
                     <button class="btn-hero-secondary" id="openPatientPortalBtn2"><i class="fas fa-file-pdf"></i> My Reports</button>
                 </div>
+                
                 <div class="hero-trust">
                     <div><strong>50K+</strong><span>Happy Patients</span></div>
                     <div><strong>15+</strong><span>Years Experience</span></div>
@@ -603,6 +622,34 @@
                         <div class="fc-sub">Fast &amp; Digital</div>
                     </div>
                 </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ADDRESS & PHONE STRIP (RESTORED) -->
+    <div class="strip">
+        <div class="strip-content">
+            <div class="strip-item"><i class="fas fa-map-marker-alt"></i> Manahar Bhushra Pandwa Patan Road</div>
+            <div class="strip-item"><i class="fas fa-phone"></i> 8709946177 / 9931002450</div>
+        </div>
+    </div>
+
+    <!-- ABOUT SECTION (RESTORED) -->
+    <section id="about" style="background:white; padding: 60px 5%; border-bottom: 1px solid var(--border);">
+        <div class="about-container" style="max-width: 1200px; margin: 0 auto;">
+            <div class="about-text">
+                <h2 style="font-size: 2rem; color: var(--primary-blue); margin-bottom: 15px;">About Rajan Path Lab</h2>
+                <p style="font-size: 15px; color: var(--muted); line-height: 1.7; margin-bottom: 15px;">Situated in <b>Manahar Bhushra (Pandwa Patan Road)</b>, Rajan Path Lab has established itself as a trusted name in diagnostic healthcare. We are built on the foundational pillars of <b>Clinical Precision, Diagnostic Accuracy, and Ethical Practices</b>.</p>
+                <h3 style="color:var(--primary-blue); margin-top: 20px; font-size: 1.2rem;">Why Choose Us?</h3>
+                <div class="about-features" style="color: var(--text-dark);">
+                    <div class="feature-item"><i class="fas fa-check-circle"></i> High-Precision Analyzers</div>
+                    <div class="feature-item"><i class="fas fa-check-circle"></i> Zero-Error Protocol</div>
+                    <div class="feature-item"><i class="fas fa-check-circle"></i> Fast Digital Reports</div>
+                    <div class="feature-item"><i class="fas fa-check-circle"></i> Transparent Billing</div>
+                </div>
+            </div>
+            <div style="text-align:center;">
+                <img src="https://cdn-icons-png.flaticon.com/512/3063/3063205.png" alt="Medical Icon" style="width:180px;opacity:0.9;">
             </div>
         </div>
     </section>
@@ -1053,7 +1100,7 @@
 
     <a href="https://wa.me/918709946177" class="whatsapp-float"><i class="fab fa-whatsapp"></i> <span>Chat on WhatsApp</span></a>
 
-    <!-- ═══════════════ OLD MODALS & ADMIN PANEL ═══════════════ -->
+    <!-- ═══════════════ OLD MODALS & ADMIN PANEL (Unchanged Logic) ═══════════════ -->
     <div class="login-modal" id="loginModal">
         <div class="login-modal-content">
             <h3><i class="fas fa-lock"></i> Admin Login</h3>
