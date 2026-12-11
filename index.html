@@ -4,511 +4,487 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>Rajan Path Lab | Premium Diagnostics & Health Checkups</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" />
 <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js" defer></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js" defer></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
+/* ═══════════════ PREMIUM ROOT VARIABLES ═══════════════ */
+:root {
+    --primary: #0B1B3D; /* Deep Royal Navy */
+    --primary-light: #1A2F5C;
+    --accent: #C5A059; /* Classic Gold */
+    --accent-hover: #B08D4A;
+    --bg-main: #F8F9FA;
+    --bg-card: #FFFFFF;
+    --text-main: #2D3748;
+    --text-muted: #718096;
+    --border: #E2E8F0;
+    --green: #25D366;
+    --red: #E53E3E;
+    --shadow-sm: 0 4px 6px rgba(11, 27, 61, 0.05);
+    --shadow-md: 0 10px 25px rgba(11, 27, 61, 0.08);
+    --shadow-lg: 0 20px 40px rgba(11, 27, 61, 0.12);
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body { font-family: 'Inter', sans-serif; background: var(--bg-main); color: var(--text-main); line-height: 1.6; -webkit-font-smoothing: antialiased; }
+h1, h2, h3, h4, .logo-main { font-family: 'Playfair Display', serif; }
+a { text-decoration: none; color: inherit; }
+img { max-width: 100%; display: block; }
+
 /* ═══════════════ PRELOADER ═══════════════ */
-#preloader{position:fixed;inset:0;background:#0a2540;z-index:99999;display:flex;flex-direction:column;align-items:center;justify-content:center;transition:opacity .55s,visibility .55s;opacity:1;visibility:visible}
-#preloader.hide{opacity:0;visibility:hidden;pointer-events:none}
-.preloader-logo{font-family:'Segoe UI',sans-serif;font-size:2.8rem;font-weight:700;color:#fff;text-align:center}
-.preloader-logo span{color:#008080}
-.preloader-tagline{color:#94a3b8;font-size:.85rem;letter-spacing:1.2px;text-transform:uppercase;margin-bottom:2rem}
-.preloader-dna-container{position:relative;width:90px;height:130px;margin-bottom:1.5rem}
-.dna-strand{position:absolute;width:4px;height:100%;border-radius:2px;background:linear-gradient(180deg,#008080,#20b2aa,#008080);left:50%;transform-origin:center;animation:dnaRotate1 2.2s ease-in-out infinite}
-.dna-strand:nth-child(2){animation-name:dnaRotate2;background:linear-gradient(180deg,#d4af37,#f0d060,#d4af37)}
-.dna-rung{position:absolute;width:36px;height:3px;background:rgba(255,255,255,.55);border-radius:2px;left:50%;transform:translateX(-50%);animation:rungPulse 1.6s ease-in-out infinite}
-.dna-rung:nth-child(3){top:18%;animation-delay:.15s}.dna-rung:nth-child(4){top:36%;animation-delay:.3s}.dna-rung:nth-child(5){top:54%;animation-delay:.45s}.dna-rung:nth-child(6){top:72%;animation-delay:.6s}.dna-rung:nth-child(7){top:88%;animation-delay:.75s}
-@keyframes dnaRotate1{0%,100%{transform:translateX(-50%) rotate(0) scaleY(1)}25%{transform:translateX(-50%) rotate(8deg) scaleY(1.04)}50%{transform:translateX(-50%) rotate(0) scaleY(1)}75%{transform:translateX(-50%) rotate(-8deg) scaleY(.96)}}
-@keyframes dnaRotate2{0%,100%{transform:translateX(-50%) rotate(0) scaleY(1)}25%{transform:translateX(-50%) rotate(-8deg) scaleY(.96)}50%{transform:translateX(-50%) rotate(0) scaleY(1)}75%{transform:translateX(-50%) rotate(8deg) scaleY(1.04)}}
-@keyframes rungPulse{0%,100%{opacity:.45;width:36px}50%{opacity:1;width:48px}}
-.preloader-dot-container{display:flex;gap:8px;margin-top:.5rem}
-.preloader-dot{width:10px;height:10px;border-radius:50%;background:#008080;animation:dotBounce 1.5s ease-in-out infinite}
-.preloader-dot:nth-child(2){animation-delay:.2s;background:#20b2aa}.preloader-dot:nth-child(3){animation-delay:.4s;background:#d4af37}.preloader-dot:nth-child(4){animation-delay:.6s;background:#f0d060}
-@keyframes dotBounce{0%,100%{transform:translateY(0);opacity:.5}50%{transform:translateY(-16px);opacity:1}}
-.preloader-pulse-ring{position:absolute;width:70px;height:70px;border-radius:50%;border:2px solid rgba(0,128,128,.5);top:50%;left:50%;transform:translate(-50%,-50%);animation:pulseRing 2s ease-out infinite}
-.preloader-pulse-ring:nth-child(2){animation-delay:.7s;border-color:rgba(212,175,55,.4)}
-@keyframes pulseRing{0%{width:30px;height:30px;opacity:.9}100%{width:120px;height:120px;opacity:0}}
+#preloader { position: fixed; inset: 0; background: var(--primary); z-index: 99999; display: flex; flex-direction: column; align-items: center; justify-content: center; transition: opacity .6s, visibility .6s; }
+#preloader.hide { opacity: 0; visibility: hidden; pointer-events: none; }
+.preloader-logo-img { width: 150px; border-radius: 12px; margin-bottom: 20px; animation: pulseLogo 2s infinite; box-shadow: 0 0 30px rgba(197, 160, 89, 0.4); }
+@keyframes pulseLogo { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.05); } }
+.preloader-text { color: var(--accent); font-family: 'Playfair Display', serif; font-size: 1.5rem; letter-spacing: 2px; }
 
 /* ═══════════════ TOAST ═══════════════ */
-#toastContainer{position:fixed;top:20px;right:20px;z-index:99999;display:flex;flex-direction:column;gap:10px;max-width:380px;width:100%;pointer-events:none}
-.toast{background:#1e293b;color:#f1f5f9;padding:14px 20px;border-radius:10px;box-shadow:0 10px 30px rgba(0,0,0,.3);display:flex;align-items:center;gap:12px;pointer-events:auto;transform:translateX(120%);transition:transform .4s cubic-bezier(.34,1.56,.64,1);border-left:5px solid #008080}
-.toast.show{transform:translateX(0)}
-.toast.success{border-left-color:#22c55e}.toast.error{border-left-color:#ef4444}.toast.warning{border-left-color:#f59e0b}.toast.info{border-left-color:#3b82f6}
-.toast i{font-size:1.4rem}
-.toast .toast-close{margin-left:auto;cursor:pointer;opacity:.6;transition:.2s;font-size:1.2rem}
-.toast .toast-close:hover{opacity:1}
-
-/* ═══════════════ PRINT ═══════════════ */
-@media print{body *{visibility:hidden}#invoicePrintArea,#invoicePrintArea *{visibility:visible}#invoicePrintArea{position:absolute;left:0;top:0;width:100%;padding:40px;background:#fff;color:#000}#invoicePrintArea .no-print{display:none}.admin-header,.admin-sidebar,.admin-content>*:not(#invoicePrintArea){display:none!important}#adminPanelContainer{max-width:100%!important;border-radius:0!important}#adminPanelWrapper{background:#fff!important;padding:0!important}}
-
-/* ═══════════════ ROOT ═══════════════ */
-:root{--primary-blue:#0a2540;--primary-dark:#071b30;--accent-teal:#008080;--accent-teal-light:#20b2aa;--bg-light:#f4f7f9;--urgent-red:#d9383a;--text-dark:#2d3748;--gold:#d4af37;--green:#25D366;--border:#e5e9f0;--muted:#64748b;--sidebar-width:240px;--shadow-sm:0 2px 8px rgba(10,37,64,.06);--shadow-md:0 8px 24px rgba(10,37,64,.10);--shadow-lg:0 20px 50px rgba(10,37,64,.16)}
-*{box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{font-family:'Segoe UI',Roboto,system-ui,-apple-system,sans-serif;margin:0;padding:0;background:#f7f9fc;color:var(--text-dark);line-height:1.6;-webkit-font-smoothing:antialiased}
-b,strong{font-weight:700}img{max-width:100%}a{color:inherit}
+#toastContainer { position: fixed; top: 20px; right: 20px; z-index: 99999; display: flex; flex-direction: column; gap: 10px; max-width: 380px; width: 100%; pointer-events: none; }
+.toast { background: var(--primary); color: #fff; padding: 14px 20px; border-radius: 8px; box-shadow: var(--shadow-lg); display: flex; align-items: center; gap: 12px; pointer-events: auto; transform: translateX(120%); transition: transform .4s cubic-bezier(.34,1.56,.64,1); border-left: 4px solid var(--accent); }
+.toast.show { transform: translateX(0); }
+.toast.success { border-left-color: var(--green); }
+.toast.error { border-left-color: var(--red); }
+.toast.warning { border-left-color: #F59E0B; }
+.toast i { font-size: 1.2rem; color: var(--accent); }
+.toast .toast-close { margin-left: auto; cursor: pointer; opacity: .6; font-size: 1.2rem; }
+.toast .toast-close:hover { opacity: 1; }
 
 /* ═══════════════ TOP BAR ═══════════════ */
-.topbar{background:var(--primary-dark);color:#94a3b8;font-size:12.5px;padding:8px 5%;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px 24px}
-.topbar-left,.topbar-right{display:flex;align-items:center;gap:22px;flex-wrap:wrap}
-.topbar span,.topbar a{display:inline-flex;align-items:center;gap:7px;text-decoration:none;color:#94a3b8;transition:.2s}
-.topbar a:hover{color:#fff}
-.topbar i{color:var(--gold);font-size:12px}
-.topbar .topbar-badge{background:rgba(37,211,102,.15);color:#4ade80;padding:2px 10px;border-radius:20px;font-weight:600;font-size:11px}
+.topbar { background: var(--primary); color: #A0AEC0; font-size: 12px; padding: 10px 5%; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; border-bottom: 1px solid rgba(255,255,255,0.1); }
+.topbar span, .topbar a { display: inline-flex; align-items: center; gap: 8px; color: #A0AEC0; transition: .2s; }
+.topbar a:hover { color: var(--accent); }
+.topbar i { color: var(--accent); }
+.topbar .topbar-badge { background: rgba(197, 160, 89, 0.15); color: var(--accent); padding: 4px 12px; border-radius: 20px; font-weight: 600; border: 1px solid rgba(197, 160, 89, 0.3); }
 
 /* ═══════════════ HEADER ═══════════════ */
-header{background:#fff;padding:12px 5%;display:flex;justify-content:space-between;align-items:center;gap:18px 24px;position:sticky;top:0;z-index:1000;box-shadow:0 2px 14px rgba(10,37,64,.07);border-bottom:1px solid #eef2f7;flex-wrap:wrap}
-.header-logo{display:flex;align-items:center;gap:12px;text-decoration:none;flex-shrink:0}
-.header-logo .logo-icon{width:46px;height:46px;background:linear-gradient(135deg,#008080,#20b2aa);border-radius:13px;display:flex;align-items:center;justify-content:center;font-size:24px;font-weight:800;color:#fff;flex-shrink:0;box-shadow:0 6px 16px rgba(0,128,128,.32)}
-.header-logo .logo-text-group{display:flex;flex-direction:column;line-height:1.1}
-.header-logo .logo-main{font-size:1.5rem;font-weight:800;letter-spacing:-.5px;color:var(--primary-blue)}
-.header-logo .logo-main span{color:var(--accent-teal)}
-.header-logo .logo-tagline{font-size:.6rem;font-weight:600;letter-spacing:1.4px;text-transform:uppercase;color:#94a3b8;margin-top:2px}
-.header-logo .logo-tagline i{margin-right:3px;color:var(--gold);font-size:.55rem}
-.header-search{flex:1;min-width:220px;max-width:520px;display:flex;background:#f1f5f9;border:1.5px solid #e2e8f0;border-radius:11px;overflow:hidden;transition:.2s}
-.header-search:focus-within{border-color:var(--accent-teal);background:#fff;box-shadow:0 0 0 4px rgba(0,128,128,.09)}
-.header-search input{flex:1;border:none;background:transparent;padding:11px 16px;font-size:14px;outline:none;color:var(--text-dark);min-width:0}
-.header-search input::placeholder{color:#94a3b8}
-.header-search button{background:var(--accent-teal);color:#fff;border:none;padding:0 20px;cursor:pointer;font-size:15px;transition:.2s}
-.header-search button:hover{background:#006666}
-header nav{display:flex;align-items:center;gap:2px;flex-wrap:wrap}
-header nav a{color:#334155;text-decoration:none;font-weight:600;font-size:14px;padding:8px 12px;border-radius:8px;transition:.2s;white-space:nowrap}
-header nav a:hover{background:#f1f5f9;color:var(--accent-teal)}
-.patient-portal-btn,.admin-login-btn{color:#fff;border:none;padding:9px 16px;border-radius:9px;font-weight:600;font-size:13px;cursor:pointer;transition:.2s;white-space:nowrap;display:inline-flex;align-items:center;gap:7px;margin-left:4px}
-.patient-portal-btn{background:var(--green)}
-.patient-portal-btn:hover{background:#1a8d4a;transform:translateY(-1px);box-shadow:0 6px 16px rgba(37,211,102,.3)}
-.admin-login-btn{background:var(--primary-blue)}
-.admin-login-btn:hover{background:#143a5e;transform:translateY(-1px)}
+header { background: #fff; padding: 15px 5%; display: flex; justify-content: space-between; align-items: center; gap: 20px; position: sticky; top: 0; z-index: 1000; box-shadow: var(--shadow-sm); border-bottom: 2px solid var(--accent); flex-wrap: wrap; }
+.header-logo { display: flex; align-items: center; gap: 12px; }
+.header-logo .logo-icon { width: 48px; height: 48px; background: var(--primary); border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: 24px; font-weight: 800; color: var(--accent); border: 2px solid var(--accent); }
+.header-logo .logo-main { font-size: 1.6rem; font-weight: 800; color: var(--primary); letter-spacing: -0.5px; line-height: 1.1; }
+.header-logo .logo-main span { color: var(--accent); }
+.header-logo .logo-tagline { font-size: 0.65rem; font-weight: 600; letter-spacing: 1.5px; text-transform: uppercase; color: var(--text-muted); margin-top: 2px; }
+.header-search { flex: 1; min-width: 250px; max-width: 500px; display: flex; background: var(--bg-main); border: 1px solid var(--border); border-radius: 8px; overflow: hidden; transition: .3s; }
+.header-search:focus-within { border-color: var(--accent); box-shadow: 0 0 0 3px rgba(197, 160, 89, 0.15); background: #fff; }
+.header-search input { flex: 1; border: none; background: transparent; padding: 12px 16px; font-size: 14px; outline: none; color: var(--text-main); }
+.header-search button { background: var(--primary); color: var(--accent); border: none; padding: 0 20px; cursor: pointer; transition: .2s; }
+.header-search button:hover { background: var(--primary-light); }
+header nav { display: flex; align-items: center; gap: 5px; flex-wrap: wrap; }
+header nav a { color: var(--text-main); font-weight: 600; font-size: 14px; padding: 8px 12px; border-radius: 6px; transition: .2s; }
+header nav a:hover { color: var(--accent); background: rgba(197, 160, 89, 0.05); }
+.patient-portal-btn, .admin-login-btn { color: #fff; border: none; padding: 10px 18px; border-radius: 8px; font-weight: 600; font-size: 13px; cursor: pointer; transition: .2s; display: inline-flex; align-items: center; gap: 8px; margin-left: 5px; }
+.patient-portal-btn { background: var(--primary); border: 1px solid var(--accent); }
+.patient-portal-btn:hover { background: var(--primary-light); box-shadow: 0 4px 12px rgba(11, 27, 61, 0.2); }
+.admin-login-btn { background: var(--accent); color: var(--primary); }
+.admin-login-btn:hover { background: var(--accent-hover); box-shadow: 0 4px 12px rgba(197, 160, 89, 0.3); }
 
 /* ═══════════════ HERO ═══════════════ */
-.hero-new{position:relative;background:linear-gradient(135deg,#071b30 0%,#0a2540 45%,#0f4c75 100%);color:#fff;padding:64px 5% 76px;overflow:hidden}
-.hero-new::before{content:'';position:absolute;inset:0;background:radial-gradient(circle at 15% 20%,rgba(0,128,128,.28),transparent 45%),radial-gradient(circle at 85% 75%,rgba(212,175,55,.16),transparent 45%);pointer-events:none}
-.hero-new::after{content:'';position:absolute;width:600px;height:600px;border-radius:50%;border:1px solid rgba(255,255,255,.05);top:-200px;right:-150px;pointer-events:none}
-.hero-inner{position:relative;max-width:1200px;margin:0 auto;display:grid;grid-template-columns:1.05fr .95fr;gap:56px;align-items:center}
-.hero-badge{display:inline-flex;align-items:center;gap:8px;background:rgba(212,175,55,.14);border:1px solid rgba(212,175,55,.35);color:#f0d060;padding:6px 16px;border-radius:30px;font-size:12.5px;font-weight:600;letter-spacing:.3px;margin-bottom:20px}
-.hero-badge i{font-size:12px}
-.hero-left h1{font-size:3.1rem;line-height:1.12;font-weight:800;letter-spacing:-1.2px;margin:0 0 18px}
-.hero-left h1 span{background:linear-gradient(100deg,#20b2aa,#4dd0c4);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:#20b2aa}
-.hero-left p{font-size:1.05rem;color:#b6c7d8;max-width:520px;margin:0 0 30px;line-height:1.65}
-.hero-cta{display:flex;gap:14px;flex-wrap:wrap;margin-bottom:38px}
-.btn-hero-primary{background:linear-gradient(135deg,#d9383a,#e85a5c);color:#fff;padding:14px 30px;border-radius:11px;font-weight:700;font-size:15px;text-decoration:none;display:inline-flex;align-items:center;gap:9px;border:none;cursor:pointer;transition:.25s;box-shadow:0 10px 26px rgba(217,56,58,.35)}
-.btn-hero-primary:hover{transform:translateY(-2px);box-shadow:0 16px 34px rgba(217,56,58,.45)}
-.btn-hero-secondary{background:rgba(255,255,255,.08);color:#fff;padding:14px 28px;border-radius:11px;font-weight:700;font-size:15px;border:1.5px solid rgba(255,255,255,.22);cursor:pointer;display:inline-flex;align-items:center;gap:9px;transition:.25s;backdrop-filter:blur(6px)}
-.btn-hero-secondary:hover{background:rgba(255,255,255,.16);border-color:rgba(255,255,255,.4);transform:translateY(-2px)}
-.hero-trust{display:flex;gap:34px;flex-wrap:wrap;padding-top:26px;border-top:1px solid rgba(255,255,255,.1)}
-.hero-trust div{display:flex;flex-direction:column}
-.hero-trust strong{font-size:1.55rem;font-weight:800;color:#fff;line-height:1.1}
-.hero-trust span{font-size:12px;color:#8fa8c0;letter-spacing:.3px;margin-top:2px}
-.hero-right{position:relative}
-.hero-img-wrap{position:relative;border-radius:26px;overflow:hidden;box-shadow:0 34px 70px rgba(0,0,0,.42);border:5px solid rgba(255,255,255,.09)}
-.hero-img-wrap img{width:100%;height:440px;object-fit:cover;display:block;background:#0d3359}
-.hero-img-wrap::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,transparent 55%,rgba(7,27,48,.55));pointer-events:none}
-.hero-float-card{position:absolute;background:#fff;color:var(--primary-blue);padding:13px 18px;border-radius:15px;box-shadow:0 16px 40px rgba(0,0,0,.25);display:flex;align-items:center;gap:12px;animation:floatY 3.4s ease-in-out infinite}
-.hero-float-card .fc-icon{width:42px;height:42px;border-radius:11px;display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0}
-.hero-float-card .fc-title{font-size:13px;font-weight:700;line-height:1.2}
-.hero-float-card .fc-sub{font-size:11px;color:var(--muted);font-weight:500}
-.hero-float-card.fc-1{top:22px;left:-26px;animation-delay:0s}
-.hero-float-card.fc-2{bottom:26px;right:-22px;animation-delay:1.4s}
-@keyframes floatY{0%,100%{transform:translateY(0)}50%{transform:translateY(-11px)}}
+.hero-new { position: relative; background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%); color: #fff; padding: 80px 5%; overflow: hidden; }
+.hero-new::before { content: ''; position: absolute; inset: 0; background: radial-gradient(circle at 15% 20%, rgba(197, 160, 89, 0.15), transparent 50%), radial-gradient(circle at 85% 80%, rgba(197, 160, 89, 0.1), transparent 50%); pointer-events: none; }
+.hero-inner { position: relative; max-width: 1200px; margin: 0 auto; display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 60px; align-items: center; }
+.hero-badge { display: inline-flex; align-items: center; gap: 8px; background: rgba(197, 160, 89, 0.15); border: 1px solid rgba(197, 160, 89, 0.4); color: var(--accent); padding: 8px 18px; border-radius: 30px; font-size: 13px; font-weight: 600; margin-bottom: 24px; }
+.hero-left h1 { font-size: 3.5rem; line-height: 1.1; font-weight: 800; margin: 0 0 20px; letter-spacing: -1px; }
+.hero-left h1 span { color: var(--accent); }
+.hero-left p { font-size: 1.1rem; color: #CBD5E0; max-width: 520px; margin: 0 0 35px; line-height: 1.7; }
+.hero-cta { display: flex; gap: 16px; flex-wrap: wrap; margin-bottom: 40px; }
+.btn-hero-primary { background: var(--accent); color: var(--primary); padding: 16px 32px; border-radius: 8px; font-weight: 700; font-size: 15px; display: inline-flex; align-items: center; gap: 10px; border: none; cursor: pointer; transition: .3s; box-shadow: 0 8px 20px rgba(197, 160, 89, 0.3); }
+.btn-hero-primary:hover { background: var(--accent-hover); transform: translateY(-2px); box-shadow: 0 12px 25px rgba(197, 160, 89, 0.4); }
+.btn-hero-secondary { background: transparent; color: #fff; padding: 16px 30px; border-radius: 8px; font-weight: 700; font-size: 15px; border: 1.5px solid rgba(255,255,255,0.3); cursor: pointer; display: inline-flex; align-items: center; gap: 10px; transition: .3s; }
+.btn-hero-secondary:hover { background: rgba(255,255,255,0.1); border-color: #fff; transform: translateY(-2px); }
+.hero-trust { display: flex; gap: 40px; flex-wrap: wrap; padding-top: 30px; border-top: 1px solid rgba(255,255,255,0.15); }
+.hero-trust div { display: flex; flex-direction: column; }
+.hero-trust strong { font-size: 1.8rem; font-weight: 800; color: var(--accent); font-family: 'Playfair Display', serif; }
+.hero-trust span { font-size: 12px; color: #A0AEC0; text-transform: uppercase; letter-spacing: 1px; margin-top: 4px; }
+.hero-right { position: relative; }
+.hero-img-wrap { position: relative; border-radius: 20px; overflow: hidden; box-shadow: 0 30px 60px rgba(0,0,0,0.4); border: 4px solid rgba(197, 160, 89, 0.3); }
+.hero-img-wrap img { width: 100%; height: 480px; object-fit: cover; }
+.hero-float-card { position: absolute; background: #fff; color: var(--primary); padding: 15px 20px; border-radius: 12px; box-shadow: 0 15px 35px rgba(0,0,0,0.2); display: flex; align-items: center; gap: 15px; animation: floatY 4s ease-in-out infinite; border-left: 4px solid var(--accent); }
+.hero-float-card .fc-icon { width: 45px; height: 45px; border-radius: 10px; background: rgba(197, 160, 89, 0.1); color: var(--accent); display: flex; align-items: center; justify-content: center; font-size: 20px; }
+.hero-float-card .fc-title { font-size: 14px; font-weight: 700; font-family: 'Playfair Display', serif; }
+.hero-float-card .fc-sub { font-size: 12px; color: var(--text-muted); }
+.hero-float-card.fc-1 { top: 30px; left: -30px; animation-delay: 0s; }
+.hero-float-card.fc-2 { bottom: 30px; right: -20px; animation-delay: 2s; }
+@keyframes floatY { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-15px); } }
 
 /* ═══════════════ TRUST STRIP ═══════════════ */
-.trust-strip{background:#fff;border-bottom:1px solid var(--border);padding:0 5%}
-.trust-strip-inner{max-width:1200px;margin:0 auto;display:grid;grid-template-columns:repeat(4,1fr);gap:0}
-.trust-item{display:flex;align-items:center;gap:14px;padding:22px 18px;border-right:1px solid #f1f5f9;transition:.2s}
-.trust-item:last-child{border-right:none}
-.trust-item:hover{background:#fafcfe}
-.trust-item .ti-icon{width:46px;height:46px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:19px;flex-shrink:0}
-.trust-item .ti-text strong{display:block;font-size:14px;font-weight:700;color:var(--primary-blue);line-height:1.25}
-.trust-item .ti-text span{font-size:12px;color:var(--muted)}
+.trust-strip { background: #fff; border-bottom: 1px solid var(--border); padding: 0 5%; }
+.trust-strip-inner { max-width: 1200px; margin: 0 auto; display: grid; grid-template-columns: repeat(4, 1fr); }
+.trust-item { display: flex; align-items: center; gap: 15px; padding: 25px 20px; border-right: 1px solid var(--border); transition: .2s; }
+.trust-item:last-child { border-right: none; }
+.trust-item:hover { background: var(--bg-main); }
+.trust-item .ti-icon { width: 50px; height: 50px; border-radius: 12px; background: rgba(197, 160, 89, 0.1); color: var(--accent); display: flex; align-items: center; justify-content: center; font-size: 22px; }
+.trust-item .ti-text strong { display: block; font-size: 15px; font-weight: 700; color: var(--primary); font-family: 'Playfair Display', serif; }
+.trust-item .ti-text span { font-size: 13px; color: var(--text-muted); }
 
-/* ═══════════════ SECTION HEAD ═══════════════ */
-.section{padding:64px 5%;max-width:1200px;margin:0 auto}
-.section-alt{background:#fff;border-top:1px solid var(--border);border-bottom:1px solid var(--border)}
-.section-head{text-align:center;max-width:640px;margin:0 auto 44px}
-.section-head .eyebrow{display:inline-flex;align-items:center;gap:8px;background:rgba(0,128,128,.08);color:var(--accent-teal);font-size:12px;font-weight:700;letter-spacing:1.2px;text-transform:uppercase;padding:6px 16px;border-radius:30px;margin-bottom:14px}
-.section-head h2{font-size:2.1rem;font-weight:800;color:var(--primary-blue);letter-spacing:-.7px;margin:0 0 12px;line-height:1.2}
-.section-head p{color:var(--muted);font-size:15px;margin:0;line-height:1.65}
+/* ═══════════════ SECTION HEADINGS ═══════════════ */
+.section { padding: 80px 5%; max-width: 1200px; margin: 0 auto; }
+.section-alt { background: #fff; border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+.section-head { text-align: center; max-width: 650px; margin: 0 auto 50px; }
+.section-head .eyebrow { display: inline-flex; align-items: center; gap: 8px; background: rgba(197, 160, 89, 0.1); color: var(--accent); font-size: 12px; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase; padding: 6px 18px; border-radius: 30px; margin-bottom: 16px; }
+.section-head h2 { font-size: 2.4rem; font-weight: 800; color: var(--primary); margin: 0 0 15px; line-height: 1.2; }
+.section-head p { color: var(--text-muted); font-size: 15px; }
 
-/* ═══════════════ CATEGORIES ═══════════════ */
-.cat-grid{display:grid;grid-template-columns:repeat(8,1fr);gap:14px}
-.cat-card{background:#fff;border:1.5px solid var(--border);border-radius:16px;padding:22px 12px;text-align:center;cursor:pointer;transition:.25s;text-decoration:none;display:block}
-.cat-card:hover{border-color:var(--accent-teal);transform:translateY(-5px);box-shadow:var(--shadow-md)}
-.cat-card .cat-icon{width:56px;height:56px;border-radius:16px;margin:0 auto 12px;display:flex;align-items:center;justify-content:center;font-size:23px;transition:.25s}
-.cat-card:hover .cat-icon{transform:scale(1.1) rotate(-4deg)}
-.cat-card .cat-name{font-size:13px;font-weight:700;color:var(--primary-blue);line-height:1.3}
-.cat-card .cat-count{font-size:11px;color:var(--muted);margin-top:3px}
+/* ═══════════════ GALLERY (NEW) ═══════════════ */
+.gallery-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+.gallery-item { position: relative; border-radius: 16px; overflow: hidden; box-shadow: var(--shadow-md); height: 280px; cursor: pointer; }
+.gallery-item img { width: 100%; height: 100%; object-fit: cover; transition: transform .5s; }
+.gallery-item:hover img { transform: scale(1.08); }
+.gallery-overlay { position: absolute; inset: 0; background: linear-gradient(to top, rgba(11, 27, 61, 0.9), transparent); opacity: 0; transition: .3s; display: flex; align-items: flex-end; padding: 20px; }
+.gallery-item:hover .gallery-overlay { opacity: 1; }
+.gallery-overlay span { color: #fff; font-weight: 600; font-family: 'Playfair Display', serif; font-size: 1.1rem; }
 
 /* ═══════════════ TEST CARDS ═══════════════ */
-.test-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:20px}
-.test-card{background:#fff;border:1.5px solid var(--border);border-radius:18px;padding:22px;transition:.28s;position:relative;display:flex;flex-direction:column;overflow:hidden}
-.test-card:hover{border-color:var(--accent-teal);transform:translateY(-6px);box-shadow:var(--shadow-lg)}
-.test-card .tc-top{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:14px}
-.test-card .tc-icon{width:52px;height:52px;border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:22px;flex-shrink:0}
-.test-card .tc-discount{background:linear-gradient(135deg,#22c55e,#16a34a);color:#fff;font-size:11px;font-weight:800;padding:4px 10px;border-radius:20px;letter-spacing:.3px}
-.test-card h3{font-size:1.05rem;font-weight:700;color:var(--primary-blue);margin:0 0 6px;line-height:1.3}
-.test-card .tc-params{font-size:12.5px;color:var(--muted);margin-bottom:16px;display:flex;align-items:center;gap:6px}
-.test-card .tc-params i{color:var(--accent-teal);font-size:11px}
-.test-card .tc-price-row{display:flex;align-items:baseline;gap:9px;margin-bottom:16px;margin-top:auto}
-.test-card .tc-price{font-size:1.5rem;font-weight:800;color:var(--primary-blue);letter-spacing:-.5px}
-.test-card .tc-mrp{font-size:13px;color:#94a3b8;text-decoration:line-through}
-.test-card .tc-book{width:100%;background:var(--primary-blue);color:#fff;border:none;padding:11px;border-radius:10px;font-weight:700;font-size:13.5px;cursor:pointer;transition:.22s;display:flex;align-items:center;justify-content:center;gap:8px;text-decoration:none}
-.test-card .tc-book:hover{background:var(--accent-teal);transform:translateY(-1px)}
-.test-card .tc-tag{position:absolute;top:0;right:0;background:var(--gold);color:#fff;font-size:10px;font-weight:800;padding:5px 14px;border-bottom-left-radius:12px;letter-spacing:.5px}
+.test-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 24px; }
+.test-card { background: #fff; border: 1px solid var(--border); border-radius: 16px; padding: 24px; transition: .3s; position: relative; display: flex; flex-direction: column; }
+.test-card:hover { border-color: var(--accent); transform: translateY(-6px); box-shadow: var(--shadow-lg); }
+.test-card .tc-top { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 16px; }
+.test-card .tc-icon { width: 55px; height: 55px; border-radius: 12px; background: rgba(11, 27, 61, 0.05); color: var(--primary); display: flex; align-items: center; justify-content: center; font-size: 24px; }
+.test-card .tc-discount { background: var(--accent); color: var(--primary); font-size: 11px; font-weight: 800; padding: 4px 10px; border-radius: 20px; }
+.test-card h3 { font-size: 1.15rem; font-weight: 700; color: var(--primary); margin: 0 0 8px; font-family: 'Playfair Display', serif; }
+.test-card .tc-params { font-size: 13px; color: var(--text-muted); margin-bottom: 20px; display: flex; align-items: center; gap: 8px; }
+.test-card .tc-price-row { display: flex; align-items: baseline; gap: 10px; margin-bottom: 20px; margin-top: auto; }
+.test-card .tc-price { font-size: 1.6rem; font-weight: 800; color: var(--primary); }
+.test-card .tc-mrp { font-size: 14px; color: #A0AEC0; text-decoration: line-through; }
+.test-card .tc-book { width: 100%; background: var(--primary); color: #fff; border: none; padding: 12px; border-radius: 8px; font-weight: 700; font-size: 14px; cursor: pointer; transition: .2s; display: flex; align-items: center; justify-content: center; gap: 8px; }
+.test-card .tc-book:hover { background: var(--accent); color: var(--primary); }
 
 /* ═══════════════ PACKAGES ═══════════════ */
-.pkg-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:24px}
-.pkg-card{background:#fff;border:1.5px solid var(--border);border-radius:22px;padding:30px 26px;transition:.28s;position:relative;overflow:hidden;display:flex;flex-direction:column}
-.pkg-card:hover{transform:translateY(-7px);box-shadow:var(--shadow-lg);border-color:var(--accent-teal)}
-.pkg-card.featured{background:linear-gradient(160deg,#0a2540,#0f4c75);color:#fff;border-color:transparent;box-shadow:0 24px 60px rgba(10,37,64,.3)}
-.pkg-card.featured::before{content:'';position:absolute;top:-60px;right:-60px;width:180px;height:180px;border-radius:50%;background:radial-gradient(circle,rgba(212,175,55,.25),transparent 70%)}
-.pkg-ribbon{position:absolute;top:18px;right:-34px;background:var(--gold);color:#fff;font-size:10.5px;font-weight:800;padding:5px 42px;transform:rotate(38deg);letter-spacing:.8px;box-shadow:0 4px 12px rgba(212,175,55,.4)}
-.pkg-card h3{font-size:1.25rem;font-weight:800;margin:0 0 6px;color:var(--primary-blue);letter-spacing:-.3px}
-.pkg-card.featured h3{color:#fff}
-.pkg-card .pkg-sub{font-size:13px;color:var(--muted);margin-bottom:20px}
-.pkg-card.featured .pkg-sub{color:#9fb8cf}
-.pkg-card .pkg-price-row{display:flex;align-items:baseline;gap:10px;margin-bottom:20px;flex-wrap:wrap}
-.pkg-card .pkg-price{font-size:2.1rem;font-weight:800;color:var(--primary-blue);letter-spacing:-1px;line-height:1}
-.pkg-card.featured .pkg-price{color:#fff}
-.pkg-card .pkg-mrp{font-size:14px;color:#94a3b8;text-decoration:line-through}
-.pkg-card.featured .pkg-mrp{color:#7f9ab3}
-.pkg-card .pkg-save{background:rgba(34,197,94,.12);color:#16a34a;font-size:11px;font-weight:700;padding:3px 10px;border-radius:20px}
-.pkg-card.featured .pkg-save{background:rgba(74,222,128,.18);color:#4ade80}
-.pkg-features{list-style:none;padding:0;margin:0 0 24px;display:flex;flex-direction:column;gap:11px;flex:1}
-.pkg-features li{display:flex;align-items:flex-start;gap:10px;font-size:13.5px;color:#475569}
-.pkg-card.featured .pkg-features li{color:#c7d8e8}
-.pkg-features li i{color:var(--accent-teal);font-size:13px;margin-top:3px;flex-shrink:0}
-.pkg-card.featured .pkg-features li i{color:#4dd0c4}
-.pkg-btn{width:100%;padding:13px;border-radius:12px;font-weight:700;font-size:14px;cursor:pointer;border:none;transition:.22s;display:flex;align-items:center;justify-content:center;gap:8px;text-decoration:none}
-.pkg-btn-outline{background:#f1f5f9;color:var(--primary-blue);border:1.5px solid var(--border)}
-.pkg-btn-outline:hover{background:var(--primary-blue);color:#fff;border-color:var(--primary-blue)}
-.pkg-btn-solid{background:linear-gradient(135deg,#d4af37,#f0d060);color:#5c4400}
-.pkg-btn-solid:hover{transform:translateY(-2px);box-shadow:0 10px 26px rgba(212,175,55,.4)}
+.pkg-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 30px; }
+.pkg-card { background: #fff; border: 1px solid var(--border); border-radius: 20px; padding: 35px 30px; transition: .3s; position: relative; overflow: hidden; display: flex; flex-direction: column; }
+.pkg-card:hover { transform: translateY(-8px); box-shadow: var(--shadow-lg); border-color: var(--accent); }
+.pkg-card.featured { background: var(--primary); color: #fff; border-color: var(--accent); box-shadow: 0 20px 50px rgba(11, 27, 61, 0.3); }
+.pkg-ribbon { position: absolute; top: 20px; right: -35px; background: var(--accent); color: var(--primary); font-size: 11px; font-weight: 800; padding: 6px 45px; transform: rotate(38deg); }
+.pkg-card h3 { font-size: 1.4rem; font-weight: 800; margin: 0 0 8px; color: var(--primary); font-family: 'Playfair Display', serif; }
+.pkg-card.featured h3 { color: #fff; }
+.pkg-card .pkg-sub { font-size: 14px; color: var(--text-muted); margin-bottom: 25px; }
+.pkg-card.featured .pkg-sub { color: #CBD5E0; }
+.pkg-card .pkg-price-row { display: flex; align-items: baseline; gap: 12px; margin-bottom: 25px; flex-wrap: wrap; }
+.pkg-card .pkg-price { font-size: 2.4rem; font-weight: 800; color: var(--primary); }
+.pkg-card.featured .pkg-price { color: var(--accent); }
+.pkg-card .pkg-mrp { font-size: 15px; color: #A0AEC0; text-decoration: line-through; }
+.pkg-card .pkg-save { background: rgba(37, 211, 102, 0.15); color: #059669; font-size: 12px; font-weight: 700; padding: 4px 12px; border-radius: 20px; }
+.pkg-card.featured .pkg-save { background: rgba(197, 160, 89, 0.2); color: var(--accent); }
+.pkg-features { list-style: none; padding: 0; margin: 0 0 30px; display: flex; flex-direction: column; gap: 14px; flex: 1; }
+.pkg-features li { display: flex; align-items: flex-start; gap: 12px; font-size: 14px; color: var(--text-main); }
+.pkg-card.featured .pkg-features li { color: #E2E8F0; }
+.pkg-features li i { color: var(--accent); margin-top: 3px; }
+.pkg-btn { width: 100%; padding: 14px; border-radius: 8px; font-weight: 700; font-size: 15px; cursor: pointer; border: none; transition: .2s; display: flex; align-items: center; justify-content: center; gap: 8px; }
+.pkg-btn-outline { background: var(--bg-main); color: var(--primary); border: 1px solid var(--border); }
+.pkg-btn-outline:hover { background: var(--primary); color: #fff; border-color: var(--primary); }
+.pkg-btn-solid { background: var(--accent); color: var(--primary); }
+.pkg-btn-solid:hover { background: var(--accent-hover); transform: translateY(-2px); }
 
 /* ═══════════════ WHY CHOOSE US ═══════════════ */
-.why-wrap{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}
-.why-img{position:relative;border-radius:24px;overflow:hidden;box-shadow:var(--shadow-lg)}
-.why-img img{width:100%;height:460px;object-fit:cover;display:block;background:#e2e8f0}
-.why-img-badge{position:absolute;bottom:22px;left:22px;background:#fff;padding:16px 22px;border-radius:16px;box-shadow:0 14px 34px rgba(0,0,0,.18);display:flex;align-items:center;gap:14px}
-.why-img-badge .wib-icon{width:48px;height:48px;border-radius:13px;background:linear-gradient(135deg,#008080,#20b2aa);color:#fff;display:flex;align-items:center;justify-content:center;font-size:20px}
-.why-img-badge strong{display:block;font-size:15px;color:var(--primary-blue);font-weight:800;line-height:1.2}
-.why-img-badge span{font-size:12px;color:var(--muted)}
-.why-content h2{font-size:2rem;font-weight:800;color:var(--primary-blue);letter-spacing:-.7px;margin:0 0 14px;line-height:1.2}
-.why-content > p{color:var(--muted);font-size:15px;line-height:1.7;margin:0 0 28px}
-.why-features{display:grid;grid-template-columns:1fr 1fr;gap:18px}
-.why-feature{display:flex;gap:13px;align-items:flex-start}
-.why-feature .wf-icon{width:44px;height:44px;border-radius:12px;background:rgba(0,128,128,.09);color:var(--accent-teal);display:flex;align-items:center;justify-content:center;font-size:17px;flex-shrink:0}
-.why-feature strong{display:block;font-size:14px;font-weight:700;color:var(--primary-blue);margin-bottom:2px}
-.why-feature span{font-size:12.5px;color:var(--muted);line-height:1.45}
+.why-wrap { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: center; }
+.why-img { position: relative; border-radius: 20px; overflow: hidden; box-shadow: var(--shadow-lg); border: 4px solid #fff; }
+.why-img img { width: 100%; height: 500px; object-fit: cover; }
+.why-img-badge { position: absolute; bottom: 25px; left: 25px; background: #fff; padding: 18px 25px; border-radius: 12px; box-shadow: var(--shadow-md); display: flex; align-items: center; gap: 15px; border-left: 4px solid var(--accent); }
+.why-img-badge .wib-icon { width: 50px; height: 50px; border-radius: 10px; background: var(--primary); color: var(--accent); display: flex; align-items: center; justify-content: center; font-size: 22px; }
+.why-img-badge strong { display: block; font-size: 16px; color: var(--primary); font-family: 'Playfair Display', serif; }
+.why-img-badge span { font-size: 13px; color: var(--text-muted); }
+.why-content h2 { font-size: 2.4rem; font-weight: 800; color: var(--primary); margin: 0 0 20px; }
+.why-content > p { color: var(--text-muted); font-size: 15px; margin: 0 0 30px; line-height: 1.8; }
+.why-features { display: grid; grid-template-columns: 1fr 1fr; gap: 25px; }
+.why-feature { display: flex; gap: 15px; align-items: flex-start; }
+.why-feature .wf-icon { width: 48px; height: 48px; border-radius: 12px; background: rgba(197, 160, 89, 0.1); color: var(--accent); display: flex; align-items: center; justify-content: center; font-size: 20px; flex-shrink: 0; }
+.why-feature strong { display: block; font-size: 15px; font-weight: 700; color: var(--primary); margin-bottom: 4px; font-family: 'Playfair Display', serif; }
+.why-feature span { font-size: 13px; color: var(--text-muted); line-height: 1.5; }
 
 /* ═══════════════ HOW IT WORKS ═══════════════ */
-.steps-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
-.step-card{background:#fff;border:1.5px solid var(--border);border-radius:20px;padding:34px 26px;text-align:center;transition:.28s;position:relative}
-.step-card:hover{transform:translateY(-6px);box-shadow:var(--shadow-md);border-color:var(--accent-teal)}
-.step-num{position:absolute;top:-18px;left:50%;transform:translateX(-50%);width:38px;height:38px;border-radius:50%;background:linear-gradient(135deg,#008080,#20b2aa);color:#fff;font-weight:800;font-size:15px;display:flex;align-items:center;justify-content:center;box-shadow:0 6px 16px rgba(0,128,128,.35)}
-.step-card .step-icon{width:64px;height:64px;border-radius:18px;background:rgba(0,128,128,.08);color:var(--accent-teal);display:flex;align-items:center;justify-content:center;font-size:26px;margin:14px auto 18px}
-.step-card h3{font-size:1.1rem;font-weight:700;color:var(--primary-blue);margin:0 0 8px}
-.step-card p{font-size:13.5px;color:var(--muted);margin:0;line-height:1.6}
+.steps-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 30px; }
+.step-card { background: #fff; border: 1px solid var(--border); border-radius: 16px; padding: 40px 30px; text-align: center; transition: .3s; position: relative; }
+.step-card:hover { transform: translateY(-6px); box-shadow: var(--shadow-md); border-color: var(--accent); }
+.step-num { position: absolute; top: -20px; left: 50%; transform: translateX(-50%); width: 40px; height: 40px; border-radius: 50%; background: var(--accent); color: var(--primary); font-weight: 800; font-size: 16px; display: flex; align-items: center; justify-content: center; box-shadow: 0 5px 15px rgba(197, 160, 89, 0.4); }
+.step-card .step-icon { width: 70px; height: 70px; border-radius: 20px; background: rgba(11, 27, 61, 0.05); color: var(--primary); display: flex; align-items: center; justify-content: center; font-size: 28px; margin: 15px auto 20px; }
+.step-card h3 { font-size: 1.2rem; font-weight: 700; color: var(--primary); margin: 0 0 10px; font-family: 'Playfair Display', serif; }
+.step-card p { font-size: 14px; color: var(--text-muted); }
 
 /* ═══════════════ CENTERS ═══════════════ */
-.centers-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:22px}
-.center-card{background:#fff;border:1.5px solid var(--border);border-radius:20px;padding:28px;transition:.28s;position:relative;overflow:hidden}
-.center-card:hover{transform:translateY(-5px);box-shadow:var(--shadow-md)}
-.center-card .cc-icon{width:54px;height:54px;border-radius:15px;display:flex;align-items:center;justify-content:center;font-size:22px;margin-bottom:16px}
-.center-card h3{font-size:1.05rem;font-weight:800;color:var(--primary-blue);margin:0 0 4px;line-height:1.3}
-.center-card .cc-person{font-size:12.5px;color:var(--accent-teal);font-weight:600;margin-bottom:10px}
-.center-card .cc-addr{font-size:13.5px;color:var(--muted);line-height:1.55;margin:0}
-.center-card .cc-tag{display:inline-block;margin-top:14px;font-size:11.5px;font-weight:700;padding:4px 12px;border-radius:20px;background:rgba(0,128,128,.09);color:var(--accent-teal)}
+.centers-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 25px; }
+.center-card { background: #fff; border: 1px solid var(--border); border-radius: 16px; padding: 30px; transition: .3s; }
+.center-card:hover { transform: translateY(-5px); box-shadow: var(--shadow-md); border-color: var(--accent); }
+.center-card .cc-icon { width: 60px; height: 60px; border-radius: 14px; background: rgba(11, 27, 61, 0.05); color: var(--primary); display: flex; align-items: center; justify-content: center; font-size: 24px; margin-bottom: 20px; }
+.center-card h3 { font-size: 1.2rem; font-weight: 800; color: var(--primary); margin: 0 0 5px; font-family: 'Playfair Display', serif; }
+.center-card .cc-person { font-size: 13px; color: var(--accent); font-weight: 600; margin-bottom: 12px; }
+.center-card .cc-addr { font-size: 14px; color: var(--text-muted); line-height: 1.6; }
+.center-card .cc-tag { display: inline-block; margin-top: 15px; font-size: 12px; font-weight: 700; padding: 5px 14px; border-radius: 20px; background: rgba(197, 160, 89, 0.1); color: var(--accent); }
 
 /* ═══════════════ PARTNERS ═══════════════ */
-.partner-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:20px}
-.partner-item{background:#fff;border:1.5px solid var(--border);border-radius:18px;padding:28px 20px;text-align:center;transition:.28s}
-.partner-item:hover{transform:translateY(-5px);box-shadow:var(--shadow-md);border-color:#cbd5e1}
-.partner-item .p-icon{width:60px;height:60px;border-radius:16px;margin:0 auto 14px;display:flex;align-items:center;justify-content:center;font-size:26px}
-.partner-item p{font-weight:800;margin:0;font-size:15px;color:var(--primary-blue)}
-.partner-item span{font-size:12px;color:var(--muted);display:block;margin-top:3px}
+.partner-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 25px; }
+.partner-item { background: #fff; border: 1px solid var(--border); border-radius: 16px; padding: 30px 20px; text-align: center; transition: .3s; }
+.partner-item:hover { transform: translateY(-5px); box-shadow: var(--shadow-md); border-color: var(--accent); }
+.partner-item .p-icon { width: 70px; height: 70px; border-radius: 16px; margin: 0 auto 18px; display: flex; align-items: center; justify-content: center; font-size: 30px; background: var(--bg-main); color: var(--primary); }
+.partner-item p { font-weight: 800; margin: 0; font-size: 16px; color: var(--primary); font-family: 'Playfair Display', serif; }
+.partner-item span { font-size: 13px; color: var(--text-muted); display: block; margin-top: 5px; }
 
 /* ═══════════════ TESTIMONIALS ═══════════════ */
-.testi-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:22px}
-.testi-card{background:#fff;border:1.5px solid var(--border);border-radius:20px;padding:28px;transition:.28s;display:flex;flex-direction:column}
-.testi-card:hover{transform:translateY(-5px);box-shadow:var(--shadow-md)}
-.testi-stars{color:var(--gold);font-size:14px;margin-bottom:14px;letter-spacing:2px}
-.testi-text{font-size:14px;color:#475569;line-height:1.7;margin:0 0 20px;flex:1}
-.testi-user{display:flex;align-items:center;gap:12px;padding-top:16px;border-top:1px solid #f1f5f9}
-.testi-avatar{width:44px;height:44px;border-radius:50%;background:linear-gradient(135deg,#008080,#20b2aa);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:16px;flex-shrink:0}
-.testi-user strong{display:block;font-size:14px;color:var(--primary-blue);font-weight:700}
-.testi-user span{font-size:12px;color:var(--muted)}
+.testi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 25px; }
+.testi-card { background: #fff; border: 1px solid var(--border); border-radius: 16px; padding: 30px; transition: .3s; display: flex; flex-direction: column; }
+.testi-card:hover { transform: translateY(-5px); box-shadow: var(--shadow-md); border-color: var(--accent); }
+.testi-stars { color: var(--accent); font-size: 16px; margin-bottom: 15px; }
+.testi-text { font-size: 15px; color: var(--text-main); line-height: 1.7; margin: 0 0 25px; flex: 1; font-style: italic; }
+.testi-user { display: flex; align-items: center; gap: 15px; padding-top: 20px; border-top: 1px solid var(--border); }
+.testi-avatar { width: 50px; height: 50px; border-radius: 50%; background: var(--primary); color: var(--accent); display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 18px; }
+.testi-user strong { display: block; font-size: 15px; color: var(--primary); font-family: 'Playfair Display', serif; }
+.testi-user span { font-size: 13px; color: var(--text-muted); }
 
 /* ═══════════════ CTA BANNER ═══════════════ */
-.cta-banner{position:relative;background:linear-gradient(120deg,#0a2540,#0f4c75);border-radius:26px;padding:56px 48px;overflow:hidden;text-align:center;color:#fff;max-width:1200px;margin:0 auto 64px}
-.cta-banner::before{content:'';position:absolute;inset:0;background:radial-gradient(circle at 20% 30%,rgba(0,128,128,.35),transparent 55%),radial-gradient(circle at 85% 70%,rgba(212,175,55,.2),transparent 55%)}
-.cta-banner > *{position:relative}
-.cta-banner h2{font-size:2.1rem;font-weight:800;letter-spacing:-.7px;margin:0 0 12px}
-.cta-banner p{color:#b6c7d8;font-size:15px;max-width:560px;margin:0 auto 28px;line-height:1.65}
-.cta-btns{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+.cta-banner { position: relative; background: linear-gradient(135deg, var(--primary), var(--primary-light)); border-radius: 24px; padding: 60px 40px; overflow: hidden; text-align: center; color: #fff; max-width: 1200px; margin: 0 auto 80px; border: 1px solid var(--accent); }
+.cta-banner h2 { font-size: 2.4rem; font-weight: 800; margin: 0 0 15px; color: var(--accent); }
+.cta-banner p { color: #CBD5E0; font-size: 16px; max-width: 600px; margin: 0 auto 30px; }
+.cta-btns { display: flex; gap: 15px; justify-content: center; flex-wrap: wrap; }
 
 /* ═══════════════ VISIT US ═══════════════ */
-.visit-wrap{display:grid;grid-template-columns:1fr 1.2fr;gap:40px;align-items:stretch}
-.visit-info{display:flex;flex-direction:column;gap:16px;justify-content:center}
-.visit-item{display:flex;gap:16px;align-items:flex-start;background:#fff;border:1.5px solid var(--border);border-radius:16px;padding:20px;transition:.25s}
-.visit-item:hover{border-color:var(--accent-teal);box-shadow:var(--shadow-sm)}
-.visit-item .vi-icon{width:46px;height:46px;border-radius:12px;background:rgba(0,128,128,.09);color:var(--accent-teal);display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0}
-.visit-item strong{display:block;font-size:14px;font-weight:700;color:var(--primary-blue);margin-bottom:3px}
-.visit-item span{font-size:13.5px;color:var(--muted);line-height:1.5}
-.visit-map{border-radius:20px;overflow:hidden;border:1.5px solid var(--border);box-shadow:var(--shadow-md);min-height:340px}
-.visit-map iframe{width:100%;height:100%;min-height:340px;border:0;display:block}
+.visit-wrap { display: grid; grid-template-columns: 1fr 1.2fr; gap: 50px; align-items: stretch; }
+.visit-info { display: flex; flex-direction: column; gap: 20px; justify-content: center; }
+.visit-item { display: flex; gap: 20px; align-items: flex-start; background: #fff; border: 1px solid var(--border); border-radius: 12px; padding: 25px; transition: .3s; }
+.visit-item:hover { border-color: var(--accent); box-shadow: var(--shadow-sm); }
+.visit-item .vi-icon { width: 50px; height: 50px; border-radius: 12px; background: rgba(197, 160, 89, 0.1); color: var(--accent); display: flex; align-items: center; justify-content: center; font-size: 20px; flex-shrink: 0; }
+.visit-item strong { display: block; font-size: 15px; font-weight: 700; color: var(--primary); margin-bottom: 5px; font-family: 'Playfair Display', serif; }
+.visit-item span { font-size: 14px; color: var(--text-muted); line-height: 1.6; }
+.visit-map { border-radius: 16px; overflow: hidden; border: 1px solid var(--border); box-shadow: var(--shadow-md); min-height: 400px; }
+.visit-map iframe { width: 100%; height: 100%; min-height: 400px; border: 0; }
 
 /* ═══════════════ FOOTER ═══════════════ */
-footer{background:var(--primary-dark);color:#94a3b8;padding:56px 5% 0}
-.footer-inner{max-width:1200px;margin:0 auto;display:grid;grid-template-columns:1.6fr 1fr 1fr 1.3fr;gap:40px;padding-bottom:40px}
-.footer-brand p{font-size:13.5px;line-height:1.7;color:#8fa8c0;margin:0 0 20px}
-.footer-social{display:flex;gap:10px}
-.footer-social a{width:38px;height:38px;border-radius:10px;background:rgba(255,255,255,.06);color:#cbd5e1;display:flex;align-items:center;justify-content:center;text-decoration:none;transition:.2s}
-.footer-social a:hover{background:rgba(0,128,128,.25);color:#fff;transform:translateY(-2px)}
-.footer-col h4{color:#fff;font-size:14px;font-weight:700;margin:0 0 18px;letter-spacing:.3px}
-.footer-col ul{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:11px}
-.footer-col ul a{color:#8fa8c0;text-decoration:none;font-size:13.5px;transition:.2s}
-.footer-col ul a:hover{color:#20b2aa}
-.footer-contact li{display:flex;gap:11px;align-items:flex-start;font-size:13px;color:#8fa8c0;line-height:1.5}
-.footer-contact li i{color:#20b2aa;font-size:14px;margin-top:3px;flex-shrink:0}
-.footer-bottom{max-width:1200px;margin:0 auto;padding:22px 0;border-top:1px solid rgba(255,255,255,.08);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px}
-.footer-bottom p{font-size:12.5px;color:#64748b;margin:0}
+footer { background: var(--primary); color: #A0AEC0; padding: 70px 5% 0; border-top: 4px solid var(--accent); }
+.footer-inner { max-width: 1200px; margin: 0 auto; display: grid; grid-template-columns: 1.5fr 1fr 1fr 1.2fr; gap: 50px; padding-bottom: 50px; }
+.footer-brand p { font-size: 14px; line-height: 1.8; margin: 20px 0; }
+.footer-social { display: flex; gap: 12px; }
+.footer-social a { width: 40px; height: 40px; border-radius: 10px; background: rgba(255,255,255,0.05); color: #fff; display: flex; align-items: center; justify-content: center; transition: .3s; }
+.footer-social a:hover { background: var(--accent); color: var(--primary); transform: translateY(-3px); }
+.footer-col h4 { color: #fff; font-size: 16px; font-weight: 700; margin: 0 0 20px; font-family: 'Playfair Display', serif; }
+.footer-col ul { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 12px; }
+.footer-col ul a { color: #A0AEC0; font-size: 14px; transition: .2s; }
+.footer-col ul a:hover { color: var(--accent); padding-left: 5px; }
+.footer-contact li { display: flex; gap: 12px; align-items: flex-start; font-size: 14px; line-height: 1.6; }
+.footer-contact li i { color: var(--accent); margin-top: 4px; }
+.footer-bottom { max-width: 1200px; margin: 0 auto; padding: 25px 0; border-top: 1px solid rgba(255,255,255,0.1); display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 15px; }
+.footer-bottom p { font-size: 13px; }
 
 /* ═══════════════ WHATSAPP FLOAT ═══════════════ */
-.whatsapp-float{position:fixed;bottom:24px;right:24px;background:#25D366;color:#fff;padding:14px 22px;border-radius:50px;text-decoration:none;font-weight:700;z-index:1000;box-shadow:0 8px 24px rgba(37,211,102,.4);display:flex;align-items:center;gap:9px;font-size:14px;transition:.25s}
-.whatsapp-float:hover{transform:translateY(-3px);box-shadow:0 12px 30px rgba(37,211,102,.5)}
-.whatsapp-float i{font-size:20px}
+.whatsapp-float { position: fixed; bottom: 30px; right: 30px; background: #25D366; color: #fff; padding: 15px 25px; border-radius: 50px; font-weight: 700; z-index: 1000; box-shadow: 0 10px 25px rgba(37, 211, 102, 0.4); display: flex; align-items: center; gap: 10px; font-size: 15px; transition: .3s; }
+.whatsapp-float:hover { transform: translateY(-5px); box-shadow: 0 15px 35px rgba(37, 211, 102, 0.5); }
+.whatsapp-float i { font-size: 22px; }
 
-/* ═══════════════ MODALS ═══════════════ */
-.login-modal,.upi-modal,.pay-confirm-modal,.invoice-modal{display:none;position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:10001;align-items:center;justify-content:center;padding:20px}
-.login-modal.show,.upi-modal.show,.pay-confirm-modal.show,.invoice-modal.show{display:flex}
-.login-modal-content{background:#fff;padding:30px;border-radius:14px;max-width:400px;width:100%;box-shadow:0 20px 60px rgba(0,0,0,.3)}
-.login-modal-content h3{margin-top:0;color:var(--primary-blue)}
-.login-modal-content label{display:block;font-weight:600;margin:10px 0 4px;font-size:13px}
-.login-modal-content input{width:100%;padding:9px 12px;border:1px solid #e2e8f0;border-radius:8px;margin-bottom:8px;font-size:14px}
-.login-modal-content .btn-close{background:#6c757d;border:none;padding:9px;width:100%;border-radius:8px;color:#fff;font-weight:600;cursor:pointer;margin-top:6px}
-.upi-modal-content{background:#fff;padding:30px;border-radius:14px;max-width:400px;width:100%;text-align:center}
-.upi-modal-content h3{color:var(--primary-blue);margin-top:0}
-.upi-modal-content .btn-close{background:#6c757d;border:none;padding:9px;width:100%;border-radius:8px;color:#fff;font-weight:600;cursor:pointer;margin-top:12px}
+/* ═══════════════ MODALS & ADMIN PANEL (Kept Intact) ═══════════════ */
+/* Login Modal */
+.login-modal { display: none; position: fixed; inset: 0; background: rgba(11, 27, 61, 0.8); z-index: 10001; align-items: center; justify-content: center; padding: 20px; backdrop-filter: blur(5px); }
+.login-modal.show { display: flex; }
+.login-modal-content { background: #fff; padding: 40px; border-radius: 16px; max-width: 400px; width: 100%; box-shadow: var(--shadow-lg); border-top: 5px solid var(--accent); }
+.login-modal-content h3 { margin-top: 0; color: var(--primary); font-size: 1.5rem; }
+.login-modal-content label { display: block; font-weight: 600; margin: 15px 0 5px; font-size: 13px; color: var(--text-muted); }
+.login-modal-content input { width: 100%; padding: 12px; border: 1px solid var(--border); border-radius: 8px; font-size: 14px; background: var(--bg-main); }
+.login-modal-content input:focus { outline: none; border-color: var(--accent); }
+.login-modal-content .btn-close { background: #E2E8F0; color: var(--text-main); border: none; padding: 12px; width: 100%; border-radius: 8px; font-weight: 600; cursor: pointer; margin-top: 10px; }
 
-/* ═══════════════ PAY CONFIRM ═══════════════ */
-.pay-confirm-content{background:#fff;max-width:480px;width:100%;border-radius:16px;padding:28px 30px;box-shadow:0 30px 60px rgba(0,0,0,.4)}
-.pay-confirm-content h3{color:var(--primary-blue);font-size:1.3rem;margin-top:0;display:flex;align-items:center;gap:10px}
-.pay-detail-row{display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid #f1f5f9;font-size:14px}
-.pay-detail-row .label{color:#64748b;font-weight:500}
-.pay-detail-row .value{font-weight:700}
-.pay-amount-large{font-size:2rem;font-weight:800;color:var(--primary-blue);text-align:center;padding:12px 0;background:#f8fafc;border-radius:8px;margin:10px 0 14px}
-.pay-method-group{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 14px}
-.pay-method-group label{display:flex;align-items:center;gap:6px;background:#f1f5f9;padding:6px 14px;border-radius:20px;font-size:13px;font-weight:500;cursor:pointer;border:2px solid transparent;transition:.2s}
-.pay-method-group label:hover{background:#e2e8f0}
-.pay-method-group input[type="radio"]{accent-color:var(--accent-teal)}
-.pay-method-group label.selected{border-color:var(--accent-teal);background:#e6f7f7}
-.pay-btns{display:flex;gap:12px;margin-top:18px}
-.pay-btns .btn{flex:1;justify-content:center;padding:10px;font-size:15px}
-.pay-btns .btn-cancel{background:#e2e8f0;color:#1e293b;border:none;border-radius:8px;font-weight:600;cursor:pointer}
-.pay-btns .btn-cancel:hover{background:#cbd5e1}
-.badge-pay-confirmed{background:#d1fae5;color:#065f46;font-size:10px;font-weight:700;padding:2px 10px;border-radius:20px}
+/* Admin Panel */
+#adminPanelWrapper { display: none; position: fixed; inset: 0; background: rgba(11, 27, 61, 0.9); z-index: 9999; overflow-y: auto; padding: 20px; backdrop-filter: blur(4px); }
+#adminPanelWrapper.active { display: block; }
+#adminPanelContainer { max-width: 1400px; margin: 0 auto; background: var(--bg-main); border-radius: 16px; box-shadow: var(--shadow-lg); overflow: hidden; min-height: 90vh; display: flex; flex-direction: column; }
+.admin-header { background: var(--primary); color: #fff; padding: 15px 30px; display: flex; justify-content: space-between; align-items: center; border-bottom: 3px solid var(--accent); }
+.admin-header h2 { color: #fff; margin: 0; font-size: 20px; font-family: 'Playfair Display', serif; }
+.admin-user { display: flex; align-items: center; gap: 15px; }
+.logout-btn, .dark-toggle { background: var(--red); border: none; padding: 8px 18px; border-radius: 6px; color: #fff; font-weight: 600; cursor: pointer; transition: .2s; }
+.logout-btn:hover { background: #C53030; }
+.dark-toggle { background: var(--accent); color: var(--primary); }
+.dark-toggle:hover { background: var(--accent-hover); }
+.admin-body { display: flex; flex: 1; overflow: hidden; }
+.admin-sidebar { width: 250px; background: var(--primary-light); padding: 20px 0; flex-shrink: 0; overflow-y: auto; }
+.admin-sidebar .nav-label { font-size: 11px; text-transform: uppercase; letter-spacing: 1px; color: #A0AEC0; padding: 15px 25px 5px; font-weight: 700; }
+.admin-sidebar a { display: flex; align-items: center; gap: 12px; padding: 12px 25px; color: #CBD5E0; font-weight: 500; font-size: 14px; cursor: pointer; transition: .2s; border-left: 4px solid transparent; }
+.admin-sidebar a:hover { background: rgba(255,255,255,0.05); color: #fff; }
+.admin-sidebar a.active { background: rgba(197, 160, 89, 0.15); border-left-color: var(--accent); color: var(--accent); }
+.admin-content { flex: 1; padding: 30px; overflow-y: auto; background: var(--bg-main); }
+.admin-section { display: none; animation: fadeUp .3s ease; }
+.admin-section.active { display: block; }
+@keyframes fadeUp { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
 
-/* ═══════════════ INVOICE ═══════════════ */
-.invoice-modal-content{background:#fff;max-width:700px;width:100%;border-radius:16px;padding:30px;box-shadow:0 30px 60px rgba(0,0,0,.4);max-height:90vh;overflow-y:auto}
-.invoice-print-area .invoice-header{display:flex;justify-content:space-between;border-bottom:2px solid #0a2540;padding-bottom:12px;margin-bottom:16px}
-.invoice-print-area .invoice-header h2{margin:0;color:#0a2540}
-.invoice-print-area .invoice-details{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:16px}
-.invoice-print-area table{width:100%;border-collapse:collapse;margin:12px 0}
-.invoice-print-area table th{background:#f1f5f9;text-align:left;padding:8px;border:1px solid #e2e8f0}
-.invoice-print-area table td{padding:8px;border:1px solid #e2e8f0}
-.invoice-print-area .total-row{font-weight:700;font-size:1.1rem}
-.invoice-print-area .no-print{margin-top:20px;display:flex;gap:12px;justify-content:flex-end}
+/* Admin Tables & Cards */
+.stats-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 20px; margin-bottom: 30px; }
+.stat-card { background: #fff; padding: 20px; border-radius: 12px; border: 1px solid var(--border); display: flex; align-items: center; gap: 15px; box-shadow: var(--shadow-sm); }
+.stat-card .icon { width: 50px; height: 50px; border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: 22px; }
+.stat-card .icon.blue { background: #EBF8FF; color: #3182CE; }
+.stat-card .icon.green { background: #F0FFF4; color: #38A169; }
+.stat-card .icon.red { background: #FFF5F5; color: #E53E3E; }
+.stat-card .icon.purple { background: #FAF5FF; color: #805AD5; }
+.stat-card .icon.orange { background: #FFFAF0; color: #DD6B20; }
+.stat-card .icon.teal { background: #E6FFFA; color: #319795; }
+.stat-card .info h4 { font-size: 24px; font-weight: 800; margin: 0; color: var(--primary); }
+.stat-card .info p { font-size: 13px; margin: 0; color: var(--text-muted); font-weight: 500; }
+.table-wrap { background: #fff; border: 1px solid var(--border); border-radius: 12px; overflow: auto; margin-top: 15px; }
+.table-wrap table { width: 100%; border-collapse: collapse; font-size: 14px; }
+.table-wrap th { background: #F8FAFC; font-weight: 700; text-align: left; padding: 15px; border-bottom: 2px solid var(--border); color: var(--primary); }
+.table-wrap td { padding: 12px 15px; border-bottom: 1px solid var(--border); color: var(--text-main); }
+.badge-status { display: inline-block; padding: 4px 12px; border-radius: 20px; font-size: 12px; font-weight: 700; }
+.badge-status.paid { background: #C6F6D5; color: #22543D; }
+.badge-status.unpaid { background: #FED7D7; color: #742A2A; }
+.badge-status.pending { background: #FEFCBF; color: #744210; }
+.badge-status.process { background: #BEE3F8; color: #2A4365; }
+.badge-status.done { background: #E9D8FD; color: #44337A; }
+.btn { display: inline-flex; align-items: center; gap: 8px; padding: 8px 16px; border-radius: 6px; font-weight: 600; font-size: 13px; border: none; cursor: pointer; transition: .2s; }
+.btn-primary { background: var(--primary); color: #fff; }
+.btn-primary:hover { background: var(--primary-light); }
+.btn-red { background: var(--red); color: #fff; }
+.btn-red:hover { background: #C53030; }
+.btn-outline { background: transparent; border: 1px solid var(--border); color: var(--text-main); }
+.btn-outline:hover { background: var(--bg-main); }
+.btn-sm { padding: 5px 10px; font-size: 12px; }
+.btn-gold { background: var(--accent); color: var(--primary); }
+.btn-gold:hover { background: var(--accent-hover); }
+.btn-success { background: #38A169; color: #fff; }
+.btn-success:hover { background: #2F855A; }
+.form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 15px; background: #fff; padding: 20px; border-radius: 12px; border: 1px solid var(--border); margin-bottom: 20px; }
+.form-grid label { font-weight: 600; font-size: 13px; display: flex; flex-direction: column; gap: 6px; color: var(--primary); }
+.form-grid label input, .form-grid label select { padding: 10px; border-radius: 6px; border: 1px solid var(--border); background: var(--bg-main); font-size: 14px; }
+.form-grid label input:focus, .form-grid label select:focus { outline: none; border-color: var(--accent); }
+.toolbar { display: flex; flex-wrap: wrap; gap: 15px; align-items: center; margin-bottom: 15px; }
+.toolbar .search-box { display: flex; align-items: center; background: #fff; border: 1px solid var(--border); border-radius: 8px; padding: 0 15px; flex: 1; min-width: 200px; }
+.toolbar .search-box input { border: none; background: transparent; padding: 10px; font-size: 14px; width: 100%; outline: none; }
+.template-box { background: #fff; border: 1px solid var(--border); border-radius: 12px; padding: 20px; margin-bottom: 20px; }
+.template-box .msg-preview { background: var(--bg-main); padding: 15px; border-radius: 8px; border-left: 4px solid var(--green); font-size: 14px; white-space: pre-wrap; color: var(--text-main); margin: 10px 0; }
+.settings-group { background: #fff; padding: 25px; border-radius: 12px; border: 1px solid var(--border); margin-bottom: 20px; }
+.settings-group label { font-weight: 600; display: block; margin: 15px 0 5px; font-size: 13px; color: var(--primary); }
+.settings-group input, .settings-group textarea { width: 100%; padding: 12px; border: 1px solid var(--border); border-radius: 8px; font-size: 14px; background: var(--bg-main); }
+.settings-group input:focus, .settings-group textarea:focus { outline: none; border-color: var(--accent); }
+.premium-badge { background: var(--accent); color: var(--primary); font-size: 10px; font-weight: 800; padding: 3px 10px; border-radius: 20px; text-transform: uppercase; margin-left: 10px; }
 
-/* ═══════════════ PATIENT PORTAL ═══════════════ */
-.patient-portal-modal{display:none;position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:10050;overflow-y:auto;padding:20px;align-items:center;justify-content:center}
-.patient-portal-modal.active{display:flex}
-.patient-portal-content{max-width:860px;width:100%;background:#fff;border-radius:2rem;box-shadow:0 30px 45px -20px rgba(0,0,0,.35);overflow:hidden;max-height:95vh;overflow-y:auto}
-.portal-header{background:#1a212c;padding:1.8rem 2rem 1.4rem}
-.portal-header h1{font-size:1.9rem;font-weight:700;color:#fef7e8;display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:0}
-.portal-header .portal-badge{background:rgba(212,175,55,.2);padding:6px 16px;border-radius:60px;font-size:.7rem;font-weight:600;color:#e6c168;border:.5px solid rgba(212,175,55,.5)}
-.portal-header .portal-sub{color:#8f9bb3;font-size:.8rem;margin-top:12px;border-left:2px solid #e6c168;padding-left:14px}
-.portal-body{padding:2rem}
-.portal-input-group{margin-bottom:1.5rem}
-.portal-input-label{display:flex;align-items:center;gap:12px;font-weight:700;font-size:.75rem;text-transform:uppercase;color:#2c3f4c;margin-bottom:10px}
-.portal-input{width:100%;padding:1rem 1.3rem;font-size:1rem;border:1.5px solid #e2e8f0;border-radius:1.25rem;outline:none;font-weight:500}
-.portal-input:focus{border-color:#d4af37;box-shadow:0 4px 14px rgba(212,175,55,.2)}
-.portal-btn{width:100%;background:linear-gradient(98deg,#075E54,#128C7E);border:none;padding:1rem;font-size:1rem;font-weight:700;color:#fff;border-radius:2rem;cursor:pointer;transition:.25s;display:flex;align-items:center;justify-content:center;gap:12px;box-shadow:0 8px 20px -8px rgba(7,94,84,.5)}
-.portal-btn:hover{transform:translateY(-2px)}
-.portal-status{margin-top:1.2rem;padding:.9rem 1.2rem;background:#f8fafd;border-radius:1rem;font-size:.85rem;color:#2c3e50;border-left:3px solid #c9a03d}
-.portal-status.success{background:#e6f4ea;border-left-color:#2b7a3e;color:#135c2c}
-.portal-status.error{background:#fef5f0;border-left-color:#d4873a;color:#8b5a2b}
-.portal-report-list{margin-top:1.5rem;border-top:1px solid #e2e8f0;padding-top:1.5rem}
-.portal-report-item{display:flex;justify-content:space-between;align-items:center;background:#f8fafc;padding:.8rem 1.2rem;border-radius:1rem;margin-bottom:.8rem;border:1px solid #edf2f7;flex-wrap:wrap;gap:8px}
-.portal-report-info .test-name{font-weight:600;color:#1a212c;display:block}
-.portal-report-info .upload-date{font-size:.8rem;color:#7890a3}
-.portal-download-btn{background:#d4af37;border:none;padding:.4rem 1rem;border-radius:2rem;font-weight:600;color:#fff;cursor:pointer;font-size:.8rem;transition:.2s}
-.portal-download-btn:hover{background:#b8960e}
-.portal-download-btn:disabled{background:#b0b8c5;cursor:not-allowed;opacity:.6}
-.portal-due-badge{background:#fee2e2;color:#991b1b;padding:.2rem .8rem;border-radius:2rem;font-size:.7rem;font-weight:700;margin-right:8px}
-.portal-close-btn{background:#6c757d;border:none;padding:8px 16px;border-radius:2rem;font-weight:600;color:#fff;cursor:pointer;font-size:.8rem;margin-top:1rem}
-.portal-footer{padding:1rem 2rem;font-size:.7rem;color:#91a3bb;border-top:1px solid #edf2f9;display:flex;justify-content:space-between}
+/* Modals (Pay, Invoice, UPI, Portal) */
+.pay-confirm-modal, .invoice-modal, .upi-modal, .patient-portal-modal { display: none; position: fixed; inset: 0; background: rgba(11, 27, 61, 0.8); z-index: 10002; align-items: center; justify-content: center; padding: 20px; backdrop-filter: blur(4px); }
+.pay-confirm-modal.show, .invoice-modal.show, .upi-modal.show, .patient-portal-modal.active { display: flex; }
+.pay-confirm-content, .invoice-modal-content, .upi-modal-content { background: #fff; border-radius: 16px; padding: 30px; box-shadow: var(--shadow-lg); max-width: 500px; width: 100%; max-height: 90vh; overflow-y: auto; }
+.pay-confirm-content h3, .upi-modal-content h3 { color: var(--primary); margin-top: 0; font-family: 'Playfair Display', serif; }
+.pay-detail-row { display: flex; justify-content: space-between; padding: 10px 0; border-bottom: 1px solid var(--border); font-size: 14px; }
+.pay-detail-row .label { color: var(--text-muted); }
+.pay-detail-row .value { font-weight: 700; color: var(--primary); }
+.pay-amount-large { font-size: 2.5rem; font-weight: 800; color: var(--primary); text-align: center; padding: 15px 0; background: var(--bg-main); border-radius: 12px; margin: 15px 0; }
+.pay-method-group { display: flex; gap: 10px; flex-wrap: wrap; margin: 15px 0; }
+.pay-method-group label { display: flex; align-items: center; gap: 8px; background: var(--bg-main); padding: 8px 16px; border-radius: 30px; font-size: 13px; font-weight: 600; cursor: pointer; border: 2px solid transparent; transition: .2s; }
+.pay-method-group label.selected { border-color: var(--accent); background: rgba(197, 160, 89, 0.1); color: var(--primary); }
+.pay-btns { display: flex; gap: 15px; margin-top: 20px; }
+.pay-btns .btn { flex: 1; justify-content: center; padding: 12px; font-size: 15px; }
+.pay-btns .btn-cancel { background: #E2E8F0; color: var(--text-main); border: none; border-radius: 8px; font-weight: 600; cursor: pointer; }
+.badge-pay-confirmed { background: #C6F6D5; color: #22543D; font-size: 11px; font-weight: 700; padding: 3px 10px; border-radius: 20px; }
+.invoice-print-area .invoice-header { display: flex; justify-content: space-between; border-bottom: 2px solid var(--primary); padding-bottom: 15px; margin-bottom: 20px; }
+.invoice-print-area .invoice-header h2 { margin: 0; color: var(--primary); font-family: 'Playfair Display', serif; }
+.invoice-print-area .invoice-details { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 20px; font-size: 14px; }
+.invoice-print-area table { width: 100%; border-collapse: collapse; margin: 15px 0; }
+.invoice-print-area table th { background: var(--bg-main); text-align: left; padding: 10px; border: 1px solid var(--border); color: var(--primary); }
+.invoice-print-area table td { padding: 10px; border: 1px solid var(--border); }
+.invoice-print-area .total-row { font-weight: 800; font-size: 1.2rem; color: var(--primary); }
+.invoice-print-area .no-print { margin-top: 25px; display: flex; gap: 15px; justify-content: flex-end; }
+.patient-portal-content { max-width: 800px; width: 100%; background: #fff; border-radius: 20px; box-shadow: var(--shadow-lg); overflow: hidden; max-height: 90vh; overflow-y: auto; }
+.portal-header { background: var(--primary); padding: 30px; color: #fff; border-bottom: 4px solid var(--accent); }
+.portal-header h1 { font-size: 1.8rem; margin: 0; display: flex; align-items: center; gap: 15px; font-family: 'Playfair Display', serif; }
+.portal-header .portal-badge { background: rgba(197, 160, 89, 0.2); color: var(--accent); padding: 6px 15px; border-radius: 20px; font-size: 12px; font-weight: 700; }
+.portal-header .portal-sub { color: #CBD5E0; font-size: 14px; margin-top: 10px; }
+.portal-body { padding: 30px; }
+.portal-input-group { margin-bottom: 20px; }
+.portal-input-label { font-weight: 700; font-size: 13px; color: var(--primary); margin-bottom: 8px; text-transform: uppercase; letter-spacing: 1px; }
+.portal-input { width: 100%; padding: 15px; font-size: 16px; border: 2px solid var(--border); border-radius: 12px; outline: none; transition: .2s; }
+.portal-input:focus { border-color: var(--accent); box-shadow: 0 0 0 4px rgba(197, 160, 89, 0.1); }
+.portal-btn { width: 100%; background: var(--primary); color: var(--accent); border: none; padding: 15px; font-size: 16px; font-weight: 700; border-radius: 12px; cursor: pointer; transition: .2s; display: flex; align-items: center; justify-content: center; gap: 10px; }
+.portal-btn:hover { background: var(--primary-light); }
+.portal-status { margin-top: 20px; padding: 15px; background: var(--bg-main); border-radius: 10px; font-size: 14px; border-left: 4px solid var(--accent); }
+.portal-status.success { background: #F0FFF4; border-left-color: #38A169; color: #22543D; }
+.portal-status.error { background: #FFF5F5; border-left-color: #E53E3E; color: #742A2A; }
+.portal-report-list { margin-top: 20px; border-top: 1px solid var(--border); padding-top: 20px; }
+.portal-report-item { display: flex; justify-content: space-between; align-items: center; background: var(--bg-main); padding: 15px; border-radius: 10px; margin-bottom: 10px; border: 1px solid var(--border); }
+.portal-report-info .test-name { font-weight: 700; color: var(--primary); display: block; }
+.portal-report-info .upload-date { font-size: 13px; color: var(--text-muted); }
+.portal-download-btn { background: var(--accent); border: none; padding: 8px 16px; border-radius: 8px; font-weight: 700; color: var(--primary); cursor: pointer; transition: .2s; }
+.portal-download-btn:hover { background: var(--accent-hover); }
+.portal-download-btn:disabled { background: #CBD5E0; color: #718096; cursor: not-allowed; }
+.portal-due-badge { background: #FED7D7; color: #742A2A; padding: 4px 10px; border-radius: 20px; font-size: 11px; font-weight: 700; margin-right: 10px; }
+.portal-close-btn { background: #E2E8F0; border: none; padding: 10px 20px; border-radius: 8px; font-weight: 600; color: var(--text-main); cursor: pointer; margin-top: 20px; }
+.portal-footer { padding: 15px 30px; font-size: 12px; color: var(--text-muted); border-top: 1px solid var(--border); display: flex; justify-content: space-between; background: var(--bg-main); }
 
-/* ═══════════════ ADMIN PANEL ═══════════════ */
-#adminPanelWrapper{display:none;position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:9999;overflow-y:auto;padding:20px}
-#adminPanelWrapper.active{display:block}
-#adminPanelContainer{max-width:1400px;margin:0 auto;background:#f0f2f5;border-radius:16px;box-shadow:0 25px 70px rgba(0,0,0,.5);overflow:hidden;min-height:90vh;display:flex;flex-direction:column}
-.admin-header{background:var(--primary-blue);color:#fff;padding:12px 24px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;flex-shrink:0}
-.admin-header h2{color:#fff;margin:0;font-size:20px}
-.admin-user{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
-.admin-user span{color:#e2e8f0}
-.logout-btn,.dark-toggle{background:var(--urgent-red);border:none;padding:6px 16px;border-radius:6px;color:#fff;font-weight:600;cursor:pointer;transition:.2s}
-.logout-btn:hover{background:#b82d2f}
-.dark-toggle{background:#4a5568}
-.dark-toggle:hover{background:#2d3748}
-.admin-body{display:flex;flex:1;overflow:hidden}
-.admin-sidebar{width:var(--sidebar-width);background:var(--primary-blue);color:#e2e8f0;padding:16px 0;flex-shrink:0;overflow-y:auto}
-.admin-sidebar .nav-label{font-size:11px;text-transform:uppercase;letter-spacing:.8px;color:#94a3b8;padding:10px 16px 4px;font-weight:600}
-.admin-sidebar a{display:flex;align-items:center;gap:10px;padding:9px 16px;color:#cbd5e1;text-decoration:none;font-weight:500;font-size:14px;cursor:pointer;transition:.2s;border-left:3px solid transparent}
-.admin-sidebar a:hover{background:rgba(0,128,128,.15);color:#fff}
-.admin-sidebar a.active{background:rgba(0,128,128,.2);border-left-color:var(--accent-teal);color:#fff}
-.admin-sidebar a i{width:20px;text-align:center}
-.admin-content{flex:1;padding:24px;overflow-y:auto;background:#f0f2f5}
-.admin-section{display:none;animation:fadeUp .3s ease}
-.admin-section.active{display:block}
-@keyframes fadeUp{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
-.stats-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:14px;margin-bottom:20px}
-.stat-card{background:#fff;padding:16px 14px;border-radius:10px;border:1px solid #e2e8f0;display:flex;align-items:center;gap:12px;box-shadow:0 2px 6px rgba(0,0,0,.03);transition:.2s}
-.stat-card:hover{box-shadow:0 6px 16px rgba(0,0,0,.06);transform:translateY(-2px)}
-.stat-card .icon{width:44px;height:44px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:20px;flex-shrink:0}
-.stat-card .icon.blue{background:#dbeafe;color:#2563eb}
-.stat-card .icon.green{background:#d1fae5;color:#059669}
-.stat-card .icon.red{background:#fee2e2;color:#dc2626}
-.stat-card .icon.purple{background:#ede9fe;color:#7c3aed}
-.stat-card .icon.orange{background:#fef3c7;color:#d97706}
-.stat-card .icon.teal{background:#ccfbf1;color:#0d9488}
-.stat-card .info h4{font-size:22px;font-weight:700;margin:0}
-.stat-card .info p{font-size:12px;margin:2px 0 0;color:#64748b}
-.table-wrap{background:#fff;border:1px solid #e2e8f0;border-radius:10px;overflow:auto;margin-top:10px}
-.table-wrap table{width:100%;border-collapse:collapse;font-size:14px}
-.table-wrap th{background:#f8fafc;font-weight:600;text-align:left;padding:10px 14px;border-bottom:2px solid #e2e8f0;font-size:12px;text-transform:uppercase;letter-spacing:.3px}
-.table-wrap td{padding:9px 14px;border-bottom:1px solid #e2e8f0}
-.badge-status{display:inline-block;padding:2px 12px;border-radius:20px;font-size:12px;font-weight:600}
-.badge-status.paid{background:#d1fae5;color:#065f46}
-.badge-status.unpaid{background:#fee2e2;color:#991b1b}
-.badge-status.pending{background:#fef3c7;color:#92400e}
-.badge-status.process{background:#dbeafe;color:#1e40af}
-.badge-status.done{background:#e0e7ff;color:#3730a3}
-.btn{display:inline-flex;align-items:center;gap:6px;padding:6px 16px;border-radius:6px;font-weight:600;font-size:13px;border:none;cursor:pointer;transition:.2s;background:#f1f5f9;color:#1e293b;border:1px solid #e2e8f0}
-.btn-primary{background:var(--accent-teal);color:#fff;border-color:var(--accent-teal)}
-.btn-primary:hover{background:#006666}
-.btn-red{background:var(--urgent-red);color:#fff;border-color:var(--urgent-red)}
-.btn-red:hover{background:#b82d2f}
-.btn-outline{background:transparent;border:1px solid #e2e8f0}
-.btn-sm{padding:3px 10px;font-size:12px}
-.btn-gold{background:#d4af37;color:#fff;border-color:#d4af37}
-.btn-gold:hover{background:#b8960e}
-.btn-success{background:#22c55e;color:#fff;border-color:#22c55e}
-.btn-success:hover{background:#16a34a}
-.btn:disabled{opacity:.6;cursor:not-allowed;pointer-events:none}
-.form-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;background:#fff;padding:16px;border-radius:10px;border:1px solid #e2e8f0;margin-bottom:16px}
-.form-grid label{font-weight:600;font-size:13px;display:flex;flex-direction:column;gap:4px}
-.form-grid label input,.form-grid label select{padding:7px 10px;border-radius:6px;border:1px solid #e2e8f0;background:#f8fafc;font-size:14px}
-.form-grid label input:focus,.form-grid label select:focus{outline:2px solid var(--accent-teal)}
-.toolbar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:12px}
-.toolbar .search-box{display:flex;align-items:center;background:#fff;border:1px solid #e2e8f0;border-radius:6px;padding:0 12px;flex:1;min-width:150px}
-.toolbar .search-box input{border:none;background:transparent;padding:7px 6px;font-size:14px;width:100%;outline:none}
-.template-box{background:#fff;border:1px solid #e2e8f0;border-radius:10px;padding:14px 18px;margin-bottom:14px}
-.template-box .msg-preview{background:#f8fafc;padding:10px 14px;border-radius:6px;border-left:4px solid #25D366;font-size:14px;white-space:pre-wrap}
-.premium-badge{background:linear-gradient(135deg,#fbbf24,#f59e0b);color:#78350f;font-size:10px;font-weight:700;padding:2px 10px;border-radius:20px;text-transform:uppercase;margin-left:6px}
-.settings-group{background:#fff;padding:20px;border-radius:10px;border:1px solid #e2e8f0;margin-bottom:16px}
-.settings-group label{font-weight:600;display:block;margin:12px 0 4px;font-size:13px}
-.settings-group input,.settings-group textarea{width:100%;padding:8px 12px;border:1px solid #e2e8f0;border-radius:6px;font-size:14px}
-.settings-group textarea{resize:vertical;min-height:60px}
+/* Dark Mode for Admin */
+body.admin-dark #adminPanelContainer { background: #0F172A; }
+body.admin-dark .admin-content { background: #0F172A; }
+body.admin-dark .stat-card, body.admin-dark .table-wrap, body.admin-dark .form-grid, body.admin-dark .template-box, body.admin-dark .settings-group { background: #1E293B; border-color: #334155; color: #F1F5F9; }
+body.admin-dark .stat-card .info p { color: #94A3B8; }
+body.admin-dark .table-wrap th { background: #0F172A; color: #94A3B8; }
+body.admin-dark .table-wrap td { border-color: #334155; color: #F1F5F9; }
+body.admin-dark .form-grid label input, body.admin-dark .form-grid label select { background: #0F172A; border-color: #334155; color: #F1F5F9; }
+body.admin-dark .settings-group input, body.admin-dark .settings-group textarea { background: #0F172A; border-color: #334155; color: #F1F5F9; }
+body.admin-dark .pay-confirm-content, body.admin-dark .invoice-modal-content { background: #1E293B; color: #F1F5F9; }
+body.admin-dark .pay-detail-row { border-color: #334155; }
+body.admin-dark .pay-amount-large { background: #0F172A; color: #F1F5F9; }
+body.admin-dark .pay-method-group label { background: #0F172A; color: #E2E8F0; }
+body.admin-dark .pay-method-group label.selected { background: #134E4A; border-color: var(--accent); }
+body.admin-dark .invoice-print-area .invoice-header h2 { color: #F1F5F9; }
+body.admin-dark .invoice-print-area table th { background: #0F172A; border-color: #334155; color: #F1F5F9; }
+body.admin-dark .invoice-print-area table td { border-color: #334155; }
 
-/* DARK MODE */
-body.admin-dark #adminPanelContainer{background:#0f172a}
-body.admin-dark .admin-content{background:#0f172a}
-body.admin-dark .stat-card,body.admin-dark .table-wrap,body.admin-dark .form-grid,body.admin-dark .template-box,body.admin-dark .settings-group{background:#1e293b;border-color:#334155;color:#f1f5f9}
-body.admin-dark .stat-card .info p{color:#94a3b8}
-body.admin-dark .table-wrap th{background:#0f172a;color:#94a3b8}
-body.admin-dark .table-wrap td{border-color:#334155}
-body.admin-dark .form-grid label input,body.admin-dark .form-grid label select{background:#0f172a;border-color:#334155;color:#f1f5f9}
-body.admin-dark .badge-status.paid{background:#064e3b;color:#6ee7b7}
-body.admin-dark .badge-status.unpaid{background:#7f1d1d;color:#fca5a5}
-body.admin-dark .badge-status.pending{background:#78350f;color:#fcd34d}
-body.admin-dark .badge-status.process{background:#1e3a5f;color:#93c5fd}
-body.admin-dark .badge-status.done{background:#312e81;color:#a5b4fc}
-body.admin-dark .pay-confirm-content{background:#1e293b;color:#f1f5f9}
-body.admin-dark .pay-confirm-content .pay-detail-row{border-color:#334155}
-body.admin-dark .pay-confirm-content .pay-detail-row .label{color:#94a3b8}
-body.admin-dark .pay-confirm-content .pay-amount-large{background:#0f172a;color:#f1f5f9}
-body.admin-dark .pay-confirm-content .pay-method-group label{background:#0f172a;color:#e2e8f0}
-body.admin-dark .pay-confirm-content .pay-method-group label.selected{border-color:var(--accent-teal);background:#134e4a}
-body.admin-dark .pay-confirm-content .pay-btns .btn-cancel{background:#334155;color:#e2e8f0}
-body.admin-dark .invoice-modal-content{background:#1e293b;color:#f1f5f9}
-body.admin-dark .invoice-print-area .invoice-header h2{color:#f1f5f9}
-body.admin-dark .invoice-print-area table th{background:#0f172a;border-color:#334155}
-body.admin-dark .invoice-print-area table td{border-color:#334155}
-
-/* RESPONSIVE */
-@media (max-width:1024px){
-.hero-inner{grid-template-columns:1fr;gap:40px}
-.hero-left h1{font-size:2.4rem}
-.hero-img-wrap img{height:340px}
-.hero-float-card.fc-1{left:10px}
-.hero-float-card.fc-2{right:10px}
-.cat-grid{grid-template-columns:repeat(4,1fr)}
-.why-wrap{grid-template-columns:1fr;gap:32px}
-.why-img img{height:340px}
-.steps-grid{grid-template-columns:1fr}
-.visit-wrap{grid-template-columns:1fr}
-.footer-inner{grid-template-columns:1fr 1fr}
-.trust-strip-inner{grid-template-columns:1fr 1fr}
-.trust-item:nth-child(2){border-right:none}
+/* Responsive */
+@media/* Responsive */
+@media (max-width: 1024px) {
+    .hero-inner { grid-template-columns: 1fr; gap: 40px; text-align: center; }
+    .hero-left h1 { font-size: 2.8rem; }
+    .hero-left p { margin: 0 auto 30px; }
+    .hero-cta { justify-content: center; }
+    .hero-trust { justify-content: center; }
+    .hero-float-card.fc-1 { left: 10px; }
+    .hero-float-card.fc-2 { right: 10px; }
+    .cat-grid { grid-template-columns: repeat(4, 1fr); }
+    .why-wrap { grid-template-columns: 1fr; gap: 40px; }
+    .why-img img { height: 400px; }
+    .steps-grid { grid-template-columns: 1fr; }
+    .visit-wrap { grid-template-columns: 1fr; }
+    .footer-inner { grid-template-columns: 1fr 1fr; }
+    .trust-strip-inner { grid-template-columns: 1fr 1fr; }
+    .trust-item:nth-child(2) { border-right: none; }
+    .gallery-grid { grid-template-columns: repeat(2, 1fr); }
 }
-@media (max-width:768px){
-header{flex-direction:column;text-align:center;padding:12px 16px}
-.header-search{max-width:100%;width:100%;order:3}
-header nav{justify-content:center;margin-top:6px;order:4;width:100%}
-.header-logo .logo-main{font-size:1.3rem}
-.hero-new{padding:44px 5% 56px}
-.hero-left h1{font-size:1.9rem}
-.hero-trust{gap:20px}
-.hero-trust strong{font-size:1.3rem}
-.hero-img-wrap img{height:260px}
-.hero-float-card{padding:10px 14px}
-.hero-float-card .fc-icon{width:34px;height:34px;font-size:15px}
-.hero-float-card .fc-title{font-size:11.5px}
-.hero-float.hero-float-card .fc-sub{font-size:10px}
-.cat-grid{grid-template-columns:repeat(3,1fr)}
-.section{padding:44px 5%}
-.section-head h2{font-size:1.6rem}
-.why-features{grid-template-columns:1fr}
-.test-grid{grid-template-columns:1fr}
-.pkg-grid{grid-template-columns:1fr}
-.cta-banner{padding:40px 24px;margin:0 5% 44px}
-.cta-banner h2{font-size:1.5rem}
-.footer-inner{grid-template-columns:1fr;gap:28px}
-.footer-bottom{flex-direction:column;text-align:center}
-.trust-strip-inner{grid-template-columns:1fr}
-.trust-item{border-right:none;border-bottom:1px solid #f1f5f9}
-.trust-item:last-child{border-bottom:none}
-.whatsapp-float{padding:12px 16px;font-size:13px;bottom:16px;right:16px}
-.whatsapp-float span{display:none}
-.admin-body{flex-direction:column}
-.admin-sidebar{width:100%;display:flex;flex-wrap:nowrap;overflow-x:auto;padding:8px 0}
-.admin-sidebar a{white-space:nowrap;padding:8px 14px;border-left:none;border-bottom:3px solid transparent}
-.admin-sidebar a.active{border-bottom-color:var(--accent-teal);border-left:none}
-.admin-sidebar .nav-label{display:none}
-.stats-grid{grid-template-columns:1fr 1fr}
-.pay-method-group label{font-size:12px;padding:4px 12px}
-.portal-header h1{font-size:1.3rem}
-.portal-body{padding:1.2rem}
+@media (max-width: 768px) {
+    header { flex-direction: column; text-align: center; padding: 15px; }
+    .header-search { max-width: 100%; width: 100%; order: 3; margin-top: 10px; }
+    header nav { justify-content: center; order: 4; width: 100%; margin-top: 10px; }
+    .header-logo .logo-main { font-size: 1.4rem; }
+    .hero-new { padding: 50px 5%; }
+    .hero-left h1 { font-size: 2.2rem; }
+    .hero-img-wrap img { height: 320px; }
+    .hero-float-card { padding: 10px 15px; }
+    .hero-float-card .fc-icon { width: 35px; height: 35px; font-size: 16px; }
+    .hero-float-card .fc-title { font-size: 12px; }
+    .hero-float-card .fc-sub { font-size: 10px; }
+    .cat-grid { grid-template-columns: repeat(3, 1fr); }
+    .section { padding: 50px 5%; }
+    .section-head h2 { font-size: 1.8rem; }
+    .why-features { grid-template-columns: 1fr; }
+    .test-grid { grid-template-columns: 1fr; }
+    .pkg-grid { grid-template-columns: 1fr; }
+    .gallery-grid { grid-template-columns: 1fr; }
+    .cta-banner { padding: 40px 20px; margin: 0 5% 50px; }
+    .cta-banner h2 { font-size: 1.8rem; }
+    .footer-inner { grid-template-columns: 1fr; gap: 30px; }
+    .footer-bottom { flex-direction: column; text-align: center; }
+    .trust-strip-inner { grid-template-columns: 1fr; }
+    .trust-item { border-right: none; border-bottom: 1px solid var(--border); }
+    .trust-item:last-child { border-bottom: none; }
+    .whatsapp-float { padding: 12px 18px; font-size: 13px; bottom: 20px; right: 20px; }
+    .whatsapp-float span { display: none; }
+    .admin-body { flex-direction: column; }
+    .admin-sidebar { width: 100%; display: flex; flex-wrap: nowrap; overflow-x: auto; padding: 10px 0; }
+    .admin-sidebar a { white-space: nowrap; padding: 10px 15px; border-left: none; border-bottom: 3px solid transparent; }
+    .admin-sidebar a.active { border-bottom-color: var(--accent); border-left: none; }
+    .admin-sidebar .nav-label { display: none; }
+    .stats-grid { grid-template-columns: 1fr 1fr; }
+    .portal-header h1 { font-size: 1.4rem; }
+    .portal-body { padding: 20px; }
 }
-@media (max-width:480px){
-.hero-left h1{font-size:1.5rem}
-.cat-grid{grid-template-columns:repeat(2,1fr)}
-.hero-trust{gap:14px}
-.hero-trust strong{font-size:1.1rem}
-.hero-trust span{font-size:10.5px}
-.section-head h2{font-size:1.35rem}
+@media (max-width: 480px) {
+    .hero-left h1 { font-size: 1.8rem; }
+    .cat-grid { grid-template-columns: repeat(2, 1fr); }
+    .hero-trust { gap: 20px; }
+    .hero-trust strong { font-size: 1.4rem; }
+    .section-head h2 { font-size: 1.5rem; }
+    .gallery-grid { grid-template-columns: 1fr; }
 }
 </style></
 head>
@@ -516,26 +492,8 @@ head>
 
 <!-- ═══════════════ PRELOADER ═══════════════ -->
 <div id="preloader">
-    <div class="preloader-dna-container">
-        <div class="preloader-pulse-ring"></div>
-        <div class="preloader-pulse-ring"></div>
-        <div class="dna-strand"></div>
-        <div class="dna-strand"></div>
-        <div class="dna-rung"></div>
-        <div class="dna-rung"></div>
-        <div class="dna-rung"></div>
-        <div class="dna-rung"></div>
-        <div class="dna-rung"></div>
-        <div class="dna-rung"></div>
-    </div>
-    <div class="preloader-logo">RAJAN <span>PATH LAB</span></div>
-    <div class="preloader-tagline">✦ Precision Diagnostics ✦</div>
-    <div class="preloader-dot-container">
-        <div class="preloader-dot"></div>
-        <div class="preloader-dot"></div>
-        <div class="preloader-dot"></div>
-        <div class="preloader-dot"></div>
-    </div>
+    <img src="lab-logo.jpg" alt="Rajan Path Lab Logo" class="preloader-logo-img" onerror="this.style.display='none'">
+    <div class="preloader-text">RAJAN PATH LAB</div>
 </div>
 
 <div id="toastContainer"></div>
@@ -544,12 +502,12 @@ head>
 <div class="topbar">
     <div class="topbar-left">
         <span><i class="fas fa-map-marker-alt"></i> Manahar Bhushra, Pandwa Patan Road</span>
-        <span><i class="fas fa-clock"></i> Open 7 Days · 7:00 AM – 8:00 PM</span>
+        <span><i class="fas fa-clock"></i> Open 7 Days · 8:00 AM – 7:30 PM</span>
     </div>
     <div class="topbar-right">
         <a href="tel:+918709946177"><i class="fas fa-phone"></i> 8709946177</a>
         <a href="tel:+919931002450"><i class="fas fa-phone"></i> 9931002450</a>
-        <span class="topbar-badge"><i class="fas fa-check-circle" style="color:#4ade80;"></i> NABL Certified</span>
+        <span class="topbar-badge"><i class="fas fa-check-circle"></i> NABL Certified</span>
     </div>
 </div>
 
@@ -567,9 +525,9 @@ head>
         <button id="heroSearchBtn"><i class="fas fa-search"></i></button>
     </div>
     <nav>
+        <a href="#gallery">Gallery</a>
         <a href="#tests">Tests</a>
         <a href="#packages">Packages</a>
-        <a href="#centers">Centers</a>
         <a href="#visit">Contact</a>
         <button class="patient-portal-btn" id="openPatientPortalBtn"><i class="fas fa-file-pdf"></i> My Reports</button>
         <button class="admin-login-btn" id="openLoginBtn"><i class="fas fa-lock"></i> Admin</button>
@@ -582,7 +540,7 @@ head>
         <div class="hero-left">
             <div class="hero-badge"><i class="fas fa-shield-alt"></i> Trusted by 50,000+ Patients</div>
             <h1>Reliable Diagnostics with <span>Advanced Technology</span></h1>
-            <p>Book blood tests, health packages &amp; full-body checkups from the comfort of your home. Get accurate reports delivered digitally within 24 hours.</p>
+            <p>Book blood tests, health packages & full-body checkups from the comfort of your home. Get accurate reports delivered digitally within 24 hours.</p>
             <div class="hero-cta">
                 <a class="btn-hero-primary" href="#tests"><i class="fas fa-calendar-check"></i> Book Test Now</a>
                 <button class="btn-hero-secondary" id="openPatientPortalBtn2"><i class="fas fa-file-pdf"></i> My Reports</button>
@@ -596,20 +554,21 @@ head>
         </div>
         <div class="hero-right">
             <div class="hero-img-wrap">
-                <img src="https://images.unsplash.com/photo-1579154204601-01588f351e67?w=800&auto=format&fit=crop" alt="Rajan Path Lab - Advanced Diagnostics" />
+                <!-- Image 4: Staff in white coat -->
+                <img src="lab-staff1.jpg" alt="Rajan Path Lab Expert Staff" onerror="this.src='https://images.unsplash.com/photo-1579154204601-01588f351e67?w=800&auto=format&fit=crop'" />
             </div>
             <div class="hero-float-card fc-1">
-                <div class="fc-icon" style="background:#d1fae5;color:#059669;"><i class="fas fa-certificate"></i></div>
+                <div class="fc-icon"><i class="fas fa-certificate"></i></div>
                 <div>
                     <div class="fc-title">NABL Certified</div>
                     <div class="fc-sub">Quality Assured</div>
                 </div>
             </div>
             <div class="hero-float-card fc-2">
-                <div class="fc-icon" style="background:#dbeafe;color:#2563eb;"><i class="fas fa-bolt"></i></div>
+                <div class="fc-icon"><i class="fas fa-bolt"></i></div>
                 <div>
                     <div class="fc-title">24hr Reports</div>
-                    <div class="fc-sub">Fast &amp; Digital</div>
+                    <div class="fc-sub">Fast & Digital</div>
                 </div>
             </div>
         </div>
@@ -620,42 +579,64 @@ head>
 <div class="trust-strip">
     <div class="trust-strip-inner">
         <div class="trust-item">
-            <div class="ti-icon" style="background:#d1fae5;color:#059669;"><i class="fas fa-certificate"></i></div>
+            <div class="ti-icon"><i class="fas fa-certificate"></i></div>
             <div class="ti-text"><strong>NABL Certified Lab</strong><span>Highest quality standards</span></div>
         </div>
         <div class="trust-item">
-            <div class="ti-icon" style="background:#dbeafe;color:#2563eb;"><i class="fas fa-house-chimney-medical"></i></div>
+            <div class="ti-icon"><i class="fas fa-house-chimney-medical"></i></div>
             <div class="ti-text"><strong>Home Collection</strong><span>Free pickup at ₹50</span></div>
         </div>
         <div class="trust-item">
-            <div class="ti-icon" style="background:#fef3c7;color:#d97706;"><i class="fas fa-file-medical"></i></div>
+            <div class="ti-icon"><i class="fas fa-file-medical"></i></div>
             <div class="ti-text"><strong>Fast Digital Reports</strong><span>Delivered in 24 hours</span></div>
         </div>
         <div class="trust-item">
-            <div class="ti-icon" style="background:#ede9fe;color:#7c3aed;"><i class="fas fa-shield-alt"></i></div>
+            <div class="ti-icon"><i class="fas fa-shield-alt"></i></div>
             <div class="ti-text"><strong>100% Secure</strong><span>Encrypted report portal</span></div>
         </div>
     </div>
 </div>
 
-<!-- ═══════════════ CATEGORIES ═══════════════ -->
-<section class="section" id="categories">
+<!-- ═══════════════ GALLERY (NEW) ═══════════════ -->
+<section class="section" id="gallery">
     <div class="section-head">
-        <div class="eyebrow"><i class="fas fa-th-large"></i> Popular Categories</div>
-        <h2>Browse Tests by Category</h2>
-        <p>Choose from our wide range of diagnostic tests across all major health categories.</p>
+        <div class="eyebrow"><i class="fas fa-images"></i> Our Facility</div>
+        <h2>Inside Rajan Path Lab</h2>
+        <p>Take a look at our state-of-the-art facility, advanced equipment, and dedicated team.</p>
     </div>
-    <div class="cat-grid">
-        <a href="#tests" class="cat-card"><div class="cat-icon" style="background:#fee2e2;color:#dc2626;"><i class="fas fa-tint"></i></div><div class="cat-name">Blood Tests</div><div class="cat-count">25+ Tests</div></a>
-        <a href="#tests" class="cat-card"><div class="cat-icon" style="background:#dbeafe;color:#2563eb;"><i class="fas fa-heartbeat"></i></div><div class="cat-name">Heart Health</div><div class="cat-count">12+ Tests</div></a>
-        <a href="#tests" class="cat-card"><div class="cat-icon" style="background:#fef3c7;color:#d97706;"><i class="fas fa-bolt"></i></div><div class="cat-name">Diabetes</div><div class="cat-count">8+ Tests</div></a>
-        <a href="#tests" class="cat-card"><div class="cat-icon" style="background:#ede9fe;color:#7c3aed;"><i class="fas fa-dna"></i></div><div class="cat-name">Thyroid</div><div class="cat-count">6+ Tests</div></a>
-        <a href="#tests" class="cat-card"><div class="cat-icon" style="background:#d1fae5;color:#059669;"><i class="fas fa-lungs"></i></div><div class="cat-name">Liver</div><div class="cat-count">10+ Tests</div></a>
-        <a href="#tests" class="cat-card"><div class="cat-icon" style="background:#fce7f3;color:#db2777;"><i class="fas fa-baby"></i></div><div class="cat-name">Pregnancy</div><div class="cat-count">7+ Tests</div></a>
-        <a href="#tests" class="cat-card"><div class="cat-icon" style="background:#e0f2fe;color:#0284c7;"><i class="fas fa-virus"></i></div><div class="cat-name">Infection</div><div class="cat-count">15+ Tests</div></a>
-        <a href="#tests" class="cat-card"><div class="cat-icon" style="background:#fef9c3;color:#ca8a04;"><i class="fas fa-bone"></i></div><div class="cat-name">Vitamins</div><div class="cat-count">5+ Tests</div></a>
-    </div></
-section>
+    <div class="gallery-grid">
+        <div class="gallery-item">
+            <!-- Image 1: Shop Front -->
+            <img src="lab-front.jpg" alt="Rajan Path Lab Front View" onerror="this.src='https://images.unsplash.com/photo-1519494026892-80bbd2d6fd0d?w=800&auto=format&fit=crop'" />
+            <div class="gallery-overlay"><span>Our Lab Front</span></div>
+        </div>
+        <div class="gallery-item">
+            <!-- Image 3: Equipment -->
+            <img src="lab-equipment.jpg" alt="Advanced Lab Equipment" onerror="this.src='https://images.unsplash.com/photo-1581093450021-4a7360e9a6b5?w=800&auto=format&fit=crop'" />
+            <div class="gallery-overlay"><span>Advanced Equipment</span></div>
+        </div>
+        <div class="gallery-item">
+            <!-- Image 5: Second Staff -->
+            <img src="lab-staff2.jpg" alt="Rajan Path Lab Team" onerror="this.src='https://images.unsplash.com/photo-1582750433449-648ed127bb54?w=800&auto=format&fit=crop'" />
+            <div class="gallery-overlay"><span>Our Expert Team</span></div>
+        </div>
+        <div class="gallery-item">
+            <!-- Image 6: Desk Setup -->
+            <img src="lab-desk.jpg" alt="Lab Workspace" onerror="this.src='https://images.unsplash.com/photo-1582719508461-905c673771fd?w=800&auto=format&fit=crop'" />
+            <div class="gallery-overlay"><span>Modern Workspace</span></div>
+        </div>
+        <div class="gallery-item">
+            <!-- Image 2: Logo -->
+            <img src="lab-logo.jpg" alt="Rajan Path Lab Logo" onerror="this.src='https://images.unsplash.com/photo-1579154204601-01588f351e67?w=800&auto=format&fit=crop'" />
+            <div class="gallery-overlay"><span>Our Brand</span></div>
+        </div>
+        <div class="gallery-item">
+            <!-- Image 4: Staff 1 again for grid balance -->
+            <img src="lab-staff1.jpg" alt="Lab Specialist" onerror="this.src='https://images.unsplash.com/photo-1631815588090-d4bfec5b1ccb?w=800&auto=format&fit=crop'" />
+            <div class="gallery-overlay"><span>Expert Pathologist</span></div>
+        </div>
+    </div>
+</section>
 
 <!-- ═══════════════ TESTS ═══════════════ -->
 <div class="section-alt">
@@ -667,56 +648,56 @@ section>
     </div>
     <div class="test-grid">
         <div class="test-card">
-            <div class="tc-top"><div class="tc-icon" style="background:#fee2e2;color:#dc2626;"><i class="fas fa-tint"></i></div><span class="tc-discount">40% OFF</span></div>
+            <div class="tc-top"><div class="tc-icon"><i class="fas fa-tint"></i></div><span class="tc-discount">40% OFF</span></div>
             <h3>Complete Blood Count (CBC)</h3>
             <div class="tc-params"><i class="fas fa-list-check"></i> 22 Parameters</div>
             <div class="tc-price-row"><span class="tc-price">₹299</span><span class="tc-mrp">₹500</span></div>
             <button class="tc-book" data-test="CBC Test"><i class="fas fa-calendar-check"></i> Book Now</button>
         </div>
         <div class="test-card">
-            <div class="tc-top"><div class="tc-icon" style="background:#dbeafe;color:#2563eb;"><i class="fas fa-heartbeat"></i></div><span class="tc-discount">35% OFF</span></div>
+            <div class="tc-top"><div class="tc-icon"><i class="fas fa-heartbeat"></i></div><span class="tc-discount">35% OFF</span></div>
             <h3>Lipid Profile</h3>
             <div class="tc-params"><i class="fas fa-list-check"></i> 8 Parameters</div>
             <div class="tc-price-row"><span class="tc-price">₹399</span><span class="tc-mrp">₹600</span></div>
             <button class="tc-book" data-test="Lipid Profile"><i class="fas fa-calendar-check"></i> Book Now</button>
         </div>
         <div class="test-card">
-            <div class="tc-top"><div class="tc-icon" style="background:#fef3c7;color:#d97706;"><i class="fas fa-bolt"></i></div><span class="tc-discount">30% OFF</span></div>
+            <div class="tc-top"><div class="tc-icon"><i class="fas fa-bolt"></i></div><span class="tc-discount">30% OFF</span></div>
             <h3>HbA1c (3 Month Sugar)</h3>
             <div class="tc-params"><i class="fas fa-list-check"></i> 2 Parameters</div>
             <div class="tc-price-row"><span class="tc-price">₹349</span><span class="tc-mrp">₹500</span></div>
             <button class="tc-book" data-test="HbA1c"><i class="fas fa-calendar-check"></i> Book Now</button>
         </div>
         <div class="test-card">
-            <div class="tc-top"><div class="tc-icon" style="background:#ede9fe;color:#7c3aed;"><i class="fas fa-dna"></i></div><span class="tc-discount">45% OFF</span></div>
+            <div class="tc-top"><div class="tc-icon"><i class="fas fa-dna"></i></div><span class="tc-discount">45% OFF</span></div>
             <h3>Thyroid Profile (T3 T4 TSH)</h3>
             <div class="tc-params"><i class="fas fa-list-check"></i> 3 Parameters</div>
             <div class="tc-price-row"><span class="tc-price">₹299</span><span class="tc-mrp">₹550</span></div>
             <button class="tc-book" data-test="Thyroid Profile"><i class="fas fa-calendar-check"></i> Book Now</button>
         </div>
         <div class="test-card">
-            <div class="tc-top"><div class="tc-icon" style="background:#d1fae5;color:#059669;"><i class="fas fa-lungs"></i></div><span class="tc-discount">40% OFF</span></div>
+            <div class="tc-top"><div class="tc-icon"><i class="fas fa-lungs"></i></div><span class="tc-discount">40% OFF</span></div>
             <h3>Liver Function Test (LFT)</h3>
             <div class="tc-params"><i class="fas fa-list-check"></i> 12 Parameters</div>
             <div class="tc-price-row"><span class="tc-price">₹449</span><span class="tc-mrp">₹750</span></div>
             <button class="tc-book" data-test="Liver Function Test"><i class="fas fa-calendar-check"></i> Book Now</button>
         </div>
         <div class="test-card">
-            <div class="tc-top"><div class="tc-icon" style="background:#e0f2fe;color:#0284c7;"><i class="fas fa-kidneys"></i></div><span class="tc-discount">38% OFF</span></div>
+            <div class="tc-top"><div class="tc-icon"><i class="fas fa-kidneys"></i></div><span class="tc-discount">38% OFF</span></div>
             <h3>Kidney Function Test (KFT)</h3>
             <div class="tc-params"><i class="fas fa-list-check"></i> 10 Parameters</div>
             <div class="tc-price-row"><span class="tc-price">₹499</span><span class="tc-mrp">₹800</span></div>
             <button class="tc-book" data-test="Kidney Function Test"><i class="fas fa-calendar-check"></i> Book Now</button>
         </div>
         <div class="test-card">
-            <div class="tc-top"><div class="tc-icon" style="background:#fce7f3;color:#db2777;"><i class="fas fa-baby"></i></div><span class="tc-discount">50% OFF</span></div>
+            <div class="tc-top"><div class="tc-icon"><i class="fas fa-baby"></i></div><span class="tc-discount">50% OFF</span></div>
             <h3>Vitamin D3 (25-Hydroxy)</h3>
             <div class="tc-params"><i class="fas fa-list-check"></i> 1 Parameter</div>
             <div class="tc-price-row"><span class="tc-price">₹599</span><span class="tc-mrp">₹1200</span></div>
             <button class="tc-book" data-test="Vitamin D3"><i class="fas fa-calendar-check"></i> Book Now</button>
         </div>
         <div class="test-card">
-            <div class="tc-top"><div class="tc-icon" style="background:#fef9c3;color:#ca8a04;"><i class="fas fa-bone"></i></div><span class="tc-discount">42% OFF</span></div>
+            <div class="tc-top"><div class="tc-icon"><i class="fas fa-bone"></i></div><span class="tc-discount">42% OFF</span></div>
             <h3>Vitamin B12</h3>
             <div class="tc-params"><i class="fas fa-list-check"></i> 1 Parameter</div>
             <div class="tc-price-row"><span class="tc-price">₹449</span><span class="tc-mrp">₹800</span></div>
@@ -766,8 +747,8 @@ section>
                 <li><i class="fas fa-check-circle"></i> Complete Blood Count</li>
                 <li><i class="fas fa-check-circle"></i> Diabetes Screening (HbA1c)</li>
                 <li><i class="fas fa-check-circle"></i> Thyroid Profile</li>
-                <li><i class="fas fa-check-circle"></i> Vitamin D &amp; B12</li>
-                <li><i class="fas fa-check-circle"></i> Liver &amp; Kidney Function</li>
+                <li><i class="fas fa-check-circle"></i> Vitamin D & B12</li>
+                <li><i class="fas fa-check-circle"></i> Liver & Kidney Function</li>
                 <li><i class="fas fa-check-circle"></i> Iron Studies</li>
             </ul>
             <button class="pkg-btn pkg-btn-solid" data-pkg="Aarogyam C Pro"><i class="fas fa-star"></i> Book Now</button>
@@ -783,22 +764,23 @@ section>
             <ul class="pkg-features">
                 <li><i class="fas fa-check-circle"></i> 45 Parameters Covered</li>
                 <li><i class="fas fa-check-circle"></i> CBC + ESR</li>
-                <li><i class="fas fa-check-circle"></i> Blood Sugar &amp; HbA1c</li>
+                <li><i class="fas fa-check-circle"></i> Blood Sugar & HbA1c</li>
                 <li><i class="fas fa-check-circle"></i> Lipid Profile</li>
                 <li><i class="fas fa-check-circle"></i> Thyroid Profile</li>
-                <li><i class="fas fa-check-circle"></i> Liver &amp; Kidney Function</li>
+                <li><i class="fas fa-check-circle"></i> Liver & Kidney Function</li>
             </ul>
             <button class="pkg-btn pkg-btn-outline" data-pkg="Full Body Checkup"><i class="fas fa-shopping-cart"></i> Book Package</button>
         </div>
-    </div></
-section>
+    </div>
+</section>
 
 <!-- ═══════════════ WHY CHOOSE US ═══════════════ -->
 <div class="section-alt">
 <section class="section">
     <div class="why-wrap">
         <div class="why-img">
-            <img src="https://images.unsplash.com/photo-1631815588090-d4bfec5b1ccb?w=800&auto=format&fit=crop" alt="Scientist working in Rajan Path Lab" />
+            <!-- Image 3: Equipment -->
+            <img src="lab-equipment.jpg" alt="Advanced Lab Equipment" onerror="this.src='https://images.unsplash.com/photo-1631815588090-d4bfec5b1ccb?w=800&auto=format&fit=crop'" />
             <div class="why-img-badge">
                 <div class="wib-icon"><i class="fas fa-award"></i></div>
                 <div>
@@ -837,8 +819,8 @@ section>
                 </div>
             </div>
         </div>
-    </div>
-</section>
+    </div></
+section>
 </div>
 
 <!-- ═══════════════ HOW IT WORKS ═══════════════ -->
@@ -880,28 +862,28 @@ section>
     </div>
     <div class="centers-grid">
         <div class="center-card">
-            <div class="cc-icon" style="background:#fee2e2;color:#dc2626;"><i class="fas fa-hospital-user"></i></div>
+            <div class="cc-icon"><i class="fas fa-hospital-user"></i></div>
             <h3>J R Medical</h3>
             <div class="cc-person">Jitendra Kr Mehta</div>
             <p class="cc-addr">Chilbil Chowk, Manhar</p>
             <span class="cc-tag"><i class="fas fa-clock"></i> Fasting Samples</span>
         </div>
         <div class="center-card">
-            <div class="cc-icon" style="background:#dbeafe;color:#2563eb;"><i class="fas fa-prescription-bottle-medical"></i></div>
+            <div class="cc-icon"><i class="fas fa-prescription-bottle-medical"></i></div>
             <h3>Chandni Drug Store</h3>
             <div class="cc-person">Prawesh Mehta</div>
             <p class="cc-addr">Mehta Complex, Bhushra</p>
             <span class="cc-tag"><i class="fas fa-clock"></i> Fasting Samples</span>
         </div>
         <div class="center-card">
-            <div class="cc-icon" style="background:#d1fae5;color:#059669;"><i class="fas fa-house-chimney"></i></div>
+            <div class="cc-icon"><i class="fas fa-house-chimney"></i></div>
             <h3>Home Collection</h3>
             <div class="cc-person">Professional Pickup Service</div>
-            <p class="cc-addr">At your doorstep — safe &amp; hygienic</p>
+            <p class="cc-addr">At your doorstep — safe & hygienic</p>
             <span class="cc-tag"><i class="fas fa-rupee-sign"></i> Only ₹50</span>
         </div>
-    </div>
-</section>
+    </div></
+section>
 </div>
 
 <!-- ═══════════════ PARTNERS ═══════════════ -->
@@ -913,17 +895,17 @@ section>
     </div>
     <div class="partner-grid">
         <div class="partner-item">
-            <div class="p-icon" style="background:#ffedd5;color:#ff6600;"><i class="fas fa-microscope"></i></div>
+            <div class="p-icon"><i class="fas fa-microscope"></i></div>
             <p>Thyrocare</p>
             <span>India's Largest Diagnostic Chain</span>
         </div>
         <div class="partner-item">
-            <div class="p-icon" style="background:#fee2e2;color:#ed1c24;"><i class="fas fa-vials"></i></div>
+            <div class="p-icon"><i class="fas fa-vials"></i></div>
             <p>Dr. Lal PathLabs</p>
             <span>Trusted Since 1949</span>
         </div>
         <div class="partner-item">
-            <div class="p-icon" style="background:#ede9fe;color:#662d91;"><i class="fas fa-flask"></i></div>
+            <div class="p-icon"><i class="fas fa-flask"></i></div>
             <p>Pathkind Labs</p>
             <span>Advanced Diagnostics</span>
         </div>
@@ -963,9 +945,9 @@ section>
                 <div><strong>Amit Mehta</strong><span>Loyal Customer</span></div>
             </div>
         </div>
-    </div>
-</section></
-div>
+    </div></
+section>
+</div>
 
 <!-- ═══════════════ CTA BANNER ═══════════════ -->
 <div class="cta-banner">
@@ -974,8 +956,8 @@ div>
     <div class="cta-btns">
         <a class="btn-hero-primary" href="https://wa.me/918709946177" target="_blank"><i class="fab fa-whatsapp"></i> Book via WhatsApp</a>
         <a class="btn-hero-secondary" href="tel:+918709946177"><i class="fas fa-phone"></i> Call 8709946177</a>
-    </div>
-</div>
+    </div></
+div>
 
 <!-- ═══════════════ VISIT US ═══════════════ -->
 <section class="section" id="visit">
@@ -996,11 +978,11 @@ div>
             </div>
             <div class="visit-item">
                 <div class="vi-icon"><i class="fas fa-clock"></i></div>
-                <div><strong>Working Hours</strong><span>Open 7 Days · 7:00 AM – 8:00 PM</span></div>
+                <div><strong>Working Hours</strong><span>Open 7 Days · 8:00 AM – 7:30 PM</span></div>
             </div>
             <div class="visit-item">
                 <div class="vi-icon"><i class="fab fa-whatsapp"></i></div>
-                <div><strong>WhatsApp</strong><span>Chat with us for bookings &amp; queries</span></div>
+                <div><strong>WhatsApp</strong><span>Chat with us for bookings & queries</span></div>
             </div>
         </div>
         <div class="visit-map">
@@ -1014,13 +996,13 @@ section>
     <div class="footer-inner">
         <div class="footer-brand">
             <div style="display:flex;align-items:center;gap:12px;margin-bottom:16px;">
-                <div style="width:44px;height:44px;background:linear-gradient(135deg,#008080,#20b2aa);border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:22px;font-weight:800;color:#fff;">R</div>
+                <div style="width:44px;height:44px;background:var(--accent);border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:22px;font-weight:800;color:var(--primary);">R</div>
                 <div>
-                    <div style="font-size:1.35rem;font-weight:800;color:#fff;letter-spacing:-.5px;">RAJAN <span style="color:#20b2aa;">PATH LAB</span></div>
-                    <div style="font-size:.6rem;letter-spacing:1.4px;text-transform:uppercase;color:#64748b;">Solution of your healthy life</div>
+                    <div style="font-size:1.35rem;font-weight:800;color:#fff;letter-spacing:-.5px;font-family:'Playfair Display',serif;">RAJAN <span style="color:var(--accent);">PATH LAB</span></div>
+                    <div style="font-size:.6rem;letter-spacing:1.4px;text-transform:uppercase;color:#A0AEC0;">Solution of your healthy life</div>
                 </div>
             </div>
-            <p>Trusted diagnostics with advanced technology, clinical precision and ethical practices. Serving Manahar Bhushra &amp; nearby areas with fast, accurate reports.</p>
+            <p>Trusted diagnostics with advanced technology, clinical precision and ethical practices. Serving Manahar Bhushra & nearby areas with fast, accurate reports.</p>
             <div class="footer-social">
                 <a href="https://wa.me/918709946177" target="_blank"><i class="fab fa-whatsapp"></i></a>
                 <a href="#"><i class="fab fa-instagram"></i></a>
@@ -1030,9 +1012,9 @@ section>
         <div class="footer-col">
             <h4>Quick Links</h4>
             <ul>
-                <li><a href="#tests">Tests &amp; Packages</a></li>
+                <li><a href="#gallery">Gallery</a></li>
+                <li><a href="#tests">Tests & Packages</a></li>
                 <li><a href="#packages">Health Packages</a></li>
-                <li><a href="#centers">Collection Centers</a></li>
                 <li><a href="#visit">Visit Us</a></li>
             </ul>
         </div>
@@ -1050,7 +1032,7 @@ section>
             <ul class="footer-contact">
                 <li><i class="fas fa-map-marker-alt"></i><span>Manahar Bhushra, Pandwa Patan Road</span></li>
                 <li><i class="fas fa-phone"></i><span>8709946177 / 9931002450</span></li>
-                <li><i class="fas fa-clock"></i><span>Open 7 Days · 7:00 AM – 8:00 PM</span></li>
+                <li><i class="fas fa-clock"></i><span>Open 7 Days · 8:00 AM – 7:30 PM</span></li>
             </ul>
         </div>
     </div>
@@ -1071,7 +1053,7 @@ section>
             <input type="text" id="loginUsername" placeholder="Enter username" />
             <label>Password</label>
             <input type="password" id="loginPassword" placeholder="Enter password" />
-            <button type="submit" style="width:100%;background:var(--accent-teal);color:#fff;border:none;padding:11px;border-radius:8px;font-weight:700;cursor:pointer;margin-top:6px;"><i class="fas fa-sign-in-alt"></i> Login</button>
+            <button type="submit" style="width:100%;background:var(--primary);color:#fff;border:none;padding:12px;border-radius:8px;font-weight:700;cursor:pointer;margin-top:10px;"><i class="fas fa-sign-in-alt"></i> Login</button>
             <button type="button" class="btn-close" id="closeLoginModal">Cancel</button>
         </form>
         <div id="loginResult" style="margin-top:10px;font-weight:bold;color:red;"></div>
@@ -1086,10 +1068,10 @@ section>
             <div class="pay-detail-row"><span class="label">Patient</span><span class="value" id="payConfirmPatient">—</span></div>
             <div class="pay-detail-row"><span class="label">Patient ID</span><span class="value" id="payConfirmId">—</span></div>
             <div class="pay-detail-row"><span class="label">Test</span><span class="value" id="payConfirmTest">—</span></div>
-            <div class="pay-detail-row"><span class="label">Due Amount</span><span class="value" id="payConfirmAmount" style="color:var(--urgent-red);">₹0</span></div>
+            <div class="pay-detail-row"><span class="label">Due Amount</span><span class="value" id="payConfirmAmount" style="color:var(--red);">₹0</span></div>
         </div>
         <div class="pay-amount-large" id="payConfirmAmountDisplay">₹0</div>
-        <div style="font-size:13px;color:#64748b;text-align:center;margin-bottom:8px;">Select Payment Method</div>
+        <div style="font-size:13px;color:var(--text-muted);text-align:center;margin-bottom:8px;">Select Payment Method</div>
         <div class="pay-method-group" id="payMethodGroup">
             <label class="selected"><input type="radio" name="payMethod" value="Cash" checked> 💵 Cash</label>
             <label><input type="radio" name="payMethod" value="UPI"> 📱 UPI</label>
@@ -1100,9 +1082,9 @@ section>
             <button class="btn-cancel" id="payConfirmCancel">Cancel</button>
             <button class="btn btn-primary" id="payConfirmConfirm"><i class="fas fa-check"></i> Confirm Payment</button>
         </div>
-        <div id="payConfirmStatus" style="margin-top:10px;font-weight:600;text-align:center;color:var(--accent-teal);"></div>
-    </div>
-</div>
+        <div id="payConfirmStatus" style="margin-top:10px;font-weight:600;text-align:center;color:var(--accent);"></div>
+    </div></
+div>
 
 <!-- ═══════════════ INVOICE MODAL ═══════════════ -->
 <div class="invoice-modal" id="invoiceModal">
@@ -1110,7 +1092,7 @@ section>
         <div id="invoicePrintArea" class="invoice-print-area">
             <div class="invoice-header">
                 <h2>RAJAN PATH LAB</h2>
-                <div style="text-align:right;font-size:13px;color:#64748b;">
+                <div style="text-align:right;font-size:13px;color:var(--text-muted);">
                     <div id="invLabAddress">Manahar Bhushra, Pandwa Patan Road</div>
                     <div id="invLabPhone">8709946177 / 9931002450</div>
                     <div id="invLabGST" style="font-weight:600;">GST: NA</div>
@@ -1130,31 +1112,31 @@ section>
                     <tr class="total-row"><td>Total</td><td id="invTotal">₹0</td></tr>
                 </tbody>
             </table>
-            <div style="margin-top:12px;font-size:12px;color:#64748b;text-align:center;">Thank you for choosing Rajan Path Lab</div>
+            <div style="margin-top:12px;font-size:12px;color:var(--text-muted);text-align:center;">Thank you for choosing Rajan Path Lab</div>
             <div class="no-print">
                 <button class="btn btn-outline" id="closeInvoiceBtn">Close</button>
                 <button class="btn btn-primary" id="printInvoiceBtn"><i class="fas fa-print"></i> Print</button>
             </div>
         </div>
-    </div>
-</div>
+    </div></
+div>
 
 <!-- ═══════════════ UPI MODAL ═══════════════ -->
 <div class="upi-modal" id="upiModal">
     <div class="upi-modal-content">
         <h3><i class="fas fa-qrcode"></i> Scan to Pay (UPI)</h3>
         <div id="upiQR" style="display:flex;justify-content:center;margin:16px 0;"></div>
-        <p style="color:var(--text-dark);">UPI: rajanpathlab@upi</p>
+        <p style="color:var(--text-main);">UPI: rajanpathlab@upi</p>
         <button class="btn-close" id="closeUpiModal">Close</button>
-    </div></
-div>
+    </div>
+</div>
 
 <!-- ═══════════════ PATIENT PORTAL ═══════════════ -->
 <div class="patient-portal-modal" id="patientPortalModal">
     <div class="patient-portal-content">
         <div class="portal-header">
             <h1>📄 PATIENT REPORT PORTAL <span class="portal-badge">DOWNLOAD</span></h1>
-            <div class="portal-sub">◆ Enter Patient ID OR Mobile Number to view &amp; download reports ◆</div>
+            <div class="portal-sub">◆ Enter Patient ID OR Mobile Number to view & download reports ◆</div>
         </div>
         <div class="portal-body">
             <div class="portal-input-group">
@@ -1174,7 +1156,7 @@ div>
 <div id="adminPanelWrapper">
     <div id="adminPanelContainer">
         <div class="admin-header">
-            <h2><i class="fas fa-microscope"></i> RAJAN <span style="color:var(--accent-teal);">PATH LAB</span> · Admin</h2>
+            <h2><i class="fas fa-microscope"></i> RAJAN <span style="color:var(--accent);">PATH LAB</span> · Admin</h2>
             <div class="admin-user">
                 <span id="adminUsername">Admin</span>
                 <button class="logout-btn" id="logoutBtn"><i class="fas fa-sign-out-alt"></i> Logout</button>
@@ -1200,7 +1182,7 @@ div>
 
                 <!-- DASHBOARD -->
                 <div class="admin-section active" id="sec-dashboard">
-                    <h2 style="text-align:left;"><i class="fas fa-chart-pie"></i> Dashboard</h2>
+                    <h2 style="text-align:left;color:var(--primary);margin-bottom:20px;"><i class="fas fa-chart-pie"></i> Dashboard</h2>
                     <div class="stats-grid">
                         <div class="stat-card"><div class="icon blue"><i class="fas fa-user-injured"></i></div><div class="info"><h4 id="dToday">0</h4><p>Today's Patients</p></div></div>
                         <div class="stat-card"><div class="icon green"><i class="fas fa-file-alt"></i></div><div class="info"><h4 id="dTotalReports">0</h4><p>Total Reports</p></div></div>
@@ -1209,9 +1191,9 @@ div>
                         <div class="stat-card"><div class="icon orange"><i class="fas fa-money-bill-wave"></i></div><div class="info"><h4 id="dDue">0</h4><p>Due Payment Patients</p></div></div>
                         <div class="stat-card"><div class="icon teal"><i class="fas fa-calendar-check"></i></div><div class="info"><h4 id="dRevenue">₹0</h4><p>Monthly Revenue</p></div></div>
                     </div>
-                    <div style="display:grid;grid-template-columns:2fr 1fr;gap:16px;margin-bottom:20px;">
-                        <div class="card" style="background:#fff;border:1px solid #e2e8f0;border-radius:10px;padding:16px;"><h4><i class="fas fa-chart-line"></i> Weekly Reports</h4><canvas id="chartWeekly" style="max-height:180px;width:100%;"></canvas></div>
-                        <div class="card" style="background:#fff;border:1px solid #e2e8f0;border-radius:10px;padding:16px;"><h4><i class="fas fa-chart-pie"></i> Test-wise</h4><canvas id="chartPie" style="max-height:180px;width:100%;"></canvas></div>
+                    <div style="display:grid;grid-template-columns:2fr 1fr;gap:20px;margin-bottom:20px;">
+                        <div class="stat-card" style="display:block;padding:20px;"><h4 style="margin-top:0;color:var(--primary);"><i class="fas fa-chart-line"></i> Weekly Reports</h4><canvas id="chartWeekly" style="max-height:180px;width:100%;"></canvas></div>
+                        <div class="stat-card" style="display:block;padding:20px;"><h4 style="margin-top:0;color:var(--primary);"><i class="fas fa-chart-pie"></i> Test-wise</h4><canvas id="chartPie" style="max-height:180px;width:100%;"></canvas></div>
                     </div>
                     <div class="table-wrap">
                         <table><thead><tr><th>Patient</th><th>Test</th><th>Status</th><th>Due</th></tr></thead><tbody id="dRecentPatients"><tr><td colspan="4" style="text-align:center;padding:20px;">No patients yet</td></tr></tbody></table>
@@ -1220,7 +1202,7 @@ div>
 
                 <!-- PATIENTS -->
                 <div class="admin-section" id="sec-patients">
-                    <h2 style="text-align:left;"><i class="fas fa-users"></i> Patient Management <span class="premium-badge">QR</span></h2>
+                    <h2 style="text-align:left;color:var(--primary);margin-bottom:20px;"><i class="fas fa-users"></i> Patient Management <span class="premium-badge">QR</span></h2>
                     <div class="form-grid">
                         <label>Patient ID <input type="text" id="patId" placeholder="Auto-generate or enter custom" list="patientIdList" /></label>
                         <label>Name <input type="text" id="patName" placeholder="Full name" /></label>
@@ -1249,7 +1231,7 @@ div>
 
                 <!-- REPORTS -->
                 <div class="admin-section" id="sec-reports">
-                    <h2 style="text-align:left;"><i class="fas fa-file-pdf"></i> Report Management</h2>
+                    <h2 style="text-align:left;color:var(--primary);margin-bottom:20px;"><i class="fas fa-file-pdf"></i> Report Management</h2>
                     <div class="form-grid">
                         <label>Patient ID <input type="text" id="reportPatientId" placeholder="RPL-062026-1186" list="patientIdList" /></label>
                         <label>Test Name
@@ -1273,7 +1255,7 @@ div>
 
                 <!-- WHATSAPP -->
                 <div class="admin-section" id="sec-whatsapp">
-                    <h2 style="text-align:left;"><i class="fab fa-whatsapp" style="color:#25D366;"></i> WhatsApp System</h2>
+                    <h2 style="text-align:left;color:var(--primary);margin-bottom:20px;"><i class="fab fa-whatsapp" style="color:#25D366;"></i> WhatsApp System</h2>
                     <div class="template-box">
                         <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;">
                             <span><i class="fas fa-pen"></i> <strong>Custom Template</strong></span>
@@ -1286,7 +1268,7 @@ div>
                         </div>
                     </div>
                     <div class="template-box">
-                        <h4><i class="fas fa-flask"></i> Urine Culture Under Process</h4>
+                        <h4 style="color:var(--primary);margin-top:0;"><i class="fas fa-flask"></i> Urine Culture Under Process</h4>
                         <div class="msg-preview" style="border-left-color:#7c3aed;">Dear {patient}, your Urine Culture is under process. Results in 48 hrs.</div>
                         <button class="btn btn-primary" style="background:#7c3aed;border-color:#7c3aed;margin-top:8px;" id="sendUrineUpdate"><i class="fas fa-paper-plane"></i> Send Update</button>
                     </div>
@@ -1297,7 +1279,7 @@ div>
 
                 <!-- PAYMENTS -->
                 <div class="admin-section" id="sec-payments">
-                    <h2 style="text-align:left;"><i class="fas fa-rupee-sign"></i> Payment / Dues <span class="premium-badge">UPI+QR</span></h2>
+                    <h2 style="text-align:left;color:var(--primary);margin-bottom:20px;"><i class="fas fa-rupee-sign"></i> Payment / Dues <span class="premium-badge">UPI+QR</span></h2>
                     <div class="stats-grid" style="grid-template-columns:repeat(auto-fit,minmax(130px,1fr));">
                         <div class="stat-card"><div class="icon green"><i class="fas fa-check-circle"></i></div><div class="info"><h4 id="pPaid">0</h4><p>Paid</p></div></div>
                         <div class="stat-card"><div class="icon red"><i class="fas fa-times-circle"></i></div><div class="info"><h4 id="pUnpaid">0</h4><p>Unpaid</p></div></div>
@@ -1312,7 +1294,7 @@ div>
                     <div class="table-wrap">
                         <table><thead><tr><th>Patient</th><th>Test</th><th>Amount</th><th>Status</th><th>Action</th></tr></thead><tbody id="paymentsTableBody"><tr><td colspan="5" style="text-align:center;padding:20px;">No patients</td></tr></tbody></table>
                     </div>
-                    <h4 style="margin:24px 0 8px;color:var(--primary-blue);"><i class="fas fa-history"></i> Payment History</h4>
+                    <h4 style="margin:24px 0 8px;color:var(--primary);"><i class="fas fa-history"></i> Payment History</h4>
                     <div class="table-wrap">
                         <table><thead><tr><th>#</th><th>Patient</th><th>ID</th><th>Amount</th><th>Method</th><th>Confirmed By</th><th>Date</th></tr></thead><tbody id="paymentHistoryBody"><tr><td colspan="7" style="text-align:center;padding:20px;">No payments recorded yet</td></tr></tbody></table>
                     </div>
@@ -1320,7 +1302,7 @@ div>
 
                 <!-- SETTINGS -->
                 <div class="admin-section" id="sec-settings">
-                    <h2 style="text-align:left;"><i class="fas fa-cog"></i> Lab Settings</h2>
+                    <h2 style="text-align:left;color:var(--primary);margin-bottom:20px;"><i class="fas fa-cog"></i> Lab Settings</h2>
                     <div class="settings-group">
                         <label>Lab Name</label>
                         <input type="text" id="setLabName" value="Rajan Path Lab" />
@@ -1338,7 +1320,7 @@ div>
 
                 <!-- ANALYTICS -->
                 <div class="admin-section" id="sec-analytics">
-                    <h2 style="text-align:left;"><i class="fas fa-chart-bar"></i> Reports &amp; Analytics</h2>
+                    <h2 style="text-align:left;color:var(--primary);margin-bottom:20px;"><i class="fas fa-chart-bar"></i> Reports & Analytics</h2>
                     <div class="stats-grid" style="grid-template-columns:repeat(auto-fit,minmax(130px,1fr));">
                         <div class="stat-card"><div class="icon blue"><i class="fas fa-calendar-day"></i></div><div class="info"><h4 id="aToday">0</h4><p>Today</p></div></div>
                         <div class="stat-card"><div class="icon green"><i class="fas fa-calendar-alt"></i></div><div class="info"><h4 id="aMonth">0</h4><p>This Month</p></div></div>
@@ -1346,28 +1328,28 @@ div>
                         <div class="stat-card"><div class="icon orange"><i class="fas fa-rupee-sign"></i></div><div class="info"><h4 id="aRevenue">₹0</h4><p>Revenue</p></div></div>
                     </div>
                     <div class="table-wrap">
-                        <table><thead><tr><th>Test</th><th>Count</th><th>Revenue</th><th>Pending</th></tr></thead><tbody id="analyticsTable"><tr><td colspan="4" style="text-align:center;padding:20px;">No data</td></tr></tbody></table>
+                        <table><thead><tr><th>Test</th><th>Count</th><th>Revenue</th><th>Pending</th></tr></thead><tbody id="analyticsTable"><tr><td                        <table><thead><tr><th>Test</th><th>Count</th><th>Revenue</th><th>Pending</th></tr></thead><tbody id="analyticsTable"><tr><td colspan="4" style="text-align:center;padding:20px;">No data</td></tr></tbody></table>
                     </div>
                 </div>
 
                 <!-- BACKUP -->
                 <div class="admin-section" id="sec-backup">
-                    <h2 style="text-align:left;"><i class="fas fa-database"></i> Backup &amp; Restore</h2>
-                    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:14px;margin-bottom:16px;">
-                        <div class="stat-card" style="flex-direction:column;text-align:center;padding:18px;">
-                            <i class="fas fa-database" style="font-size:28px;color:var(--accent-teal);"></i>
-                            <h4>DB Backup</h4>
+                    <h2 style="text-align:left;color:var(--primary);margin-bottom:20px;"><i class="fas fa-database"></i> Backup & Restore</h2>
+                    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:20px;margin-bottom:20px;">
+                        <div class="stat-card" style="flex-direction:column;text-align:center;padding:25px;">
+                            <i class="fas fa-database" style="font-size:32px;color:var(--accent);margin-bottom:10px;"></i>
+                            <h4 style="margin:0 0 10px;">DB Backup</h4>
                             <button class="btn btn-primary" id="backupDBBtn"><i class="fas fa-cloud-upload-alt"></i> Backup</button>
                         </div>
-                        <div class="stat-card" style="flex-direction:column;text-align:center;padding:18px;">
-                            <i class="fas fa-file-pdf" style="font-size:28px;color:var(--urgent-red);"></i>
-                            <h4>PDF Backup</h4>
+                        <div class="stat-card" style="flex-direction:column;text-align:center;padding:25px;">
+                            <i class="fas fa-file-pdf" style="font-size:32px;color:var(--red);margin-bottom:10px;"></i>
+                            <h4 style="margin:0 0 10px;">PDF Backup</h4>
                             <button class="btn btn-primary" id="backupPDFBtn"><i class="fas fa-cloud-upload-alt"></i> Backup</button>
                         </div>
-                        <div class="stat-card" style="flex-direction:column;text-align:center;padding:18px;">
-                            <i class="fas fa-undo-alt" style="font-size:28px;color:#f59e0b;"></i>
-                            <h4>Restore</h4>
-                            <input type                            <input type="file" id="restoreFile" style="margin:6px 0;" />
+                        <div class="stat-card" style="flex-direction:column;text-align:center;padding:25px;">
+                            <i class="fas fa-undo-alt" style="font-size:32px;color:#f59e0b;margin-bottom:10px;"></i>
+                            <h4 style="margin:0 0 10px;">Restore</h4>
+                            <input type="file" id="restoreFile" style="margin:6px 0;font-size:12px;" />
                             <button class="btn btn-outline" id="restoreBtn"><i class="fas fa-upload"></i> Restore</button>
                         </div>
                     </div>
@@ -1378,21 +1360,21 @@ div>
 
                 <!-- SECURITY -->
                 <div class="admin-section" id="sec-security">
-                    <h2 style="text-align:left;"><i class="fas fa-shield-alt"></i> Security</h2>
-                    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:14px;margin-bottom:16px;">
-                        <div class="stat-card" style="flex-direction:column;text-align:center;padding:18px;">
-                            <i class="fas fa-lock" style="font-size:28px;color:var(--accent-teal);"></i>
-                            <h4>Login</h4>
+                    <h2 style="text-align:left;color:var(--primary);margin-bottom:20px;"><i class="fas fa-shield-alt"></i> Security</h2>
+                    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:20px;margin-bottom:20px;">
+                        <div class="stat-card" style="flex-direction:column;text-align:center;padding:25px;">
+                            <i class="fas fa-lock" style="font-size:32px;color:var(--accent);margin-bottom:10px;"></i>
+                            <h4 style="margin:0 0 10px;">Login</h4>
                             <button class="btn btn-outline" id="logoutBtn2"><i class="fas fa-sign-out-alt"></i> Logout</button>
                         </div>
-                        <div class="stat-card" style="flex-direction:column;text-align:center;padding:18px;">
-                            <i class="fas fa-key" style="font-size:28px;color:#f59e0b;"></i>
-                            <h4>Change Password</h4>
+                        <div class="stat-card" style="flex-direction:column;text-align:center;padding:25px;">
+                            <i class="fas fa-key" style="font-size:32px;color:#f59e0b;margin-bottom:10px;"></i>
+                            <h4 style="margin:0 0 10px;">Change Password</h4>
                             <button class="btn btn-primary" id="changePwdBtn"><i class="fas fa-edit"></i> Change</button>
                         </div>
-                        <div class="stat-card" style="flex-direction:column;text-align:center;padding:18px;">
-                            <i class="fas fa-clipboard-list" style="font-size:28px;color:#7c3aed;"></i>
-                            <h4>Activity Log</h4>
+                        <div class="stat-card" style="flex-direction:column;text-align:center;padding:25px;">
+                            <i class="fas fa-clipboard-list" style="font-size:32px;color:#7c3aed;margin-bottom:10px;"></i>
+                            <h4 style="margin:0 0 10px;">Activity Log</h4>
                             <button class="btn btn-outline" id="viewLogBtn"><i class="fas fa-eye"></i> View</button>
                         </div>
                     </div>
@@ -1404,9 +1386,9 @@ div>
             </div>
         </div>
     </div>
-</div><
+</div>
 
-datalist id="patientIdList"></datalist>
+<datalist id="patientIdList"></datalist>
 
 <script>
 (function() {
@@ -1416,11 +1398,13 @@ datalist id="patientIdList"></datalist>
     window.addEventListener('load', function() {
         const preloader = document.getElementById('preloader');
         setTimeout(function() {
-            preloader.classList.add('hide');
-            setTimeout(function() {
-                if (preloader && preloader.parentNode) preloader.parentNode.removeChild(preloader);
-            }, 600);
-        }, 2200);
+            if (preloader) {
+                preloader.classList.add('hide');
+                setTimeout(function() {
+                    if (preloader.parentNode) preloader.parentNode.removeChild(preloader);
+                }, 600);
+            }
+        }, 2000);
     });
 
     // ═══════════════ TOAST ═══════════════
@@ -1805,7 +1789,7 @@ datalist id="patientIdList"></datalist>
             ' (via ' + foundBy + '). Status: ' + (isPaid ? '✅ Paid' : '⚠️ ₹' + dueAmount + ' Due') +
             (isPaid ? ' — Reports are <b>unlocked</b>.' : ' — <b>LOCKED</b> until payment is confirmed.');
 
-        let html = '<h3 style="margin-bottom:1rem;">📋 Your Reports</h3>';
+        let html = '<h3 style="margin-bottom:1rem;color:var(--primary);">📋 Your Reports</h3>';
         for (const report of patientReports) {
             const canDownload = isPaid;
             const dueBadge = !isPaid ? '<span class="portal-due-badge">₹' + dueAmount + ' DUE — LOCKED</span>' : '';
@@ -1935,7 +1919,7 @@ datalist id="patientIdList"></datalist>
             const id = el.id.replace('qr-', '');
             if (el && typeof QRCode !== 'undefined') {
                 el.innerHTML = '';
-                new QRCode(el, { text: 'Patient:' + id, width: 50, height: 50, colorDark: '#000', colorLight: '#fff', correctLevel: QRCode.CorrectLevel.H });
+                new QRCode(el, { text: 'Patient:' + id, width: 50, height: 50, colorDark: '#0B1B3D', colorLight: '#fff', correctLevel: QRCode.CorrectLevel.H });
             }
         });
     }
@@ -1964,7 +1948,7 @@ datalist id="patientIdList"></datalist>
             tbody.innerHTML = patients.slice(0, 5).map(p =>
                 `<tr><td><b>${p.name}</b></td><td>${p.test}</td><td><span class="badge-status ${p.status}">${p.status}</span></td><td>₹${p.due_amount}</td></tr>`
             ).join('');
-        } else tbody.innerHTML = '<tr><td colspan="4">No patients yet</td></tr>';
+        } else tbody.innerHTML = '<tr><td colspan="4" style="text-align:center;padding:20px;">No patients yet</td></tr>';
         updateCharts();
     }
 
@@ -1989,14 +1973,14 @@ datalist id="patientIdList"></datalist>
             if (chartWeeklyInstance) chartWeeklyInstance.destroy();
             chartWeeklyInstance = new Chart(ctx1, {
                 type: 'bar',
-                data: { labels: days, datasets: [{ label: 'Patients', data: weeklyData, backgroundColor: 'rgba(0,128,128,0.6)', borderColor: '#008080', borderWidth: 2 }] },
+                data: { labels: days, datasets: [{ label: 'Patients', data: weeklyData, backgroundColor: 'rgba(197, 160, 89, 0.7)', borderColor: '#C5A059', borderWidth: 2 }] },
                 options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false } }, scales: { y: { beginAtZero: true, ticks: { stepSize: 1 } } } }
             });
         }
         const ctx2 = $('chartPie')?.getContext('2d');
         if (ctx2) {
             if (chartPieInstance) chartPieInstance.destroy();
-            const colors = ['#008080', '#20b2aa', '#0a2540', '#d9383a', '#f59e0b', '#7c3aed', '#ec407a', '#ff6600'];
+            const colors = ['#0B1B3D', '#C5A059', '#1A2F5C', '#E53E3E', '#F59E0B', '#7C3AED', '#EC407A', '#FF6600'];
             chartPieInstance = new Chart(ctx2, {
                 type: 'doughnut',
                 data: { labels: labels.length ? labels : ['No Data'], datasets: [{ data: labels.length ? data : [1], backgroundColor: labels.length ? colors.slice(0, labels.length) : ['#ccc'], borderWidth: 2, borderColor: '#fff' }] },
@@ -2025,7 +2009,7 @@ datalist id="patientIdList"></datalist>
                     </td>
                 </tr>`).join('');
             setTimeout(() => generateAllQRCodes(), 100);
-        } else tbody.innerHTML = '<tr><td colspan="8">No patients</td></tr>';
+        } else tbody.innerHTML = '<tr><td colspan="8" style="text-align:center;padding:20px;">No patients</td></tr>';
         updatePatientIdDatalist();
     }
 
@@ -2142,7 +2126,7 @@ datalist id="patientIdList"></datalist>
                         <button class="btn btn-sm btn-red btn-del-report" data-id="${r.id}" data-file-name="${r.file_name}"><i class="fas fa-trash"></i></button>
                     </td>
                 </tr>`).join('');
-        } else tbody.innerHTML = '<tr><td colspan="4">No reports</td></tr>';
+        } else tbody.innerHTML = '<tr><td colspan="4" style="text-align:center;padding:20px;">No reports</td></tr>';
         updatePatientIdDatalist();
     }
 
@@ -2223,7 +2207,7 @@ datalist id="patientIdList"></datalist>
                     <td><span class="badge-status ${p.status}">${p.status}</span></td>
                     <td><button class="btn btn-sm btn-primary wa-send" style="background:#25D366;border-color:#25D366;" data-phone="${p.phone}" data-name="${p.name}" data-test="${p.test}" ${p.phone ? '' : 'disabled'}><i class="fab fa-whatsapp"></i> Send</button></td>
                 </tr>`).join('');
-        } else tbody.innerHTML = '<tr><td colspan="5">No patients</td></tr>';
+        } else tbody.innerHTML = '<tr><td colspan="5" style="text-align:center;padding:20px;">No patients</td></tr>';
     }
 
     document.addEventListener('click', function(e) {
@@ -2270,7 +2254,7 @@ datalist id="patientIdList"></datalist>
                         <button class="btn btn-sm btn-primary btn-invoice" data-id="${p.patient_id}" ${Number(p.due_amount)>0?'':'disabled'}><i class="fas fa-file-invoice"></i></button>
                     </td>
                 </tr>`).join('');
-        } else tbody.innerHTML = '<tr><td colspan="5">No patients</td></tr>';
+        } else tbody.innerHTML = '<tr><td colspan="5" style="text-align:center;padding:20px;">No patients</td></tr>';
 
         const historyBody = $('paymentHistoryBody');
         const history = payments.history || [];
@@ -2302,7 +2286,7 @@ datalist id="patientIdList"></datalist>
         if (typeof QRCode !== 'undefined') {
             new QRCode(container, {
                 text: 'upi://pay?pa=rajanpathlab@upi&pn=Rajan%20Path%20Lab&am=1.00&cu=INR',
-                width: 160, height: 160, colorDark: '#000', colorLight: '#fff',
+                width: 180, height: 180, colorDark: '#0B1B3D', colorLight: '#fff',
                 correctLevel: QRCode.CorrectLevel.H
             });
         }
@@ -2373,7 +2357,7 @@ datalist id="patientIdList"></datalist>
         if (arr.length) tbody.innerHTML = arr.map(t =>
             `<tr><td>${t.test}</td><td>${t.count}</td><td>₹${t.count * (settings.default_price || 450)}</td><td>-</td></tr>`
         ).join('');
-        else tbody.innerHTML = '<tr><td colspan="4">No data</td></tr>';
+        else tbody.innerHTML = '<tr><td colspan="4" style="text-align:center;padding:20px;">No data</td></tr>';
     }
 
     function refreshBackup() {
@@ -2389,7 +2373,7 @@ datalist id="patientIdList"></datalist>
             tbody.innerHTML = activityLogs.map(l =>
                 `<tr><td>${l.created_at}</td><td>${l.admin_user}</td><td>${l.action}</td><td>${l.ip}</td></tr>`
             ).join('');
-        } else tbody.innerHTML = '<tr><td colspan="4">No logs</td></tr>';
+        } else tbody.innerHTML = '<tr><td colspan="4" style="text-align:center;padding:20px;">No logs</td></tr>';
     }
     $('viewLogBtn').addEventListener('click', refreshSecurity);
     $('changePwdBtn').addEventListener('click', () => {
@@ -2440,10 +2424,11 @@ datalist id="patientIdList"></datalist>
         });
     });
 
-    console.log('✅ Rajan Path Lab · Professional Redesign · Supabase Only');
+    console.log('✅ Rajan Path Lab · Premium & Classic Redesign');
     console.log('🔑 Admin Login: Rajan5530 / Rkchandra5530');
+    console.log('📸 Images: lab-front.jpg, lab-logo.jpg, lab-equipment.jpg, lab-staff1.jpg, lab-staff2.jpg, lab-desk.jpg');
 
-})();
-</script></
-body>
+})();</
+script>
+</body>
 </html>
