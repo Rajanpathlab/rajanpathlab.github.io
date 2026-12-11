@@ -1,4 +1,3 @@
-Bilkul! Yeh raha ek hi baar mein poora code — compact aur 100% working. Bas copy karein, index.html mein paste karein, save karein. 6 images same folder mein rakhein.
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -704,4 +703,75 @@ if(r.error)throw new Error(r.error.message);
 await refreshAllData();refreshAllSections();
 msg.style.color='green';msg.textContent='✅ Report uploaded for '+p.name;
 showToast('✅ Report uploaded!','success');
-$('reportPatientId').value=getPatIdPrefix();$('reportTestName').value='';$('reportFile
+$('reportPatientId').value=getPatIdPrefix();$('reportTestName').value='';$('reportFile$('reportPatientId').value=getPatIdPrefix();$('reportTestName').value='';$('reportFile').value='';
+setTimeout(function(){msg.textContent='';},5000);
+}catch(err){msg.textContent='❌ Upload failed: '+err.message;showToast('Upload failed','error');}
+setLoading(this,false);
+});
+
+document.addEventListener('click',async function(e){
+if(e.target.closest('.btn-delr')){var b=e.target.closest('.btn-delr');if(!confirm('Delete report?'))return;setLoading(b,true);try{var id=parseInt(b.dataset.id);await deletePDF(id,b.dataset.fileName);await supabase.from('reports').delete().eq('id',id);await refreshAllData();refreshAllSections();showToast('Report deleted','success');}catch(err){showToast('Error: '+err.message,'error');}setLoading(b,false);}
+});
+$('refreshReports').addEventListener('click',async function(){await refreshAllData();refreshReports();});
+
+function refreshWhatsAppPatients(){var tb=$('whatsappPatientList');if(patients.length){tb.innerHTML=patients.slice(0,10).map(function(p){return'<tr><td>'+p.name+'</td><td>'+(p.phone||'—')+'</td><td>'+p.test+'</td><td><span class="bs '+p.status+'">'+p.status+'</span></td><td><button class="btn btn-sm btn-primary wa-send" style="background:#25D366;border-color:#25D366;" data-phone="'+p.phone+'" data-name="'+p.name+'" data-test="'+p.test+'" '+(p.phone?'':'disabled')+'><i class="fab fa-whatsapp"></i> Send</button></td></tr>';}).join('');}else tb.innerHTML='<tr><td colspan="5" style="text-align:center;padding:20px;">No patients</td></tr>';}
+
+document.addEventListener('click',function(e){
+if(e.target.closest('.wa-send')){var b=e.target.closest('.wa-send');if(!b.dataset.phone){showToast('No phone','warning');return;}var msg=$('whatsappPreview').innerText.replace(/{patient}/g,b.dataset.name).replace(/{test}/g,b.dataset.test);sendWhatsApp(b.dataset.phone,msg);}
+});
+$('sendWAPatient').addEventListener('click',function(){var ph=prompt('Enter patient phone:');if(ph)sendWhatsApp(ph,$('whatsappPreview').innerText.replace(/{patient}/g,'Patient').replace(/{test}/g,'Report'));});
+$('sendWADoctor').addEventListener('click',function(){var ph=prompt('Enter doctor phone:');if(ph)sendWhatsApp(ph,'Doctor: Report ready.');});
+$('sendUrineUpdate').addEventListener('click',function(){var ph=prompt('Enter patient phone:');if(ph)sendWhatsApp(ph,'Urine Culture under process. Results in 48 hrs.');});
+
+function refreshPayments(){var due=patients.filter(function(p){return Number(p.due_amount)>0;});var paid=patients.filter(function(p){return Number(p.due_amount)===0;});var td=due.reduce(function(s,p){return s+Number(p.due_amount);},0);$('pPaid').textContent=paid.length;$('pUnpaid').textContent=due.length;$('pTotalDue').textContent='₹'+td;$('pHistoryCount').textContent=(payments.history||[]).length;
+var tb=$('paymentsTableBody');if(patients.length){tb.innerHTML=patients.map(function(p){return'<tr><td>'+p.name+'</td><td>'+p.test+'</td><td>₹'+p.due_amount+'</td><td><span class="bs '+(Number(p.due_amount)>0?'unpaid':'paid')+'">'+(Number(p.due_amount)>0?'Unpaid':'Paid')+'</span></td><td>'+(Number(p.due_amount)>0?'<button class="btn btn-sm btn-gold btn-pay" data-id="'+p.patient_id+'"><i class="fas fa-check-circle"></i> Pay</button> <button class="btn btn-sm btn-success btn-mark" data-id="'+p.patient_id+'"><i class="fas fa-check"></i> Paid</button>':'<span class="bs paid"><i class="fas fa-check"></i> Cleared</span>')+' <button class="btn btn-sm btn-primary btn-inv" data-id="'+p.patient_id+'" '+(Number(p.due_amount)>0?'':'disabled')+'><i class="fas fa-file-invoice"></i></button></td></tr>';}).join('');}else tb.innerHTML='<tr><td colspan="5" style="text-align:center;padding:20px;">No patients</td></tr>';
+var hb=$('paymentHistoryBody');var hist=payments.history||[];if(hist.length){hb.innerHTML=hist.slice(0,50).map(function(h,i){return'<tr><td>'+(i+1)+'</td><td>'+(h.patient_name||'—')+'</td><td>'+(h.patient_id||'—')+'</td><td><strong>₹'+h.amount+'</strong></td><td><span class="bpc">'+(h.method||'Cash')+'</span></td><td>'+(h.confirmed_by||'Admin')+'</td><td>'+(h.confirmed_at||h.timestamp||'—')+'</td></tr>';}).join('');}else hb.innerHTML='<tr><td colspan="7" style="text-align:center;padding:20px;">No payments recorded yet</td></tr>';}
+
+$('refreshPayments').addEventListener('click',async function(){await refreshAllData();refreshPayments();});
+$('dueReminderBtn').addEventListener('click',function(){var ph=prompt('Enter patient phone:');if(ph)sendWhatsApp(ph,'Reminder: Payment due at Rajan Path Lab.');});
+
+$('upiPayBtn').addEventListener('click',function(){$('upiModal').classList.add('show');var c=$('upiQR');c.innerHTML='';if(typeof QRCode!=='undefined'){new QRCode(c,{text:'upi://pay?pa=rajanpathlab@upi&pn=Rajan%20Path%20Lab&am=1.00&cu=INR',width:180,height:180,colorDark:'#0B1B3D',colorLight:'#fff',correctLevel:QRCode.CorrectLevel.H});}});
+$('closeUpiModal').addEventListener('click',function(){$('upiModal').classList.remove('show');});
+
+function generateInvoice(pid){var p=patients.find(function(x){return x.patient_id===pid;});if(!p){showToast('Patient not found','error');return;}var amt=Number(p.due_amount)||0;$('invPatientName').textContent=p.name;$('invPatientId').textContent=p.patient_id;$('invTestName').textContent=p.test||'Not Specified';$('invDate').textContent=new Date().toLocaleDateString();$('invTestDesc').textContent=p.test||'Test';$('invAmount').textContent='₹'+amt;$('invTotal').textContent='₹'+amt;$('invLabAddress').textContent=settings.address||'Manahar Bhushra, Pandwa Patan Road';$('invLabPhone').textContent=settings.phone||'8709946177 / 9931002450';$('invLabGST').textContent='GST: '+(settings.gst||'NA');$('invoiceModal').classList.add('show');}
+$('closeInvoiceBtn').addEventListener('click',closeInvoice);
+$('invoiceModal').addEventListener('click',function(e){if(e.target===$('invoiceModal'))closeInvoice();});
+$('printInvoiceBtn').addEventListener('click',function(){window.print();});
+
+function applySettingsToUI(){$('setLabName').value=settings.lab_name||'Rajan Path Lab';$('setAddress').value=settings.address||'Manahar Bhushra, Pandwa Patan Road';$('setPhone').value=settings.phone||'8709946177 / 9931002450';$('setGST').value=settings.gst||'';$('setDefaultPrice').value=settings.default_price||450;}
+function refreshSettings(){applySettingsToUI();}
+
+$('saveSettingsBtn').addEventListener('click',async function(){
+var lab_name=$('setLabName').value.trim();var address=$('setAddress').value.trim();var phone=$('setPhone').value.trim();var gst=$('setGST').value.trim();var default_price=parseFloat($('setDefaultPrice').value)||450;
+setLoading(this,true);
+try{settings={lab_name:lab_name,address:address,phone:phone,gst:gst,default_price:default_price};await saveSettings(settings);showToast('Settings saved!','success');}catch(err){showToast('Error: '+err.message,'error');}
+setLoading(this,false);
+});
+
+function refreshAnalytics(){var today=new Date().toDateString();var tc=0;patients.forEach(function(p){if(p.created_at&&new Date(p.created_at).toDateString()===today)tc++;});var rev=patients.reduce(function(s,p){return s+Number(p.due_amount);},0);var tm={};patients.forEach(function(p){if(p.test)tm[p.test]=(tm[p.test]||0)+1;});var top='-',tcount=0;Object.keys(tm).forEach(function(k){if(tm[k]>tcount){tcount=tm[k];top=k;}});$('aToday').textContent=tc;$('aMonth').textContent=patients.length;$('aTopTest').textContent=top;$('aRevenue').textContent='₹'+rev;var tb=$('analyticsTable');var arr=Object.keys(tm).map(function(k){return{test:k,count:tm[k]};});if(arr.length)tb.innerHTML=arr.map(function(t){return'<tr><td>'+t.test+'</td><td>'+t.count+'</td><td>₹'+(t.count*(settings.default_price||450))+'</td><td>-</td></tr>';}).join('');else tb.innerHTML='<tr><td colspan="4" style="text-align:center;padding:20px;">No data</td></tr>';}
+
+function refreshBackup(){$('backupListBody').innerHTML='<tr><td>Supabase Cloud</td><td>Auto</td><td>Managed</td><td><button class="btn btn-sm btn-primary" onclick="showToast(\'Already in Supabase\',\'success\')"><i class="fas fa-check"></i></button></td></tr>';}
+$('backupDBBtn').addEventListener('click',function(){showToast('Data is in Supabase DB.','success');});
+$('backupPDFBtn').addEventListener('click',function(){showToast('PDFs are in Supabase Storage.','success');});
+$('restoreBtn').addEventListener('click',function(){showToast('Restore not needed.','warning');});
+
+function refreshSecurity(){var tb=$('activityLogBody');if(activityLogs.length){tb.innerHTML=activityLogs.map(function(l){return'<tr><td>'+l.created_at+'</td><td>'+l.admin_user+'</td><td>'+l.action+'</td><td>'+l.ip+'</td></tr>';}).join('');}else tb.innerHTML='<tr><td colspan="4" style="text-align:center;padding:20px;">No logs</td></tr>';}
+$('viewLogBtn').addEventListener('click',refreshSecurity);
+$('changePwdBtn').addEventListener('click',function(){var old=prompt('Enter old password:');if(!old)return;var np=prompt('Enter new password (min 6 chars):');if(!np||np.length<6){showToast('Min 6 characters','warning');return;}showToast('✅ Password changed! (dummy)','success');});
+
+var heroSearch=$('heroSearchInput');
+if(heroSearch){heroSearch.addEventListener('keypress',function(e){if(e.key==='Enter'){var q=this.value.trim();if(q){var t=$('tests');if(t)t.scrollIntoView({behavior:'smooth'});showToast('Searching for: '+q,'info');}}});}
+var heroSearchBtn=$('heroSearchBtn');
+if(heroSearchBtn){heroSearchBtn.addEventListener('click',function(){var q=$('heroSearchInput')?$('heroSearchInput').value.trim():'';if(q){var t=$('tests');if(t)t.scrollIntoView({behavior:'smooth'});showToast('Searching for: '+q,'info');}});}
+
+document.querySelectorAll('.tcb').forEach(function(b){b.addEventListener('click',function(){var tn=this.dataset.test||'Test';showToast('📋 '+tn+' — Book via WhatsApp or call 8709946177','success');});});
+document.querySelectorAll('.pb').forEach(function(b){b.addEventListener('click',function(){var pn=this.dataset.pkg||'Package';showToast('🎁 '+pn+' — Book via WhatsApp or call 8709946177','success');});});
+
+console.log('✅ Rajan Path Lab · Premium & Classic');
+console.log('🔑 Admin Login: Rajan5530 / Rkchandra5530');
+console.log('📸 Images: lab-front.jpg, lab-logo.jpg, lab-equipment.jpg, lab-staff1.jpg, lab-staff2.jpg, lab-desk.jpg');
+
+})();
+</script></
+body>
+</html>
