@@ -1,176 +1,607 @@
-/* --- Premium Theme Variables --- */
-:root {
-    --primary-color: #0f2042;      /* Deep Classic Navy */
-    --accent-color: #c5a059;       /* Muted Luxury Gold */
-    --text-main: #2b2d42;          /* Charcoal Black */
-    --text-muted: #6c757d;         /* Soft Gray */
-    --bg-body: #f4f6f9;            /* Ultra clean gray-blue tint */
-    --bg-card: #ffffff;
-    --whatsapp-green: #128c7e;
-    --whatsapp-hover: #0a5f54;
-    --font-heading: 'Playfair Display', serif;
-    --font-body: 'Roboto', sans-serif;
-}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Rajan Path Lab | Premium Diagnostics & Health Checkups</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" />
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js" defer></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js" defer></script>
+    <style>
+        /* ═══════════════ PREMIUM UI CSS ═══════════════ */
+        #preloader{position:fixed;inset:0;background:#0a2540;z-index:99999;display:flex;flex-direction:column;align-items:center;justify-content:center;transition:opacity .55s,visibility .55s;opacity:1;visibility:visible}
+        #preloader.hide{opacity:0;visibility:hidden;pointer-events:none}
+        .preloader-logo{font-family:'Segoe UI',sans-serif;font-size:2.8rem;font-weight:700;color:#fff;text-align:center}
+        .preloader-logo span{color:#008080}
+        .preloader-tagline{color:#94a3b8;font-size:.85rem;letter-spacing:1.2px;text-transform:uppercase;margin-bottom:2rem}
+        .preloader-dna-container{position:relative;width:90px;height:130px;margin-bottom:1.5rem}
+        .dna-strand{position:absolute;width:4px;height:100%;border-radius:2px;background:linear-gradient(180deg,#008080,#20b2aa,#008080);left:50%;transform-origin:center;animation:dnaRotate1 2.2s ease-in-out infinite}
+        .dna-strand:nth-child(2){animation-name:dnaRotate2;background:linear-gradient(180deg,#d4af37,#f0d060,#d4af37)}
+        .dna-rung{position:absolute;width:36px;height:3px;background:rgba(255,255,255,.55);border-radius:2px;left:50%;transform:translateX(-50%);animation:rungPulse 1.6s ease-in-out infinite}
+        .dna-rung:nth-child(3){top:18%;animation-delay:.15s}.dna-rung:nth-child(4){top:36%;animation-delay:.3s}.dna-rung:nth-child(5){top:54%;animation-delay:.45s}.dna-rung:nth-child(6){top:72%;animation-delay:.6s}.dna-rung:nth-child(7){top:88%;animation-delay:.75s}
+        @keyframes dnaRotate1{0%,100%{transform:translateX(-50%) rotate(0) scaleY(1)}25%{transform:translateX(-50%) rotate(8deg) scaleY(1.04)}50%{transform:translateX(-50%) rotate(0) scaleY(1)}75%{transform:translateX(-50%) rotate(-8deg) scaleY(.96)}}
+        @keyframes dnaRotate2{0%,100%{transform:translateX(-50%) rotate(0) scaleY(1)}25%{transform:translateX(-50%) rotate(-8deg) scaleY(.96)}50%{transform:translateX(-50%) rotate(0) scaleY(1)}75%{transform:translateX(-50%) rotate(8deg) scaleY(1.04)}}
+        @keyframes rungPulse{0%,100%{opacity:.45;width:36px}50%{opacity:1;width:48px}}
+        .preloader-dot-container{display:flex;gap:8px;margin-top:.5rem}
+        .preloader-dot{width:10px;height:10px;border-radius:50%;background:#008080;animation:dotBounce 1.5s ease-in-out infinite}
+        .preloader-dot:nth-child(2){animation-delay:.2s;background:#20b2aa}.preloader-dot:nth-child(3){animation-delay:.4s;background:#d4af37}.preloader-dot:nth-child(4){animation-delay:.6s;background:#f0d060}
+        @keyframes dotBounce{0%,100%{transform:translateY(0);opacity:.5}50%{transform:translateY(-16px);opacity:1}}
+        .preloader-pulse-ring{position:absolute;width:70px;height:70px;border-radius:50%;border:2px solid rgba(0,128,128,.5);top:50%;left:50%;transform:translate(-50%,-50%);animation:pulseRing 2s ease-out infinite}
+        .preloader-pulse-ring:nth-child(2){animation-delay:.7s;border-color:rgba(212,175,55,.4)}
+        @keyframes pulseRing{0%{width:30px;height:30px;opacity:.9}100%{width:120px;height:120px;opacity:0}}
 
-/* --- Base Reset --- */
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-}
+        #toastContainer{position:fixed;top:20px;right:20px;z-index:99999;display:flex;flex-direction:column;gap:10px;max-width:380px;width:100%;pointer-events:none}
+        .toast{background:#1e293b;color:#f1f5f9;padding:14px 20px;border-radius:10px;box-shadow:0 10px 30px rgba(0,0,0,.3);display:flex;align-items:center;gap:12px;pointer-events:auto;transform:translateX(120%);transition:transform .4s cubic-bezier(.34,1.56,.64,1);border-left:5px solid #008080}
+        .toast.show{transform:translateX(0)}
+        .toast.success{border-left-color:#22c55e}.toast.error{border-left-color:#ef4444}.toast.warning{border-left-color:#f59e0b}.toast.info{border-left-color:#3b82f6}
+        .toast i{font-size:1.4rem}
+        .toast .toast-close{margin-left:auto;cursor:pointer;opacity:.6;transition:.2s;font-size:1.2rem}
+        .toast .toast-close:hover{opacity:1}
 
-body {
-    font-family: var(--font-body);
-    background-color: var(--bg-body);
-    color: var(--text-main);
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    min-height: 100vh;
-    padding: 20px;
-}
+        :root{--primary-blue:#0a2540;--primary-dark:#071b30;--accent-teal:#008080;--accent-teal-light:#20b2aa;--bg-light:#f4f7f9;--urgent-red:#d9383a;--text-dark:#2d3748;--gold:#d4af37;--green:#25D366;--border:#e5e9f0;--muted:#64748b;--sidebar-width:240px;--shadow-sm:0 2px 8px rgba(10,37,64,.06);--shadow-md:0 8px 24px rgba(10,37,64,.10);--shadow-lg:0 20px 50px rgba(10,37,64,.16)}
+        *{box-sizing:border-box}
+        html{scroll-behavior:smooth}
+        body{font-family:'Segoe UI',Roboto,system-ui,-apple-system,sans-serif;margin:0;padding:0;background:#f7f9fc;color:var(--text-dark);line-height:1.6;-webkit-font-smoothing:antialiased}
+        b,strong{font-weight:700}img{max-width:100%}a{color:inherit}
 
-/* --- Container Design --- */
-.booking-container {
-    background: var(--bg-card);
-    width: 100%;
-    max-width: 600px;
-    padding: 40px;
-    border-radius: 16px;
-    box-shadow: 0 10px 30px rgba(15, 32, 66, 0.05);
-    border: 1px solid rgba(197, 160, 89, 0.15); /* Soft Gold border hint */
-}
+        /* ═══════════════ BADA TOPBAR ═══════════════ */
+        .topbar{background:var(--primary-dark);color:#e2e8f0;font-size:16px;padding:14px 5%;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px 30px;border-bottom:2px solid rgba(212,175,55,.25)}
+        .topbar-left,.topbar-right{display:flex;align-items:center;gap:32px;flex-wrap:wrap}
+        .topbar span,.topbar a{display:inline-flex;align-items:center;gap:10px;text-decoration:none;color:#e2e8f0;transition:.2s;font-size:16px;font-weight:600;letter-spacing:.2px}
+        .topbar a:hover{color:#fff}
+        .topbar i{color:var(--gold);font-size:17px}
+        .topbar .topbar-address{font-size:17px;font-weight:800;color:#fff;letter-spacing:.3px}
+        .topbar .topbar-phone{font-size:19px;font-weight:800;color:var(--gold);letter-spacing:.5px}
+        .topbar .topbar-phone:hover{color:#fff}
+        .topbar .topbar-badge{background:rgba(37,211,102,.18);color:#4ade80;padding:5px 16px;border-radius:20px;font-weight:700;font-size:14px;display:inline-flex;align-items:center;gap:8px}
 
-/* --- Header Section --- */
-header {
-    text-align: center;
-    margin-bottom: 35px;
-}
+        /* HEADER */
+        header{background:#fff;padding:12px 5%;display:flex;justify-content:space-between;align-items:center;gap:18px 24px;position:sticky;top:0;z-index:1000;box-shadow:0 2px 14px rgba(10,37,64,.07);border-bottom:1px solid #eef2f7;flex-wrap:wrap}
+        .header-logo{display:flex;align-items:center;gap:12px;text-decoration:none;flex-shrink:0}
+        .header-logo .logo-icon{width:46px;height:46px;background:linear-gradient(135deg,#008080,#20b2aa);border-radius:13px;display:flex;align-items:center;justify-content:center;font-size:24px;font-weight:800;color:#fff;flex-shrink:0;box-shadow:0 6px 16px rgba(0,128,128,.32)}
+        .header-logo .logo-text-group{display:flex;flex-direction:column;line-height:1.1}
+        .header-logo .logo-main{font-size:1.5rem;font-weight:800;letter-spacing:-.5px;color:var(--primary-blue)}
+        .header-logo .logo-main span{color:var(--accent-teal)}
+        .header-logo .logo-tagline{font-size:.6rem;font-weight:600;letter-spacing:1.4px;text-transform:uppercase;color:#94a3b8;margin-top:2px}
+        .header-search{flex:1;min-width:220px;max-width:520px;display:flex;background:#f1f5f9;border:1.5px solid #e2e8f0;border-radius:11px;overflow:hidden;transition:.2s}
+        .header-search:focus-within{border-color:var(--accent-teal);background:#fff;box-shadow:0 0 0 4px rgba(0,128,128,.09)}
+        .header-search input{flex:1;border:none;background:transparent;padding:11px 16px;font-size:14px;outline:none;color:var(--text-dark);min-width:0}
+        .header-search button{background:var(--accent-teal);color:#fff;border:none;padding:0 20px;cursor:pointer;font-size:15px}
+        header nav{display:flex;align-items:center;gap:2px;flex-wrap:wrap}
+        header nav a{color:#334155;text-decoration:none;font-weight:600;font-size:14px;padding:8px 12px;border-radius:8px;transition:.2s;white-space:nowrap}
+        header nav a:hover{background:#f1f5f9;color:var(--accent-teal)}
+        .patient-portal-btn,.admin-login-btn{color:#fff;border:none;padding:9px 16px;border-radius:9px;font-weight:600;font-size:13px;cursor:pointer;transition:.2s;white-space:nowrap;display:inline-flex;align-items:center;gap:7px;margin-left:4px}
+        .patient-portal-btn{background:var(--green)}
+        .admin-login-btn{background:var(--primary-blue)}
 
-.logo-wrapper {
-    margin-bottom: 15px;
-}
+        /* HERO */
+        .hero-new{position:relative;background:linear-gradient(135deg,#071b30 0%,#0a2540 45%,#0f4c75 100%);color:#fff;padding:64px 5% 76px;overflow:hidden}
+        .hero-new::before{content:'';position:absolute;inset:0;background:radial-gradient(circle at 15% 20%,rgba(0,128,128,.28),transparent 45%),radial-gradient(circle at 85% 75%,rgba(212,175,55,.16),transparent 45%);pointer-events:none}
+        .hero-inner{position:relative;max-width:1200px;margin:0 auto;display:grid;grid-template-columns:1.05fr .95fr;gap:56px;align-items:center}
+        .hero-badge{display:inline-flex;align-items:center;gap:8px;background:rgba(212,175,55,.14);border:1px solid rgba(212,175,55,.35);color:#f0d060;padding:6px 16px;border-radius:30px;font-size:12.5px;font-weight:600;margin-bottom:20px}
+        .hero-left h1{font-size:3.1rem;line-height:1.12;font-weight:800;letter-spacing:-1.2px;margin:0 0 18px}
+        .hero-left h1 span{background:linear-gradient(100deg,#20b2aa,#4dd0c4);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:#20b2aa}
+        .hero-left p{font-size:1.05rem;color:#b6c7d8;max-width:520px;margin:0 0 30px;line-height:1.65}
+        .hero-cta{display:flex;gap:14px;flex-wrap:wrap;margin-bottom:38px}
+        .btn-hero-primary{background:linear-gradient(135deg,#d9383a,#e85a5c);color:#fff;padding:14px 30px;border-radius:11px;font-weight:700;font-size:15px;text-decoration:none;display:inline-flex;align-items:center;gap:9px;border:none;cursor:pointer;box-shadow:0 10px 26px rgba(217,56,58,.35)}
+        .btn-hero-secondary{background:rgba(255,255,255,.08);color:#fff;padding:14px 28px;border-radius:11px;font-weight:700;font-size:15px;border:1.5px solid rgba(255,255,255,.22);cursor:pointer;display:inline-flex;align-items:center;gap:9px;backdrop-filter:blur(6px)}
+        .hero-trust{display:flex;gap:34px;flex-wrap:wrap;padding-top:26px;border-top:1px solid rgba(255,255,255,.1)}
+        .hero-trust div{display:flex;flex-direction:column}
+        .hero-trust strong{font-size:1.55rem;font-weight:800;color:#fff;line-height:1.1}
+        .hero-trust span{font-size:12px;color:#8fa8c0;margin-top:2px}
+        .hero-right{position:relative}
+        .hero-img-wrap{position:relative;border-radius:26px;overflow:hidden;box-shadow:0 34px 70px rgba(0,0,0,.42);border:5px solid rgba(255,255,255,.09)}
+        .hero-img-wrap img{width:100%;height:440px;object-fit:cover;display:block;background:#0d3359}
+        .hero-float-card{position:absolute;background:#fff;color:var(--primary-blue);padding:13px 18px;border-radius:15px;box-shadow:0 16px 40px rgba(0,0,0,.25);display:flex;align-items:center;gap:12px;animation:floatY 3.4s ease-in-out infinite}
+        .hero-float-card .fc-icon{width:42px;height:42px;border-radius:11px;display:flex;align-items:center;justify-content:center;font-size:18px}
+        .hero-float-card .fc-title{font-size:13px;font-weight:700;}
+        .hero-float-card .fc-sub{font-size:11px;color:var(--muted);}
+        .hero-float-card.fc-1{top:22px;left:-26px;}
+        .hero-float-card.fc-2{bottom:26px;right:-22px;animation-delay:1.4s}
+        @keyframes floatY{0%,100%{transform:translateY(0)}50%{transform:translateY(-11px)}}
 
-.logo {
-    max-height: 60px;
-    object-fit: contain;
-}
+        /* SECTIONS & GRIDS */
+        .section{padding:64px 5%;max-width:1200px;margin:0 auto}
+        .section-alt{background:#fff;border-top:1px solid var(--border);border-bottom:1px solid var(--border)}
+        .section-head{text-align:center;max-width:640px;margin:0 auto 44px}
+        .section-head .eyebrow{display:inline-flex;align-items:center;gap:8px;background:rgba(0,128,128,.08);color:var(--accent-teal);font-size:12px;font-weight:700;letter-spacing:1.2px;padding:6px 16px;border-radius:30px;margin-bottom:14px}
+        .section-head h2{font-size:2.1rem;font-weight:800;color:var(--primary-blue);margin:0 0 12px;}
+        .section-head p{color:var(--muted);font-size:15px;margin:0;}
 
-header h1 {
-    font-family: var(--font-heading);
-    color: var(--primary-color);
-    font-size: 2rem;
-    font-weight: 600;
-    letter-spacing: 0.5px;
-    margin-bottom: 5px;
-}
+        /* ABOUT */
+        .about-container{display:flex;align-items:center;gap:40px;text-align:left;flex-wrap:wrap}
+        .about-text{flex:1;min-width:300px}
+        .about-features{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:15px}
+        .feature-item{display:flex;align-items:center;gap:10px;font-weight:600}
+        .feature-item i{color:var(--accent-teal)}
 
-.subtitle {
-    font-size: 0.9rem;
-    color: var(--text-muted);
-    letter-spacing: 1px;
-    text-transform: uppercase;
-}
+        /* CATEGORIES & TESTS */
+        .cat-grid{display:grid;grid-template-columns:repeat(8,1fr);gap:14px}
+        .cat-card{background:#fff;border:1.5px solid var(--border);border-radius:16px;padding:22px 12px;text-align:center;text-decoration:none;color:inherit;transition:.25s}
+        .cat-card:hover{border-color:var(--accent-teal);transform:translateY(-5px);box-shadow:var(--shadow-md)}
+        .cat-card .cat-icon{width:56px;height:56px;border-radius:16px;margin:0 auto 12px;display:flex;align-items:center;justify-content:center;font-size:23px;}
+        .cat-card .cat-name{font-size:13px;font-weight:700;color:var(--primary-blue);}
+        .cat-card .cat-count{font-size:11px;color:var(--muted);}
 
-/* --- Form Layout --- */
-.booking-form {
-    display: flex;
-    flex-direction: column;
-    gap: 20px;
-}
+        .test-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:20px}
+        .test-card{background:#fff;border:1.5px solid var(--border);border-radius:18px;padding:22px;display:flex;flex-direction:column;transition:.28s}
+        .test-card:hover{border-color:var(--accent-teal);transform:translateY(-6px);box-shadow:var(--shadow-lg)}
+        .test-card .tc-top{display:flex;justify-content:space-between;margin-bottom:14px}
+        .test-card .tc-icon{width:52px;height:52px;border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:22px;}
+        .test-card .tc-discount{background:#22c55e;color:#fff;font-size:11px;font-weight:800;padding:4px 10px;border-radius:20px;height:fit-content}
+        .test-card h3{font-size:1.05rem;font-weight:700;color:var(--primary-blue);margin:0 0 6px;}
+        .test-card .tc-params{font-size:12.5px;color:var(--muted);margin-bottom:16px;}
+        .test-card .tc-price-row{display:flex;align-items:baseline;gap:9px;margin-bottom:16px;margin-top:auto}
+        .test-card .tc-price{font-size:1.5rem;font-weight:800;color:var(--primary-blue);}
+        .test-card .tc-mrp{font-size:13px;color:#94a3b8;text-decoration:line-through}
+        .test-card .tc-book{width:100%;background:var(--primary-blue);color:#fff;border:none;padding:11px;border-radius:10px;font-weight:700;cursor:pointer;transition:.22s}
+        .test-card .tc-book:hover{background:var(--accent-teal);}
 
-.form-row {
-    display: flex;
-    gap: 20px;
-}
+        /* PACKAGES */
+        .pkg-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:24px}
+        .pkg-card{background:#fff;border:1.5px solid var(--border);border-radius:22px;padding:30px 26px;display:flex;flex-direction:column;transition:.28s;position:relative}
+        .pkg-card:hover{transform:translateY(-7px);box-shadow:var(--shadow-lg);border-color:var(--accent-teal)}
+        .pkg-card.featured{background:linear-gradient(160deg,#0a2540,#0f4c75);color:#fff;border-color:transparent}
+        .pkg-ribbon{position:absolute;top:18px;right:-34px;background:var(--gold);color:#fff;font-size:10.5px;font-weight:800;padding:5px 42px;transform:rotate(38deg);}
+        .pkg-card h3{font-size:1.25rem;font-weight:800;margin:0 0 6px;color:var(--primary-blue);}
+        .pkg-card.featured h3{color:#fff}
+        .pkg-card .pkg-sub{font-size:13px;color:var(--muted);margin-bottom:20px}
+        .pkg-card .pkg-price-row{display:flex;align-items:baseline;gap:10px;margin-bottom:20px;flex-wrap:wrap}
+        .pkg-card .pkg-price{font-size:2.1rem;font-weight:800;color:var(--primary-blue);line-height:1}
+        .pkg-card.featured .pkg-price{color:#fff}
+        .pkg-card .pkg-mrp{font-size:14px;color:#94a3b8;text-decoration:line-through}
+        .pkg-card .pkg-save{background:rgba(34,197,94,.12);color:#16a34a;font-size:11px;font-weight:700;padding:3px 10px;border-radius:20px}
+        .pkg-features{list-style:none;padding:0;margin:0 0 24px;display:flex;flex-direction:column;gap:11px;flex:1}
+        .pkg-features li{display:flex;align-items:flex-start;gap:10px;font-size:13.5px;color:#475569}
+        .pkg-card.featured .pkg-features li{color:#c7d8e8}
+        .pkg-features li i{color:var(--accent-teal);margin-top:3px;}
+        .pkg-btn{width:100%;padding:13px;border-radius:12px;font-weight:700;font-size:14px;cursor:pointer;border:none;transition:.22s;}
+        .pkg-btn-outline{background:#f1f5f9;color:var(--primary-blue);border:1.5px solid var(--border)}
+        .pkg-btn-solid{background:linear-gradient(135deg,#d4af37,#f0d060);color:#5c4400}
 
-.form-row .form-group {
-    flex: 1;
-}
+        /* WHY CHOOSE US */
+        .why-wrap{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}
+        .why-img{position:relative;border-radius:24px;overflow:hidden;box-shadow:var(--shadow-lg)}
+        .why-img img{width:100%;height:460px;object-fit:cover;display:block;}
+        .why-img-badge{position:absolute;bottom:22px;left:22px;background:#fff;padding:16px 22px;border-radius:16px;box-shadow:0 14px 34px rgba(0,0,0,.18);display:flex;align-items:center;gap:14px}
+        .why-img-badge .wib-icon{width:48px;height:48px;border-radius:13px;background:linear-gradient(135deg,#008080,#20b2aa);color:#fff;display:flex;align-items:center;justify-content:center;font-size:20px}
+        .why-img-badge strong{display:block;font-size:15px;color:var(--primary-blue);font-weight:800;}
+        .why-img-badge span{font-size:12px;color:var(--muted)}
+        .why-content h2{font-size:2rem;font-weight:800;color:var(--primary-blue);margin:0 0 14px;}
+        .why-content > p{color:var(--muted);font-size:15px;line-height:1.7;margin:0 0 28px}
+        .why-features{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+        .why-feature{display:flex;gap:13px;align-items:flex-start}
+        .why-feature .wf-icon{width:44px;height:44px;border-radius:12px;background:rgba(0,128,128,.09);color:var(--accent-teal);display:flex;align-items:center;justify-content:center;font-size:17px;}
+        .why-feature strong{display:block;font-size:14px;font-weight:700;color:var(--primary-blue);}
+        .why-feature span{font-size:12.5px;color:var(--muted);}
 
-.form-group {
-    display: flex;
-    flex-direction: column;
-    gap: 8px;
-}
+        /* STEPS & CENTERS */
+        .steps-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+        .step-card{background:#fff;border:1.5px solid var(--border);border-radius:20px;padding:34px 26px;text-align:center;position:relative}
+        .step-num{position:absolute;top:-18px;left:50%;transform:translateX(-50%);width:38px;height:38px;border-radius:50%;background:linear-gradient(135deg,#008080,#20b2aa);color:#fff;font-weight:800;display:flex;align-items:center;justify-content:center;}
+        .step-card .step-icon{width:64px;height:64px;border-radius:18px;background:rgba(0,128,128,.08);color:var(--accent-teal);display:flex;align-items:center;justify-content:center;font-size:26px;margin:14px auto 18px}
+        
+        .centers-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:22px}
+        .center-card{background:#fff;border:1.5px solid var(--border);border-radius:20px;padding:28px;}
+        .center-card .cc-icon{width:54px;height:54px;border-radius:15px;display:flex;align-items:center;justify-content:center;font-size:22px;margin-bottom:16px}
+        .center-card h3{font-size:1.05rem;font-weight:800;color:var(--primary-blue);margin:0 0 4px;}
+        .center-card .cc-person{font-size:12.5px;color:var(--accent-teal);font-weight:600;margin-bottom:10px}
+        .center-card .cc-addr{font-size:13.5px;color:var(--muted);margin:0}
 
-/* --- Labels & Inputs --- */
-label {
-    font-size: 0.85rem;
-    font-weight: 600;
-    color: var(--primary-color);
-    text-transform: uppercase;
-    letter-spacing: 0.5px;
-}
+        /* PARTNERS & REVIEWS */
+        .partner-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:20px}
+        .partner-item{background:#fff;border:1.5px solid var(--border);border-radius:18px;padding:28px 20px;text-align:center;}
+        .partner-item .p-icon{width:60px;height:60px;border-radius:16px;margin:0 auto 14px;display:flex;align-items:center;justify-content:center;font-size:26px}
+        
+        .testi-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:22px}
+        .testi-card{background:#fff;border:1.5px solid var(--border);border-radius:20px;padding:28px;display:flex;flex-direction:column}
+        .testi-stars{color:var(--gold);font-size:14px;margin-bottom:14px;}
+        .testi-text{font-size:14px;color:#475569;margin:0 0 20px;flex:1}
+        .testi-user{display:flex;align-items:center;gap:12px;padding-top:16px;border-top:1px solid #f1f5f9}
+        .testi-avatar{width:44px;height:44px;border-radius:50%;background:linear-gradient(135deg,#008080,#20b2aa);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800;}
 
-input[type="text"],
-input[type="number"],
-input[type="tel"],
-input[type="date"] {
-    width: 100%;
-    padding: 14px 16px;
-    font-size: 0.95rem;
-    color: var(--text-main);
-    background-color: #fafafa;
-    border: 1px solid #e2e8f0;
-    border-radius: 8px;
-    transition: all 0.3s ease;
-    font-family: var(--font-body);
-}
+        /* CTA & VISIT */
+        .cta-banner{position:relative;background:linear-gradient(120deg,#0a2540,#0f4c75);border-radius:26px;padding:56px 48px;text-align:center;color:#fff;max-width:1200px;margin:0 auto 64px}
+        .cta-banner h2{font-size:2.1rem;margin:0 0 12px}
+        .cta-banner p{color:#b6c7d8;font-size:15px;margin:0 auto 28px;}
+        .visit-wrap{display:grid;grid-template-columns:1fr 1.2fr;gap:40px}
+        .visit-info{display:flex;flex-direction:column;gap:16px}
+        .visit-item{display:flex;gap:16px;align-items:flex-start;background:#fff;border:1.5px solid var(--border);border-radius:16px;padding:20px;}
+        .visit-item .vi-icon{width:46px;height:46px;border-radius:12px;background:rgba(0,128,128,.09);color:var(--accent-teal);display:flex;align-items:center;justify-content:center;font-size:18px;}
+        .visit-item strong{display:block;font-size:16px;font-weight:800;color:var(--primary-blue);margin-bottom:5px}
+        .visit-item span{font-size:17px;font-weight:700;color:#1e293b;letter-spacing:.2px}
+        .visit-map{border-radius:20px;overflow:hidden;border:1.5px solid var(--border);min-height:340px}
+        .visit-map iframe{width:100%;height:100%;min-height:340px;border:0}
 
-input::placeholder {
-    color: #a0aec0;
-}
+        /* FOOTER */
+        footer{background:var(--primary-dark);color:#94a3b8;padding:56px 5% 0}
+        .footer-inner{max-width:1200px;margin:0 auto;display:grid;grid-template-columns:1.6fr 1fr 1fr 1.3fr;gap:40px;padding-bottom:40px}
+        .footer-social a{width:38px;height:38px;border-radius:10px;background:rgba(255,255,255,.06);color:#cbd5e1;display:flex;align-items:center;justify-content:center;text-decoration:none;}
+        .footer-col h4{color:#fff;font-size:14px;margin:0 0 18px}
+        .footer-col ul{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:11px}
+        .footer-col ul a{color:#8fa8c0;text-decoration:none;font-size:13.5px;}
+        .footer-contact li{display:flex;gap:11px;align-items:flex-start;font-size:15px;font-weight:600;color:#cbd5e1;}
+        .footer-bottom{max-width:1200px;margin:0 auto;padding:22px 0;border-top:1px solid rgba(255,255,255,.08);display:flex;justify-content:space-between;color:#64748b;font-size:12.5px}
+        .whatsapp-float{position:fixed;bottom:24px;right:24px;background:#25D366;color:#fff;padding:14px 22px;border-radius:50px;text-decoration:none;font-weight:700;z-index:1000;display:flex;align-items:center;gap:9px;}
 
-/* Input Focus Premium Effect */
-input:focus {
-    outline: none;
-    border-color: var(--accent-color);
-    background-color: #ffffff;
-    box-shadow: 0 0 0 3px rgba(197, 160, 89, 0.15);
-}
+        /* ADMIN MODAL & PANELS */
+        .login-modal,.upi-modal,.pay-confirm-modal,.invoice-modal,.patient-portal-modal{display:none;position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:10001;align-items:center;justify-content:center;padding:20px}
+        .login-modal.show,.upi-modal.show,.pay-confirm-modal.show,.invoice-modal.show,.patient-portal-modal.active{display:flex}
+        .login-modal-content,.upi-modal-content{background:#fff;padding:30px;border-radius:14px;max-width:400px;width:100%;}
+        .login-modal-content input,.login-modal-content select{width:100%;padding:9px 12px;border:1px solid #e2e8f0;border-radius:8px;margin-bottom:8px;}
+        
+        .patient-portal-content{max-width:860px;width:100%;background:#fff;border-radius:2rem;overflow:hidden;max-height:95vh;overflow-y:auto}
+        .portal-header{background:#1a212c;padding:1.8rem 2rem;}
+        .portal-body{padding:2rem;}
+        .portal-input{width:100%;padding:1rem 1.3rem;font-size:1rem;border:1.5px solid #e2e8f0;border-radius:1.25rem;margin-bottom:1rem;}
+        .portal-btn{width:100%;background:linear-gradient(98deg,#075E54,#128C7E);border:none;padding:1rem;font-size:1rem;font-weight:700;color:#fff;border-radius:2rem;cursor:pointer;}
+        .portal-status{margin-top:1.2rem;padding:.9rem 1.2rem;background:#f8fafd;border-radius:1rem;border-left:3px solid #c9a03d;font-size:0.85rem;}
 
-/* Special styling for Date picker to look clean */
-input[type="date"] {
-    cursor: pointer;
-    color: var(--text-main);
-}
+        #adminPanelWrapper{display:none;position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:9999;overflow-y:auto;padding:20px}
+        #adminPanelWrapper.active{display:block}
+        #adminPanelContainer{max-width:1400px;margin:0 auto;background:#f0f2f5;border-radius:16px;overflow:hidden;min-height:90vh;display:flex;flex-direction:column}
+        .admin-header{background:var(--primary-blue);color:#fff;padding:12px 24px;display:flex;justify-content:space-between;align-items:center}
+        .admin-body{display:flex;flex:1;overflow:hidden}
+        .admin-sidebar{width:240px;background:var(--primary-blue);color:#e2e8f0;padding:16px 0;overflow-y:auto}
+        .admin-sidebar a{display:flex;align-items:center;gap:10px;padding:9px 16px;color:#cbd5e1;cursor:pointer;border-left:3px solid transparent}
+        .admin-sidebar a.active{background:rgba(0,128,128,.2);border-left-color:var(--accent-teal);color:#fff}
+        .admin-content{flex:1;padding:24px;overflow-y:auto;background:#f0f2f5}
+        .admin-section{display:none}
+        .admin-section.active{display:block}
+        
+        .stats-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:14px;margin-bottom:20px}
+        .stat-card{background:#fff;padding:16px;border-radius:10px;border:1px solid #e2e8f0;display:flex;align-items:center;gap:12px;}
+        .stat-card .icon{width:44px;height:44px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:20px;}
+        .table-wrap{background:#fff;border:1px solid #e2e8f0;border-radius:10px;overflow:auto}
+        .table-wrap table{width:100%;border-collapse:collapse;font-size:14px}
+        .table-wrap th,.table-wrap td{padding:10px 14px;border-bottom:1px solid #e2e8f0;text-align:left}
+        .btn{padding:6px 16px;border-radius:6px;font-weight:600;border:none;cursor:pointer;background:#f1f5f9;border:1px solid #e2e8f0}
+        .btn-primary{background:var(--accent-teal);color:#fff;}
+        .form-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;background:#fff;padding:16px;border-radius:10px;margin-bottom:16px;border:1px solid #e2e8f0}
+        .form-grid input,.form-grid select{width:100%;padding:7px 10px;border-radius:6px;border:1px solid #e2e8f0;}
 
-/* --- Premium WhatsApp Button --- */
-.whatsapp-btn {
-    margin-top: 10px;
-    background-color: var(--primary-color); /* Premium brand color */
-    color: #ffffff;
-    border: none;
-    padding: 16px;
-    font-size: 1rem;
-    font-weight: 600;
-    border-radius: 8px;
-    cursor: pointer;
-    transition: all 0.3s ease;
-    letter-spacing: 0.5px;
-    box-shadow: 0 4px 12px rgba(15, 32, 66, 0.15);
-}
+        @media (max-width:1024px){
+            .hero-inner,.why-wrap,.visit-wrap{grid-template-columns:1fr}
+            .cat-grid{grid-template-columns:repeat(4,1fr)}
+            .steps-grid{grid-template-columns:1fr}
+            .footer-inner{grid-template-columns:1fr 1fr}
+        }
+        @media (max-width:768px){
+            .topbar-left,.topbar-right{width:100%;justify-content:center;text-align:center}
+            .hero-left h1{font-size:2rem}
+            .hero-img-wrap img{height:300px}
+            .cat-grid{grid-template-columns:repeat(2,1fr)}
+            .admin-body{flex-direction:column}
+            .admin-sidebar{width:100%;display:flex;overflow-x:auto}
+            .footer-inner{grid-template-columns:1fr}
+            .whatsapp-float span{display:none}
+        }
+    </style>
+</head>
+<body>
 
-.whatsapp-btn:hover {
-    background-color: var(--whatsapp-green); /* Turns into WhatsApp green on hover */
-    box-shadow: 0 6px 20px rgba(18, 140, 126, 0.3);
-    transform: translateY(-1px);
-}
+    <!-- PRELOADER -->
+    <div id="preloader">
+        <div class="preloader-dna-container">
+            <div class="preloader-pulse-ring"></div><div class="preloader-pulse-ring"></div>
+            <div class="dna-strand"></div><div class="dna-strand"></div>
+            <div class="dna-rung"></div><div class="dna-rung"></div><div class="dna-rung"></div><div class="dna-rung"></div><div class="dna-rung"></div><div class="dna-rung"></div>
+        </div>
+        <div class="preloader-logo">RAJAN <span>PATH LAB</span></div>
+        <div class="preloader-tagline">✦ Precision Diagnostics ✦</div>
+    </div>
 
-.whatsapp-btn:active {
-    transform: translateY(1px);
-}
+    <div id="toastContainer"></div>
 
-/* --- Responsive Layout --- */
-@media (max-width: 500px) {
-    .booking-container {
-        padding: 25px 20px;
-    }
-    
-    .form-row {
-        flex-direction: column;
-        gap: 20px;
-    }
-}
+    <!-- TOP BAR (Bada Address & Number) -->
+    <div class="topbar">
+        <div class="topbar-left">
+            <span class="topbar-address"><i class="fas fa-map-marker-alt"></i> Manahar Bhushra, Pandwa Patan Road</span>
+            <span><i class="fas fa-clock"></i> Open 7 Days · 7:00 AM – 8:00 PM</span>
+        </div>
+        <div class="topbar-right">
+            <a href="tel:+918709946177" class="topbar-phone"><i class="fas fa-phone"></i> 87099 46177</a>
+            <a href="tel:+919931002450" class="topbar-phone"><i class="fas fa-phone"></i> 99310 02450</a>
+            <span class="topbar-badge"><i class="fas fa-check-circle" style="color:#4ade80;"></i> NABL Certified</span>
+        </div>
+    </div>
 
+    <!-- HEADER -->
+    <header>
+        <a href="#" class="header-logo">
+            <div class="logo-icon">R</div>
+            <div class="logo-text-group">
+                <div class="logo-main">RAJAN <span>PATH LAB</span></div>
+                <div class="logo-tagline"><i class="fas fa-heartbeat"></i> SOLUTION OF YOUR HEALTHY LIFE</div>
+            </div>
+        </a>
+        <div class="header-search">
+            <input type="text" id="heroSearchInput" placeholder="Search tests, packages, health checkups..." />
+            <button id="heroSearchBtn"><i class="fas fa-search"></i></button>
+        </div>
+        <nav>
+            <a href="#">Home</a>
+            <a href="tests.html">Tests</a>
+            <a href="book.html">Book Test</a>
+            <a href="#about">About</a>
+            <button class="patient-portal-btn" id="openPatientPortalBtn"><i class="fas fa-file-pdf"></i> My Reports</button>
+            <button class="admin-login-btn" id="openLoginBtn"><i class="fas fa-lock"></i> Admin</button>
+        </nav>
+    </header>
+
+    <!-- HERO SECTION -->
+    <section class="hero-new">
+        <div class="hero-inner">
+            <div class="hero-left">
+                <div class="hero-badge"><i class="fas fa-shield-alt"></i> Trusted by 50,000+ Patients</div>
+                <h1>Reliable Diagnostics with <span>Advanced Technology</span></h1>
+                <p>Book blood tests, health packages &amp; full-body checkups from the comfort of your home. Get accurate reports delivered digitally within 24 hours.</p>
+                <div class="hero-cta">
+                    <a class="btn-hero-primary" href="book.html"><i class="fas fa-calendar-check"></i> Book Test</a>
+                    <button class="btn-hero-secondary" id="openPatientPortalBtn2"><i class="fas fa-file-pdf"></i> My Reports</button>
+                </div>
+                <div class="hero-trust">
+                    <div><strong>50K+</strong><span>Happy Patients</span></div>
+                    <div><strong>15+</strong><span>Years Experience</span></div>
+                    <div><strong>100+</strong><span>Tests Available</span></div>
+                    <div><strong>4.9★</strong><span>Patient Rating</span></div>
+                </div>
+            </div>
+            <div class="hero-right">
+                <div class="hero-img-wrap">
+                    <!-- Yahan Aapki Nayi Photo -->
+                    <img src="lab-photo.jpg" alt="Rajan Path Lab Interior" />
+                </div>
+                <div class="hero-float-card fc-1">
+                    <div class="fc-icon" style="background:#d1fae5;color:#059669;"><i class="fas fa-certificate"></i></div>
+                    <div><div class="fc-title">NABL Certified</div><div class="fc-sub">Quality Assured</div></div>
+                </div>
+                <div class="hero-float-card fc-2">
+                    <div class="fc-icon" style="background:#dbeafe;color:#2563eb;"><i class="fas fa-bolt"></i></div>
+                    <div><div class="fc-title">24hr Reports</div><div class="fc-sub">Fast &amp; Digital</div></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ABOUT SECTION -->
+    <section id="about" style="background:white; padding: 60px 5%; border-bottom: 1px solid var(--border);">
+        <div class="about-container" style="max-width: 1200px; margin: 0 auto;">
+            <div class="about-text">
+                <h2 style="font-size: 2rem; color: var(--primary-blue); margin-bottom: 15px;">About Rajan Path Lab</h2>
+                <p style="font-size: 15px; color: var(--muted); line-height: 1.7; margin-bottom: 15px;">Situated in <b>Manahar Bhushra (Pandwa Patan Road)</b>, Rajan Path Lab has established itself as a trusted name in diagnostic healthcare. We are built on the foundational pillars of <b>Clinical Precision, Diagnostic Accuracy, and Ethical Practices</b>.</p>
+                <h3 style="color:var(--primary-blue); margin-top: 20px; font-size: 1.2rem;">Why Choose Us?</h3>
+                <div class="about-features" style="color: var(--text-dark);">
+                    <div class="feature-item"><i class="fas fa-check-circle"></i> High-Precision Analyzers</div>
+                    <div class="feature-item"><i class="fas fa-check-circle"></i> Zero-Error Protocol</div>
+                    <div class="feature-item"><i class="fas fa-check-circle"></i> Fast Digital Reports</div>
+                    <div class="feature-item"><i class="fas fa-check-circle"></i> Transparent Billing</div>
+                </div>
+            </div>
+            <div style="text-align:center;">
+                <img src="https://cdn-icons-png.flaticon.com/512/3063/3063205.png" alt="Medical Icon" style="width:180px;opacity:0.9;">
+            </div>
+        </div>
+    </section>
+
+    <!-- CATEGORIES -->
+    <section class="section" id="categories">
+        <div class="section-head">
+            <div class="eyebrow"><i class="fas fa-th-large"></i> Popular Categories</div>
+            <h2>Browse Tests by Category</h2>
+        </div>
+        <div class="cat-grid">
+            <a href="#tests" class="cat-card"><div class="cat-icon" style="background:#fee2e2;color:#dc2626;"><i class="fas fa-tint"></i></div><div class="cat-name">Blood Tests</div><div class="cat-count">25+ Tests</div></a>
+            <a href="#tests" class="cat-card"><div class="cat-icon" style="background:#dbeafe;color:#2563eb;"><i class="fas fa-heartbeat"></i></div><div class="cat-name">Heart Health</div><div class="cat-count">12+ Tests</div></a>
+            <a href="#tests" class="cat-card"><div class="cat-icon" style="background:#fef3c7;color:#d97706;"><i class="fas fa-bolt"></i></div><div class="cat-name">Diabetes</div><div class="cat-count">8+ Tests</div></a>
+            <a href="#tests" class="cat-card"><div class="cat-icon" style="background:#ede9fe;color:#7c3aed;"><i class="fas fa-dna"></i></div><div class="cat-name">Thyroid</div><div class="cat-count">6+ Tests</div></a>
+            <a href="#tests" class="cat-card"><div class="cat-icon" style="background:#d1fae5;color:#059669;"><i class="fas fa-lungs"></i></div><div class="cat-name">Liver</div><div class="cat-count">10+ Tests</div></a>
+            <a href="#tests" class="cat-card"><div class="cat-icon" style="background:#fce7f3;color:#db2777;"><i class="fas fa-baby"></i></div><div class="cat-name">Pregnancy</div><div class="cat-count">7+ Tests</div></a>
+            <a href="#tests" class="cat-card"><div class="cat-icon" style="background:#e0f2fe;color:#0284c7;"><i class="fas fa-virus"></i></div><div class="cat-name">Infection</div><div class="cat-count">15+ Tests</div></a>
+            <a href="#tests" class="cat-card"><div class="cat-icon" style="background:#fef9c3;color:#ca8a04;"><i class="fas fa-bone"></i></div><div class="cat-name">Vitamins</div><div class="cat-count">5+ Tests</div></a>
+        </div>
+    </section>
+
+    <!-- TESTS -->
+    <div class="section-alt">
+    <section class="section" id="tests">
+        <div class="section-head">
+            <div class="eyebrow"><i class="fas fa-flask"></i> Popular Tests</div>
+            <h2>Book Your Diagnostic Test</h2>
+        </div>
+        <div class="test-grid">
+            <div class="test-card">
+                <div class="tc-top"><div class="tc-icon" style="background:#fee2e2;color:#dc2626;"><i class="fas fa-tint"></i></div><span class="tc-discount">40% OFF</span></div>
+                <h3>Complete Blood Count (CBC)</h3>
+                <div class="tc-params"><i class="fas fa-list-check"></i> 22 Parameters</div>
+                <div class="tc-price-row"><span class="tc-price">₹299</span><span class="tc-mrp">₹500</span></div>
+                <button class="tc-book" data-test="CBC Test"><i class="fas fa-calendar-check"></i> Book Now</button>
+            </div>
+            <div class="test-card">
+                <div class="tc-top"><div class="tc-icon" style="background:#dbeafe;color:#2563eb;"><i class="fas fa-heartbeat"></i></div><span class="tc-discount">35% OFF</span></div>
+                <h3>Lipid Profile</h3>
+                <div class="tc-params"><i class="fas fa-list-check"></i> 8 Parameters</div>
+                <div class="tc-price-row"><span class="tc-price">₹399</span><span class="tc-mrp">₹600</span></div>
+                <button class="tc-book" data-test="Lipid Profile"><i class="fas fa-calendar-check"></i> Book Now</button>
+            </div>
+            <div class="test-card">
+                <div class="tc-top"><div class="tc-icon" style="background:#fef3c7;color:#d97706;"><i class="fas fa-bolt"></i></div><span class="tc-discount">30% OFF</span></div>
+                <h3>HbA1c (3 Month Sugar)</h3>
+                <div class="tc-params"><i class="fas fa-list-check"></i> 2 Parameters</div>
+                <div class="tc-price-row"><span class="tc-price">₹349</span><span class="tc-mrp">₹500</span></div>
+                <button class="tc-book" data-test="HbA1c"><i class="fas fa-calendar-check"></i> Book Now</button>
+            </div>
+            <div class="test-card">
+                <div class="tc-top"><div class="tc-icon" style="background:#ede9fe;color:#7c3aed;"><i class="fas fa-dna"></i></div><span class="tc-discount">45% OFF</span></div>
+                <h3>Thyroid Profile (T3 T4 TSH)</h3>
+                <div class="tc-params"><i class="fas fa-list-check"></i> 3 Parameters</div>
+                <div class="tc-price-row"><span class="tc-price">₹299</span><span class="tc-mrp">₹550</span></div>
+                <button class="tc-book" data-test="Thyroid Profile"><i class="fas fa-calendar-check"></i> Book Now</button>
+            </div>
+            <div class="test-card">
+                <div class="tc-top"><div class="tc-icon" style="background:#d1fae5;color:#059669;"><i class="fas fa-lungs"></i></div><span class="tc-discount">40% OFF</span></div>
+                <h3>Liver Function Test (LFT)</h3>
+                <div class="tc-params"><i class="fas fa-list-check"></i> 12 Parameters</div>
+                <div class="tc-price-row"><span class="tc-price">₹449</span><span class="tc-mrp">₹750</span></div>
+                <button class="tc-book" data-test="Liver Function Test"><i class="fas fa-calendar-check"></i> Book Now</button>
+            </div>
+            <div class="test-card">
+                <div class="tc-top"><div class="tc-icon" style="background:#e0f2fe;color:#0284c7;"><i class="fas fa-kidneys"></i></div><span class="tc-discount">38% OFF</span></div>
+                <h3>Kidney Function Test (KFT)</h3>
+                <div class="tc-params"><i class="fas fa-list-check"></i> 10 Parameters</div>
+                <div class="tc-price-row"><span class="tc-price">₹499</span><span class="tc-mrp">₹800</span></div>
+                <button class="tc-book" data-test="Kidney Function Test"><i class="fas fa-calendar-check"></i> Book Now</button>
+            </div>
+            <div class="test-card">
+                <div class="tc-top"><div class="tc-icon" style="background:#fce7f3;color:#db2777;"><i class="fas fa-baby"></i></div><span class="tc-discount">50% OFF</span></div>
+                <h3>Vitamin D3 (25-Hydroxy)</h3>
+                <div class="tc-params"><i class="fas fa-list-check"></i> 1 Parameter</div>
+                <div class="tc-price-row"><span class="tc-price">₹599</span><span class="tc-mrp">₹1200</span></div>
+                <button class="tc-book" data-test="Vitamin D3"><i class="fas fa-calendar-check"></i> Book Now</button>
+            </div>
+            <div class="test-card">
+                <div class="tc-top"><div class="tc-icon" style="background:#fef9c3;color:#ca8a04;"><i class="fas fa-bone"></i></div><span class="tc-discount">42% OFF</span></div>
+                <h3>Vitamin B12</h3>
+                <div class="tc-params"><i class="fas fa-list-check"></i> 1 Parameter</div>
+                <div class="tc-price-row"><span class="tc-price">₹449</span><span class="tc-mrp">₹800</span></div>
+                <button class="tc-book" data-test="Vitamin B12"><i class="fas fa-calendar-check"></i> Book Now</button>
+            </div>
+        </div>
+    </section>
+    </div>
+
+    <!-- PACKAGES -->
+    <section class="section" id="packages">
+        <div class="section-head">
+            <div class="eyebrow"><i class="fas fa-gift"></i> Health Packages</div>
+            <h2>Complete Health Checkup Packages</h2>
+        </div>
+        <div class="pkg-grid">
+            <div class="pkg-card">
+                <h3>Basic Health Checkup</h3>
+                <div class="pkg-sub">Essential tests for regular monitoring</div>
+                <div class="pkg-price-row"><span class="pkg-price">₹999</span><span class="pkg-mrp">₹1800</span><span class="pkg-save">Save ₹801</span></div>
+                <ul class="pkg-features">
+                    <li><i class="fas fa-check-circle"></i> Complete Blood Count (CBC)</li>
+                    <li><i class="fas fa-check-circle"></i> Blood Sugar (Fasting)</li>
+                    <li><i class="fas fa-check-circle"></i> Lipid Profile</li>
+                    <li><i class="fas fa-check-circle"></i> Liver Function Test</li>
+                </ul>
+                <button class="pkg-btn pkg-btn-outline" data-pkg="Basic Health Checkup"><i class="fas fa-shopping-cart"></i> Book Package</button>
+            </div>
+            <div class="pkg-card featured">
+                <div class="pkg-ribbon">POPULAR</div>
+                <h3>Aarogyam C Pro</h3>
+                <div class="pkg-sub">Most comprehensive full-body checkup</div>
+                <div class="pkg-price-row"><span class="pkg-price">₹2,499</span><span class="pkg-mrp">₹4,500</span><span class="pkg-save">Save ₹2,001</span></div>
+                <ul class="pkg-features">
+                    <li><i class="fas fa-check-circle"></i> 69 Parameters Covered</li>
+                    <li><i class="fas fa-check-circle"></i> Diabetes Screening (HbA1c)</li>
+                    <li><i class="fas fa-check-circle"></i> Thyroid Profile</li>
+                    <li><i class="fas fa-check-circle"></i> Vitamin D &amp; B12</li>
+                </ul>
+                <button class="pkg-btn pkg-btn-solid" data-pkg="Aarogyam C Pro"><i class="fas fa-star"></i> Book Now</button>
+            </div>
+            <div class="pkg-card">
+                <h3>Full Body Checkup</h3>
+                <div class="pkg-sub">Complete health assessment</div>
+                <div class="pkg-price-row"><span class="pkg-price">₹1,799</span><span class="pkg-mrp">₹3,200</span><span class="pkg-save">Save ₹1,401</span></div>
+                <ul class="pkg-features">
+                    <li><i class="fas fa-check-circle"></i> 45 Parameters Covered</li>
+                    <li><i class="fas fa-check-circle"></i> CBC + ESR</li>
+                    <li><i class="fas fa-check-circle"></i> Blood Sugar &amp; HbA1c</li>
+                    <li><i class="fas fa-check-circle"></i> Lipid Profile</li>
+                </ul>
+                <button class="pkg-btn pkg-btn-outline" data-pkg="Full Body Checkup"><i class="fas fa-shopping-cart"></i> Book Package</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- WHY CHOOSE US -->
+    <div class="section-alt">
+    <section class="section">
+        <div class="why-wrap">
+            <div class="why-img">
+                <!-- Yahan Bhi Aapki Nayi Photo -->
+                <img src="lab-photo.jpg" alt="Rajan Path Lab Equipment" />
+                <div class="why-img-badge">
+                    <div class="wib-icon"><i class="fas fa-award"></i></div>
+                    <div><strong>15+ Years</strong><span>Trusted Diagnostics</span></div>
+                </div>
+            </div>
+            <div class="why-content">
+                <h2>Why Choose Rajan Path Lab?</h2>
+                <p>We combine advanced technology with clinical expertise to deliver accurate, reliable, and timely diagnostic reports.</p>
+                <div class="why-features">
+                    <div class="why-feature"><div class="wf-icon"><i class="fas fa-microscope"></i></div><div><strong>High-Precision Analyzers</strong><span>Latest diagnostic equipment</span></div></div>
+                    <div class="why-feature"><div class="wf-icon"><i class="fas fa-shield-alt"></i></div><div><strong>Zero-Error Protocol</strong><span>Double-verified results</span></div></div>
+                    <div class="why-feature"><div class="wf-icon"><i class="fas fa-bolt"></i></div><div><strong>Fast Digital Reports</strong><span>Within 24 hours</span></div></div>
+                    <div class="why-feature"><div class="wf-icon"><i class="fas fa-rupee-sign"></i></div><div><strong>Transparent Billing</strong><span>No hidden charges</span></div></div>
+                </div>
+            </div>
+        </div>
+    </section>
+    </div>
+
+    <!-- HOW IT WORKS -->
+    <section class="section">
+        <div class="section-head">
+            <div class="eyebrow"><i class="fas fa-route"></i> Simple Process</div>
+            <h2>How It Works</h2>
+        </div>
+        <div class="steps-grid">
+            <div class="step-card"><div class="step-num">1</div><div class="step-icon"><i class="fas fa-calendar-plus"></i></div><h3>Book Your Test</h3><p>Choose your test or package and book online in seconds.</p></div>
+            <div class="step-card"><div class="step-num">2</div><div class="step-icon"><i class="fas fa-house-chimney-medical"></i></div><h3>Sample Collection</h3><p>Visit our lab or get a home collection at your convenience.</p></div>
+            <div class="step-card"><div class="step-num">3</div><div class="step-icon"><i class="fas fa-file-medical-alt"></i></div><h3>Get Digital Reports</h3><p>Download your reports securely within 24 hours.</p></div>
+        </div>
+    </section>
+
+    <!-- VISIT US -->
+    <section class="section" id="visit" style="background:#fff;">
+        <div class="section-head">
+            <div class="eyebrow"><i class="fas fa-map-marker-alt"></i> Visit Us</div>
+            <h2>Find Our Lab</h2>
+        </div>
+        <div class="visit-wrap">
+            <div class="visit-info">
+                <div class="visit-item"><div class="vi-icon"><i class="fas fa-map-marker-alt"></i></div><div><strong>Address</strong><span>Manahar Bhushra, Pandwa Patan Road</span></div></div>
+                <div class="visit-item"><div class="vi-icon"><i class="fas fa-phone"></i></div><div><strong>Phone</strong><span>8709946177 / 9931002450</span></div></div>
+                <div class="visit-item"><div class="vi-icon"><i class="fas fa-clock"></i></div><div><strong>Working Hours</strong><span>Open 7 Days · 7:00 AM – 8:00 PM</span></div></div>
+                <div class="visit-item"><div class="vi-icon"><i class="fab fa-whatsapp"></i></div><div><strong>WhatsApp</strong><span>Chat with us for bookings</span></div></div>
+            </div>
+            <div class="visit-map">
+                <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3615.4217316374465!2d84.1485603!3d25.0232497!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x398da1c5188f6a91%3A0xc67e88383e589417!2sRajan%20Path%20Lab!5e0!3m2!1sen!2sin!4v1711234567890" allowfullscreen="" loading="lazy"></iframe>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="footer-inner">
+            <div>
+                <div style="display:flex;align-items:center;gap:12px;margin-bottom:16px;">
+                    <div style="width:44px;height:44px;background:linear-gradient(135deg,#008080,#20b2aa);border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:22px;font-weight:800;color:#fff;">R</div>
+                    <div>
+                        <div style="font-size:1.35rem;font-weight:800;color:#fff;">RAJAN <span style="color:#20b2aa;">PATH LAB</span></div>
+                    </div>
+                </div>
+                <p style="font-size:13.5px;line-height:1.7;color:#8fa8c0;">Trusted diagnostics with advanced technology, clinical precision and ethical practices. Serving Manahar Bhushra &amp; nearby areas.</p>
+            </div>
+            <div class="footer-col">
+                <h4>Quick Links</h4>
+                <ul><li><a href="#tests">Tests &amp; Packages</a></li><li><a href="#packages">Health Packages</a></li><li><a href="#visit">Visit Us</a></li></ul>
+            </div>
+            <div class="footer-col">
+                <h4>Contact</h4>
+                <ul class="footer-contact">
+                    <li><i class="fas fa-map-marker-alt"></i><span>Manahar Bhushra, Pandwa Patan Road</span></li>
+                    <li><i class="fas fa-phone"></i><span>8709946177 / 9931002450</span></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>© 2026 Rajan Path Lab. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <a href="https://wa.me/918709946177" class="whatsapp-float"><i class="fab fa-whatsapp"></i> <span>Chat on WhatsApp</span></a>
