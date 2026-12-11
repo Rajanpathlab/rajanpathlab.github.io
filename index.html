@@ -12,493 +12,361 @@
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js" defer></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
-/* ═══════════════ PREMIUM ROOT VARIABLES ═══════════════ */
-:root {
-    --primary: #0B1B3D; /* Deep Royal Navy */
-    --primary-light: #1A2F5C;
-    --accent: #C5A059; /* Classic Gold */
-    --accent-hover: #B08D4A;
-    --bg-main: #F8F9FA;
-    --bg-card: #FFFFFF;
-    --text-main: #2D3748;
-    --text-muted: #718096;
-    --border: #E2E8F0;
-    --green: #25D366;
-    --red: #E53E3E;
-    --shadow-sm: 0 4px 6px rgba(11, 27, 61, 0.05);
-    --shadow-md: 0 10px 25px rgba(11, 27, 61, 0.08);
-    --shadow-lg: 0 20px 40px rgba(11, 27, 61, 0.12);
-}
-
-* { box-sizing: border-box; margin: 0; padding: 0; }
-html { scroll-behavior: smooth; }
-body { font-family: 'Inter', sans-serif; background: var(--bg-main); color: var(--text-main); line-height: 1.6; -webkit-font-smoothing: antialiased; }
-h1, h2, h3, h4, .logo-main { font-family: 'Playfair Display', serif; }
-a { text-decoration: none; color: inherit; }
-img { max-width: 100%; display: block; }
-
-/* ═══════════════ PRELOADER ═══════════════ */
-#preloader { position: fixed; inset: 0; background: var(--primary); z-index: 99999; display: flex; flex-direction: column; align-items: center; justify-content: center; transition: opacity .6s, visibility .6s; }
-#preloader.hide { opacity: 0; visibility: hidden; pointer-events: none; }
-.preloader-logo-img { width: 150px; border-radius: 12px; margin-bottom: 20px; animation: pulseLogo 2s infinite; box-shadow: 0 0 30px rgba(197, 160, 89, 0.4); }
-@keyframes pulseLogo { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.05); } }
-.preloader-text { color: var(--accent); font-family: 'Playfair Display', serif; font-size: 1.5rem; letter-spacing: 2px; }
-
-/* ═══════════════ TOAST ═══════════════ */
-#toastContainer { position: fixed; top: 20px; right: 20px; z-index: 99999; display: flex; flex-direction: column; gap: 10px; max-width: 380px; width: 100%; pointer-events: none; }
-.toast { background: var(--primary); color: #fff; padding: 14px 20px; border-radius: 8px; box-shadow: var(--shadow-lg); display: flex; align-items: center; gap: 12px; pointer-events: auto; transform: translateX(120%); transition: transform .4s cubic-bezier(.34,1.56,.64,1); border-left: 4px solid var(--accent); }
-.toast.show { transform: translateX(0); }
-.toast.success { border-left-color: var(--green); }
-.toast.error { border-left-color: var(--red); }
-.toast.warning { border-left-color: #F59E0B; }
-.toast i { font-size: 1.2rem; color: var(--accent); }
-.toast .toast-close { margin-left: auto; cursor: pointer; opacity: .6; font-size: 1.2rem; }
-.toast .toast-close:hover { opacity: 1; }
-
-/* ═══════════════ TOP BAR ═══════════════ */
-.topbar { background: var(--primary); color: #A0AEC0; font-size: 12px; padding: 10px 5%; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; border-bottom: 1px solid rgba(255,255,255,0.1); }
-.topbar span, .topbar a { display: inline-flex; align-items: center; gap: 8px; color: #A0AEC0; transition: .2s; }
-.topbar a:hover { color: var(--accent); }
-.topbar i { color: var(--accent); }
-.topbar .topbar-badge { background: rgba(197, 160, 89, 0.15); color: var(--accent); padding: 4px 12px; border-radius: 20px; font-weight: 600; border: 1px solid rgba(197, 160, 89, 0.3); }
-
-/* ═══════════════ HEADER ═══════════════ */
-header { background: #fff; padding: 15px 5%; display: flex; justify-content: space-between; align-items: center; gap: 20px; position: sticky; top: 0; z-index: 1000; box-shadow: var(--shadow-sm); border-bottom: 2px solid var(--accent); flex-wrap: wrap; }
-.header-logo { display: flex; align-items: center; gap: 12px; }
-.header-logo .logo-icon { width: 48px; height: 48px; background: var(--primary); border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: 24px; font-weight: 800; color: var(--accent); border: 2px solid var(--accent); }
-.header-logo .logo-main { font-size: 1.6rem; font-weight: 800; color: var(--primary); letter-spacing: -0.5px; line-height: 1.1; }
-.header-logo .logo-main span { color: var(--accent); }
-.header-logo .logo-tagline { font-size: 0.65rem; font-weight: 600; letter-spacing: 1.5px; text-transform: uppercase; color: var(--text-muted); margin-top: 2px; }
-.header-search { flex: 1; min-width: 250px; max-width: 500px; display: flex; background: var(--bg-main); border: 1px solid var(--border); border-radius: 8px; overflow: hidden; transition: .3s; }
-.header-search:focus-within { border-color: var(--accent); box-shadow: 0 0 0 3px rgba(197, 160, 89, 0.15); background: #fff; }
-.header-search input { flex: 1; border: none; background: transparent; padding: 12px 16px; font-size: 14px; outline: none; color: var(--text-main); }
-.header-search button { background: var(--primary); color: var(--accent); border: none; padding: 0 20px; cursor: pointer; transition: .2s; }
-.header-search button:hover { background: var(--primary-light); }
-header nav { display: flex; align-items: center; gap: 5px; flex-wrap: wrap; }
-header nav a { color: var(--text-main); font-weight: 600; font-size: 14px; padding: 8px 12px; border-radius: 6px; transition: .2s; }
-header nav a:hover { color: var(--accent); background: rgba(197, 160, 89, 0.05); }
-.patient-portal-btn, .admin-login-btn { color: #fff; border: none; padding: 10px 18px; border-radius: 8px; font-weight: 600; font-size: 13px; cursor: pointer; transition: .2s; display: inline-flex; align-items: center; gap: 8px; margin-left: 5px; }
-.patient-portal-btn { background: var(--primary); border: 1px solid var(--accent); }
-.patient-portal-btn:hover { background: var(--primary-light); box-shadow: 0 4px 12px rgba(11, 27, 61, 0.2); }
-.admin-login-btn { background: var(--accent); color: var(--primary); }
-.admin-login-btn:hover { background: var(--accent-hover); box-shadow: 0 4px 12px rgba(197, 160, 89, 0.3); }
-
-/* ═══════════════ HERO ═══════════════ */
-.hero-new { position: relative; background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%); color: #fff; padding: 80px 5%; overflow: hidden; }
-.hero-new::before { content: ''; position: absolute; inset: 0; background: radial-gradient(circle at 15% 20%, rgba(197, 160, 89, 0.15), transparent 50%), radial-gradient(circle at 85% 80%, rgba(197, 160, 89, 0.1), transparent 50%); pointer-events: none; }
-.hero-inner { position: relative; max-width: 1200px; margin: 0 auto; display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 60px; align-items: center; }
-.hero-badge { display: inline-flex; align-items: center; gap: 8px; background: rgba(197, 160, 89, 0.15); border: 1px solid rgba(197, 160, 89, 0.4); color: var(--accent); padding: 8px 18px; border-radius: 30px; font-size: 13px; font-weight: 600; margin-bottom: 24px; }
-.hero-left h1 { font-size: 3.5rem; line-height: 1.1; font-weight: 800; margin: 0 0 20px; letter-spacing: -1px; }
-.hero-left h1 span { color: var(--accent); }
-.hero-left p { font-size: 1.1rem; color: #CBD5E0; max-width: 520px; margin: 0 0 35px; line-height: 1.7; }
-.hero-cta { display: flex; gap: 16px; flex-wrap: wrap; margin-bottom: 40px; }
-.btn-hero-primary { background: var(--accent); color: var(--primary); padding: 16px 32px; border-radius: 8px; font-weight: 700; font-size: 15px; display: inline-flex; align-items: center; gap: 10px; border: none; cursor: pointer; transition: .3s; box-shadow: 0 8px 20px rgba(197, 160, 89, 0.3); }
-.btn-hero-primary:hover { background: var(--accent-hover); transform: translateY(-2px); box-shadow: 0 12px 25px rgba(197, 160, 89, 0.4); }
-.btn-hero-secondary { background: transparent; color: #fff; padding: 16px 30px; border-radius: 8px; font-weight: 700; font-size: 15px; border: 1.5px solid rgba(255,255,255,0.3); cursor: pointer; display: inline-flex; align-items: center; gap: 10px; transition: .3s; }
-.btn-hero-secondary:hover { background: rgba(255,255,255,0.1); border-color: #fff; transform: translateY(-2px); }
-.hero-trust { display: flex; gap: 40px; flex-wrap: wrap; padding-top: 30px; border-top: 1px solid rgba(255,255,255,0.15); }
-.hero-trust div { display: flex; flex-direction: column; }
-.hero-trust strong { font-size: 1.8rem; font-weight: 800; color: var(--accent); font-family: 'Playfair Display', serif; }
-.hero-trust span { font-size: 12px; color: #A0AEC0; text-transform: uppercase; letter-spacing: 1px; margin-top: 4px; }
-.hero-right { position: relative; }
-.hero-img-wrap { position: relative; border-radius: 20px; overflow: hidden; box-shadow: 0 30px 60px rgba(0,0,0,0.4); border: 4px solid rgba(197, 160, 89, 0.3); }
-.hero-img-wrap img { width: 100%; height: 480px; object-fit: cover; }
-.hero-float-card { position: absolute; background: #fff; color: var(--primary); padding: 15px 20px; border-radius: 12px; box-shadow: 0 15px 35px rgba(0,0,0,0.2); display: flex; align-items: center; gap: 15px; animation: floatY 4s ease-in-out infinite; border-left: 4px solid var(--accent); }
-.hero-float-card .fc-icon { width: 45px; height: 45px; border-radius: 10px; background: rgba(197, 160, 89, 0.1); color: var(--accent); display: flex; align-items: center; justify-content: center; font-size: 20px; }
-.hero-float-card .fc-title { font-size: 14px; font-weight: 700; font-family: 'Playfair Display', serif; }
-.hero-float-card .fc-sub { font-size: 12px; color: var(--text-muted); }
-.hero-float-card.fc-1 { top: 30px; left: -30px; animation-delay: 0s; }
-.hero-float-card.fc-2 { bottom: 30px; right: -20px; animation-delay: 2s; }
-@keyframes floatY { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-15px); } }
-
-/* ═══════════════ TRUST STRIP ═══════════════ */
-.trust-strip { background: #fff; border-bottom: 1px solid var(--border); padding: 0 5%; }
-.trust-strip-inner { max-width: 1200px; margin: 0 auto; display: grid; grid-template-columns: repeat(4, 1fr); }
-.trust-item { display: flex; align-items: center; gap: 15px; padding: 25px 20px; border-right: 1px solid var(--border); transition: .2s; }
-.trust-item:last-child { border-right: none; }
-.trust-item:hover { background: var(--bg-main); }
-.trust-item .ti-icon { width: 50px; height: 50px; border-radius: 12px; background: rgba(197, 160, 89, 0.1); color: var(--accent); display: flex; align-items: center; justify-content: center; font-size: 22px; }
-.trust-item .ti-text strong { display: block; font-size: 15px; font-weight: 700; color: var(--primary); font-family: 'Playfair Display', serif; }
-.trust-item .ti-text span { font-size: 13px; color: var(--text-muted); }
-
-/* ═══════════════ SECTION HEADINGS ═══════════════ */
-.section { padding: 80px 5%; max-width: 1200px; margin: 0 auto; }
-.section-alt { background: #fff; border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
-.section-head { text-align: center; max-width: 650px; margin: 0 auto 50px; }
-.section-head .eyebrow { display: inline-flex; align-items: center; gap: 8px; background: rgba(197, 160, 89, 0.1); color: var(--accent); font-size: 12px; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase; padding: 6px 18px; border-radius: 30px; margin-bottom: 16px; }
-.section-head h2 { font-size: 2.4rem; font-weight: 800; color: var(--primary); margin: 0 0 15px; line-height: 1.2; }
-.section-head p { color: var(--text-muted); font-size: 15px; }
-
-/* ═══════════════ GALLERY (NEW) ═══════════════ */
-.gallery-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
-.gallery-item { position: relative; border-radius: 16px; overflow: hidden; box-shadow: var(--shadow-md); height: 280px; cursor: pointer; }
-.gallery-item img { width: 100%; height: 100%; object-fit: cover; transition: transform .5s; }
-.gallery-item:hover img { transform: scale(1.08); }
-.gallery-overlay { position: absolute; inset: 0; background: linear-gradient(to top, rgba(11, 27, 61, 0.9), transparent); opacity: 0; transition: .3s; display: flex; align-items: flex-end; padding: 20px; }
-.gallery-item:hover .gallery-overlay { opacity: 1; }
-.gallery-overlay span { color: #fff; font-weight: 600; font-family: 'Playfair Display', serif; font-size: 1.1rem; }
-
-/* ═══════════════ TEST CARDS ═══════════════ */
-.test-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 24px; }
-.test-card { background: #fff; border: 1px solid var(--border); border-radius: 16px; padding: 24px; transition: .3s; position: relative; display: flex; flex-direction: column; }
-.test-card:hover { border-color: var(--accent); transform: translateY(-6px); box-shadow: var(--shadow-lg); }
-.test-card .tc-top { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 16px; }
-.test-card .tc-icon { width: 55px; height: 55px; border-radius: 12px; background: rgba(11, 27, 61, 0.05); color: var(--primary); display: flex; align-items: center; justify-content: center; font-size: 24px; }
-.test-card .tc-discount { background: var(--accent); color: var(--primary); font-size: 11px; font-weight: 800; padding: 4px 10px; border-radius: 20px; }
-.test-card h3 { font-size: 1.15rem; font-weight: 700; color: var(--primary); margin: 0 0 8px; font-family: 'Playfair Display', serif; }
-.test-card .tc-params { font-size: 13px; color: var(--text-muted); margin-bottom: 20px; display: flex; align-items: center; gap: 8px; }
-.test-card .tc-price-row { display: flex; align-items: baseline; gap: 10px; margin-bottom: 20px; margin-top: auto; }
-.test-card .tc-price { font-size: 1.6rem; font-weight: 800; color: var(--primary); }
-.test-card .tc-mrp { font-size: 14px; color: #A0AEC0; text-decoration: line-through; }
-.test-card .tc-book { width: 100%; background: var(--primary); color: #fff; border: none; padding: 12px; border-radius: 8px; font-weight: 700; font-size: 14px; cursor: pointer; transition: .2s; display: flex; align-items: center; justify-content: center; gap: 8px; }
-.test-card .tc-book:hover { background: var(--accent); color: var(--primary); }
-
-/* ═══════════════ PACKAGES ═══════════════ */
-.pkg-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 30px; }
-.pkg-card { background: #fff; border: 1px solid var(--border); border-radius: 20px; padding: 35px 30px; transition: .3s; position: relative; overflow: hidden; display: flex; flex-direction: column; }
-.pkg-card:hover { transform: translateY(-8px); box-shadow: var(--shadow-lg); border-color: var(--accent); }
-.pkg-card.featured { background: var(--primary); color: #fff; border-color: var(--accent); box-shadow: 0 20px 50px rgba(11, 27, 61, 0.3); }
-.pkg-ribbon { position: absolute; top: 20px; right: -35px; background: var(--accent); color: var(--primary); font-size: 11px; font-weight: 800; padding: 6px 45px; transform: rotate(38deg); }
-.pkg-card h3 { font-size: 1.4rem; font-weight: 800; margin: 0 0 8px; color: var(--primary); font-family: 'Playfair Display', serif; }
-.pkg-card.featured h3 { color: #fff; }
-.pkg-card .pkg-sub { font-size: 14px; color: var(--text-muted); margin-bottom: 25px; }
-.pkg-card.featured .pkg-sub { color: #CBD5E0; }
-.pkg-card .pkg-price-row { display: flex; align-items: baseline; gap: 12px; margin-bottom: 25px; flex-wrap: wrap; }
-.pkg-card .pkg-price { font-size: 2.4rem; font-weight: 800; color: var(--primary); }
-.pkg-card.featured .pkg-price { color: var(--accent); }
-.pkg-card .pkg-mrp { font-size: 15px; color: #A0AEC0; text-decoration: line-through; }
-.pkg-card .pkg-save { background: rgba(37, 211, 102, 0.15); color: #059669; font-size: 12px; font-weight: 700; padding: 4px 12px; border-radius: 20px; }
-.pkg-card.featured .pkg-save { background: rgba(197, 160, 89, 0.2); color: var(--accent); }
-.pkg-features { list-style: none; padding: 0; margin: 0 0 30px; display: flex; flex-direction: column; gap: 14px; flex: 1; }
-.pkg-features li { display: flex; align-items: flex-start; gap: 12px; font-size: 14px; color: var(--text-main); }
-.pkg-card.featured .pkg-features li { color: #E2E8F0; }
-.pkg-features li i { color: var(--accent); margin-top: 3px; }
-.pkg-btn { width: 100%; padding: 14px; border-radius: 8px; font-weight: 700; font-size: 15px; cursor: pointer; border: none; transition: .2s; display: flex; align-items: center; justify-content: center; gap: 8px; }
-.pkg-btn-outline { background: var(--bg-main); color: var(--primary); border: 1px solid var(--border); }
-.pkg-btn-outline:hover { background: var(--primary); color: #fff; border-color: var(--primary); }
-.pkg-btn-solid { background: var(--accent); color: var(--primary); }
-.pkg-btn-solid:hover { background: var(--accent-hover); transform: translateY(-2px); }
-
-/* ═══════════════ WHY CHOOSE US ═══════════════ */
-.why-wrap { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: center; }
-.why-img { position: relative; border-radius: 20px; overflow: hidden; box-shadow: var(--shadow-lg); border: 4px solid #fff; }
-.why-img img { width: 100%; height: 500px; object-fit: cover; }
-.why-img-badge { position: absolute; bottom: 25px; left: 25px; background: #fff; padding: 18px 25px; border-radius: 12px; box-shadow: var(--shadow-md); display: flex; align-items: center; gap: 15px; border-left: 4px solid var(--accent); }
-.why-img-badge .wib-icon { width: 50px; height: 50px; border-radius: 10px; background: var(--primary); color: var(--accent); display: flex; align-items: center; justify-content: center; font-size: 22px; }
-.why-img-badge strong { display: block; font-size: 16px; color: var(--primary); font-family: 'Playfair Display', serif; }
-.why-img-badge span { font-size: 13px; color: var(--text-muted); }
-.why-content h2 { font-size: 2.4rem; font-weight: 800; color: var(--primary); margin: 0 0 20px; }
-.why-content > p { color: var(--text-muted); font-size: 15px; margin: 0 0 30px; line-height: 1.8; }
-.why-features { display: grid; grid-template-columns: 1fr 1fr; gap: 25px; }
-.why-feature { display: flex; gap: 15px; align-items: flex-start; }
-.why-feature .wf-icon { width: 48px; height: 48px; border-radius: 12px; background: rgba(197, 160, 89, 0.1); color: var(--accent); display: flex; align-items: center; justify-content: center; font-size: 20px; flex-shrink: 0; }
-.why-feature strong { display: block; font-size: 15px; font-weight: 700; color: var(--primary); margin-bottom: 4px; font-family: 'Playfair Display', serif; }
-.why-feature span { font-size: 13px; color: var(--text-muted); line-height: 1.5; }
-
-/* ═══════════════ HOW IT WORKS ═══════════════ */
-.steps-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 30px; }
-.step-card { background: #fff; border: 1px solid var(--border); border-radius: 16px; padding: 40px 30px; text-align: center; transition: .3s; position: relative; }
-.step-card:hover { transform: translateY(-6px); box-shadow: var(--shadow-md); border-color: var(--accent); }
-.step-num { position: absolute; top: -20px; left: 50%; transform: translateX(-50%); width: 40px; height: 40px; border-radius: 50%; background: var(--accent); color: var(--primary); font-weight: 800; font-size: 16px; display: flex; align-items: center; justify-content: center; box-shadow: 0 5px 15px rgba(197, 160, 89, 0.4); }
-.step-card .step-icon { width: 70px; height: 70px; border-radius: 20px; background: rgba(11, 27, 61, 0.05); color: var(--primary); display: flex; align-items: center; justify-content: center; font-size: 28px; margin: 15px auto 20px; }
-.step-card h3 { font-size: 1.2rem; font-weight: 700; color: var(--primary); margin: 0 0 10px; font-family: 'Playfair Display', serif; }
-.step-card p { font-size: 14px; color: var(--text-muted); }
-
-/* ═══════════════ CENTERS ═══════════════ */
-.centers-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 25px; }
-.center-card { background: #fff; border: 1px solid var(--border); border-radius: 16px; padding: 30px; transition: .3s; }
-.center-card:hover { transform: translateY(-5px); box-shadow: var(--shadow-md); border-color: var(--accent); }
-.center-card .cc-icon { width: 60px; height: 60px; border-radius: 14px; background: rgba(11, 27, 61, 0.05); color: var(--primary); display: flex; align-items: center; justify-content: center; font-size: 24px; margin-bottom: 20px; }
-.center-card h3 { font-size: 1.2rem; font-weight: 800; color: var(--primary); margin: 0 0 5px; font-family: 'Playfair Display', serif; }
-.center-card .cc-person { font-size: 13px; color: var(--accent); font-weight: 600; margin-bottom: 12px; }
-.center-card .cc-addr { font-size: 14px; color: var(--text-muted); line-height: 1.6; }
-.center-card .cc-tag { display: inline-block; margin-top: 15px; font-size: 12px; font-weight: 700; padding: 5px 14px; border-radius: 20px; background: rgba(197, 160, 89, 0.1); color: var(--accent); }
-
-/* ═══════════════ PARTNERS ═══════════════ */
-.partner-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 25px; }
-.partner-item { background: #fff; border: 1px solid var(--border); border-radius: 16px; padding: 30px 20px; text-align: center; transition: .3s; }
-.partner-item:hover { transform: translateY(-5px); box-shadow: var(--shadow-md); border-color: var(--accent); }
-.partner-item .p-icon { width: 70px; height: 70px; border-radius: 16px; margin: 0 auto 18px; display: flex; align-items: center; justify-content: center; font-size: 30px; background: var(--bg-main); color: var(--primary); }
-.partner-item p { font-weight: 800; margin: 0; font-size: 16px; color: var(--primary); font-family: 'Playfair Display', serif; }
-.partner-item span { font-size: 13px; color: var(--text-muted); display: block; margin-top: 5px; }
-
-/* ═══════════════ TESTIMONIALS ═══════════════ */
-.testi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 25px; }
-.testi-card { background: #fff; border: 1px solid var(--border); border-radius: 16px; padding: 30px; transition: .3s; display: flex; flex-direction: column; }
-.testi-card:hover { transform: translateY(-5px); box-shadow: var(--shadow-md); border-color: var(--accent); }
-.testi-stars { color: var(--accent); font-size: 16px; margin-bottom: 15px; }
-.testi-text { font-size: 15px; color: var(--text-main); line-height: 1.7; margin: 0 0 25px; flex: 1; font-style: italic; }
-.testi-user { display: flex; align-items: center; gap: 15px; padding-top: 20px; border-top: 1px solid var(--border); }
-.testi-avatar { width: 50px; height: 50px; border-radius: 50%; background: var(--primary); color: var(--accent); display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 18px; }
-.testi-user strong { display: block; font-size: 15px; color: var(--primary); font-family: 'Playfair Display', serif; }
-.testi-user span { font-size: 13px; color: var(--text-muted); }
-
-/* ═══════════════ CTA BANNER ═══════════════ */
-.cta-banner { position: relative; background: linear-gradient(135deg, var(--primary), var(--primary-light)); border-radius: 24px; padding: 60px 40px; overflow: hidden; text-align: center; color: #fff; max-width: 1200px; margin: 0 auto 80px; border: 1px solid var(--accent); }
-.cta-banner h2 { font-size: 2.4rem; font-weight: 800; margin: 0 0 15px; color: var(--accent); }
-.cta-banner p { color: #CBD5E0; font-size: 16px; max-width: 600px; margin: 0 auto 30px; }
-.cta-btns { display: flex; gap: 15px; justify-content: center; flex-wrap: wrap; }
-
-/* ═══════════════ VISIT US ═══════════════ */
-.visit-wrap { display: grid; grid-template-columns: 1fr 1.2fr; gap: 50px; align-items: stretch; }
-.visit-info { display: flex; flex-direction: column; gap: 20px; justify-content: center; }
-.visit-item { display: flex; gap: 20px; align-items: flex-start; background: #fff; border: 1px solid var(--border); border-radius: 12px; padding: 25px; transition: .3s; }
-.visit-item:hover { border-color: var(--accent); box-shadow: var(--shadow-sm); }
-.visit-item .vi-icon { width: 50px; height: 50px; border-radius: 12px; background: rgba(197, 160, 89, 0.1); color: var(--accent); display: flex; align-items: center; justify-content: center; font-size: 20px; flex-shrink: 0; }
-.visit-item strong { display: block; font-size: 15px; font-weight: 700; color: var(--primary); margin-bottom: 5px; font-family: 'Playfair Display', serif; }
-.visit-item span { font-size: 14px; color: var(--text-muted); line-height: 1.6; }
-.visit-map { border-radius: 16px; overflow: hidden; border: 1px solid var(--border); box-shadow: var(--shadow-md); min-height: 400px; }
-.visit-map iframe { width: 100%; height: 100%; min-height: 400px; border: 0; }
-
-/* ═══════════════ FOOTER ═══════════════ */
-footer { background: var(--primary); color: #A0AEC0; padding: 70px 5% 0; border-top: 4px solid var(--accent); }
-.footer-inner { max-width: 1200px; margin: 0 auto; display: grid; grid-template-columns: 1.5fr 1fr 1fr 1.2fr; gap: 50px; padding-bottom: 50px; }
-.footer-brand p { font-size: 14px; line-height: 1.8; margin: 20px 0; }
-.footer-social { display: flex; gap: 12px; }
-.footer-social a { width: 40px; height: 40px; border-radius: 10px; background: rgba(255,255,255,0.05); color: #fff; display: flex; align-items: center; justify-content: center; transition: .3s; }
-.footer-social a:hover { background: var(--accent); color: var(--primary); transform: translateY(-3px); }
-.footer-col h4 { color: #fff; font-size: 16px; font-weight: 700; margin: 0 0 20px; font-family: 'Playfair Display', serif; }
-.footer-col ul { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 12px; }
-.footer-col ul a { color: #A0AEC0; font-size: 14px; transition: .2s; }
-.footer-col ul a:hover { color: var(--accent); padding-left: 5px; }
-.footer-contact li { display: flex; gap: 12px; align-items: flex-start; font-size: 14px; line-height: 1.6; }
-.footer-contact li i { color: var(--accent); margin-top: 4px; }
-.footer-bottom { max-width: 1200px; margin: 0 auto; padding: 25px 0; border-top: 1px solid rgba(255,255,255,0.1); display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 15px; }
-.footer-bottom p { font-size: 13px; }
-
-/* ═══════════════ WHATSAPP FLOAT ═══════════════ */
-.whatsapp-float { position: fixed; bottom: 30px; right: 30px; background: #25D366; color: #fff; padding: 15px 25px; border-radius: 50px; font-weight: 700; z-index: 1000; box-shadow: 0 10px 25px rgba(37, 211, 102, 0.4); display: flex; align-items: center; gap: 10px; font-size: 15px; transition: .3s; }
-.whatsapp-float:hover { transform: translateY(-5px); box-shadow: 0 15px 35px rgba(37, 211, 102, 0.5); }
-.whatsapp-float i { font-size: 22px; }
-
-/* ═══════════════ MODALS & ADMIN PANEL (Kept Intact) ═══════════════ */
-/* Login Modal */
-.login-modal { display: none; position: fixed; inset: 0; background: rgba(11, 27, 61, 0.8); z-index: 10001; align-items: center; justify-content: center; padding: 20px; backdrop-filter: blur(5px); }
-.login-modal.show { display: flex; }
-.login-modal-content { background: #fff; padding: 40px; border-radius: 16px; max-width: 400px; width: 100%; box-shadow: var(--shadow-lg); border-top: 5px solid var(--accent); }
-.login-modal-content h3 { margin-top: 0; color: var(--primary); font-size: 1.5rem; }
-.login-modal-content label { display: block; font-weight: 600; margin: 15px 0 5px; font-size: 13px; color: var(--text-muted); }
-.login-modal-content input { width: 100%; padding: 12px; border: 1px solid var(--border); border-radius: 8px; font-size: 14px; background: var(--bg-main); }
-.login-modal-content input:focus { outline: none; border-color: var(--accent); }
-.login-modal-content .btn-close { background: #E2E8F0; color: var(--text-main); border: none; padding: 12px; width: 100%; border-radius: 8px; font-weight: 600; cursor: pointer; margin-top: 10px; }
-
-/* Admin Panel */
-#adminPanelWrapper { display: none; position: fixed; inset: 0; background: rgba(11, 27, 61, 0.9); z-index: 9999; overflow-y: auto; padding: 20px; backdrop-filter: blur(4px); }
-#adminPanelWrapper.active { display: block; }
-#adminPanelContainer { max-width: 1400px; margin: 0 auto; background: var(--bg-main); border-radius: 16px; box-shadow: var(--shadow-lg); overflow: hidden; min-height: 90vh; display: flex; flex-direction: column; }
-.admin-header { background: var(--primary); color: #fff; padding: 15px 30px; display: flex; justify-content: space-between; align-items: center; border-bottom: 3px solid var(--accent); }
-.admin-header h2 { color: #fff; margin: 0; font-size: 20px; font-family: 'Playfair Display', serif; }
-.admin-user { display: flex; align-items: center; gap: 15px; }
-.logout-btn, .dark-toggle { background: var(--red); border: none; padding: 8px 18px; border-radius: 6px; color: #fff; font-weight: 600; cursor: pointer; transition: .2s; }
-.logout-btn:hover { background: #C53030; }
-.dark-toggle { background: var(--accent); color: var(--primary); }
-.dark-toggle:hover { background: var(--accent-hover); }
-.admin-body { display: flex; flex: 1; overflow: hidden; }
-.admin-sidebar { width: 250px; background: var(--primary-light); padding: 20px 0; flex-shrink: 0; overflow-y: auto; }
-.admin-sidebar .nav-label { font-size: 11px; text-transform: uppercase; letter-spacing: 1px; color: #A0AEC0; padding: 15px 25px 5px; font-weight: 700; }
-.admin-sidebar a { display: flex; align-items: center; gap: 12px; padding: 12px 25px; color: #CBD5E0; font-weight: 500; font-size: 14px; cursor: pointer; transition: .2s; border-left: 4px solid transparent; }
-.admin-sidebar a:hover { background: rgba(255,255,255,0.05); color: #fff; }
-.admin-sidebar a.active { background: rgba(197, 160, 89, 0.15); border-left-color: var(--accent); color: var(--accent); }
-.admin-content { flex: 1; padding: 30px; overflow-y: auto; background: var(--bg-main); }
-.admin-section { display: none; animation: fadeUp .3s ease; }
-.admin-section.active { display: block; }
-@keyframes fadeUp { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
-
-/* Admin Tables & Cards */
-.stats-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 20px; margin-bottom: 30px; }
-.stat-card { background: #fff; padding: 20px; border-radius: 12px; border: 1px solid var(--border); display: flex; align-items: center; gap: 15px; box-shadow: var(--shadow-sm); }
-.stat-card .icon { width: 50px; height: 50px; border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: 22px; }
-.stat-card .icon.blue { background: #EBF8FF; color: #3182CE; }
-.stat-card .icon.green { background: #F0FFF4; color: #38A169; }
-.stat-card .icon.red { background: #FFF5F5; color: #E53E3E; }
-.stat-card .icon.purple { background: #FAF5FF; color: #805AD5; }
-.stat-card .icon.orange { background: #FFFAF0; color: #DD6B20; }
-.stat-card .icon.teal { background: #E6FFFA; color: #319795; }
-.stat-card .info h4 { font-size: 24px; font-weight: 800; margin: 0; color: var(--primary); }
-.stat-card .info p { font-size: 13px; margin: 0; color: var(--text-muted); font-weight: 500; }
-.table-wrap { background: #fff; border: 1px solid var(--border); border-radius: 12px; overflow: auto; margin-top: 15px; }
-.table-wrap table { width: 100%; border-collapse: collapse; font-size: 14px; }
-.table-wrap th { background: #F8FAFC; font-weight: 700; text-align: left; padding: 15px; border-bottom: 2px solid var(--border); color: var(--primary); }
-.table-wrap td { padding: 12px 15px; border-bottom: 1px solid var(--border); color: var(--text-main); }
-.badge-status { display: inline-block; padding: 4px 12px; border-radius: 20px; font-size: 12px; font-weight: 700; }
-.badge-status.paid { background: #C6F6D5; color: #22543D; }
-.badge-status.unpaid { background: #FED7D7; color: #742A2A; }
-.badge-status.pending { background: #FEFCBF; color: #744210; }
-.badge-status.process { background: #BEE3F8; color: #2A4365; }
-.badge-status.done { background: #E9D8FD; color: #44337A; }
-.btn { display: inline-flex; align-items: center; gap: 8px; padding: 8px 16px; border-radius: 6px; font-weight: 600; font-size: 13px; border: none; cursor: pointer; transition: .2s; }
-.btn-primary { background: var(--primary); color: #fff; }
-.btn-primary:hover { background: var(--primary-light); }
-.btn-red { background: var(--red); color: #fff; }
-.btn-red:hover { background: #C53030; }
-.btn-outline { background: transparent; border: 1px solid var(--border); color: var(--text-main); }
-.btn-outline:hover { background: var(--bg-main); }
-.btn-sm { padding: 5px 10px; font-size: 12px; }
-.btn-gold { background: var(--accent); color: var(--primary); }
-.btn-gold:hover { background: var(--accent-hover); }
-.btn-success { background: #38A169; color: #fff; }
-.btn-success:hover { background: #2F855A; }
-.form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 15px; background: #fff; padding: 20px; border-radius: 12px; border: 1px solid var(--border); margin-bottom: 20px; }
-.form-grid label { font-weight: 600; font-size: 13px; display: flex; flex-direction: column; gap: 6px; color: var(--primary); }
-.form-grid label input, .form-grid label select { padding: 10px; border-radius: 6px; border: 1px solid var(--border); background: var(--bg-main); font-size: 14px; }
-.form-grid label input:focus, .form-grid label select:focus { outline: none; border-color: var(--accent); }
-.toolbar { display: flex; flex-wrap: wrap; gap: 15px; align-items: center; margin-bottom: 15px; }
-.toolbar .search-box { display: flex; align-items: center; background: #fff; border: 1px solid var(--border); border-radius: 8px; padding: 0 15px; flex: 1; min-width: 200px; }
-.toolbar .search-box input { border: none; background: transparent; padding: 10px; font-size: 14px; width: 100%; outline: none; }
-.template-box { background: #fff; border: 1px solid var(--border); border-radius: 12px; padding: 20px; margin-bottom: 20px; }
-.template-box .msg-preview { background: var(--bg-main); padding: 15px; border-radius: 8px; border-left: 4px solid var(--green); font-size: 14px; white-space: pre-wrap; color: var(--text-main); margin: 10px 0; }
-.settings-group { background: #fff; padding: 25px; border-radius: 12px; border: 1px solid var(--border); margin-bottom: 20px; }
-.settings-group label { font-weight: 600; display: block; margin: 15px 0 5px; font-size: 13px; color: var(--primary); }
-.settings-group input, .settings-group textarea { width: 100%; padding: 12px; border: 1px solid var(--border); border-radius: 8px; font-size: 14px; background: var(--bg-main); }
-.settings-group input:focus, .settings-group textarea:focus { outline: none; border-color: var(--accent); }
-.premium-badge { background: var(--accent); color: var(--primary); font-size: 10px; font-weight: 800; padding: 3px 10px; border-radius: 20px; text-transform: uppercase; margin-left: 10px; }
-
-/* Modals (Pay, Invoice, UPI, Portal) */
-.pay-confirm-modal, .invoice-modal, .upi-modal, .patient-portal-modal { display: none; position: fixed; inset: 0; background: rgba(11, 27, 61, 0.8); z-index: 10002; align-items: center; justify-content: center; padding: 20px; backdrop-filter: blur(4px); }
-.pay-confirm-modal.show, .invoice-modal.show, .upi-modal.show, .patient-portal-modal.active { display: flex; }
-.pay-confirm-content, .invoice-modal-content, .upi-modal-content { background: #fff; border-radius: 16px; padding: 30px; box-shadow: var(--shadow-lg); max-width: 500px; width: 100%; max-height: 90vh; overflow-y: auto; }
-.pay-confirm-content h3, .upi-modal-content h3 { color: var(--primary); margin-top: 0; font-family: 'Playfair Display', serif; }
-.pay-detail-row { display: flex; justify-content: space-between; padding: 10px 0; border-bottom: 1px solid var(--border); font-size: 14px; }
-.pay-detail-row .label { color: var(--text-muted); }
-.pay-detail-row .value { font-weight: 700; color: var(--primary); }
-.pay-amount-large { font-size: 2.5rem; font-weight: 800; color: var(--primary); text-align: center; padding: 15px 0; background: var(--bg-main); border-radius: 12px; margin: 15px 0; }
-.pay-method-group { display: flex; gap: 10px; flex-wrap: wrap; margin: 15px 0; }
-.pay-method-group label { display: flex; align-items: center; gap: 8px; background: var(--bg-main); padding: 8px 16px; border-radius: 30px; font-size: 13px; font-weight: 600; cursor: pointer; border: 2px solid transparent; transition: .2s; }
-.pay-method-group label.selected { border-color: var(--accent); background: rgba(197, 160, 89, 0.1); color: var(--primary); }
-.pay-btns { display: flex; gap: 15px; margin-top: 20px; }
-.pay-btns .btn { flex: 1; justify-content: center; padding: 12px; font-size: 15px; }
-.pay-btns .btn-cancel { background: #E2E8F0; color: var(--text-main); border: none; border-radius: 8px; font-weight: 600; cursor: pointer; }
-.badge-pay-confirmed { background: #C6F6D5; color: #22543D; font-size: 11px; font-weight: 700; padding: 3px 10px; border-radius: 20px; }
-.invoice-print-area .invoice-header { display: flex; justify-content: space-between; border-bottom: 2px solid var(--primary); padding-bottom: 15px; margin-bottom: 20px; }
-.invoice-print-area .invoice-header h2 { margin: 0; color: var(--primary); font-family: 'Playfair Display', serif; }
-.invoice-print-area .invoice-details { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 20px; font-size: 14px; }
-.invoice-print-area table { width: 100%; border-collapse: collapse; margin: 15px 0; }
-.invoice-print-area table th { background: var(--bg-main); text-align: left; padding: 10px; border: 1px solid var(--border); color: var(--primary); }
-.invoice-print-area table td { padding: 10px; border: 1px solid var(--border); }
-.invoice-print-area .total-row { font-weight: 800; font-size: 1.2rem; color: var(--primary); }
-.invoice-print-area .no-print { margin-top: 25px; display: flex; gap: 15px; justify-content: flex-end; }
-.patient-portal-content { max-width: 800px; width: 100%; background: #fff; border-radius: 20px; box-shadow: var(--shadow-lg); overflow: hidden; max-height: 90vh; overflow-y: auto; }
-.portal-header { background: var(--primary); padding: 30px; color: #fff; border-bottom: 4px solid var(--accent); }
-.portal-header h1 { font-size: 1.8rem; margin: 0; display: flex; align-items: center; gap: 15px; font-family: 'Playfair Display', serif; }
-.portal-header .portal-badge { background: rgba(197, 160, 89, 0.2); color: var(--accent); padding: 6px 15px; border-radius: 20px; font-size: 12px; font-weight: 700; }
-.portal-header .portal-sub { color: #CBD5E0; font-size: 14px; margin-top: 10px; }
-.portal-body { padding: 30px; }
-.portal-input-group { margin-bottom: 20px; }
-.portal-input-label { font-weight: 700; font-size: 13px; color: var(--primary); margin-bottom: 8px; text-transform: uppercase; letter-spacing: 1px; }
-.portal-input { width: 100%; padding: 15px; font-size: 16px; border: 2px solid var(--border); border-radius: 12px; outline: none; transition: .2s; }
-.portal-input:focus { border-color: var(--accent); box-shadow: 0 0 0 4px rgba(197, 160, 89, 0.1); }
-.portal-btn { width: 100%; background: var(--primary); color: var(--accent); border: none; padding: 15px; font-size: 16px; font-weight: 700; border-radius: 12px; cursor: pointer; transition: .2s; display: flex; align-items: center; justify-content: center; gap: 10px; }
-.portal-btn:hover { background: var(--primary-light); }
-.portal-status { margin-top: 20px; padding: 15px; background: var(--bg-main); border-radius: 10px; font-size: 14px; border-left: 4px solid var(--accent); }
-.portal-status.success { background: #F0FFF4; border-left-color: #38A169; color: #22543D; }
-.portal-status.error { background: #FFF5F5; border-left-color: #E53E3E; color: #742A2A; }
-.portal-report-list { margin-top: 20px; border-top: 1px solid var(--border); padding-top: 20px; }
-.portal-report-item { display: flex; justify-content: space-between; align-items: center; background: var(--bg-main); padding: 15px; border-radius: 10px; margin-bottom: 10px; border: 1px solid var(--border); }
-.portal-report-info .test-name { font-weight: 700; color: var(--primary); display: block; }
-.portal-report-info .upload-date { font-size: 13px; color: var(--text-muted); }
-.portal-download-btn { background: var(--accent); border: none; padding: 8px 16px; border-radius: 8px; font-weight: 700; color: var(--primary); cursor: pointer; transition: .2s; }
-.portal-download-btn:hover { background: var(--accent-hover); }
-.portal-download-btn:disabled { background: #CBD5E0; color: #718096; cursor: not-allowed; }
-.portal-due-badge { background: #FED7D7; color: #742A2A; padding: 4px 10px; border-radius: 20px; font-size: 11px; font-weight: 700; margin-right: 10px; }
-.portal-close-btn { background: #E2E8F0; border: none; padding: 10px 20px; border-radius: 8px; font-weight: 600; color: var(--text-main); cursor: pointer; margin-top: 20px; }
-.portal-footer { padding: 15px 30px; font-size: 12px; color: var(--text-muted); border-top: 1px solid var(--border); display: flex; justify-content: space-between; background: var(--bg-main); }
-
-/* Dark Mode for Admin */
-body.admin-dark #adminPanelContainer { background: #0F172A; }
-body.admin-dark .admin-content { background: #0F172A; }
-body.admin-dark .stat-card, body.admin-dark .table-wrap, body.admin-dark .form-grid, body.admin-dark .template-box, body.admin-dark .settings-group { background: #1E293B; border-color: #334155; color: #F1F5F9; }
-body.admin-dark .stat-card .info p { color: #94A3B8; }
-body.admin-dark .table-wrap th { background: #0F172A; color: #94A3B8; }
-body.admin-dark .table-wrap td { border-color: #334155; color: #F1F5F9; }
-body.admin-dark .form-grid label input, body.admin-dark .form-grid label select { background: #0F172A; border-color: #334155; color: #F1F5F9; }
-body.admin-dark .settings-group input, body.admin-dark .settings-group textarea { background: #0F172A; border-color: #334155; color: #F1F5F9; }
-body.admin-dark .pay-confirm-content, body.admin-dark .invoice-modal-content { background: #1E293B; color: #F1F5F9; }
-body.admin-dark .pay-detail-row { border-color: #334155; }
-body.admin-dark .pay-amount-large { background: #0F172A; color: #F1F5F9; }
-body.admin-dark .pay-method-group label { background: #0F172A; color: #E2E8F0; }
-body.admin-dark .pay-method-group label.selected { background: #134E4A; border-color: var(--accent); }
-body.admin-dark .invoice-print-area .invoice-header h2 { color: #F1F5F9; }
-body.admin-dark .invoice-print-area table th { background: #0F172A; border-color: #334155; color: #F1F5F9; }
-body.admin-dark .invoice-print-area table td { border-color: #334155; }
-
-/* Responsive */
-@media/* Responsive */
-@media (max-width: 1024px) {
-    .hero-inner { grid-template-columns: 1fr; gap: 40px; text-align: center; }
-    .hero-left h1 { font-size: 2.8rem; }
-    .hero-left p { margin: 0 auto 30px; }
-    .hero-cta { justify-content: center; }
-    .hero-trust { justify-content: center; }
-    .hero-float-card.fc-1 { left: 10px; }
-    .hero-float-card.fc-2 { right: 10px; }
-    .cat-grid { grid-template-columns: repeat(4, 1fr); }
-    .why-wrap { grid-template-columns: 1fr; gap: 40px; }
-    .why-img img { height: 400px; }
-    .steps-grid { grid-template-columns: 1fr; }
-    .visit-wrap { grid-template-columns: 1fr; }
-    .footer-inner { grid-template-columns: 1fr 1fr; }
-    .trust-strip-inner { grid-template-columns: 1fr 1fr; }
-    .trust-item:nth-child(2) { border-right: none; }
-    .gallery-grid { grid-template-columns: repeat(2, 1fr); }
-}
-@media (max-width: 768px) {
-    header { flex-direction: column; text-align: center; padding: 15px; }
-    .header-search { max-width: 100%; width: 100%; order: 3; margin-top: 10px; }
-    header nav { justify-content: center; order: 4; width: 100%; margin-top: 10px; }
-    .header-logo .logo-main { font-size: 1.4rem; }
-    .hero-new { padding: 50px 5%; }
-    .hero-left h1 { font-size: 2.2rem; }
-    .hero-img-wrap img { height: 320px; }
-    .hero-float-card { padding: 10px 15px; }
-    .hero-float-card .fc-icon { width: 35px; height: 35px; font-size: 16px; }
-    .hero-float-card .fc-title { font-size: 12px; }
-    .hero-float-card .fc-sub { font-size: 10px; }
-    .cat-grid { grid-template-columns: repeat(3, 1fr); }
-    .section { padding: 50px 5%; }
-    .section-head h2 { font-size: 1.8rem; }
-    .why-features { grid-template-columns: 1fr; }
-    .test-grid { grid-template-columns: 1fr; }
-    .pkg-grid { grid-template-columns: 1fr; }
-    .gallery-grid { grid-template-columns: 1fr; }
-    .cta-banner { padding: 40px 20px; margin: 0 5% 50px; }
-    .cta-banner h2 { font-size: 1.8rem; }
-    .footer-inner { grid-template-columns: 1fr; gap: 30px; }
-    .footer-bottom { flex-direction: column; text-align: center; }
-    .trust-strip-inner { grid-template-columns: 1fr; }
-    .trust-item { border-right: none; border-bottom: 1px solid var(--border); }
-    .trust-item:last-child { border-bottom: none; }
-    .whatsapp-float { padding: 12px 18px; font-size: 13px; bottom: 20px; right: 20px; }
-    .whatsapp-float span { display: none; }
-    .admin-body { flex-direction: column; }
-    .admin-sidebar { width: 100%; display: flex; flex-wrap: nowrap; overflow-x: auto; padding: 10px 0; }
-    .admin-sidebar a { white-space: nowrap; padding: 10px 15px; border-left: none; border-bottom: 3px solid transparent; }
-    .admin-sidebar a.active { border-bottom-color: var(--accent); border-left: none; }
-    .admin-sidebar .nav-label { display: none; }
-    .stats-grid { grid-template-columns: 1fr 1fr; }
-    .portal-header h1 { font-size: 1.4rem; }
-    .portal-body { padding: 20px; }
-}
-@media (max-width: 480px) {
-    .hero-left h1 { font-size: 1.8rem; }
-    .cat-grid { grid-template-columns: repeat(2, 1fr); }
-    .hero-trust { gap: 20px; }
-    .hero-trust strong { font-size: 1.4rem; }
-    .section-head h2 { font-size: 1.5rem; }
-    .gallery-grid { grid-template-columns: 1fr; }
-}
-</style></
-head>
+:root{--primary:#0B1B3D;--primary-light:#1A2F5C;--accent:#C5A059;--accent-hover:#B08D4A;--bg-main:#F8F9FA;--text-main:#2D3748;--text-muted:#718096;--border:#E2E8F0;--green:#25D366;--red:#E53E3E;--shadow-sm:0 4px 6px rgba(11,27,61,0.05);--shadow-md:0 10px 25px rgba(11,27,61,0.08);--shadow-lg:0 20px 40px rgba(11,27,61,0.12)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Inter',sans-serif;background:var(--bg-main);color:var(--text-main);line-height:1.6;-webkit-font-smoothing:antialiased}
+h1,h2,h3,h4,.logo-main{font-family:'Playfair Display',serif}
+a{text-decoration:none;color:inherit}
+img{max-width:100%;display:block}
+#preloader{position:fixed;inset:0;background:var(--primary);z-index:99999;display:flex;flex-direction:column;align-items:center;justify-content:center;transition:opacity .6s,visibility .6s}
+#preloader.hide{opacity:0;visibility:hidden;pointer-events:none}
+.preloader-logo-img{width:150px;border-radius:12px;margin-bottom:20px;animation:pulseLogo 2s infinite;box-shadow:0 0 30px rgba(197,160,89,0.4)}
+@keyframes pulseLogo{0%,100%{transform:scale(1)}50%{transform:scale(1.05)}}
+.preloader-text{color:var(--accent);font-family:'Playfair Display',serif;font-size:1.5rem;letter-spacing:2px}
+#toastContainer{position:fixed;top:20px;right:20px;z-index:99999;display:flex;flex-direction:column;gap:10px;max-width:380px;width:100%;pointer-events:none}
+.toast{background:var(--primary);color:#fff;padding:14px 20px;border-radius:8px;box-shadow:var(--shadow-lg);display:flex;align-items:center;gap:12px;pointer-events:auto;transform:translateX(120%);transition:transform .4s cubic-bezier(.34,1.56,.64,1);border-left:4px solid var(--accent)}
+.toast.show{transform:translateX(0)}
+.toast.success{border-left-color:var(--green)}
+.toast.error{border-left-color:var(--red)}
+.toast.warning{border-left-color:#F59E0B}
+.toast i{font-size:1.2rem;color:var(--accent)}
+.toast .toast-close{margin-left:auto;cursor:pointer;opacity:.6;font-size:1.2rem}
+.topbar{background:var(--primary);color:#A0AEC0;font-size:12px;padding:10px 5%;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;border-bottom:1px solid rgba(255,255,255,0.1)}
+.topbar span,.topbar a{display:inline-flex;align-items:center;gap:8px;color:#A0AEC0;transition:.2s}
+.topbar a:hover{color:var(--accent)}
+.topbar i{color:var(--accent)}
+.topbar .topbar-badge{background:rgba(197,160,89,0.15);color:var(--accent);padding:4px 12px;border-radius:20px;font-weight:600;border:1px solid rgba(197,160,89,0.3)}
+header{background:#fff;padding:15px 5%;display:flex;justify-content:space-between;align-items:center;gap:20px;position:sticky;top:0;z-index:1000;box-shadow:var(--shadow-sm);border-bottom:2px solid var(--accent);flex-wrap:wrap}
+.header-logo{display:flex;align-items:center;gap:12px}
+.header-logo .logo-icon{width:48px;height:48px;background:var(--primary);border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:24px;font-weight:800;color:var(--accent);border:2px solid var(--accent)}
+.header-logo .logo-main{font-size:1.6rem;font-weight:800;color:var(--primary);letter-spacing:-0.5px;line-height:1.1}
+.header-logo .logo-main span{color:var(--accent)}
+.header-logo .logo-tagline{font-size:0.65rem;font-weight:600;letter-spacing:1.5px;text-transform:uppercase;color:var(--text-muted);margin-top:2px}
+.header-search{flex:1;min-width:250px;max-width:500px;display:flex;background:var(--bg-main);border:1px solid var(--border);border-radius:8px;overflow:hidden;transition:.3s}
+.header-search:focus-within{border-color:var(--accent);box-shadow:0 0 0 3px rgba(197,160,89,0.15);background:#fff}
+.header-search input{flex:1;border:none;background:transparent;padding:12px 16px;font-size:14px;outline:none;color:var(--text-main)}
+.header-search button{background:var(--primary);color:var(--accent);border:none;padding:0 20px;cursor:pointer;transition:.2s}
+.header-search button:hover{background:var(--primary-light)}
+header nav{display:flex;align-items:center;gap:5px;flex-wrap:wrap}
+header nav a{color:var(--text-main);font-weight:600;font-size:14px;padding:8px 12px;border-radius:6px;transition:.2s}
+header nav a:hover{color:var(--accent);background:rgba(197,160,89,0.05)}
+.patient-portal-btn,.admin-login-btn{color:#fff;border:none;padding:10px 18px;border-radius:8px;font-weight:600;font-size:13px;cursor:pointer;transition:.2s;display:inline-flex;align-items:center;gap:8px;margin-left:5px}
+.patient-portal-btn{background:var(--primary);border:1px solid var(--accent)}
+.patient-portal-btn:hover{background:var(--primary-light);box-shadow:0 4px 12px rgba(11,27,61,0.2)}
+.admin-login-btn{background:var(--accent);color:var(--primary)}
+.admin-login-btn:hover{background:var(--accent-hover);box-shadow:0 4px 12px rgba(197,160,89,0.3)}
+.hero-new{position:relative;background:linear-gradient(135deg,var(--primary) 0%,var(--primary-light) 100%);color:#fff;padding:80px 5%;overflow:hidden}
+.hero-new::before{content:'';position:absolute;inset:0;background:radial-gradient(circle at 15% 20%,rgba(197,160,89,0.15),transparent 50%),radial-gradient(circle at 85% 80%,rgba(197,160,89,0.1),transparent 50%);pointer-events:none}
+.hero-inner{position:relative;max-width:1200px;margin:0 auto;display:grid;grid-template-columns:1.1fr 0.9fr;gap:60px;align-items:center}
+.hero-badge{display:inline-flex;align-items:center;gap:8px;background:rgba(197,160,89,0.15);border:1px solid rgba(197,160,89,0.4);color:var(--accent);padding:8px 18px;border-radius:30px;font-size:13px;font-weight:600;margin-bottom:24px}
+.hero-left h1{font-size:3.5rem;line-height:1.1;font-weight:800;margin:0 0 20px;letter-spacing:-1px}
+.hero-left h1 span{color:var(--accent)}
+.hero-left p{font-size:1.1rem;color:#CBD5E0;max-width:520px;margin:0 0 35px;line-height:1.7}
+.hero-cta{display:flex;gap:16px;flex-wrap:wrap;margin-bottom:40px}
+.btn-hero-primary{background:var(--accent);color:var(--primary);padding:16px 32px;border-radius:8px;font-weight:700;font-size:15px;display:inline-flex;align-items:center;gap:10px;border:none;cursor:pointer;transition:.3s;box-shadow:0 8px 20px rgba(197,160,89,0.3)}
+.btn-hero-primary:hover{background:var(--accent-hover);transform:translateY(-2px);box-shadow:0 12px 25px rgba(197,160,89,0.4)}
+.btn-hero-secondary{background:transparent;color:#fff;padding:16px 30px;border-radius:8px;font-weight:700;font-size:15px;border:1.5px solid rgba(255,255,255,0.3);cursor:pointer;display:inline-flex;align-items:center;gap:10px;transition:.3s}
+.btn-hero-secondary:hover{background:rgba(255,255,255,0.1);border-color:#fff;transform:translateY(-2px)}
+.hero-trust{display:flex;gap:40px;flex-wrap:wrap;padding-top:30px;border-top:1px solid rgba(255,255,255,0.15)}
+.hero-trust div{display:flex;flex-direction:column}
+.hero-trust strong{font-size:1.8rem;font-weight:800;color:var(--accent);font-family:'Playfair Display',serif}
+.hero-trust span{font-size:12px;color:#A0AEC0;text-transform:uppercase;letter-spacing:1px;margin-top:4px}
+.hero-right{position:relative}
+.hero-img-wrap{position:relative;border-radius:20px;overflow:hidden;box-shadow:0 30px 60px rgba(0,0,0,0.4);border:4px solid rgba(197,160,89,0.3)}
+.hero-img-wrap img{width:100%;height:480px;object-fit:cover}
+.hero-float-card{position:absolute;background:#fff;color:var(--primary);padding:15px 20px;border-radius:12px;box-shadow:0 15px 35px rgba(0,0,0,0.2);display:flex;align-items:center;gap:15px;animation:floatY 4s ease-in-out infinite;border-left:4px solid var(--accent)}
+.hero-float-card .fc-icon{width:45px;height:45px;border-radius:10px;background:rgba(197,160,89,0.1);color:var(--accent);display:flex;align-items:center;justify-content:center;font-size:20px}
+.hero-float-card .fc-title{font-size:14px;font-weight:700;font-family:'Playfair Display',serif}
+.hero-float-card .fc-sub{font-size:12px;color:var(--text-muted)}
+.hero-float-card.fc-1{top:30px;left:-30px;animation-delay:0s}
+.hero-float-card.fc-2{bottom:30px;right:-20px;animation-delay:2s}
+@keyframes floatY{0%,100%{transform:translateY(0)}50%{transform:translateY(-15px)}}
+.trust-strip{background:#fff;border-bottom:1px solid var(--border);padding:0 5%}
+.trust-strip-inner{max-width:1200px;margin:0 auto;display:grid;grid-template-columns:repeat(4,1fr)}
+.trust-item{display:flex;align-items:center;gap:15px;padding:25px 20px;border-right:1px solid var(--border);transition:.2s}
+.trust-item:last-child{border-right:none}
+.trust-item:hover{background:var(--bg-main)}
+.trust-item .ti-icon{width:50px;height:50px;border-radius:12px;background:rgba(197,160,89,0.1);color:var(--accent);display:flex;align-items:center;justify-content:center;font-size:22px}
+.trust-item .ti-text strong{display:block;font-size:15px;font-weight:700;color:var(--primary);font-family:'Playfair Display',serif}
+.trust-item .ti-text span{font-size:13px;color:var(--text-muted)}
+.section{padding:80px 5%;max-width:1200px;margin:0 auto}
+.section-alt{background:#fff;border-top:1px solid var(--border);border-bottom:1px solid var(--border)}
+.section-head{text-align:center;max-width:650px;margin:0 auto 50px}
+.section-head .eyebrow{display:inline-flex;align-items:center;gap:8px;background:rgba(197,160,89,0.1);color:var(--accent);font-size:12px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;padding:6px 18px;border-radius:30px;margin-bottom:16px}
+.section-head h2{font-size:2.4rem;font-weight:800;color:var(--primary);margin:0 0 15px;line-height:1.2}
+.section-head p{color:var(--text-muted);font-size:15px}
+.gallery-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.gallery-item{position:relative;border-radius:16px;overflow:hidden;box-shadow:var(--shadow-md);height:280px;cursor:pointer}
+.gallery-item img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
+.gallery-item:hover img{transform:scale(1.08)}
+.gallery-overlay{position:absolute;inset:0;background:linear-gradient(to top,rgba(11,27,61,0.9),transparent);opacity:0;transition:.3s;display:flex;align-items:flex-end;padding:20px}
+.gallery-item:hover .gallery-overlay{opacity:1}
+.gallery-overlay span{color:#fff;font-weight:600;font-family:'Playfair Display',serif;font-size:1.1rem}
+.test-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:24px}
+.test-card{background:#fff;border:1px solid var(--border);border-radius:16px;padding:24px;transition:.3s;position:relative;display:flex;flex-direction:column}
+.test-card:hover{border-color:var(--accent);transform:translateY(-6px);box-shadow:var(--shadow-lg)}
+.test-card .tc-top{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:16px}
+.test-card .tc-icon{width:55px;height:55px;border-radius:12px;background:rgba(11,27,61,0.05);color:var(--primary);display:flex;align-items:center;justify-content:center;font-size:24px}
+.test-card .tc-discount{background:var(--accent);color:var(--primary);font-size:11px;font-weight:800;padding:4px 10px;border-radius:20px}
+.test-card h3{font-size:1.15rem;font-weight:700;color:var(--primary);margin:0 0 8px;font-family:'Playfair Display',serif}
+.test-card .tc-params{font-size:13px;color:var(--text-muted);margin-bottom:20px;display:flex;align-items:center;gap:8px}
+.test-card .tc-price-row{display:flex;align-items:baseline;gap:10px;margin-bottom:20px;margin-top:auto}
+.test-card .tc-price{font-size:1.6rem;font-weight:800;color:var(--primary)}
+.test-card .tc-mrp{font-size:14px;color:#A0AEC0;text-decoration:line-through}
+.test-card .tc-book{width:100%;background:var(--primary);color:#fff;border:none;padding:12px;border-radius:8px;font-weight:700;font-size:14px;cursor:pointer;transition:.2s;display:flex;align-items:center;justify-content:center;gap:8px}
+.test-card .tc-book:hover{background:var(--accent);color:var(--primary)}
+.pkg-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:30px}
+.pkg-card{background:#fff;border:1px solid var(--border);border-radius:20px;padding:35px 30px;transition:.3s;position:relative;overflow:hidden;display:flex;flex-direction:column}
+.pkg-card:hover{transform:translateY(-8px);box-shadow:var(--shadow-lg);border-color:var(--accent)}
+.pkg-card.featured{background:var(--primary);color:#fff;border-color:var(--accent);box-shadow:0 20px 50px rgba(11,27,61,0.3)}
+.pkg-ribbon{position:absolute;top:20px;right:-35px;background:var(--accent);color:var(--primary);font-size:11px;font-weight:800;padding:6px 45px;transform:rotate(38deg)}
+.pkg-card h3{font-size:1.4rem;font-weight:800;margin:0 0 8px;color:var(--primary);font-family:'Playfair Display',serif}
+.pkg-card.featured h3{color:#fff}
+.pkg-card .pkg-sub{font-size:14px;color:var(--text-muted);margin-bottom:25px}
+.pkg-card.featured .pkg-sub{color:#CBD5E0}
+.pkg-card .pkg-price-row{display:flex;align-items:baseline;gap:12px;margin-bottom:25px;flex-wrap:wrap}
+.pkg-card .pkg-price{font-size:2.4rem;font-weight:800;color:var(--primary)}
+.pkg-card.featured .pkg-price{color:var(--accent)}
+.pkg-card .pkg-mrp{font-size:15px;color:#A0AEC0;text-decoration:line-through}
+.pkg-card .pkg-save{background:rgba(37,211,102,0.15);color:#059669;font-size:12px;font-weight:700;padding:4px 12px;border-radius:20px}
+.pkg-card.featured .pkg-save{background:rgba(197,160,89,0.2);color:var(--accent)}
+.pkg-features{list-style:none;padding:0;margin:0 0 30px;display:flex;flex-direction:column;gap:14px;flex:1}
+.pkg-features li{display:flex;align-items:flex-start;gap:12px;font-size:14px;color:var(--text-main)}
+.pkg-card.featured .pkg-features li{color:#E2E8F0}
+.pkg-features li i{color:var(--accent);margin-top:3px}
+.pkg-btn{width:100%;padding:14px;border-radius:8px;font-weight:700;font-size:15px;cursor:pointer;border:none;transition:.2s;display:flex;align-items:center;justify-content:center;gap:8px}
+.pkg-btn-outline{background:var(--bg-main);color:var(--primary);border:1px solid var(--border)}
+.pkg-btn-outline:hover{background:var(--primary);color:#fff;border-color:var(--primary)}
+.pkg-btn-solid{background:var(--accent);color:var(--primary)}
+.pkg-btn-solid:hover{background:var(--accent-hover);transform:translateY(-2px)}
+.why-wrap{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center}
+.why-img{position:relative;border-radius:20px;overflow:hidden;box-shadow:var(--shadow-lg);border:4px solid #fff}
+.why-img img{width:100%;height:500px;object-fit:cover}
+.why-img-badge{position:absolute;bottom:25px;left:25px;background:#fff;padding:18px 25px;border-radius:12px;box-shadow:var(--shadow-md);display:flex;align-items:center;gap:15px;border-left:4px solid var(--accent)}
+.why-img-badge .wib-icon{width:50px;height:50px;border-radius:10px;background:var(--primary);color:var(--accent);display:flex;align-items:center;justify-content:center;font-size:22px}
+.why-img-badge strong{display:block;font-size:16px;color:var(--primary);font-family:'Playfair Display',serif}
+.why-img-badge span{font-size:13px;color:var(--text-muted)}
+.why-content h2{font-size:2.4rem;font-weight:800;color:var(--primary);margin:0 0 20px}
+.why-content > p{color:var(--text-muted);font-size:15px;margin:0 0 30px;line-height:1.8}
+.why-features{display:grid;grid-template-columns:1fr 1fr;gap:25px}
+.why-feature{display:flex;gap:15px;align-items:flex-start}
+.why-feature .wf-icon{width:48px;height:48px;border-radius:12px;background:rgba(197,160,89,0.1);color:var(--accent);display:flex;align-items:center;justify-content:center;font-size:20px;flex-shrink:0}
+.why-feature strong{display:block;font-size:15px;font-weight:700;color:var(--primary);margin-bottom:4px;font-family:'Playfair Display',serif}
+.why-feature span{font-size:13px;color:var(--text-muted);line-height:1.5}
+.steps-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:30px}
+.step-card{background:#fff;border:1px solid var(--border);border-radius:16px;padding:40px 30px;text-align:center;transition:.3s;position:relative}
+.step-card:hover{transform:translateY(-6px);box-shadow:var(--shadow-md);border-color:var(--accent)}
+.step-num{position:absolute;top:-20px;left:50%;transform:translateX(-50%);width:40px;height:40px;border-radius:50%;background:var(--accent);color:var(--primary);font-weight:800;font-size:16px;display:flex;align-items:center;justify-content:center;box-shadow:0 5px 15px rgba(197,160,89,0.4)}
+.step-card .step-icon{width:70px;height:70px;border-radius:20px;background:rgba(11,27,61,0.05);color:var(--primary);display:flex;align-items:center;justify-content:center;font-size:28px;margin:15px auto 20px}
+.step-card h3{font-size:1.2rem;font-weight:700;color:var(--primary);margin:0 0 10px;font-family:'Playfair Display',serif}
+.step-card p{font-size:14px;color:var(--text-muted)}
+.centers-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:25px}
+.center-card{background:#fff;border:1px solid var(--border);border-radius:16px;padding:30px;transition:.3s}
+.center-card:hover{transform:translateY(-5px);box-shadow:var(--shadow-md);border-color:var(--accent)}
+.center-card .cc-icon{width:60px;height:60px;border-radius:14px;background:rgba(11,27,61,0.05);color:var(--primary);display:flex;align-items:center;justify-content:center;font-size:24px;margin-bottom:20px}
+.center-card h3{font-size:1.2rem;font-weight:800;color:var(--primary);margin:0 0 5px;font-family:'Playfair Display',serif}
+.center-card .cc-person{font-size:13px;color:var(--accent);font-weight:600;margin-bottom:12px}
+.center-card .cc-addr{font-size:14px;color:var(--text-muted);line-height:1.6}
+.center-card .cc-tag{display:inline-block;margin-top:15px;font-size:12px;font-weight:700;padding:5px 14px;border-radius:20px;background:rgba(197,160,89,0.1);color:var(--accent)}
+.partner-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:25px}
+.partner-item{background:#fff;border:1px solid var(--border);border-radius:16px;padding:30px 20px;text-align:center;transition:.3s}
+.partner-item:hover{transform:translateY(-5px);box-shadow:var(--shadow-md);border-color:var(--accent)}
+.partner-item .p-icon{width:70px;height:70px;border-radius:16px;margin:0 auto 18px;display:flex;align-items:center;justify-content:center;font-size:30px;background:var(--bg-main);color:var(--primary)}
+.partner-item p{font-weight:800;margin:0;font-size:16px;color:var(--primary);font-family:'Playfair Display',serif}
+.partner-item span{font-size:13px;color:var(--text-muted);display:block;margin-top:5px}
+.testi-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:25px}
+.testi-card{background:#fff;border:1px solid var(--border);border-radius:16px;padding:30px;transition:.3s;display:flex;flex-direction:column}
+.testi-card:hover{transform:translateY(-5px);box-shadow:var(--shadow-md);border-color:var(--accent)}
+.testi-stars{color:var(--accent);font-size:16px;margin-bottom:15px}
+.testi-text{font-size:15px;color:var(--text-main);line-height:1.7;margin:0 0 25px;flex:1;font-style:italic}
+.testi-user{display:flex;align-items:center;gap:15px;padding-top:20px;border-top:1px solid var(--border)}
+.testi-avatar{width:50px;height:50px;border-radius:50%;background:var(--primary);color:var(--accent);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:18px}
+.testi-user strong{display:block;font-size:15px;color:var(--primary);font-family:'Playfair Display',serif}
+.testi-user span{font-size:13px;color:var(--text-muted)}
+.cta-banner{position:relative;background:linear-gradient(135deg,var(--primary),var(--primary-light));border-radius:24px;padding:60px 40px;overflow:hidden;text-align:center;color:#fff;max-width:1200px;margin:0 auto 80px;border:1px solid var(--accent)}
+.cta-banner h2{font-size:2.4rem;font-weight:800;margin:0 0 15px;color:var(--accent)}
+.cta-banner p{color:#CBD5E0;font-size:16px;max-width:600px;margin:0 auto 30px}
+.cta-btns{display:flex;gap:15px;justify-content:center;flex-wrap:wrap}
+.visit-wrap{display:grid;grid-template-columns:1fr 1.2fr;gap:50px;align-items:stretch}
+.visit-info{display:flex;flex-direction:column;gap:20px;justify-content:center}
+.visit-item{display:flex;gap:20px;align-items:flex-start;background:#fff;border:1px solid var(--border);border-radius:12px;padding:25px;transition:.3s}
+.visit-item:hover{border-color:var(--accent);box-shadow:var(--shadow-sm)}
+.visit-item .vi-icon{width:50px;height:50px;border-radius:12px;background:rgba(197,160,89,0.1);color:var(--accent);display:flex;align-items:center;justify-content:center;font-size:20px;flex-shrink:0}
+.visit-item strong{display:block;font-size:15px;font-weight:700;color:var(--primary);margin-bottom:5px;font-family:'Playfair Display',serif}
+.visit-item span{font-size:14px;color:var(--text-muted);line-height:1.6}
+.visit-map{border-radius:16px;overflow:hidden;border:1px solid var(--border);box-shadow:var(--shadow-md);min-height:400px}
+.visit-map iframe{width:100%;height:100%;min-height:400px;border:0}
+footer{background:var(--primary);color:#A0AEC0;padding:70px 5% 0;border-top:4px solid var(--accent)}
+.footer-inner{max-width:1200px;margin:0 auto;display:grid;grid-template-columns:1.5fr 1fr 1fr 1.2fr;gap:50px;padding-bottom:50px}
+.footer-brand p{font-size:14px;line-height:1.8;margin:20px 0}
+.footer-social{display:flex;gap:12px}
+.footer-social a{width:40px;height:40px;border-radius:10px;background:rgba(255,255,255,0.05);color:#fff;display:flex;align-items:center;justify-content:center;transition:.3s}
+.footer-social a:hover{background:var(--accent);color:var(--primary);transform:translateY(-3px)}
+.footer-col h4{color:#fff;font-size:16px;font-weight:700;margin:0 0 20px;font-family:'Playfair Display',serif}
+.footer-col ul{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:12px}
+.footer-col ul a{color:#A0AEC0;font-size:14px;transition:.2s}
+.footer-col ul a:hover{color:var(--accent);padding-left:5px}
+.footer-contact li{display:flex;gap:12px;align-items:flex-start;font-size:14px;line-height:1.6}
+.footer-contact li i{color:var(--accent);margin-top:4px}
+.footer-bottom{max-width:1200px;margin:0 auto;padding:25px 0;border-top:1px solid rgba(255,255,255,0.1);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:15px}
+.footer-bottom p{font-size:13px}
+.whatsapp-float{position:fixed;bottom:30px;right:30px;background:#25D366;color:#fff;padding:15px 25px;border-radius:50px;font-weight:700;z-index:1000;box-shadow:0 10px 25px rgba(37,211,102,0.4);display:flex;align-items:center;gap:10px;font-size:15px;transition:.3s}
+.whatsapp-float:hover{transform:translateY(-5px);box-shadow:0 15px 35px rgba(37,211,102,0.5)}
+.whatsapp-float i{font-size:22px}
+.login-modal{display:none;position:fixed;inset:0;background:rgba(11,27,61,0.8);z-index:10001;align-items:center;justify-content:center;padding:20px;backdrop-filter:blur(5px)}
+.login-modal.show{display:flex}
+.login-modal-content{background:#fff;padding:40px;border-radius:16px;max-width:400px;width:100%;box-shadow:var(--shadow-lg);border-top:5px solid var(--accent)}
+.login-modal-content h3{margin-top:0;color:var(--primary);font-size:1.5rem}
+.login-modal-content label{display:block;font-weight:600;margin:15px 0 5px;font-size:13px;color:var(--text-muted)}
+.login-modal-content input{width:100%;padding:12px;border:1px solid var(--border);border-radius:8px;font-size:14px;background:var(--bg-main)}
+.login-modal-content input:focus{outline:none;border-color:var(--accent)}
+.login-modal-content .btn-close{background:#E2E8F0;color:var(--text-main);border:none;padding:12px;width:100%;border-radius:8px;font-weight:600;cursor:pointer;margin-top:10px}
+#adminPanelWrapper{display:none;position:fixed;inset:0;background:rgba(11,27,61,0.9);z-index:9999;overflow-y:auto;padding:20px;backdrop-filter:blur(4px)}
+#adminPanelWrapper.active{display:block}
+#adminPanelContainer{max-width:1400px;margin:0 auto;background:var(--bg-main);border-radius:16px;box-shadow:var(--shadow-lg);overflow:hidden;min-height:90vh;display:flex;flex-direction:column}
+.admin-header{background:var(--primary);color:#fff;padding:15px 30px;display:flex;justify-content:space-between;align-items:center;border-bottom:3px solid var(--accent)}
+.admin-header h2{color:#fff;margin:0;font-size:20px;font-family:'Playfair Display',serif}
+.admin-user{display:flex;align-items:center;gap:15px}
+.logout-btn,.dark-toggle{background:var(--red);border:none;padding:8px 18px;border-radius:6px;color:#fff;font-weight:600;cursor:pointer;transition:.2s}
+.logout-btn:hover{background:#C53030}
+.dark-toggle{background:var(--accent);color:var(--primary)}
+.dark-toggle:hover{background:var(--accent-hover)}
+.admin-body{display:flex;flex:1;overflow:hidden}
+.admin-sidebar{width:250px;background:var(--primary-light);padding:20px 0;flex-shrink:0;overflow-y:auto}
+.admin-sidebar .nav-label{font-size:11px;text-transform:uppercase;letter-spacing:1px;color:#A0AEC0;padding:15px 25px 5px;font-weight:700}
+.admin-sidebar a{display:flex;align-items:center;gap:12px;padding:12px 25px;color:#CBD5E0;font-weight:500;font-size:14px;cursor:pointer;transition:.2s;border-left:4px solid transparent}
+.admin-sidebar a:hover{background:rgba(255,255,255,0.05);color:#fff}
+.admin-sidebar a.active{background:rgba(197,160,89,0.15);border-left-color:var(--accent);color:var(--accent)}
+.admin-content{flex:1;padding:30px;overflow-y:auto;background:var(--bg-main)}
+.admin-section{display:none;animation:fadeUp .3s ease}
+.admin-section.active{display:block}
+@keyframes fadeUp{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+.stats-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:20px;margin-bottom:30px}
+.stat-card{background:#fff;padding:20px;border-radius:12px;border:1px solid var(--border);display:flex;align-items:center;gap:15px;box-shadow:var(--shadow-sm)}
+.stat-card .icon{width:50px;height:50px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:22px}
+.stat-card .icon.blue{background:#EBF8FF;color:#3182CE}
+.stat-card .icon.green{background:#F0FFF4;color:#38A169}
+.stat-card .icon.red{background:#FFF5F5;color:#E53E3E}
+.stat-card .icon.purple{background:#FAF5FF;color:#805AD5}
+.stat-card .icon.orange{background:#FFFAF0;color:#DD6B20}
+.stat-card .icon.teal{background:#E6FFFA;color:#319795}
+.stat-card .info h4{font-size:24px;font-weight:800;margin:0;color:var(--primary)}
+.stat-card .info p{font-size:13px;margin:0;color:var(--text-muted);font-weight:500}
+.table-wrap{background:#fff;border:1px solid var(--border);border-radius:12px;overflow:auto;margin-top:15px}
+.table-wrap table{width:100%;border-collapse:collapse;font-size:14px}
+.table-wrap th{background:#F8FAFC;font-weight:700;text-align:left;padding:15px;border-bottom:2px solid var(--border);color:var(--primary)}
+.table-wrap td{padding:12px 15px;border-bottom:1px solid var(--border);color:var(--text-main)}
+.badge-status{display:inline-block;padding:4px 12px;border-radius:20px;font-size:12px;font-weight:700}
+.badge-status.paid{background:#C6F6D5;color:#22543D}
+.badge-status.unpaid{background:#FED7D7;color:#742A2A}
+.badge-status.pending{background:#FEFCBF;color:#744210}
+.badge-status.process{background:#BEE3F8;color:#2A4365}
+.badge-status.done{background:#E9D8FD;color:#44337A}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:8px 16px;border-radius:6px;font-weight:600;font-size:13px;border:none;cursor:pointer;transition:.2s}
+.btn-primary{background:var(--primary);color:#fff}
+.btn-primary:hover{background:var(--primary-light)}
+.btn-red{background:var(--red);color:#fff}
+.btn-red:hover{background:#C53030}
+.btn-outline{background:transparent;border:1px solid var(--border);color:var(--text-main)}
+.btn-outline:hover{background:var(--bg-main)}
+.btn-sm{padding:5px 10px;font-size:12px}
+.btn-gold{background:var(--accent);color:var(--primary)}
+.btn-gold:hover{background:var(--accent-hover)}
+.btn-success{background:#38A169;color:#fff}
+.btn-success:hover{background:#2F855A}
+.form-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:15px;background:#fff;padding:20px;border-radius:12px;border:1px solid var(--border);margin-bottom:20px}
+.form-grid label{font-weight:600;font-size:13px;display:flex;flex-direction:column;gap:6px;color:var(--primary)}
+.form-grid label input,.form-grid label select{padding:10px;border-radius:6px;border:1px solid var(--border);background:var(--bg-main);font-size:14px}
+.form-grid label input:focus,.form-grid label select:focus{outline:none;border-color:var(--accent)}
+.toolbar{display:flex;flex-wrap:wrap;gap:15px;align-items:center;margin-bottom:15px}
+.toolbar .search-box{display:flex;align-items:center;background:#fff;border:1px solid var(--border);border-radius:8px;padding:0 15px;flex:1;min-width:200px}
+.toolbar .search-box input{border:none;background:transparent;padding:10px;font-size:14px;width:100%;outline:none}
+.template-box{background:#fff;border:1px solid var(--border);border-radius:12px;padding:20px;margin-bottom:20px}
+.template-box .msg-preview{background:var(--bg-main);padding:15px;border-radius:8px;border-left:4px solid var(--green);font-size:14px;white-space:pre-wrap;color:var(--text-main);margin:10px 0}
+.settings-group{background:#fff;padding:25px;border-radius:12px;border:1px solid var(--border);margin-bottom:20px}
+.settings-group label{font-weight:600;display:block;margin:15px 0 5px;font-size:13px;color:var(--primary)}
+.settings-group input,.settings-group textarea{width:100%;padding:12px;border:1px solid var(--border);border-radius:8px;font-size:14px;background:var(--bg-main)}
+.settings-group input:focus,.settings-group textarea:focus{outline:none;border-color:var(--accent)}
+.premium-badge{background:var(--accent);color:var(--primary);font-size:10px;font-weight:800;padding:3px 10px;border-radius:20px;text-transform:uppercase;margin-left:10px}
+.pay-confirm-modal,.invoice-modal,.upi-modal,.patient-portal-modal{display:none;position:fixed;inset:0;background:rgba(11,27,61,0.8);z-index:10002;align-items:center;justify-content:center;padding:20px;backdrop-filter:blur(4px)}
+.pay-confirm-modal.show,.invoice-modal.show,.upi-modal.show,.patient-portal-modal.active{display:flex}
+.pay-confirm-content,.invoice-modal-content,.upi-modal-content{background:#fff;border-radius:16px;padding:30px;box-shadow:var(--shadow-lg);max-width:500px;width:100%;max-height:90vh;overflow-y:auto}
+.pay-confirm-content h3,.upi-modal-content h3{color:var(--primary);margin-top:0;font-family:'Playfair Display',serif}
+.pay-detail-row{display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--border);font-size:14px}
+.pay-detail-row .label{color:var(--text-muted)}
+.pay-detail-row .value{font-weight:700;color:var(--primary)}
+.pay-amount-large{font-size:2.5rem;font-weight:800;color:var(--primary);text-align:center;padding:15px 0;background:var(--bg-main);border-radius:12px;margin:15px 0}
+.pay-method-group{display:flex;gap:10px;flex-wrap:wrap;margin:15px 0}
+.pay-method-group label{display:flex;align-items:center;gap:8px;background:var(--bg-main);padding:8px 16px;border-radius:30px;font-size:13px;font-weight:600;cursor:pointer;border:2px solid transparent;transition:.2s}
+.pay-method-group label.selected{border-color:var(--accent);background:rgba(197,160,89,0.1);color:var(--primary)}
+.pay-btns{display:flex;gap:15px;margin-top:20px}
+.pay-btns .btn{flex:1;justify-content:center;padding:12px;font-size:15px}
+.pay-btns .btn-cancel{background:#E2E8F0;color:var(--text-main);border:none;border-radius:8px;font-weight:600;cursor:pointer}
+.badge-pay-confirmed{background:#C6F6D5;color:#22543D;font-size:11px;font-weight:700;padding:3px 10px;border-radius:20px}
+.invoice-print-area .invoice-header{display:flex;justify-content:space-between;border-bottom:2px solid var(--primary);padding-bottom:15px;margin-bottom:20px}
+.invoice-print-area .invoice-header h2{margin:0;color:var(--primary);font-family:'Playfair Display',serif}
+.invoice-print-area .invoice-details{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:20px;font-size:14px}
+.invoice-print-area table{width:100%;border-collapse:collapse;margin:15px 0}
+.invoice-print-area table th{background:var(--bg-main);text-align:left;padding:10px;border:1px solid var(--border);color:var(--primary)}
+.invoice-print-area table td{padding:10px;border:1px solid var(--border)}
+.invoice-print-area .total-row{font-weight:800;font-size:1.2rem;color:var(--primary)}
+.invoice-print-area .no-print{margin-top:25px;display:flex;gap:15px;justify-content:flex-end}
+.patient-portal-content{max-width:800px;width:100%;background:#fff;border-radius:20px;box-shadow:var(--shadow-lg);overflow:hidden;max-height:90vh;overflow-y:auto}
+.portal-header{background:var(--primary);padding:30px;color:#fff;border-bottom:4px solid var(--accent)}
+.portal-header h1{font-size:1.8rem;margin:0;display:flex;align-items:center;gap:15px;font-family:'Playfair Display',serif}
+.portal-header .portal-badge{background:rgba(197,160,89,0.2);color:var(--accent);padding:6px 15px;border-radius:20px;font-size:12px;font-weight:700}
+.portal-header .portal-sub{color:#CBD5E0;font-size:14px;margin-top:10px}
+.portal-body{padding:30px}
+.portal-input-group{margin-bottom:20px}
+.portal-input-label{font-weight:700;font-size:13px;color:var(--primary);margin-bottom:8px;text-transform:uppercase;letter-spacing:1px}
+.portal-input{width:100%;padding:15px;font-size:16px;border:2px solid var(--border);border-radius:12px;outline:none;transition:.2s}
+.portal-input:focus{border-color:var(--accent);box-shadow:0 0 0 4px rgba(197,160,89,0.1)}
+.portal-btn{width:100%;background:var(--primary);color:var(--accent);border:none;padding:15px;font-size:16px;font-weight:700;border-radius:12px;cursor:pointer;transition:.2s;display:flex;align-items:center;justify-content:center;gap:10px}
+.portal-btn:hover{background:var(--primary-light)}
+.portal-status{margin-top:20px;padding:15px;background:var(--bg-main);border-radius:10px;font-size:14px;border-left:4px solid var(--accent)}
+.portal-status.success{background:#F0FFF4;border-left-color:#38A169;color:#22543D}
+.portal-status.error{background:#FFF5F5;border-left-color:#E53E3E;color:#742A2A}
+.portal-report-list{margin-top:20px;border-top:1px solid var(--border);padding-top:20px}
+.portal-report-item{display:flex;justify-content:space-between;align-items:center;background:var(--bg-main);padding:15px;border-radius:10px;margin-bottom:10px;border:1px solid var(--border)}
+.portal-report-info .test-name{font-weight:700;color:var(--primary);display:block}
+.portal-report-info .upload-date{font-size:13px;color:var(--text-muted)}
+.portal-download-btn{background:var(--accent);border:none;padding:8px 16px;border-radius:8px;font-weight:700;color:var(--primary);cursor:pointer;transition:.2s}
+.portal-download-btn:hover{background:var(--accent-hover)}
+.portal-download-btn:disabled{background:#CBD5E0;color:#718096;cursor:not-allowed}
+.portal-due-badge{background:#FED7D7;color:#742A2A;padding:4px 10px;border-radius:20px;font-size:11px;font-weight:700;margin-right:10px}
+.portal-close-btn{background:#E2E8F0;border:none;padding:10px 20px;border-radius:8px;font-weight:600;color:var(--text-main);cursor:pointer;margin-top:20px}
+.portal-footer{padding:15px 30px;font-size:12px;color:var(--text-muted);border-top:1px solid var(--border);display:flex;justify-content:space-between;background:var(--bg-main)}
+body.admin-dark #adminPanelContainer{background:#0F172A}
+body.admin-dark .admin-content{background:#0F172A}
+body.admin-dark .stat-card,body.admin-dark .table-wrap,body.admin-dark .form-grid,body.admin-dark .template-box,body.admin-dark .settings-group{background:#1E293B;border-color:#334155;color:#F1F5F9}
+body.admin-dark .stat-card .info p{color:#94A3B8}
+body.admin-dark .table-wrap th{background:#0F172A;color:#94A3B8}
+body.admin-dark .table-wrap td{border-color:#334155;color:#F1F5F9}
+body.admin-dark .form-grid label input,body.admin-dark .form-grid label select{background:#0F172A;border-color:#334155;color:#F1F5F9}
+body.admin-dark .settings-group input,body.admin-dark .settings-group textarea{background:#0F172A;border-color:#334155;color:#F1F5F9}
+body.admin-dark .pay-confirm-content,body.admin-dark .invoice-modal-content{background:#1E293B;color:#F1F5F9}
+body.admin-dark .pay-detail-row{border-color:#334155}
+body.admin-dark .pay-amount-large{background:#0F172A;color:#F1F5F9}
+body.admin-dark .pay-method-group label{background:#0F172A;color:#E2E8F0}
+body.admin-dark .pay-method-group label.selected{background:#134E4A;border-color:var(--accent)}
+body.admin-dark .invoice-print-area .invoice-header h2{color:#F1F5F9}
+body.admin-dark .invoice-print-area table th{background:#0F172A;border-color:#334155;color:#F1F5F9}
+body.admin-dark .invoice-print-area table td{border-color:#334155}
+@media (max-width:1024px){.hero-inner{grid-template-columns:1fr;gap:40px;text-align:center}.hero-left h1{font-size:2.8rem}.hero-left p{margin:0 auto 30px}.hero-cta{justify-content:center}.hero-trust{justify-content:center}.hero-float-card.fc-1{left:10px}.hero-float-card.fc-2{right:10px}.cat-grid{grid-template-columns:repeat(4,1fr)}.why-wrap{grid-template-columns:1fr;gap:40px}.why-img img{height:400px}.steps-grid{grid-template-columns:1fr}.visit-wrap{grid-template-columns:1fr}.footer-inner{grid-template-columns:1fr 1fr}.trust-strip-inner{grid-template-columns:1fr 1fr}.trust-item:nth-child(2){border-right:none}.gallery-grid{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:768px){header{flex-direction:column;text-align:center;padding:15px}.header-search{max-width:100%;width:100%;order:3;margin-top:10px}header nav{justify-content:center;order:4;width:100%;margin-top:10px}.header-logo .logo-main{font-size:1.4rem}.hero-new{padding:50px 5%}.hero-left h1{font-size:2.2rem}.hero-img-wrap img{height:320px}.hero-float-card{padding:10px 15px}.hero-float-card .fc-icon{width:35px;height:35px;font-size:16px}.hero-float-card .fc-title{font-size:12px}.hero-float-card .fc-sub{font-size:10px}.cat-grid{grid-template-columns:repeat(3,1fr)}.section{padding:50px 5%}.section-head h2{font-size:1.8rem}.why-features{grid-template-columns:1fr}.test-grid{grid-template-columns:1fr}.pkg-grid{grid-template-columns:1fr}.gallery-grid{grid-template-columns:1fr}.cta-banner{padding:40px 20px;margin:0 5% 50px}.cta-banner h2{font-size:1.8rem}.footer-inner{grid-template-columns:1fr;gap:30px}.footer-bottom{flex-direction:column;text-align:center}.trust-strip-inner{grid-template-columns:1fr}.trust-item{border-right:none;border-bottom:1px solid var(--border)}.trust-item:last-child{border-bottom:none}.whatsapp-float{padding:12px 18px;font-size:13px;bottom:20px;right:20px}.whatsapp-float span{display:none}.admin-body{flex-direction:column}.admin-sidebar{width:100%;display:flex;flex-wrap:nowrap;overflow-x:auto;padding:10px 0}.admin-sidebar a{white-space:nowrap;padding:10px 15px;border-left:none;border-bottom:3px solid transparent}.admin-sidebar a.active{border-bottom-color:var(--accent);border-left:none}.admin-sidebar .nav-label{display:none}.stats-grid{grid-template-columns:1fr 1fr}.portal-header h1{font-size:1.4rem}.portal-body{padding:20px}}
+@media (max-width:480px){.hero-left h1{font-size:1.8rem}.cat-grid{grid-template-columns:repeat(2,1fr)}.hero-trust{gap:20px}.hero-trust strong{font-size:1.4rem}.section-head h2{font-size:1.5rem}.gallery-grid{grid-template-columns:1fr}}</
+style>
+</head>
 <body>
 
-<!-- ═══════════════ PRELOADER ═══════════════ -->
 <div id="preloader">
     <img src="lab-logo.jpg" alt="Rajan Path Lab Logo" class="preloader-logo-img" onerror="this.style.display='none'">
-    <div class="preloader-text">RAJAN PATH LAB</div>
-</div>
+    <div class="preloader-text">RAJAN PATH LAB</div></
+div>
 
 <div id="toastContainer"></div>
 
-<!-- ═══════════════ TOP BAR ═══════════════ -->
 <div class="topbar">
     <div class="topbar-left">
         <span><i class="fas fa-map-marker-alt"></i> Manahar Bhushra, Pandwa Patan Road</span>
@@ -508,10 +376,9 @@ head>
         <a href="tel:+918709946177"><i class="fas fa-phone"></i> 8709946177</a>
         <a href="tel:+919931002450"><i class="fas fa-phone"></i> 9931002450</a>
         <span class="topbar-badge"><i class="fas fa-check-circle"></i> NABL Certified</span>
-    </div>
-</div>
+    </div></
+div>
 
-<!-- ═══════════════ HEADER ═══════════════ -->
 <header>
     <a href="#" class="header-logo">
         <div class="logo-icon">R</div>
@@ -534,7 +401,6 @@ head>
     </nav>
 </header>
 
-<!-- ═══════════════ HERO ═══════════════ -->
 <section class="hero-new">
     <div class="hero-inner">
         <div class="hero-left">
@@ -554,50 +420,29 @@ head>
         </div>
         <div class="hero-right">
             <div class="hero-img-wrap">
-                <!-- Image 4: Staff in white coat -->
                 <img src="lab-staff1.jpg" alt="Rajan Path Lab Expert Staff" onerror="this.src='https://images.unsplash.com/photo-1579154204601-01588f351e67?w=800&auto=format&fit=crop'" />
             </div>
             <div class="hero-float-card fc-1">
                 <div class="fc-icon"><i class="fas fa-certificate"></i></div>
-                <div>
-                    <div class="fc-title">NABL Certified</div>
-                    <div class="fc-sub">Quality Assured</div>
-                </div>
+                <div><div class="fc-title">NABL Certified</div><div class="fc-sub">Quality Assured</div></div>
             </div>
             <div class="hero-float-card fc-2">
                 <div class="fc-icon"><i class="fas fa-bolt"></i></div>
-                <div>
-                    <div class="fc-title">24hr Reports</div>
-                    <div class="fc-sub">Fast & Digital</div>
-                </div>
+                <div><div class="fc-title">24hr Reports</div><div class="fc-sub">Fast & Digital</div></div>
             </div>
         </div>
     </div>
 </section>
 
-<!-- ═══════════════ TRUST STRIP ═══════════════ -->
 <div class="trust-strip">
     <div class="trust-strip-inner">
-        <div class="trust-item">
-            <div class="ti-icon"><i class="fas fa-certificate"></i></div>
-            <div class="ti-text"><strong>NABL Certified Lab</strong><span>Highest quality standards</span></div>
-        </div>
-        <div class="trust-item">
-            <div class="ti-icon"><i class="fas fa-house-chimney-medical"></i></div>
-            <div class="ti-text"><strong>Home Collection</strong><span>Free pickup at ₹50</span></div>
-        </div>
-        <div class="trust-item">
-            <div class="ti-icon"><i class="fas fa-file-medical"></i></div>
-            <div class="ti-text"><strong>Fast Digital Reports</strong><span>Delivered in 24 hours</span></div>
-        </div>
-        <div class="trust-item">
-            <div class="ti-icon"><i class="fas fa-shield-alt"></i></div>
-            <div class="ti-text"><strong>100% Secure</strong><span>Encrypted report portal</span></div>
-        </div>
-    </div>
-</div>
+        <div class="trust-item"><div class="ti-icon"><i class="fas fa-certificate"></i></div><div class="ti-text"><strong>NABL Certified Lab</strong><span>Highest quality standards</span></div></div>
+        <div class="trust-item"><div class="ti-icon"><i class="fas fa-house-chimney-medical"></i></div><div class="ti-text"><strong>Home Collection</strong><span>Free pickup at ₹50</span></div></div>
+        <div class="trust-item"><div class="ti-icon"><i class="fas fa-file-medical"></i></div><div class="ti-text"><strong>Fast Digital Reports</strong><span>Delivered in 24 hours</span></div></div>
+        <div class="trust-item"><div class="ti-icon"><i class="fas fa-shield-alt"></i></div><div class="ti-text"><strong>100% Secure</strong><span>Encrypted report portal</span></div></div>
+    </div></
+div>
 
-<!-- ═══════════════ GALLERY (NEW) ═══════════════ -->
 <section class="section" id="gallery">
     <div class="section-head">
         <div class="eyebrow"><i class="fas fa-images"></i> Our Facility</div>
@@ -605,40 +450,15 @@ head>
         <p>Take a look at our state-of-the-art facility, advanced equipment, and dedicated team.</p>
     </div>
     <div class="gallery-grid">
-        <div class="gallery-item">
-            <!-- Image 1: Shop Front -->
-            <img src="lab-front.jpg" alt="Rajan Path Lab Front View" onerror="this.src='https://images.unsplash.com/photo-1519494026892-80bbd2d6fd0d?w=800&auto=format&fit=crop'" />
-            <div class="gallery-overlay"><span>Our Lab Front</span></div>
-        </div>
-        <div class="gallery-item">
-            <!-- Image 3: Equipment -->
-            <img src="lab-equipment.jpg" alt="Advanced Lab Equipment" onerror="this.src='https://images.unsplash.com/photo-1581093450021-4a7360e9a6b5?w=800&auto=format&fit=crop'" />
-            <div class="gallery-overlay"><span>Advanced Equipment</span></div>
-        </div>
-        <div class="gallery-item">
-            <!-- Image 5: Second Staff -->
-            <img src="lab-staff2.jpg" alt="Rajan Path Lab Team" onerror="this.src='https://images.unsplash.com/photo-1582750433449-648ed127bb54?w=800&auto=format&fit=crop'" />
-            <div class="gallery-overlay"><span>Our Expert Team</span></div>
-        </div>
-        <div class="gallery-item">
-            <!-- Image 6: Desk Setup -->
-            <img src="lab-desk.jpg" alt="Lab Workspace" onerror="this.src='https://images.unsplash.com/photo-1582719508461-905c673771fd?w=800&auto=format&fit=crop'" />
-            <div class="gallery-overlay"><span>Modern Workspace</span></div>
-        </div>
-        <div class="gallery-item">
-            <!-- Image 2: Logo -->
-            <img src="lab-logo.jpg" alt="Rajan Path Lab Logo" onerror="this.src='https://images.unsplash.com/photo-1579154204601-01588f351e67?w=800&auto=format&fit=crop'" />
-            <div class="gallery-overlay"><span>Our Brand</span></div>
-        </div>
-        <div class="gallery-item">
-            <!-- Image 4: Staff 1 again for grid balance -->
-            <img src="lab-staff1.jpg" alt="Lab Specialist" onerror="this.src='https://images.unsplash.com/photo-1631815588090-d4bfec5b1ccb?w=800&auto=format&fit=crop'" />
-            <div class="gallery-overlay"><span>Expert Pathologist</span></div>
-        </div>
+        <div class="gallery-item"><img src="lab-front.jpg" alt="Rajan Path Lab Front View" onerror="this.src='https://images.unsplash.com/photo-1519494026892-80bbd2d6fd0d?w=800&auto=format&fit=crop'" /><div class="gallery-overlay"><span>Our Lab Front</span></div></div>
+        <div class="gallery-item"><img src="lab-equipment.jpg" alt="Advanced Lab Equipment" onerror="this.src='https://images.unsplash.com/photo-1581093450021-4a7360e9a6b5?w=800&auto=format&fit=crop'" /><div class="gallery-overlay"><span>Advanced Equipment</span></div></div>
+        <div class="gallery-item"><img src="lab-staff2.jpg" alt="Rajan Path Lab Team" onerror="this.src='https://images.unsplash.com/photo-1582750433449-648ed127bb54?w=800&auto=format&fit=crop'" /><div class="gallery-overlay"><span>Our Expert Team</span></div></div>
+        <div class="gallery-item"><img src="lab-desk.jpg" alt="Lab Workspace" onerror="this.src='https://images.unsplash.com/photo-1582719508461-905c673771fd?w=800&auto=format&fit=crop'" /><div class="gallery-overlay"><span>Modern Workspace</span></div></div>
+        <div class="gallery-item"><img src="lab-logo.jpg" alt="Rajan Path Lab Logo" onerror="this.src='https://images.unsplash.com/photo-1579154204601-01588f351e67?w=800&auto=format&fit=crop'" /><div class="gallery-overlay"><span>Our Brand</span></div></div>
+        <div class="gallery-item"><img src="lab-staff1.jpg" alt="Lab Specialist" onerror="this.src='https://images.unsplash.com/photo-1631815588090-d4bfec5b1ccb?w=800&auto=format&fit=crop'" /><div class="gallery-overlay"><span>Expert Pathologist</span></div></div>
     </div>
 </section>
 
-<!-- ═══════════════ TESTS ═══════════════ -->
 <div class="section-alt">
 <section class="section" id="tests">
     <div class="section-head">
@@ -647,67 +467,18 @@ head>
         <p>Accurate results, transparent pricing, and reports delivered to your phone.</p>
     </div>
     <div class="test-grid">
-        <div class="test-card">
-            <div class="tc-top"><div class="tc-icon"><i class="fas fa-tint"></i></div><span class="tc-discount">40% OFF</span></div>
-            <h3>Complete Blood Count (CBC)</h3>
-            <div class="tc-params"><i class="fas fa-list-check"></i> 22 Parameters</div>
-            <div class="tc-price-row"><span class="tc-price">₹299</span><span class="tc-mrp">₹500</span></div>
-            <button class="tc-book" data-test="CBC Test"><i class="fas fa-calendar-check"></i> Book Now</button>
-        </div>
-        <div class="test-card">
-            <div class="tc-top"><div class="tc-icon"><i class="fas fa-heartbeat"></i></div><span class="tc-discount">35% OFF</span></div>
-            <h3>Lipid Profile</h3>
-            <div class="tc-params"><i class="fas fa-list-check"></i> 8 Parameters</div>
-            <div class="tc-price-row"><span class="tc-price">₹399</span><span class="tc-mrp">₹600</span></div>
-            <button class="tc-book" data-test="Lipid Profile"><i class="fas fa-calendar-check"></i> Book Now</button>
-        </div>
-        <div class="test-card">
-            <div class="tc-top"><div class="tc-icon"><i class="fas fa-bolt"></i></div><span class="tc-discount">30% OFF</span></div>
-            <h3>HbA1c (3 Month Sugar)</h3>
-            <div class="tc-params"><i class="fas fa-list-check"></i> 2 Parameters</div>
-            <div class="tc-price-row"><span class="tc-price">₹349</span><span class="tc-mrp">₹500</span></div>
-            <button class="tc-book" data-test="HbA1c"><i class="fas fa-calendar-check"></i> Book Now</button>
-        </div>
-        <div class="test-card">
-            <div class="tc-top"><div class="tc-icon"><i class="fas fa-dna"></i></div><span class="tc-discount">45% OFF</span></div>
-            <h3>Thyroid Profile (T3 T4 TSH)</h3>
-            <div class="tc-params"><i class="fas fa-list-check"></i> 3 Parameters</div>
-            <div class="tc-price-row"><span class="tc-price">₹299</span><span class="tc-mrp">₹550</span></div>
-            <button class="tc-book" data-test="Thyroid Profile"><i class="fas fa-calendar-check"></i> Book Now</button>
-        </div>
-        <div class="test-card">
-            <div class="tc-top"><div class="tc-icon"><i class="fas fa-lungs"></i></div><span class="tc-discount">40% OFF</span></div>
-            <h3>Liver Function Test (LFT)</h3>
-            <div class="tc-params"><i class="fas fa-list-check"></i> 12 Parameters</div>
-            <div class="tc-price-row"><span class="tc-price">₹449</span><span class="tc-mrp">₹750</span></div>
-            <button class="tc-book" data-test="Liver Function Test"><i class="fas fa-calendar-check"></i> Book Now</button>
-        </div>
-        <div class="test-card">
-            <div class="tc-top"><div class="tc-icon"><i class="fas fa-kidneys"></i></div><span class="tc-discount">38% OFF</span></div>
-            <h3>Kidney Function Test (KFT)</h3>
-            <div class="tc-params"><i class="fas fa-list-check"></i> 10 Parameters</div>
-            <div class="tc-price-row"><span class="tc-price">₹499</span><span class="tc-mrp">₹800</span></div>
-            <button class="tc-book" data-test="Kidney Function Test"><i class="fas fa-calendar-check"></i> Book Now</button>
-        </div>
-        <div class="test-card">
-            <div class="tc-top"><div class="tc-icon"><i class="fas fa-baby"></i></div><span class="tc-discount">50% OFF</span></div>
-            <h3>Vitamin D3 (25-Hydroxy)</h3>
-            <div class="tc-params"><i class="fas fa-list-check"></i> 1 Parameter</div>
-            <div class="tc-price-row"><span class="tc-price">₹599</span><span class="tc-mrp">₹1200</span></div>
-            <button class="tc-book" data-test="Vitamin D3"><i class="fas fa-calendar-check"></i> Book Now</button>
-        </div>
-        <div class="test-card">
-            <div class="tc-top"><div class="tc-icon"><i class="fas fa-bone"></i></div><span class="tc-discount">42% OFF</span></div>
-            <h3>Vitamin B12</h3>
-            <div class="tc-params"><i class="fas fa-list-check"></i> 1 Parameter</div>
-            <div class="tc-price-row"><span class="tc-price">₹449</span><span class="tc-mrp">₹800</span></div>
-            <button class="tc-book" data-test="Vitamin B12"><i class="fas fa-calendar-check"></i> Book Now</button>
-        </div>
+        <div class="test-card"><div class="tc-top"><div class="tc-icon"><i class="fas fa-tint"></i></div><span class="tc-discount">40% OFF</span></div><h3>Complete Blood Count (CBC)</h3><div class="tc-params"><i class="fas fa-list-check"></        <div class="test-card"><div class="tc-top"><div class="tc-icon"><i class="fas fa-tint"></i></div><span class="tc-discount">40% OFF</span></div><h3>Complete Blood Count (CBC)</h3><div class="tc-params"><i class="fas fa-list-check"></i> 22 Parameters</div><div class="tc-price-row"><span class="tc-price">₹299</span><span class="tc-mrp">₹500</span></div><button class="tc-book" data-test="CBC Test"><i class="fas fa-calendar-check"></i> Book Now</button></div>
+        <div class="test-card"><div class="tc-top"><div class="tc-icon"><i class="fas fa-heartbeat"></i></div><span class="tc-discount">35% OFF</span></div><h3>Lipid Profile</h3><div class="tc-params"><i class="fas fa-list-check"></i> 8 Parameters</div><div class="tc-price-row"><span class="tc-price">₹399</span><span class="tc-mrp">₹600</span></div><button class="tc-book" data-test="Lipid Profile"><i class="fas fa-calendar-check"></i> Book Now</button></div>
+        <div class="test-card"><div class="tc-top"><div class="tc-icon"><i class="fas fa-bolt"></i></div><span class="tc-discount">30% OFF</span></div><h3>HbA1c (3 Month Sugar)</h3><div class="tc-params"><i class="fas fa-list-check"></i> 2 Parameters</div><div class="tc-price-row"><span class="tc-price">₹349</span><span class="tc-mrp">₹500</span></div><button class="tc-book" data-test="HbA1c"><i class="fas fa-calendar-check"></i> Book Now</button></div>
+        <div class="test-card"><div class="tc-top"><div class="tc-icon"><i class="fas fa-dna"></i></div><span class="tc-discount">45% OFF</span></div><h3>Thyroid Profile (T3 T4 TSH)</h3><div class="tc-params"><i class="fas fa-list-check"></i> 3 Parameters</div><div class="tc-price-row"><span class="tc-price">₹299</span><span class="tc-mrp">₹550</span></div><button class="tc-book" data-test="Thyroid Profile"><i class="fas fa-calendar-check"></i> Book Now</button></div>
+        <div class="test-card"><div class="tc-top"><div class="tc-icon"><i class="fas fa-lungs"></i></div><span class="tc-discount">40% OFF</span></div><h3>Liver Function Test (LFT)</h3><div class="tc-params"><i class="fas fa-list-check"></i> 12 Parameters</div><div class="tc-price-row"><span class="tc-price">₹449</span><span class="tc-mrp">₹750</span></div><button class="tc-book" data-test="Liver Function Test"><i class="fas fa-calendar-check"></i> Book Now</button></div>
+        <div class="test-card"><div class="tc-top"><div class="tc-icon"><i class="fas fa-kidneys"></i></div><span class="tc-discount">38% OFF</span></div><h3>Kidney Function Test (KFT)</h3><div class="tc-params"><i class="fas fa-list-check"></i> 10 Parameters</div><div class="tc-price-row"><span class="tc-price">₹499</span><span class="tc-mrp">₹800</span></div><button class="tc-book" data-test="Kidney Function Test"><i class="fas fa-calendar-check"></i> Book Now</button></div>
+        <div class="test-card"><div class="tc-top"><div class="tc-icon"><i class="fas fa-baby"></i></div><span class="tc-discount">50% OFF</span></div><h3>Vitamin D3 (25-Hydroxy)</h3><div class="tc-params"><i class="fas fa-list-check"></i> 1 Parameter</div><div class="tc-price-row"><span class="tc-price">₹599</span><span class="tc-mrp">₹1200</span></div><button class="tc-book" data-test="Vitamin D3"><i class="fas fa-calendar-check"></i> Book Now</button></div>
+        <div class="test-card"><div class="tc-top"><div class="tc-icon"><i class="fas fa-bone"></i></div><span class="tc-discount">42% OFF</span></div><h3>Vitamin B12</h3><div class="tc-params"><i class="fas fa-list-check"></i> 1 Parameter</div><div class="tc-price-row"><span class="tc-price">₹449</span><span class="tc-mrp">₹800</span></div><button class="tc-book" data-test="Vitamin B12"><i class="fas fa-calendar-check"></i> Book Now</button></div>
     </div>
 </section>
 </div>
 
-<!-- ═══════════════ PACKAGES ═══════════════ -->
 <section class="section" id="packages">
     <div class="section-head">
         <div class="eyebrow"><i class="fas fa-gift"></i> Health Packages</div>
@@ -718,11 +489,7 @@ head>
         <div class="pkg-card">
             <h3>Basic Health Checkup</h3>
             <div class="pkg-sub">Essential tests for regular monitoring</div>
-            <div class="pkg-price-row">
-                <span class="pkg-price">₹999</span>
-                <span class="pkg-mrp">₹1800</span>
-                <span class="pkg-save">Save ₹801</span>
-            </div>
+            <div class="pkg-price-row"><span class="pkg-price">₹999</span><span class="pkg-mrp">₹1800</span><span class="pkg-save">Save ₹801</span></div>
             <ul class="pkg-features">
                 <li><i class="fas fa-check-circle"></i> Complete Blood Count (CBC)</li>
                 <li><i class="fas fa-check-circle"></i> Blood Sugar (Fasting)</li>
@@ -737,11 +504,7 @@ head>
             <div class="pkg-ribbon">POPULAR</div>
             <h3>Aarogyam C Pro</h3>
             <div class="pkg-sub">Most comprehensive full-body checkup</div>
-            <div class="pkg-price-row">
-                <span class="pkg-price">₹2,499</span>
-                <span class="pkg-mrp">₹4,500</span>
-                <span class="pkg-save">Save ₹2,001</span>
-            </div>
+            <div class="pkg-price-row"><span class="pkg-price">₹2,499</span><span class="pkg-mrp">₹4,500</span><span class="pkg-save">Save ₹2,001</span></div>
             <ul class="pkg-features">
                 <li><i class="fas fa-check-circle"></i> 69 Parameters Covered</li>
                 <li><i class="fas fa-check-circle"></i> Complete Blood Count</li>
@@ -756,11 +519,7 @@ head>
         <div class="pkg-card">
             <h3>Full Body Checkup</h3>
             <div class="pkg-sub">Complete health assessment</div>
-            <div class="pkg-price-row">
-                <span class="pkg-price">₹1,799</span>
-                <span class="pkg-mrp">₹3,200</span>
-                <span class="pkg-save">Save ₹1,401</span>
-            </div>
+            <div class="pkg-price-row"><span class="pkg-price">₹1,799</span><span class="pkg-mrp">₹3,200</span><span class="pkg-save">Save ₹1,401</span></div>
             <ul class="pkg-features">
                 <li><i class="fas fa-check-circle"></i> 45 Parameters Covered</li>
                 <li><i class="fas fa-check-circle"></i> CBC + ESR</li>
@@ -774,56 +533,32 @@ head>
     </div>
 </section>
 
-<!-- ═══════════════ WHY CHOOSE US ═══════════════ -->
 <div class="section-alt">
 <section class="section">
     <div class="why-wrap">
         <div class="why-img">
-            <!-- Image 3: Equipment -->
             <img src="lab-equipment.jpg" alt="Advanced Lab Equipment" onerror="this.src='https://images.unsplash.com/photo-1631815588090-d4bfec5b1ccb?w=800&auto=format&fit=crop'" />
             <div class="why-img-badge">
                 <div class="wib-icon"><i class="fas fa-award"></i></div>
-                <div>
-                    <strong>15+ Years</strong>
-                    <span>Trusted Diagnostics</span>
-                </div>
+                <div><strong>15+ Years</strong><span>Trusted Diagnostics</span></div>
             </div>
         </div>
         <div class="why-content">
             <h2>Why Choose Rajan Path Lab?</h2>
             <p>We combine advanced technology with clinical expertise to deliver accurate, reliable, and timely diagnostic reports. Your health is our priority.</p>
             <div class="why-features">
-                <div class="why-feature">
-                    <div class="wf-icon"><i class="fas fa-microscope"></i></div>
-                    <div><strong>High-Precision Analyzers</strong><span>Latest diagnostic equipment</span></div>
-                </div>
-                <div class="why-feature">
-                    <div class="wf-icon"><i class="fas fa-shield-alt"></i></div>
-                    <div><strong>Zero-Error Protocol</strong><span>Double-verified results</span></div>
-                </div>
-                <div class="why-feature">
-                    <div class="wf-icon"><i class="fas fa-bolt"></i></div>
-                    <div><strong>Fast Digital Reports</strong><span>Within 24 hours</span></div>
-                </div>
-                <div class="why-feature">
-                    <div class="wf-icon"><i class="fas fa-rupee-sign"></i></div>
-                    <div><strong>Transparent Billing</strong><span>No hidden charges</span></div>
-                </div>
-                <div class="why-feature">
-                    <div class="wf-icon"><i class="fas fa-calendar-check"></i></div>
-                    <div><strong>7 Days Open</strong><span>Including Sundays</span></div>
-                </div>
-                <div class="why-feature">
-                    <div class="wf-icon"><i class="fas fa-user-md"></i></div>
-                    <div><strong>Expert Pathology</strong><span>Experienced team</span></div>
-                </div>
+                <div class="why-feature"><div class="wf-icon"><i class="fas fa-microscope"></i></div><div><strong>High-Precision Analyzers</strong><span>Latest diagnostic equipment</span></div></div>
+                <div class="why-feature"><div class="wf-icon"><i class="fas fa-shield-alt"></i></div><div><strong>Zero-Error Protocol</strong><span>Double-verified results</span></div></div>
+                <div class="why-feature"><div class="wf-icon"><i class="fas fa-bolt"></i></div><div><strong>Fast Digital Reports</strong><span>Within 24 hours</span></div></div>
+                <div class="why-feature"><div class="wf-icon"><i class="fas fa-rupee-sign"></i></div><div><strong>Transparent Billing</strong><span>No hidden charges</span></div></div>
+                <div class="why-feature"><div class="wf-icon"><i class="fas fa-calendar-check"></i></div><div><strong>7 Days Open</strong><span>Including Sundays</span></div></div>
+                <div class="why-feature"><div class="wf-icon"><i class="fas fa-user-md"></i></div><div><strong>Expert Pathology</strong><span>Experienced team</span></div></div>
             </div>
         </div>
     </div></
 section>
 </div>
 
-<!-- ═══════════════ HOW IT WORKS ═══════════════ -->
 <section class="section">
     <div class="section-head">
         <div class="eyebrow"><i class="fas fa-route"></i> Simple Process</div>
@@ -831,28 +566,12 @@ section>
         <p>Getting your health checkup done is now easier than ever.</p>
     </div>
     <div class="steps-grid">
-        <div class="step-card">
-            <div class="step-num">1</div>
-            <div class="step-icon"><i class="fas fa-calendar-plus"></i></div>
-            <h3>Book Your Test</h3>
-            <p>Choose your test or package and book online or via WhatsApp in seconds.</p>
-        </div>
-        <div class="step-card">
-            <div class="step-num">2</div>
-            <div class="step-icon"><i class="fas fa-house-chimney-medical"></i></div>
-            <h3>Sample Collection</h3>
-            <p>Visit our lab or get a home collection at your convenience — just ₹50.</p>
-        </div>
-        <div class="step-card">
-            <div class="step-num">3</div>
-            <div class="step-icon"><i class="fas fa-file-medical-alt"></i></div>
-            <h3>Get Digital Reports</h3>
-            <p>Download your reports securely from our patient portal within 24 hours.</p>
-        </div>
+        <div class="step-card"><div class="step-num">1</div><div class="step-icon"><i class="fas fa-calendar-plus"></i></div><h3>Book Your Test</h3><p>Choose your test or package and book online or via WhatsApp in seconds.</p></div>
+        <div class="step-card"><div class="step-num">2</div><div class="step-icon"><i class="fas fa-house-chimney-medical"></i></div><h3>Sample Collection</h3><p>Visit our lab or get a home collection at your convenience — just ₹50.</p></div>
+        <div class="step-card"><div class="step-num">3</div><div class="step-icon"><i class="fas fa-file-medical-alt"></i></div><h3>Get Digital Reports</h3><p>Download your reports securely from our patient portal within 24 hours.</p></div>
     </div>
 </section>
 
-<!-- ═══════════════ COLLECTION CENTERS ═══════════════ -->
 <div class="section-alt">
 <section class="section" id="centers">
     <div class="section-head">
@@ -861,32 +580,13 @@ section>
         <p>Convenient sample collection points near you.</p>
     </div>
     <div class="centers-grid">
-        <div class="center-card">
-            <div class="cc-icon"><i class="fas fa-hospital-user"></i></div>
-            <h3>J R Medical</h3>
-            <div class="cc-person">Jitendra Kr Mehta</div>
-            <p class="cc-addr">Chilbil Chowk, Manhar</p>
-            <span class="cc-tag"><i class="fas fa-clock"></i> Fasting Samples</span>
-        </div>
-        <div class="center-card">
-            <div class="cc-icon"><i class="fas fa-prescription-bottle-medical"></i></div>
-            <h3>Chandni Drug Store</h3>
-            <div class="cc-person">Prawesh Mehta</div>
-            <p class="cc-addr">Mehta Complex, Bhushra</p>
-            <span class="cc-tag"><i class="fas fa-clock"></i> Fasting Samples</span>
-        </div>
-        <div class="center-card">
-            <div class="cc-icon"><i class="fas fa-house-chimney"></i></div>
-            <h3>Home Collection</h3>
-            <div class="cc-person">Professional Pickup Service</div>
-            <p class="cc-addr">At your doorstep — safe & hygienic</p>
-            <span class="cc-tag"><i class="fas fa-rupee-sign"></i> Only ₹50</span>
-        </div>
-    </div></
-section>
+        <div class="center-card"><div class="cc-icon"><i class="fas fa-hospital-user"></i></div><h3>J R Medical</h3><div class="cc-person">Jitendra Kr Mehta</div><p class="cc-addr">Chilbil Chowk, Manhar</p><span class="cc-tag"><i class="fas fa-clock"></i> Fasting Samples</span></div>
+        <div class="center-card"><div class="cc-icon"><i class="fas fa-prescription-bottle-medical"></i></div><h3>Chandni Drug Store</h3><div class="cc-person">Prawesh Mehta</div><p class="cc-addr">Mehta Complex, Bhushra</p><span class="cc-tag"><i class="fas fa-clock"></i> Fasting Samples</span></div>
+        <div class="center-card"><div class="cc-icon"><i class="fas fa-house-chimney"></i></div><h3>Home Collection</h3><div class="cc-person">Professional Pickup Service</div><p class="cc-addr">At your doorstep — safe & hygienic</p><span class="cc-tag"><i class="fas fa-rupee-sign"></i> Only ₹50</span></div>
+    </div>
+</section>
 </div>
 
-<!-- ═══════════════ PARTNERS ═══════════════ -->
 <section class="section">
     <div class="section-head">
         <div class="eyebrow"><i class="fas fa-handshake"></i> Trusted Partners</div>
@@ -894,25 +594,12 @@ section>
         <p>We collaborate with India's leading diagnostic labs for quality assurance.</p>
     </div>
     <div class="partner-grid">
-        <div class="partner-item">
-            <div class="p-icon"><i class="fas fa-microscope"></i></div>
-            <p>Thyrocare</p>
-            <span>India's Largest Diagnostic Chain</span>
-        </div>
-        <div class="partner-item">
-            <div class="p-icon"><i class="fas fa-vials"></i></div>
-            <p>Dr. Lal PathLabs</p>
-            <span>Trusted Since 1949</span>
-        </div>
-        <div class="partner-item">
-            <div class="p-icon"><i class="fas fa-flask"></i></div>
-            <p>Pathkind Labs</p>
-            <span>Advanced Diagnostics</span>
-        </div>
+        <div class="partner-item"><div class="p-icon"><i class="fas fa-microscope"></i></div><p>Thyrocare</p><span>India's Largest Diagnostic Chain</span></div>
+        <div class="partner-item"><div class="p-icon"><i class="fas fa-vials"></i></div><p>Dr. Lal PathLabs</p><span>Trusted Since 1949</span></div>
+        <div class="partner-item"><div class="p-icon"><i class="fas fa-flask"></i></div><p>Pathkind Labs</p><span>Advanced Diagnostics</span></div>
     </div>
 </section>
 
-<!-- ═══════════════ TESTIMONIALS ═══════════════ -->
 <div class="section-alt">
 <section class="section">
     <div class="section-head">
@@ -921,35 +608,13 @@ section>
         <p>Trusted by thousands of families across the region.</p>
     </div>
     <div class="testi-grid">
-        <div class="testi-card">
-            <div class="testi-stars">★★★★★</div>
-            <p class="testi-text">"Very professional and clean lab. Got my reports within 24 hours on WhatsApp. Highly recommended for anyone looking for accurate diagnostics."</p>
-            <div class="testi-user">
-                <div class="testi-avatar">RS</div>
-                <div><strong>Rajesh Sharma</strong><span>Regular Patient</span></div>
-            </div>
-        </div>
-        <div class="testi-card">
-            <div class="testi-stars">★★★★★</div>
-            <p class="testi-text">"Home collection service is very convenient. The technician was punctual and professional. Reports were delivered digitally without any hassle."</p>
-            <div class="testi-user">
-                <div class="testi-avatar">PK</div>
-                <div><strong>Priya Kumari</strong><span>Home Collection</span></div>
-            </div>
-        </div>
-        <div class="testi-card">
-            <div class="testi-stars">★★★★★</div>
-            <p class="testi-text">"Best pathology lab in the area. Transparent pricing, no hidden charges, and the staff is very helpful. Been using their services for 3 years now."</p>
-            <div class="testi-user">
-                <div class="testi-avatar">AM</div>
-                <div><strong>Amit Mehta</strong><span>Loyal Customer</span></div>
-            </div>
-        </div>
-    </div></
-section>
+        <div class="testi-card"><div class="testi-stars">★★★★★</div><p class="testi-text">"Very professional and clean lab. Got my reports within 24 hours on WhatsApp. Highly recommended for anyone looking for accurate diagnostics."</p><div class="testi-user"><div class="testi-avatar">RS</div><div><strong>Rajesh Sharma</strong><span>Regular Patient</span></div></div></div>
+        <div class="testi-card"><div class="testi-stars">★★★★★</div><p class="testi-text">"Home collection service is very convenient. The technician was punctual and professional. Reports were delivered digitally without any hassle."</p><div class="testi-user"><div class="testi-avatar">PK</div><div><strong>Priya Kumari</strong><span>Home Collection</span></div></div></div>
+        <div class="testi-card"><div class="testi-stars">★★★★★</div><p class="testi-text">"Best pathology lab in the area. Transparent pricing, no hidden charges, and the staff is very helpful. Been using their services for 3 years now."</p><div class="testi-user"><div class="testi-avatar">AM</div><div><strong>Amit Mehta</strong><span>Loyal Customer</span></div></div></div>
+    </div>
+</section>
 </div>
 
-<!-- ═══════════════ CTA BANNER ═══════════════ -->
 <div class="cta-banner">
     <h2>Book Your Health Checkup Today</h2>
     <p>Take the first step towards better health. Book your test now and get accurate reports within 24 hours.</p>
@@ -959,7 +624,6 @@ section>
     </div></
 div>
 
-<!-- ═══════════════ VISIT US ═══════════════ -->
 <section class="section" id="visit">
     <div class="section-head">
         <div class="eyebrow"><i class="fas fa-map-marker-alt"></i> Visit Us</div>
@@ -968,22 +632,10 @@ div>
     </div>
     <div class="visit-wrap">
         <div class="visit-info">
-            <div class="visit-item">
-                <div class="vi-icon"><i class="fas fa-map-marker-alt"></i></div>
-                <div><strong>Address</strong><span>Manahar Bhushra, Pandwa Patan Road</span></div>
-            </div>
-            <div class="visit-item">
-                <div class="vi-icon"><i class="fas fa-phone"></i></div>
-                <div><strong>Phone</strong><span>8709946177 / 9931002450</span></div>
-            </div>
-            <div class="visit-item">
-                <div class="vi-icon"><i class="fas fa-clock"></i></div>
-                <div><strong>Working Hours</strong><span>Open 7 Days · 8:00 AM – 7:30 PM</span></div>
-            </div>
-            <div class="visit-item">
-                <div class="vi-icon"><i class="fab fa-whatsapp"></i></div>
-                <div><strong>WhatsApp</strong><span>Chat with us for bookings & queries</span></div>
-            </div>
+            <div class="visit-item"><div class="vi-icon"><i class="fas fa-map-marker-alt"></i></div><div><strong>Address</strong><span>Manahar Bhushra, Pandwa Patan Road</span></div></div>
+            <div class="visit-item"><div class="vi-icon"><i class="fas fa-phone"></i></div><div><strong>Phone</strong><span>8709946177 / 9931002450</span></div></div>
+            <div class="visit-item"><div class="vi-icon"><i class="fas fa-clock"></i></div><div><strong>Working Hours</strong><span>Open 7 Days · 8:00 AM – 7:30 PM</span></div></div>
+            <div class="visit-item"><div class="vi-icon"><i class="fab fa-whatsapp"></i></div><div><strong>WhatsApp</strong><span>Chat with us for bookings & queries</span></div></div>
         </div>
         <div class="visit-map">
             <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3615.4217316374465!2d84.1485603!3d25.0232497!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x398da1c5188f6a91%3A0xc67e88383e589417!2sRajan%20Path%20Lab!5e0!3m2!1sen!2sin!4v1711234567890" allowfullscreen="" loading="lazy"></iframe>
@@ -991,7 +643,6 @@ div>
     </div></
 section>
 
-<!-- ═══════════════ FOOTER ═══════════════ -->
 <footer>
     <div class="footer-inner">
         <div class="footer-brand">
@@ -1011,21 +662,11 @@ section>
         </div>
         <div class="footer-col">
             <h4>Quick Links</h4>
-            <ul>
-                <li><a href="#gallery">Gallery</a></li>
-                <li><a href="#tests">Tests & Packages</a></li>
-                <li><a href="#packages">Health Packages</a></li>
-                <li><a href="#visit">Visit Us</a></li>
-            </ul>
+            <ul><li><a href="#gallery">Gallery</a></li><li><a href="#tests">Tests & Packages</a></li><li><a href="#packages">Health Packages</a></li><li><a href="#visit">Visit Us</a></li></ul>
         </div>
         <div class="footer-col">
             <h4>Services</h4>
-            <ul>
-                <li><a href="#tests">Blood Tests</a></li>
-                <li><a href="#centers">Home Collection</a></li>
-                <li><a href="#">Digital Reports</a></li>
-                <li><a href="#packages">Health Checkups</a></li>
-            </ul>
+            <ul><li><a href="#tests">Blood Tests</a></li><li><a href="#centers">Home Collection</a></li><li><a href="#">Digital Reports</a></li><li><a href="#packages">Health Checkups</a></li></ul>
         </div>
         <div class="footer-col">
             <h4>Contact</h4>
@@ -1044,7 +685,7 @@ section>
 
 <a href="https://wa.me/918709946177" class="whatsapp-float"><i class="fab fa-whatsapp"></i> <span>Chat on WhatsApp</span></a>
 
-<!-- ═══════════════ LOGIN MODAL ═══════════════ -->
+<!-- LOGIN MODAL -->
 <div class="login-modal" id="loginModal">
     <div class="login-modal-content">
         <h3><i class="fas fa-lock"></i> Admin Login</h3>
@@ -1060,7 +701,7 @@ section>
     </div>
 </div>
 
-<!-- ═══════════════ PAY CONFIRM MODAL ═══════════════ -->
+<!-- PAY CONFIRM MODAL -->
 <div class="pay-confirm-modal" id="payConfirmModal">
     <div class="pay-confirm-content">
         <h3><i class="fas fa-check-circle"></i> Confirm Payment</h3>
@@ -1083,10 +724,10 @@ section>
             <button class="btn btn-primary" id="payConfirmConfirm"><i class="fas fa-check"></i> Confirm Payment</button>
         </div>
         <div id="payConfirmStatus" style="margin-top:10px;font-weight:600;text-align:center;color:var(--accent);"></div>
-    </div></
-div>
+    </div>
+</div>
 
-<!-- ═══════════════ INVOICE MODAL ═══════════════ -->
+<!-- INVOICE MODAL -->
 <div class="invoice-modal" id="invoiceModal">
     <div class="invoice-modal-content">
         <div id="invoicePrintArea" class="invoice-print-area">
@@ -1118,20 +759,20 @@ div>
                 <button class="btn btn-primary" id="printInvoiceBtn"><i class="fas fa-print"></i> Print</button>
             </div>
         </div>
-    </div></
-div>
+    </div>
+</div>
 
-<!-- ═══════════════ UPI MODAL ═══════════════ -->
+<!-- UPI MODAL -->
 <div class="upi-modal" id="upiModal">
     <div class="upi-modal-content">
         <h3><i class="fas fa-qrcode"></i> Scan to Pay (UPI)</h3>
         <div id="upiQR" style="display:flex;justify-content:center;margin:16px 0;"></div>
         <p style="color:var(--text-main);">UPI: rajanpathlab@upi</p>
         <button class="btn-close" id="closeUpiModal">Close</button>
-    </div>
-</div>
+    </div></
+div>
 
-<!-- ═══════════════ PATIENT PORTAL ═══════════════ -->
+<!-- PATIENT PORTAL -->
 <div class="patient-portal-modal" id="patientPortalModal">
     <div class="patient-portal-content">
         <div class="portal-header">
@@ -1149,10 +790,10 @@ div>
             <button class="portal-close-btn" id="closePortalBtn">✕ Close Portal</button>
         </div>
         <div class="portal-footer"><span>✦ SECURE DOWNLOAD SYSTEM ✦</span><span>RAJAN PATH LAB</span></div>
-    </div></
-div>
+    </div>
+</div>
 
-<!-- ═══════════════ ADMIN PANEL ═══════════════ -->
+<!-- ADMIN PANEL -->
 <div id="adminPanelWrapper">
     <div id="adminPanelContainer">
         <div class="admin-header">
@@ -1180,7 +821,6 @@ div>
             </div>
             <div class="admin-content">
 
-                <!-- DASHBOARD -->
                 <div class="admin-section active" id="sec-dashboard">
                     <h2 style="text-align:left;color:var(--primary);margin-bottom:20px;"><i class="fas fa-chart-pie"></i> Dashboard</h2>
                     <div class="stats-grid">
@@ -1200,7 +840,6 @@ div>
                     </div>
                 </div>
 
-                <!-- PATIENTS -->
                 <div class="admin-section" id="sec-patients">
                     <h2 style="text-align:left;color:var(--primary);margin-bottom:20px;"><i class="fas fa-users"></i> Patient Management <span class="premium-badge">QR</span></h2>
                     <div class="form-grid">
@@ -1229,7 +868,6 @@ div>
                     </div>
                 </div>
 
-                <!-- REPORTS -->
                 <div class="admin-section" id="sec-reports">
                     <h2 style="text-align:left;color:var(--primary);margin-bottom:20px;"><i class="fas fa-file-pdf"></i> Report Management</h2>
                     <div class="form-grid">
@@ -1253,7 +891,6 @@ div>
                     </div>
                 </div>
 
-                <!-- WHATSAPP -->
                 <div class="admin-section" id="sec-whatsapp">
                     <h2 style="text-align:left;color:var(--primary);margin-bottom:20px;"><i class="fab fa-whatsapp" style="color:#25D366;"></i> WhatsApp System</h2>
                     <div class="template-box">
@@ -1277,7 +914,6 @@ div>
                     </div>
                 </div>
 
-                <!-- PAYMENTS -->
                 <div class="admin-section" id="sec-payments">
                     <h2 style="text-align:left;color:var(--primary);margin-bottom:20px;"><i class="fas fa-rupee-sign"></i> Payment / Dues <span class="premium-badge">UPI+QR</span></h2>
                     <div class="stats-grid" style="grid-template-columns:repeat(auto-fit,minmax(130px,1fr));">
@@ -1300,7 +936,6 @@ div>
                     </div>
                 </div>
 
-                <!-- SETTINGS -->
                 <div class="admin-section" id="sec-settings">
                     <h2 style="text-align:left;color:var(--primary);margin-bottom:20px;"><i class="fas fa-cog"></i> Lab Settings</h2>
                     <div class="settings-group">
@@ -1318,7 +953,6 @@ div>
                     </div>
                 </div>
 
-                <!-- ANALYTICS -->
                 <div class="admin-section" id="sec-analytics">
                     <h2 style="text-align:left;color:var(--primary);margin-bottom:20px;"><i class="fas fa-chart-bar"></i> Reports & Analytics</h2>
                     <div class="stats-grid" style="grid-template-columns:repeat(auto-fit,minmax(130px,1fr));">
@@ -1328,11 +962,10 @@ div>
                         <div class="stat-card"><div class="icon orange"><i class="fas fa-rupee-sign"></i></div><div class="info"><h4 id="aRevenue">₹0</h4><p>Revenue</p></div></div>
                     </div>
                     <div class="table-wrap">
-                        <table><thead><tr><th>Test</th><th>Count</th><th>Revenue</th><th>Pending</th></tr></thead><tbody id="analyticsTable"><tr><td                        <table><thead><tr><th>Test</th><th>Count</th><th>Revenue</th><th>Pending</th></tr></thead><tbody id="analyticsTable"><tr><td colspan="4" style="text-align:center;padding:20px;">No data</td></tr></tbody></table>
+                        <table><thead><tr><th>Test</th><th>Count</th><th>Revenue</th><th>Pending</th></tr></thead><tbody id="analyticsTable"><tr><td colspan="4" style="text-align:center;padding:20px;">No data</td></tr></tbody></table>
                     </div>
                 </div>
 
-                <!-- BACKUP -->
                 <div class="admin-section" id="sec-backup">
                     <h2 style="text-align:left;color:var(--primary);margin-bottom:20px;"><i class="fas fa-database"></i> Backup & Restore</h2>
                     <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:20px;margin-bottom:20px;">
@@ -1358,7 +991,6 @@ div>
                     </div>
                 </div>
 
-                <!-- SECURITY -->
                 <div class="admin-section" id="sec-security">
                     <h2 style="text-align:left;color:var(--primary);margin-bottom:20px;"><i class="fas fa-shield-alt"></i> Security</h2>
                     <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:20px;margin-bottom:20px;">
@@ -1394,7 +1026,6 @@ div>
 (function() {
     'use strict';
 
-    // ═══════════════ PRELOADER ═══════════════
     window.addEventListener('load', function() {
         const preloader = document.getElementById('preloader');
         setTimeout(function() {
@@ -1407,7 +1038,6 @@ div>
         }, 2000);
     });
 
-    // ═══════════════ TOAST ═══════════════
     window.showToast = function(message, type = 'success', duration = 3500) {
         const container = document.getElementById('toastContainer');
         const toast = document.createElement('div');
@@ -1438,7 +1068,6 @@ div>
         }
     }
 
-    // ═══════════════ SUPABASE ═══════════════
     const SUPABASE_URL = 'https://fafybuowcqgfgsmfwli.supabase.co';
     const SUPABASE_ANON_KEY = 'Sb_publishable_hgy4FKUnQoPeGUnZ0QHfvw_kiopCHTC';
     const supabase = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
@@ -1673,7 +1302,7 @@ div>
 
             $('payConfirmStatus').style.color = 'green';
             $('payConfirmStatus').textContent = '✅ Payment confirmed! Report unlocked.';
-            showToast(`Payment of ₹${amount} confirmed for ${patient.name}`, 'success');
+            showToast(`Payment of ₹${            showToast(`Payment of ₹${amount} confirmed for ${patient.name}`, 'success');
             setTimeout(() => closePayConfirm(), 1200);
 
             if (patient.phone) {
@@ -1831,7 +1460,6 @@ div>
     });
     $('portalPatientId').addEventListener('keypress', e => { if (e.key === 'Enter') $('portalFetchBtn').click(); });
 
-    // ═══════════════ LOGIN ═══════════════
     $('openLoginBtn').addEventListener('click', () => loginModal.classList.add('show'));
     $('closeLoginModal').addEventListener('click', () => loginModal.classList.remove('show'));
     window.addEventListener('click', e => {
@@ -2384,7 +2012,6 @@ div>
         showToast('✅ Password changed! (dummy)', 'success');
     });
 
-    // ═══════════════ HERO SEARCH ═══════════════
     const heroSearch = document.getElementById('heroSearchInput');
     if (heroSearch) {
         heroSearch.addEventListener('keypress', function(e) {
@@ -2408,27 +2035,24 @@ div>
         });
     }
 
-    // ═══════════════ TEST CARD BOOK BUTTONS ═══════════════
     document.querySelectorAll('.tc-book').forEach(btn => {
-        btn.addEventListener('click', function(e) {
+        btn.addEventListener('click', function() {
             const testName = this.dataset.test || 'Test';
             showToast('📋 ' + testName + ' — Book via WhatsApp or call 8709946177', 'success');
         });
     });
 
-    // ═══════════════ PACKAGE BOOK BUTTONS ═══════════════
     document.querySelectorAll('.pkg-btn').forEach(btn => {
-        btn.addEventListener('click', function(e) {
+        btn.addEventListener('click', function() {
             const pkgName = this.dataset.pkg || 'Package';
             showToast('🎁 ' + pkgName + ' — Book via WhatsApp or call 8709946177', 'success');
         });
     });
 
-    console.log('✅ Rajan Path Lab · Premium & Classic Redesign');
+    console.log('✅ Rajan Path Lab · Premium & Classic');
     console.log('🔑 Admin Login: Rajan5530 / Rkchandra5530');
-    console.log('📸 Images: lab-front.jpg, lab-logo.jpg, lab-equipment.jpg, lab-staff1.jpg, lab-staff2.jpg, lab-desk.jpg');
 
-})();</
-script>
-</body>
-</html>
+})();
+</script>
+</body></
+html>
