@@ -1,259 +1,669 @@
 <!DOCTYPE html>
 <html lang="hi">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>RAJAN PATH LAB | RPL</title>
-<meta name="theme-color" content="#092b50">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#071d36">
+  <meta name="description" content="Rajan Path Lab, Manahar Bhushra, Pandwa–Patan Road, Palamu, Jharkhand. Laboratory testing services and home sample collection.">
+  <meta name="keywords" content="Rajan Path Lab, RPL, Pathology Lab, Palamu, CBC, LFT, KFT, Blood Test, Home Sample Collection">
+  <meta property="og:title" content="RAJAN PATH LAB | Accurate Results • Trusted Care">
+  <meta property="og:description" content="विश्वसनीय लैब जाँच और Home Sample Collection सुविधा — Palamu, Jharkhand.">
+  <meta property="og:type" content="website">
+  <title>RAJAN PATH LAB | Accurate Results • Trusted Care</title>
 
-<style>
-*{box-sizing:border-box}
-body{
- margin:0;
- font-family:Arial,sans-serif;
- color:#24364b;
- background:#f1f6fb;
- line-height:1.65;
-}
-.hero{
- background:linear-gradient(135deg,#061b36,#075b83,#087f80);
- color:white;
- text-align:center;
- padding:35px 18px 45px;
- border-radius:0 0 30px 30px;
-}
-.logo{
- width:190px;
- max-width:75%;
- height:auto;
- border-radius:15px;
- margin-bottom:12px;
-}
-.hero h1{
- font-size:29px;
- margin:8px 0;
- letter-spacing:1px;
-}
-.hero p{margin:5px;color:#e3edf5}
-.gold{color:#f4cb70}
-.container{
- max-width:950px;
- margin:auto;
- padding:18px;
-}
-.buttons{
- display:grid;
- grid-template-columns:1fr 1fr;
- gap:12px;
- margin-top:-10px;
-}
-.btn{
- padding:13px 8px;
- text-align:center;
- text-decoration:none;
- border-radius:12px;
- background:white;
- color:#075b83;
- font-weight:bold;
- border:1px solid #dce7ef;
- box-shadow:0 4px 12px #102d4812;
-}
-.btn.primary{
- background:#087f80;
- color:white;
- border:0;
-}
-.section-title{
- color:#092b50;
- font-size:22px;
- margin:27px 0 13px;
-}
-.card{
- background:white;
- border-radius:16px;
- padding:19px;
- margin-bottom:14px;
- box-shadow:0 5px 20px #16365310;
- border:1px solid #e3ebf2;
- border-left:4px solid #0b9990;
-}
-.card h3{
- color:#075b83;
- margin:0 0 10px;
-}
-.card p{margin:6px 0}
-.services{
- display:grid;
- grid-template-columns:1fr 1fr;
- gap:9px;
-}
-.service{
- background:#edf7fa;
- padding:10px;
- border-radius:9px;
- color:#075b83;
- font-weight:600;
- font-size:14px;
-}
-.highlight{
- background:linear-gradient(120deg,#075b83,#087f80);
- color:white;
- border-radius:16px;
- padding:20px;
- margin:15px 0;
-}
-.highlight h3{color:#ffdc8d;margin-top:0}
-a{overflow-wrap:anywhere}
-.footer{
- background:#071e38;
- color:white;
- text-align:center;
- padding:27px 15px;
- margin-top:30px;
-}
-.footer p{color:#d2e0eb;font-size:13px}
-@media(max-width:500px){
- .hero h1{font-size:25px}
- .container{padding:13px}
- .buttons{gap:8px}
- .btn{font-size:13px}
- .services{grid-template-columns:1fr 1fr}
-}
-</style>
+  <style>
+    :root {
+      --navy: #071d36;
+      --navy-2: #0d3154;
+      --blue: #12618a;
+      --teal: #07877f;
+      --teal-dark: #056d68;
+      --gold: #e8bd68;
+      --gold-soft: #fff5df;
+      --ink: #20344a;
+      --muted: #66788b;
+      --line: #e4ebf1;
+      --paper: #ffffff;
+      --soft: #f3f7fa;
+      --shadow: 0 18px 48px rgba(7, 29, 54, .09);
+      --radius: 22px;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 92px; }
+    body {
+      margin: 0;
+      color: var(--ink);
+      background: var(--soft);
+      font-family: Inter, "Segoe UI", Arial, sans-serif;
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: inherit; text-decoration: none; }
+    button, input { font: inherit; }
+    button, a { -webkit-tap-highlight-color: transparent; }
+    .wrap { width: min(1160px, calc(100% - 40px)); margin: 0 auto; }
+
+    .topbar {
+      background: #041426;
+      color: #dce8f2;
+      font-size: 12px;
+      letter-spacing: .2px;
+    }
+    .topbar-inner {
+      min-height: 37px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .topbar-left, .topbar-right { display: flex; align-items: center; gap: 19px; }
+    .topbar a { color: #f2d99f; }
+    .topbar a:hover { color: white; }
+    .dot { color: var(--gold); padding-right: 6px; }
+
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(255,255,255,.96);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid rgba(221,231,239,.9);
+    }
+    .nav {
+      min-height: 78px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+    .brand { display: flex; align-items: center; gap: 12px; min-width: 220px; }
+    .brand-mark {
+      width: 51px; height: 51px; border-radius: 15px;
+      display: grid; place-items: center; overflow: hidden;
+      background: #fff; border: 1px solid var(--line);
+      box-shadow: 0 5px 18px rgba(7,29,54,.08);
+    }
+    .brand-mark img { width: 100%; height: 100%; object-fit: contain; }
+    .brand-name { display: block; color: var(--navy); font-size: 15px; line-height: 1.2; font-weight: 850; letter-spacing: .45px; }
+    .brand-tag { display: block; color: var(--muted); font-size: 10px; letter-spacing: 1.2px; margin-top: 4px; font-weight: 700; }
+    .nav-links { display: flex; align-items: center; gap: 27px; }
+    .nav-links a { color: #42566b; font-size: 13px; font-weight: 700; transition: color .2s; }
+    .nav-links a:hover { color: var(--teal); }
+    .nav-cta {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      padding: 11px 17px; color: white; background: var(--teal);
+      border-radius: 11px; font-size: 12px; font-weight: 800;
+      box-shadow: 0 7px 17px rgba(7,135,127,.18); transition: .2s;
+      white-space: nowrap;
+    }
+    .nav-cta:hover, .btn-primary:hover { background: var(--teal-dark); transform: translateY(-1px); }
+    .menu-toggle { display: none; border: 1px solid var(--line); background: white; color: var(--navy); border-radius: 10px; width: 43px; height: 43px; cursor: pointer; }
+
+    .hero {
+      position: relative; overflow: hidden; color: white;
+      background: radial-gradient(circle at 83% 22%, rgba(16,143,139,.42), transparent 27%),
+                  radial-gradient(circle at 13% 100%, rgba(20,100,147,.45), transparent 34%),
+                  linear-gradient(118deg, #06172c 0%, #0b3152 57%, #075a68 100%);
+      padding: 76px 0 82px;
+      isolation: isolate;
+    }
+    .hero::before, .hero::after { content: ""; position: absolute; border: 1px solid rgba(255,255,255,.11); border-radius: 50%; z-index: -1; }
+    .hero::before { width: 530px; height: 530px; right: -120px; top: -290px; box-shadow: 0 0 0 36px rgba(255,255,255,.025), 0 0 0 75px rgba(255,255,255,.02); }
+    .hero::after { width: 270px; height: 270px; right: 18%; bottom: -215px; box-shadow: 0 0 0 28px rgba(255,255,255,.025); }
+    .hero-grid { display: grid; grid-template-columns: 1.13fr .87fr; align-items: center; gap: 54px; position: relative; }
+    .eyebrow {
+      display: inline-flex; align-items: center; gap: 9px; padding: 7px 12px;
+      border: 1px solid rgba(232,189,104,.42); border-radius: 999px;
+      color: #f5d99e; background: rgba(232,189,104,.08);
+      font-size: 10px; font-weight: 800; letter-spacing: 1.35px; text-transform: uppercase;
+    }
+    .eyebrow::before { content: ""; width: 7px; height: 7px; background: var(--gold); border-radius: 50%; box-shadow: 0 0 0 4px rgba(232,189,104,.14); }
+    .hero h1 { margin: 21px 0 10px; font-size: clamp(36px, 5vw, 59px); line-height: 1.08; letter-spacing: -.9px; font-weight: 850; }
+    .hero h1 span { color: var(--gold); }
+    .hero-subtitle { color: #e8f0f6; font-size: 16px; margin: 0; max-width: 570px; }
+    .hero-hindi { color: #c8d9e5; margin: 12px 0 0; font-size: 15px; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 29px; }
+    .btn { display: inline-flex; justify-content: center; align-items: center; gap: 9px; border-radius: 12px; padding: 13px 19px; font-size: 13px; font-weight: 800; transition: .2s; }
+    .btn-primary { background: var(--teal); color: white; box-shadow: 0 10px 23px rgba(0,0,0,.15); }
+    .btn-outline { border: 1px solid rgba(255,255,255,.34); color: white; background: rgba(255,255,255,.07); }
+    .btn-outline:hover { background: rgba(255,255,255,.15); }
+    .hero-note { margin-top: 22px; display: flex; align-items: center; gap: 10px; color: #c5d6e2; font-size: 11px; }
+    .hero-note strong { color: #f4d493; }
+
+    .hero-panel {
+      position: relative; padding: 25px; border-radius: 23px;
+      background: linear-gradient(145deg, rgba(255,255,255,.16), rgba(255,255,255,.07));
+      border: 1px solid rgba(255,255,255,.2); box-shadow: 0 25px 70px rgba(0,0,0,.22);
+      backdrop-filter: blur(12px);
+    }
+    .panel-head { display: flex; justify-content: space-between; align-items: center; gap: 15px; padding-bottom: 18px; border-bottom: 1px solid rgba(255,255,255,.16); }
+    .panel-kicker { color: #cbdce7; font-size: 10px; letter-spacing: 1.4px; font-weight: 800; text-transform: uppercase; }
+    .panel-title { margin: 4px 0 0; color: white; font-size: 20px; font-weight: 800; }
+    .open-pill { color: #baf0dc; background: rgba(26,183,126,.16); border: 1px solid rgba(108,229,177,.28); border-radius: 99px; padding: 6px 10px; font-size: 10px; font-weight: 800; white-space: nowrap; }
+    .schedule-row { display: flex; align-items: flex-start; gap: 13px; padding: 17px 0; border-bottom: 1px solid rgba(255,255,255,.12); }
+    .schedule-icon { width: 37px; height: 37px; flex: 0 0 37px; border-radius: 11px; display: grid; place-items: center; color: #f6d99e; background: rgba(232,189,104,.12); }
+    .schedule-row strong { display: block; color: white; font-size: 13px; }
+    .schedule-row span { display: block; color: #c8d9e5; font-size: 11px; margin-top: 2px; }
+    .panel-bottom { padding-top: 17px; display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+    .panel-bottom small { color: #d1e0e9; font-size: 10px; }
+    .panel-bottom a { color: #f5d99e; font-size: 12px; font-weight: 800; }
+
+    .trust-strip { position: relative; z-index: 2; margin-top: -28px; }
+    .trust-grid { display: grid; grid-template-columns: repeat(3, 1fr); background: white; border: 1px solid var(--line); border-radius: 17px; box-shadow: var(--shadow); overflow: hidden; }
+    .trust-item { display: flex; align-items: center; gap: 13px; padding: 19px 24px; }
+    .trust-item + .trust-item { border-left: 1px solid var(--line); }
+    .trust-icon { width: 41px; height: 41px; flex: 0 0 41px; display: grid; place-items: center; border-radius: 12px; color: var(--teal); background: #e9f7f5; }
+    .trust-item strong { display: block; color: var(--navy); font-size: 12px; }
+    .trust-item span { color: var(--muted); font-size: 10px; display: block; margin-top: 2px; }
+
+    section { scroll-margin-top: 98px; }
+    .section { padding: 76px 0; }
+    .section-white { background: white; }
+    .section-heading { text-align: center; max-width: 650px; margin: 0 auto 35px; }
+    .section-kicker { color: var(--teal); font-size: 10px; letter-spacing: 1.65px; font-weight: 850; text-transform: uppercase; }
+    .section-heading h2 { color: var(--navy); font-size: clamp(25px, 3vw, 35px); line-height: 1.2; margin: 9px 0 10px; letter-spacing: -.45px; }
+    .section-heading p { color: var(--muted); margin: 0; font-size: 13px; }
+
+    .about-grid { display: grid; grid-template-columns: .9fr 1.1fr; gap: 52px; align-items: center; }
+    .about-art {
+      min-height: 340px; border-radius: 24px; position: relative; overflow: hidden;
+      background: radial-gradient(circle at 75% 20%, rgba(232,189,104,.23), transparent 23%), linear-gradient(145deg, #0b3154, #087c7a);
+      box-shadow: var(--shadow); display: flex; align-items: center; justify-content: center; padding: 30px;
+    }
+    .about-art::before { content: ""; position: absolute; width: 270px; height: 270px; border: 1px solid rgba(255,255,255,.22); border-radius: 50%; box-shadow: 0 0 0 24px rgba(255,255,255,.045), 0 0 0 52px rgba(255,255,255,.03); }
+    .about-logo { position: relative; width: min(210px, 70%); aspect-ratio: 1; display: grid; place-items: center; padding: 15px; border-radius: 27px; background: white; box-shadow: 0 22px 45px rgba(0,0,0,.2); }
+    .about-logo img { max-width: 100%; max-height: 100%; object-fit: contain; }
+    .about-stamp { position: absolute; bottom: 20px; right: 20px; padding: 10px 14px; border-radius: 11px; background: rgba(4,20,38,.72); border: 1px solid rgba(255,255,255,.18); color: #f7dfae; font-size: 10px; font-weight: 800; letter-spacing: .8px; }
+    .about-copy h2 { color: var(--navy); margin: 0 0 14px; font-size: 29px; line-height: 1.2; }
+    .about-copy > p { color: var(--muted); font-size: 13px; margin: 0 0 17px; }
+    .about-facts { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 22px; }
+    .fact { background: var(--soft); border: 1px solid var(--line); border-radius: 13px; padding: 13px; }
+    .fact span { display: block; color: var(--muted); font-size: 10px; margin-bottom: 3px; }
+    .fact strong { display: block; color: var(--navy); font-size: 12px; }
+
+    .test-toolbar { display: flex; align-items: center; justify-content: space-between; gap: 15px; margin: 0 0 20px; }
+    .test-count { color: var(--muted); font-size: 11px; font-weight: 700; white-space: nowrap; }
+    .search-box { width: min(390px, 100%); display: flex; align-items: center; gap: 10px; padding: 0 14px; border: 1px solid var(--line); border-radius: 12px; background: white; box-shadow: 0 4px 14px rgba(7,29,54,.035); }
+    .search-box svg { color: #8a9aab; flex: 0 0 auto; }
+    .search-box input { width: 100%; min-width: 0; border: 0; outline: 0; background: transparent; padding: 12px 0; color: var(--ink); font-size: 12px; }
+    .search-box input::placeholder { color: #98a6b4; }
+    .services-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 13px; }
+    .service-card { min-height: 88px; display: flex; align-items: center; gap: 12px; padding: 15px; border: 1px solid var(--line); border-radius: 14px; background: white; box-shadow: 0 4px 15px rgba(7,29,54,.035); transition: .22s; }
+    .service-card:hover { transform: translateY(-3px); border-color: #b7ded9; box-shadow: 0 12px 25px rgba(7,29,54,.08); }
+    .service-symbol { width: 39px; height: 39px; flex: 0 0 39px; display: grid; place-items: center; border-radius: 11px; color: var(--teal); background: #eaf7f5; }
+    .service-card strong { display: block; color: var(--navy); font-size: 12px; line-height: 1.35; }
+    .service-card small { display: block; color: #8493a2; font-size: 9px; margin-top: 4px; }
+    .no-results { display: none; text-align: center; padding: 28px; border: 1px dashed #cbd7e1; border-radius: 14px; color: var(--muted); font-size: 13px; background: white; }
+
+    .collection-band { padding: 0 0 75px; background: white; }
+    .collection-card {
+      display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 28px;
+      padding: 31px 35px; border-radius: 22px; color: white;
+      background: radial-gradient(circle at 90% 10%, rgba(255,255,255,.16), transparent 27%), linear-gradient(115deg, #0b3154, #087d79);
+      box-shadow: 0 20px 45px rgba(7,65,78,.16);
+    }
+    .collection-label { color: #f1d18f; text-transform: uppercase; letter-spacing: 1.5px; font-size: 10px; font-weight: 850; }
+    .collection-card h2 { color: white; margin: 7px 0 7px; font-size: 26px; line-height: 1.2; }
+    .collection-card p { color: #d5e5ec; margin: 0; font-size: 12px; }
+    .charge { display: inline-block; margin-top: 12px; color: #ffdfa0; font-size: 13px; font-weight: 850; }
+    .collection-card .btn { background: white; color: var(--navy); white-space: nowrap; }
+    .collection-card .btn:hover { background: #fff4dc; transform: translateY(-2px); }
+
+    .info-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 17px; }
+    .info-card { background: white; border: 1px solid var(--line); border-radius: 17px; padding: 23px; box-shadow: 0 7px 23px rgba(7,29,54,.045); }
+    .info-card-head { display: flex; align-items: center; gap: 12px; padding-bottom: 15px; margin-bottom: 14px; border-bottom: 1px solid var(--line); }
+    .info-card-head .service-symbol { width: 42px; height: 42px; }
+    .info-card h3 { color: var(--navy); margin: 0; font-size: 16px; }
+    .info-card-head small { color: var(--muted); display: block; font-size: 10px; margin-top: 2px; }
+    .detail-row { display: flex; gap: 11px; align-items: flex-start; padding: 8px 0; }
+    .detail-row svg { margin-top: 3px; flex: 0 0 16px; color: var(--teal); }
+    .detail-row div { min-width: 0; }
+    .detail-row strong { display: block; color: var(--navy); font-size: 11px; }
+    .detail-row span, .detail-row a { display: block; color: var(--muted); font-size: 11px; overflow-wrap: anywhere; }
+    .detail-row a:hover { color: var(--teal); }
+    .phone-list { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 8px; }
+    .phone-link { padding: 10px 11px; background: var(--soft); border: 1px solid var(--line); border-radius: 10px; color: var(--navy); font-size: 11px; font-weight: 800; }
+    .phone-link:hover { border-color: #a9d8d1; color: var(--teal); }
+
+    .report-box { display: flex; align-items: center; justify-content: space-between; gap: 25px; padding: 24px; border-radius: 17px; background: #fff9ec; border: 1px solid #f1dfb9; }
+    .report-box h3 { margin: 0 0 5px; color: var(--navy); font-size: 16px; }
+    .report-box p { margin: 0; color: #78694e; font-size: 11px; }
+    .report-box .btn { background: var(--navy); color: white; white-space: nowrap; }
+
+    .faq-list { max-width: 800px; margin: 0 auto; display: grid; gap: 10px; }
+    details { background: white; border: 1px solid var(--line); border-radius: 13px; padding: 0 17px; }
+    summary { list-style: none; cursor: pointer; padding: 15px 25px 15px 0; color: var(--navy); font-size: 12px; font-weight: 800; position: relative; }
+    summary::-webkit-details-marker { display: none; }
+    summary::after { content: "+"; position: absolute; right: 0; top: 11px; color: var(--teal); font-size: 21px; font-weight: 500; }
+    details[open] summary::after { content: "−"; }
+    details p { color: var(--muted); margin: 0; padding: 0 0 15px; font-size: 11px; }
+
+    .footer { background: #041426; color: white; padding: 48px 0 20px; }
+    .footer-grid { display: grid; grid-template-columns: 1.25fr .75fr 1fr; gap: 38px; padding-bottom: 31px; }
+    .footer-brand { display: flex; align-items: center; gap: 12px; margin-bottom: 15px; }
+    .footer-brand .brand-mark { width: 45px; height: 45px; }
+    .footer-brand .brand-name { color: white; }
+    .footer-brand .brand-tag { color: #9eb1c1; }
+    .footer p { color: #aebfcd; font-size: 11px; margin: 0; max-width: 350px; }
+    .footer h4 { color: #f1d18f; margin: 3px 0 14px; font-size: 12px; letter-spacing: .5px; }
+    .footer-links { display: grid; gap: 8px; }
+    .footer-links a { color: #b8c8d4; font-size: 11px; }
+    .footer-links a:hover { color: white; }
+    .footer-bottom { display: flex; justify-content: space-between; gap: 15px; border-top: 1px solid rgba(255,255,255,.12); padding-top: 17px; color: #8196a8; font-size: 10px; }
+    .footer-bottom strong { color: #e7c77f; }
+
+    .floating-wa { position: fixed; right: 20px; bottom: 20px; z-index: 60; width: 55px; height: 55px; display: grid; place-items: center; border-radius: 50%; color: white; background: #159b62; box-shadow: 0 8px 25px rgba(0,0,0,.22); transition: .2s; }
+    .floating-wa:hover { transform: translateY(-4px) scale(1.03); background: #0d8754; }
+    .floating-wa svg { width: 25px; height: 25px; }
+    .back-top { position: fixed; right: 25px; bottom: 88px; z-index: 59; width: 38px; height: 38px; display: none; place-items: center; border: 1px solid var(--line); border-radius: 50%; color: var(--navy); background: white; box-shadow: 0 5px 18px rgba(0,0,0,.1); cursor: pointer; }
+    .back-top.show { display: grid; }
+
+    @media (max-width: 900px) {
+      .nav-links { gap: 16px; }
+      .nav-links a { font-size: 12px; }
+      .hero-grid { gap: 28px; }
+      .services-grid { grid-template-columns: repeat(3, 1fr); }
+      .trust-item { padding: 17px; }
+    }
+    @media (max-width: 720px) {
+      .wrap { width: min(100% - 30px, 560px); }
+      .topbar-inner { justify-content: center; min-height: 34px; }
+      .topbar-left { display: none; }
+      .topbar-right { gap: 12px; }
+      .nav { min-height: 68px; }
+      .brand { min-width: 0; }
+      .brand-mark { width: 45px; height: 45px; }
+      .brand-name { font-size: 13px; }
+      .brand-tag { font-size: 8px; }
+      .menu-toggle { display: grid; place-items: center; margin-left: auto; }
+      .nav-cta { display: none; }
+      .nav-links {
+        display: none; position: absolute; top: 68px; left: 0; right: 0;
+        padding: 12px 20px 18px; background: white; border-bottom: 1px solid var(--line);
+        box-shadow: 0 14px 22px rgba(7,29,54,.08); flex-direction: column; align-items: stretch; gap: 0;
+      }
+      .nav-links.open { display: flex; }
+      .nav-links a { padding: 11px 4px; border-bottom: 1px solid #eff3f6; font-size: 13px; }
+      .hero { padding: 55px 0 67px; }
+      .hero-grid { grid-template-columns: 1fr; gap: 33px; }
+      .hero h1 { font-size: clamp(36px, 10vw, 49px); }
+      .hero-subtitle { font-size: 14px; }
+      .hero-hindi { font-size: 13px; }
+      .hero-panel { max-width: 460px; padding: 20px; }
+      .trust-strip { margin-top: -20px; }
+      .trust-grid { grid-template-columns: 1fr; }
+      .trust-item { padding: 13px 17px; }
+      .trust-item + .trust-item { border-left: 0; border-top: 1px solid var(--line); }
+      .section { padding: 58px 0; }
+      .about-grid { grid-template-columns: 1fr; gap: 29px; }
+      .about-art { min-height: 260px; }
+      .about-logo { width: 165px; }
+      .about-copy h2 { font-size: 25px; }
+      .services-grid { grid-template-columns: repeat(2, 1fr); gap: 9px; }
+      .service-card { min-height: 75px; padding: 11px; gap: 9px; }
+      .service-symbol { width: 34px; height: 34px; flex-basis: 34px; }
+      .service-card strong { font-size: 11px; }
+      .test-toolbar { align-items: stretch; flex-direction: column; }
+      .search-box { width: 100%; }
+      .collection-band { padding-bottom: 58px; }
+      .collection-card { grid-template-columns: 1fr; padding: 25px; gap: 18px; }
+      .collection-card h2 { font-size: 23px; }
+      .collection-card .btn { justify-self: start; }
+      .info-grid { grid-template-columns: 1fr; }
+      .report-box { align-items: flex-start; flex-direction: column; }
+      .footer-grid { grid-template-columns: 1fr 1fr; gap: 27px; }
+      .footer-grid > div:first-child { grid-column: 1 / -1; }
+    }
+    @media (max-width: 390px) {
+      .wrap { width: calc(100% - 24px); }
+      .hero-actions .btn { flex: 1 1 100%; }
+      .about-facts { grid-template-columns: 1fr; }
+      .phone-list { grid-template-columns: 1fr; }
+      .footer-grid { grid-template-columns: 1fr; }
+      .footer-grid > div:first-child { grid-column: auto; }
+      .footer-bottom { flex-direction: column; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; animation-duration: .01ms !important; }
+    }
+  </style>
 </head>
-
 <body>
 
-<header class="hero">
-<img src="rpl-logo.jpg" class="logo"
-alt="Rajan Path Lab Logo">
+  <div class="topbar">
+    <div class="wrap topbar-inner">
+      <div class="topbar-left">
+        <span><span class="dot">●</span>Manahar Bhushra, Palamu, Jharkhand</span>
+        <span><span class="dot">●</span>Daily: 8:00 AM – 8:00 PM</span>
+      </div>
+      <div class="topbar-right">
+        <span>संपर्क:</span>
+        <a href="tel:+918709946177">+91 87099 46177</a>
+      </div>
+    </div>
+  </div>
 
-<h1>RAJAN PATH LAB (RPL)</h1>
-<p class="gold"><b>ACCURATE RESULTS • TRUSTED CARE</b></p>
-<p>SOLUTION OF YOUR HEALTHY LIFE</p>
-<p>आपकी स्वास्थ्य जाँच के लिए विश्वसनीय सेवा</p>
-</header>
+  <header class="site-header">
+    <div class="wrap nav">
+      <a class="brand" href="#home" aria-label="Rajan Path Lab home">
+        <span class="brand-mark"><img src="rpl-logo.jpg" alt="Rajan Path Lab logo"></span>
+        <span>
+          <span class="brand-name">RAJAN PATH LAB</span>
+          <span class="brand-tag">ACCURATE RESULTS • TRUSTED CARE</span>
+        </span>
+      </a>
 
-<main class="container">
+      <nav class="nav-links" id="navLinks" aria-label="Main navigation">
+        <a href="#home">होम</a>
+        <a href="#about">हमारे बारे में</a>
+        <a href="#tests">जाँच सुविधाएँ</a>
+        <a href="#collection">Home Collection</a>
+        <a href="#contact">संपर्क</a>
+      </nav>
 
-<div class="buttons">
-<a class="btn primary"
-href="https://wa.me/918709946177">
-WhatsApp संपर्क
-</a>
+      <a class="nav-cta" href="https://wa.me/918709946177?text=Namaste%20Rajan%20Path%20Lab%2C%20mujhe%20jankari%20chahiye." target="_blank" rel="noopener">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M20 11.5a8.4 8.4 0 0 1-12.4 7.4L4 20l1.2-3.5A8.4 8.4 0 1 1 20 11.5Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M8.5 8.2c.2-.5.5-.5.8-.5h.5c.2 0 .4.1.5.4l.7 1.6c.1.2.1.4-.1.6l-.5.6c-.2.2-.2.3-.1.5.5.9 1.2 1.6 2.1 2.1.2.1.4.1.5-.1l.7-.8c.2-.2.4-.2.6-.1l1.5.7c.3.1.4.3.4.5 0 .4-.2 1.1-.7 1.5-.5.4-1.1.6-1.8.4-1-.2-2.2-.8-3.4-1.9-1-.9-1.8-2.1-2-3.1-.2-.9.1-1.6.3-2Z" fill="currentColor"/></svg>
+        WhatsApp संपर्क
+      </a>
+      <button class="menu-toggle" id="menuToggle" aria-label="मेन्यू खोलें" aria-expanded="false" aria-controls="navLinks">
+        <svg width="21" height="21" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg>
+      </button>
+    </div>
+  </header>
 
-<a class="btn"
-href="tel:+918709946177">
-कॉल करें
-</a>
+  <main>
+    <section class="hero" id="home">
+      <div class="wrap hero-grid">
+        <div>
+          <div class="eyebrow">Your Health, Our Responsibility</div>
+          <h1>RAJAN<br><span>PATH LAB</span></h1>
+          <p class="hero-subtitle"><strong>ACCURATE RESULTS • TRUSTED CARE</strong><br>SOLUTION OF YOUR HEALTHY LIFE</p>
+          <p class="hero-hindi">आपकी स्वास्थ्य जाँच के लिए विश्वसनीय सेवा।</p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="https://wa.me/918709946177?text=Namaste%20Rajan%20Path%20Lab%2C%20mujhe%20test%20ke%20liye%20jankari%20chahiye." target="_blank" rel="noopener">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M20 11.5a8.4 8.4 0 0 1-12.4 7.4L4 20l1.2-3.5A8.4 8.4 0 1 1 20 11.5Z" stroke="currentColor" stroke-width="1.8"/><path d="M8.5 8.2c.2-.5.5-.5.8-.5h.5c.2 0 .4.1.5.4l.7 1.6c.1.2.1.4-.1.6l-.5.6c-.2.2-.2.3-.1.5.5.9 1.2 1.6 2.1 2.1.2.1.4.1.5-.1l.7-.8c.2-.2.4-.2.6-.1l1.5.7c.3.1.4.3.4.5 0 .4-.2 1.1-.7 1.5-.5.4-1.1.6-1.8.4-1-.2-2.2-.8-3.4-1.9-1-.9-1.8-2.1-2-3.1-.2-.9.1-1.6.3-2Z" fill="currentColor"/></svg>
+              जाँच की जानकारी लें
+            </a>
+            <a class="btn btn-outline" href="https://maps.app.goo.gl/RLhk18Rg734X6Rzf7?g_st=ac" target="_blank" rel="noopener">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="10" r="2.5" stroke="currentColor" stroke-width="1.8"/></svg>
+              रास्ता देखें
+            </a>
+          </div>
+          <div class="hero-note"><strong>●</strong> Home Sample Collection उपलब्ध <span>•</span> <strong>₹50</strong> Collection Charge</div>
+        </div>
 
-<a class="btn"
-href="https://maps.app.goo.gl/RLhk18Rg734X6Rzf7?g_st=ac">
-Google Maps
-</a>
+        <aside class="hero-panel" aria-label="Lab timings and services">
+          <div class="panel-head">
+            <div>
+              <div class="panel-kicker">Rajan Path Lab</div>
+              <div class="panel-title">आपकी सेवा में</div>
+            </div>
+            <span class="open-pill">LAB TIMINGS</span>
+          </div>
+          <div class="schedule-row">
+            <span class="schedule-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.8"/><path d="M12 7v5l3.5 2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span>
+            <div><strong>लैब का समय</strong><span>सुबह 8:00 बजे से शाम 8:00 बजे तक</span></div>
+          </div>
+          <div class="schedule-row">
+            <span class="schedule-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M4 5h16v14H4z" stroke="currentColor" stroke-width="1.8"/><path d="M8 3v4M16 3v4M4 9h16" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span>
+            <div><strong>Report Collection</strong><span>सुबह 8:00 से शाम 7:30 बजे तक</span></div>
+          </div>
+          <div class="schedule-row">
+            <span class="schedule-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M12 21s7-3.8 7-10V5l-7-3-7 3v6c0 6.2 7 10 7 10Z" stroke="currentColor" stroke-width="1.8"/><path d="m9 12 2 2 4-4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+            <div><strong>विश्वसनीय सेवा</strong><span>आपकी जाँच संबंधी जानकारी के लिए संपर्क करें।</span></div>
+          </div>
+          <div class="panel-bottom"><small>किसी भी जानकारी के लिए</small><a href="tel:+918709946177">CALL: 87099 46177 →</a></div>
+        </aside>
+      </div>
+    </section>
 
-<a class="btn"
-href="https://goo.gl/maps/Sv2zurpueX4Bjnvx6?g_st=ac">
-Google Review
-</a>
-</div>
+    <div class="trust-strip">
+      <div class="wrap trust-grid">
+        <div class="trust-item">
+          <span class="trust-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M4 5h16v14H4z" stroke="currentColor" stroke-width="1.8"/><path d="M8 9h8M8 13h5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span>
+          <div><strong>विभिन्न लैब जाँच</strong><span>एक ही जगह पर कई जाँच सुविधाएँ</span></div>
+        </div>
+        <div class="trust-item">
+          <span class="trust-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M3 12h18M12 3v18" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.8"/></svg></span>
+          <div><strong>Home Sample Collection</strong><span>घर से सैंपल कलेक्शन की सुविधा</span></div>
+        </div>
+        <div class="trust-item">
+          <span class="trust-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M4 4h16v16H4z" stroke="currentColor" stroke-width="1.8"/><path d="M8 8h8M8 12h8M8 16h5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span>
+          <div><strong>रिपोर्ट संबंधी सहायता</strong><span>फोन या WhatsApp पर जानकारी लें</span></div>
+        </div>
+      </div>
+    </div>
 
-<h2 class="section-title">हमारे बारे में</h2>
+    <section class="section section-white" id="about">
+      <div class="wrap about-grid">
+        <div class="about-art">
+          <div class="about-logo"><img src="rpl-logo.jpg" alt="Rajan Path Lab emblem"></div>
+          <div class="about-stamp">RPL • PALAMU, JHARKHAND</div>
+        </div>
+        <div class="about-copy">
+          <div class="section-kicker">About Our Laboratory</div>
+          <h2>आपकी सेहत, हमारी प्राथमिकता।</h2>
+          <p><strong>RAJAN PATH LAB (RPL)</strong> में हमारा उद्देश्य स्वास्थ्य जाँच से संबंधित सुविधाएँ और मरीजों को आवश्यक जानकारी उपलब्ध कराना है। जाँच, रिपोर्ट और Home Sample Collection की जानकारी के लिए हमारी टीम से संपर्क करें।</p>
+          <p>हम आपके विश्वास और सुविधा को महत्व देते हैं। किसी भी जाँच की उपलब्धता, तैयारी या रिपोर्ट के समय की पुष्टि पहले फोन पर कर लें।</p>
+          <div class="about-facts">
+            <div class="fact"><span>संचालक</span><strong>Rajan Chandra</strong></div>
+            <div class="fact"><span>क्षेत्र</span><strong>Palamu, Jharkhand</strong></div>
+            <div class="fact"><span>लैब समय</span><strong>8:00 AM – 8:00 PM</strong></div>
+            <div class="fact"><span>Home Collection</span><strong>₹50 Charge</strong></div>
+          </div>
+        </div>
+      </div>
+    </section>
 
-<div class="card">
-<h3>RAJAN PATH LAB (RPL)</h3>
-<p>संचालक: Rajan Chandra</p>
-<p>पता: मनाहर भुसरा, पंडवा–पाटन रोड, पलामू, झारखंड – 822123</p>
-<p>हमारा उद्देश्य सटीक जाँच और विश्वसनीय सेवा प्रदान करना है।</p>
-</div>
+    <section class="section" id="tests">
+      <div class="wrap">
+        <div class="section-heading">
+          <div class="section-kicker">Our Test Services</div>
+          <h2>हमारी जाँच सुविधाएँ</h2>
+          <p>नीचे दी गई जाँचों में से अपनी जरूरत की जाँच खोजें। उपलब्धता और तैयारी की जानकारी के लिए लैब से संपर्क करें।</p>
+        </div>
+        <div class="test-toolbar">
+          <label class="search-box">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8" stroke="currentColor" stroke-width="1.8"/><path d="m16 16 4.5 4.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+            <input id="testSearch" type="search" placeholder="जाँच का नाम खोजें... जैसे CBC, Thyroid" aria-label="जाँच का नाम खोजें">
+          </label>
+          <span class="test-count" id="testCount" aria-live="polite">16 जाँच सुविधाएँ</span>
+        </div>
+        <div class="services-grid" id="servicesGrid">
+          <article class="service-card" data-search="cbc complete blood count hematology"><span class="service-symbol"><svg width="19" height="19" viewBox="0 0 24 24" fill="none"><path d="M12 3s6 6.5 6 11a6 6 0 0 1-12 0c0-4.5 6-11 6-11Z" stroke="currentColor" stroke-width="1.8"/><path d="M9 15a3 3 0 0 0 3 3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span><div><strong>CBC</strong><small>Complete Blood Count</small></div></article>
+          <article class="service-card" data-search="widal typhoid"><span class="service-symbol"><svg width="19" height="19" viewBox="0 0 24 24" fill="none"><path d="M9 3v6l-4 8a2.5 2.5 0 0 0 2.2 3.7h9.6A2.5 2.5 0 0 0 19 17l-4-8V3M8 3h8M7 15h10" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><div><strong>Widal</strong><small>Serology Test</small></div></article>
+          <article class="service-card" data-search="mp malaria parasite"><span class="service-symbol"><svg width="19" height="19" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="8.5" stroke="currentColor" stroke-width="1.8"/><path d="M12 7v5l3 2M5 5l2 2M19 5l-2 2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span><div><strong>MP</strong><small>Malaria Parasite</small></div></article>
+          <article class="service-card" data-search="hemoglobin hb"><span class="service-symbol"><svg width="19" height="19" viewBox="0 0 24 24" fill="none"><path d="M12 3s6 6.5 6 11a6 6 0 0 1-12 0c0-4.5 6-11 6-11Z" stroke="currentColor" stroke-width="1.8"/><path d="M9 14h6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span><div><strong>Hemoglobin (Hb)</strong><small>Blood Test</small></div></article>
+          <article class="service-card" data-search="lft liver function test"><span class="service-symbol"><svg width="19" height="19" viewBox="0 0 24 24" fill="none"><path d="M4 13c2-5 6-8 12-7 2 .3 4 2 4 4 0 5-5 9-11 9-3 0-5-2-5-6Z" stroke="currentColor" stroke-width="1.8"/><path d="M7 14c3 0 5-1 7-3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span><div><strong>LFT</strong><small>Liver Function Test</small></div></article>
+          <article class="service-card" data-search="kft kidney function test renal"><span class="service-symbol"><svg width="19" height="19" viewBox="0 0 24 24" fill="none"><path d="M9 4C5 3 3 7 4 12c.7 4 3 6 5 5 2-.8 2-3 2-5V7c0-1.5-.7-2.5-2-3ZM15 4c4-1 6 3 5 8-.7 4-3 6-5 5-2-.8-2-3-2-5V7c0-1.5.7-2.5 2-3Z" stroke="currentColor" stroke-width="1.7"/></svg></span><div><strong>KFT</strong><small>Kidney Function Test</small></div></article>
+          <article class="service-card" data-search="uric acid"><span class="service-symbol"><svg width="19" height="19" viewBox="0 0 24 24" fill="none"><path d="M12 3v18M3 12h18M5.6 5.6l12.8 12.8M18.4 5.6 5.6 18.4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></span><div><strong>Uric Acid</strong><small>Biochemistry</small></div></article>
+          <article class="service-card" data-search="crp c reactive protein"><span class="service-symbol"><svg width="19" height="19" viewBox="0 0 24 24" fill="none"><path d="M4 13h4l2-6 4 11 2-5h4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M3 4h18v16H3z" stroke="currentColor" stroke-width="1.5"/></svg></span><div><strong>CRP</strong><small>C-Reactive Protein</small></div></article>
+          <article class="service-card" data-search="esr erythrocyte sedimentation rate"><span class="service-symbol"><svg width="19" height="19" viewBox="0 0 24 24" fill="none"><path d="M8 3h8M9 3v7l-4 7a2.5 2.5 0 0 0 2.2 3.7h9.6A2.5 2.5 0 0 0 19 17l-4-7V3M7 15h10" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></span><div><strong>ESR</strong><small>Blood Test</small></div></article>
+          <article class="service-card" data-search="bilirubin total direct indirect"><span class="service-symbol"><svg width="19" height="19" viewBox="0 0 24 24" fill="none"><path d="M12 3s6 6.5 6 11a6 6 0 0 1-12 0c0-4.5 6-11 6-11Z" stroke="currentColor" stroke-width="1.8"/><path d="M9 15h6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span><div><strong>Bilirubin</strong><small>Biochemistry</small></div></article>
+          <article class="service-card" data-search="bsr blood sugar random glucose"><span class="service-symbol"><svg width="19" height="19" viewBox="0 0 24 24" fill="none"><path d="M12 3s6 6.5 6 11a6 6 0 0 1-12 0c0-4.5 6-11 6-11Z" stroke="currentColor" stroke-width="1.8"/><path d="m9 14 2 2 4-5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><div><strong>BSR</strong><small>Blood Sugar Random</small></div></article>
+          <article class="service-card" data-search="dengue ns1 igg igm"><span class="service-symbol"><svg width="19" height="19" viewBox="0 0 24 24" fill="none"><path d="M12 3s6 6.5 6 11a6 6 0 0 1-12 0c0-4.5 6-11 6-11Z" stroke="currentColor" stroke-width="1.8"/><path d="M9 13h6M12 10v6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></span><div><strong>Dengue NS1 / IgG-IgM</strong><small>Dengue Profile</small></div></article>
+          <article class="service-card" data-search="typhidot typhoid"><span class="service-symbol"><svg width="19" height="19" viewBox="0 0 24 24" fill="none"><path d="M7 4h10v16H7z" stroke="currentColor" stroke-width="1.8"/><path d="M9.5 9h5M9.5 13h5M9.5 16h3" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></span><div><strong>Typhidot</strong><small>Serology Test</small></div></article>
+          <article class="service-card" data-search="thyroid profile t3 t4 tsh"><span class="service-symbol"><svg width="19" height="19" viewBox="0 0 24 24" fill="none"><path d="M12 3v5M12 8c-2-3-7-2-7 2 0 3 2 6 5 6 1 0 2-1 2-2 0 1 1 2 2 2 3 0 5-3 5-6 0-4-5-5-7-2Z" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><div><strong>Thyroid Profile</strong><small>T3, T4, TSH</small></div></article>
+          <article class="service-card" data-search="urine routine r e urine test"><span class="service-symbol"><svg width="19" height="19" viewBox="0 0 24 24" fill="none"><path d="M8 3h8v3l2 3v10H6V9l2-3V3Z" stroke="currentColor" stroke-width="1.8"/><path d="M7 13h10M9 3h6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></span><div><strong>Urine Routine</strong><small>Urine R/E</small></div></article>
+          <article class="service-card" data-search="urine culture"><span class="service-symbol"><svg width="19" height="19" viewBox="0 0 24 24" fill="none"><path d="M8 3h8v3l2 3v10H6V9l2-3V3Z" stroke="currentColor" stroke-width="1.8"/><path d="M9 13h6M12 10v6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></span><div><strong>Urine Culture</strong><small>Culture Test</small></div></article>
+        </div>
+        <div class="no-results" id="noResults">इस नाम की जाँच सूची में नहीं मिली। कृपया लैब से संपर्क करें।</div>
+      </div>
+    </section>
 
-<h2 class="section-title">हमारी जाँच सुविधाएँ</h2>
+    <section class="collection-band" id="collection">
+      <div class="wrap">
+        <div class="collection-card">
+          <div>
+            <div class="collection-label">Convenience at Your Doorstep</div>
+            <h2>Home Sample Collection</h2>
+            <p>अब घर बैठे सैंपल कलेक्शन की सुविधा प्राप्त करें। बुकिंग और उपलब्धता की पुष्टि WhatsApp या फोन पर करें।</p>
+            <span class="charge">Home Collection Charge: ₹50</span>
+          </div>
+          <a class="btn" href="https://wa.me/918709946177?text=Namaste%20Rajan%20Path%20Lab%2C%20mujhe%20Home%20Sample%20Collection%20book%20karna%20hai." target="_blank" rel="noopener">
+            अभी बुक करें <span aria-hidden="true">→</span>
+          </a>
+        </div>
+      </div>
+    </section>
 
-<div class="card">
-<h3>Available Laboratory Tests</h3>
-<div class="services">
-<div class="service">CBC</div>
-<div class="service">Widal</div>
-<div class="service">MP</div>
-<div class="service">Hemoglobin (Hb)</div>
-<div class="service">LFT</div>
-<div class="service">KFT</div>
-<div class="service">Uric Acid</div>
-<div class="service">CRP</div>
-<div class="service">ESR</div>
-<div class="service">Bilirubin</div>
-<div class="service">BSR</div>
-<div class="service">Dengue NS1 / IgG-IgM</div>
-<div class="service">Typhidot</div>
-<div class="service">Thyroid Profile</div>
-<div class="service">Urine Routine</div>
-<div class="service">Urine Culture</div>
-</div>
-</div>
+    <section class="section" id="contact">
+      <div class="wrap">
+        <div class="section-heading">
+          <div class="section-kicker">Get In Touch</div>
+          <h2>संपर्क एवं लैब की जानकारी</h2>
+          <p>जाँच की उपलब्धता, रिपोर्ट या Home Collection के लिए हमसे संपर्क करें।</p>
+        </div>
+        <div class="info-grid">
+          <div class="info-card">
+            <div class="info-card-head">
+              <span class="service-symbol"><svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M21 16.5v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.4 19.4 0 0 1-6-6A19.8 19.8 0 0 1 1.1 3.8 2 2 0 0 1 3.1 1.6h3a2 2 0 0 1 2 1.7l.4 2.8a2 2 0 0 1-.6 1.7L6.6 9.1a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 1.7-.6l2.8.4a2 2 0 0 1 1.6 1.9Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg></span>
+              <div><h3>Contact RAJAN PATH LAB</h3><small>Call or WhatsApp for assistance</small></div>
+            </div>
+            <div class="detail-row">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M21 16.5v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.4 19.4 0 0 1-6-6A19.8 19.8 0 0 1 1.1 3.8 2 2 0 0 1 3.1 1.6h3a2 2 0 0 1 2 1.7l.4 2.8a2 2 0 0 1-.6 1.7L6.6 9.1a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 1.7-.6l2.8.4a2 2 0 0 1 1.6 1.9Z" stroke="currentColor" stroke-width="1.7"/></svg>
+              <div><strong>Phone Numbers</strong><div class="phone-list">
+                <a class="phone-link" href="tel:+918709946177">+91 87099 46177</a>
+                <a class="phone-link" href="tel:+919931002450">+91 99310 02450</a>
+                <a class="phone-link" href="tel:+918102788145">+91 81027 88145</a>
+              </div></div>
+            </div>
+            <div class="detail-row">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><rect x="3" y="5" width="18" height="14" rx="2" stroke="currentColor" stroke-width="1.7"/><path d="m4 7 8 6 8-6" stroke="currentColor" stroke-width="1.7"/></svg>
+              <div><strong>Email</strong><a href="mailto:rajanpathlab@gmail.com">rajanpathlab@gmail.com</a></div>
+            </div>
+            <div class="detail-row">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z" stroke="currentColor" stroke-width="1.7"/><circle cx="12" cy="10" r="2.5" stroke="currentColor" stroke-width="1.7"/></svg>
+              <div><strong>Lab Address</strong><span>Manahar Bhushra, Pandwa–Patan Road, Palamu, Jharkhand – 822123</span></div>
+            </div>
+            <div style="display:flex;gap:9px;flex-wrap:wrap;margin-top:14px">
+              <a class="btn btn-primary" style="padding:10px 14px;font-size:11px" href="https://wa.me/918709946177" target="_blank" rel="noopener">WhatsApp करें</a>
+              <a class="btn" style="padding:10px 14px;font-size:11px;background:#eef3f7;color:var(--navy)" href="https://maps.app.goo.gl/RLhk18Rg734X6Rzf7?g_st=ac" target="_blank" rel="noopener">Google Maps</a>
+            </div>
+          </div>
 
-<div class="highlight">
-<h3>Home Sample Collection</h3>
-<p>अब घर बैठे सैंपल कलेक्शन की सुविधा प्राप्त करें।</p>
-<p><b>Home Collection Charge: ₹50</b></p>
-<a style="color:#ffdf92;font-weight:bold"
-href="https://wa.me/918709946177">
-अभी WhatsApp पर बुक करें →
-</a>
-</div>
+          <div style="display:grid;gap:17px">
+            <div class="info-card">
+              <div class="info-card-head">
+                <span class="service-symbol"><svg width="20" height="20" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.8"/><path d="M12 7v5l3.5 2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span>
+                <div><h3>Opening Hours</h3><small>लैब एवं रिपोर्ट कलेक्शन का समय</small></div>
+              </div>
+              <div class="detail-row"><svg width="16" height="16" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.7"/><path d="M12 7v5l3 2" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg><div><strong>Laboratory Hours</strong><span>सुबह 8:00 बजे से शाम 8:00 बजे तक</span></div></div>
+              <div class="detail-row"><svg width="16" height="16" viewBox="0 0 24 24" fill="none"><rect x="4" y="5" width="16" height="15" rx="2" stroke="currentColor" stroke-width="1.7"/><path d="M8 3v4M16 3v4M4 10h16" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg><div><strong>Report Collection</strong><span>सुबह 8:00 से शाम 7:30 बजे तक</span></div></div>
+            </div>
+            <div class="report-box">
+              <div><h3>रिपोर्ट प्राप्त करने की जानकारी</h3><p>रिपोर्ट के लिए लैब से फोन या WhatsApp पर संपर्क करें। Online Report Portal का लिंक उपलब्ध होने पर यहाँ जोड़ा जाएगा।</p></div>
+              <a class="btn" href="https://wa.me/918709946177?text=Namaste%2C%20mujhe%20apni%20lab%20report%20ke%20sambandh%20mein%20jankari%20chahiye." target="_blank" rel="noopener">रिपोर्ट पूछें →</a>
+            </div>
+          </div>
+        </div>
 
-<h2 class="section-title">लैब का समय</h2>
+        <div style="text-align:center;margin-top:28px;color:var(--muted);font-size:11px">
+          Official Website: <a href="https://rajanpathlab.github.io/" style="color:var(--teal);font-weight:800" target="_blank" rel="noopener">rajanpathlab.github.io</a>
+          <span style="padding:0 8px;color:#c0cbd4">|</span>
+          <a href="https://goo.gl/maps/Sv2zurpueX4Bjnvx6?g_st=ac" style="color:var(--teal);font-weight:800" target="_blank" rel="noopener">Google Review दें</a>
+        </div>
+      </div>
+    </section>
 
-<div class="card">
-<h3>Opening Hours</h3>
-<p>सुबह 8:00 बजे से शाम 8:00 बजे तक</p>
-<p><b>Report Collection:</b> सुबह 8:00 से शाम 7:30 बजे तक</p>
-</div>
+    <section class="section section-white" id="faq">
+      <div class="wrap">
+        <div class="section-heading">
+          <div class="section-kicker">Helpful Information</div>
+          <h2>अक्सर पूछे जाने वाले सवाल</h2>
+          <p>लैब की सेवाओं से जुड़ी सामान्य जानकारी।</p>
+        </div>
+        <div class="faq-list">
+          <details><summary>लैब का समय क्या है?</summary><p>लैब सुबह 8:00 बजे से शाम 8:00 बजे तक खुली रहती है। रिपोर्ट कलेक्शन का समय सुबह 8:00 बजे से शाम 7:30 बजे तक है।</p></details>
+          <details><summary>क्या घर से सैंपल कलेक्शन की सुविधा है?</summary><p>हाँ, Home Sample Collection की सुविधा उपलब्ध है। इसका चार्ज ₹50 है। बुकिंग से पहले फोन या WhatsApp पर उपलब्धता की पुष्टि करें।</p></details>
+          <details><summary>कौन-कौन सी जाँच उपलब्ध हैं?</summary><p>वेबसाइट पर CBC, Widal, MP, Hb, LFT, KFT, Uric Acid, CRP, ESR, Bilirubin, BSR, Dengue, Typhidot, Thyroid Profile और Urine Tests की सूची दी गई है। किसी विशेष जाँच की उपलब्धता पहले पूछ लें।</p></details>
+          <details><summary>रिपोर्ट कैसे प्राप्त करें?</summary><p>रिपोर्ट प्राप्त करने के लिए लैब से फोन या WhatsApp पर संपर्क करें। रिपोर्ट की उपलब्धता और प्राप्त करने का तरीका लैब से सुनिश्चित करें।</p></details>
+        </div>
+      </div>
+    </section>
+  </main>
 
-<h2 class="section-title">संपर्क जानकारी</h2>
+  <footer class="footer">
+    <div class="wrap">
+      <div class="footer-grid">
+        <div>
+          <div class="footer-brand">
+            <span class="brand-mark"><img src="rpl-logo.jpg" alt="Rajan Path Lab logo"></span>
+            <span><span class="brand-name">RAJAN PATH LAB (RPL)</span><span class="brand-tag">ACCURATE RESULTS • TRUSTED CARE</span></span>
+          </div>
+          <p>SOLUTION OF YOUR HEALTHY LIFE<br>आपकी स्वास्थ्य जाँच के लिए विश्वसनीय सेवा।<br><br>धन्यवाद! आपकी सेवा में सदैव तत्पर।</p>
+        </div>
+        <div>
+          <h4>QUICK LINKS</h4>
+          <div class="footer-links">
+            <a href="#home">होम</a><a href="#about">हमारे बारे में</a><a href="#tests">जाँच सुविधाएँ</a><a href="#collection">Home Collection</a><a href="#contact">संपर्क</a>
+          </div>
+        </div>
+        <div>
+          <h4>CONTACT DETAILS</h4>
+          <div class="footer-links">
+            <a href="tel:+918709946177">+91 87099 46177</a>
+            <a href="mailto:rajanpathlab@gmail.com">rajanpathlab@gmail.com</a>
+            <a href="https://maps.app.goo.gl/RLhk18Rg734X6Rzf7?g_st=ac" target="_blank" rel="noopener">Manahar Bhushra, Pandwa–Patan Road, Palamu</a>
+            <a href="https://goo.gl/maps/Sv2zurpueX4Bjnvx6?g_st=ac" target="_blank" rel="noopener">Google Review</a>
+          </div>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© <span id="year">2026</span> <strong>RAJAN PATH LAB</strong>. All Rights Reserved.</span>
+        <span>Designed for clear information & easy access.</span>
+      </div>
+    </div>
+  </footer>
 
-<div class="card">
-<h3>Contact RAJAN PATH LAB</h3>
-<p>📞 +91 87099 46177</p>
-<p>📞 +91 99310 02450</p>
-<p>📞 +91 81027 88145</p>
-<p>✉️ rajanpathlab@gmail.com</p>
-<p>📍 Manahar Bhushra, Pandwa–Patan Road, Palamu, Jharkhand – 822123</p>
-</div>
+  <button class="back-top" id="backTop" aria-label="ऊपर जाएँ">
+    <svg width="17" height="17" viewBox="0 0 24 24" fill="none"><path d="m6 14 6-6 6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+  </button>
+  <a class="floating-wa" href="https://wa.me/918709946177?text=Namaste%20Rajan%20Path%20Lab%2C%20mujhe%20jankari%20chahiye." target="_blank" rel="noopener" aria-label="WhatsApp पर संपर्क करें">
+    <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M20 11.5a8.4 8.4 0 0 1-12.4 7.4L4 20l1.2-3.5A8.4 8.4 0 1 1 20 11.5Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M8.5 8.2c.2-.5.5-.5.8-.5h.5c.2 0 .4.1.5.4l.7 1.6c.1.2.1.4-.1.6l-.5.6c-.2.2-.2.3-.1.5.5.9 1.2 1.6 2.1 2.1.2.1.4.1.5-.1l.7-.8c.2-.2.4-.2.6-.1l1.5.7c.3.1.4.3.4.5 0 .4-.2 1.1-.7 1.5-.5.4-1.1.6-1.8.4-1-.2-2.2-.8-3.4-1.9-1-.9-1.8-2.1-2-3.1-.2-.9.1-1.6.3-2Z" fill="currentColor"/></svg>
+  </a>
 
-<h2 class="section-title">Report Information</h2>
+  <script>
+    // Mobile navigation
+    const menuToggle = document.getElementById('menuToggle');
+    const navLinks = document.getElementById('navLinks');
+    menuToggle.addEventListener('click', () => {
+      const isOpen = navLinks.classList.toggle('open');
+      menuToggle.setAttribute('aria-expanded', String(isOpen));
+      menuToggle.setAttribute('aria-label', isOpen ? 'मेन्यू बंद करें' : 'मेन्यू खोलें');
+    });
+    navLinks.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', () => {
+        navLinks.classList.remove('open');
+        menuToggle.setAttribute('aria-expanded', 'false');
+        menuToggle.setAttribute('aria-label', 'मेन्यू खोलें');
+      });
+    });
 
-<div class="card">
-<h3>रिपोर्ट प्राप्त करने की जानकारी</h3>
-<p>रिपोर्ट प्राप्त करने के लिए लैब से फोन या WhatsApp पर संपर्क करें।</p>
-<p>Online Report Portal की सुविधा का लिंक उपलब्ध होने पर यहाँ जोड़ा जाएगा।</p>
-</div>
+    // Live test search
+    const searchInput = document.getElementById('testSearch');
+    const serviceCards = Array.from(document.querySelectorAll('.service-card'));
+    const testCount = document.getElementById('testCount');
+    const noResults = document.getElementById('noResults');
+    searchInput.addEventListener('input', () => {
+      const query = searchInput.value.trim().toLocaleLowerCase();
+      let visible = 0;
+      serviceCards.forEach(card => {
+        const haystack = (card.innerText + ' ' + (card.dataset.search || '')).toLocaleLowerCase();
+        const match = haystack.includes(query);
+        card.hidden = !match;
+        if (match) visible++;
+      });
+      testCount.textContent = `${visible} / ${serviceCards.length} जाँच सुविधाएँ`;
+      noResults.style.display = visible ? 'none' : 'block';
+    });
 
-<div class="card">
-<h3>Official Website</h3>
-<a href="https://rajanpathlab.github.io/">
-https://rajanpathlab.github.io/
-</a>
-</div>
-
-<div class="buttons">
-<a class="btn primary"
-href="https://wa.me/918709946177">
-WhatsApp करें
-</a>
-<a class="btn"
-href="https://goo.gl/maps/Sv2zurpueX4Bjnvx6?g_st=ac">
-अपना Review दें
-</a>
-</div>
-
-</main>
-
-<footer class="footer">
-<h2>RAJAN PATH LAB (RPL)</h2>
-<p>ACCURATE RESULTS • TRUSTED CARE</p>
-<p>SOLUTION OF YOUR HEALTHY LIFE</p>
-<p>धन्यवाद! आपकी सेवा में सदैव तत्पर।</p>
-</footer>
-
+    // Back-to-top visibility and current year
+    const backTop = document.getElementById('backTop');
+    window.addEventListener('scroll', () => backTop.classList.toggle('show', window.scrollY > 450), { passive: true });
+    backTop.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
 </body>
 </html>
