@@ -515,6 +515,20 @@
             .section-head h2{font-size:1.35rem}
             .strip-content{flex-direction:column;gap:10px}
         }
+
+        /* RAJAN PATH LAB PHOTO GALLERY */
+        .rpl-gallery-section{background:#f4f7fa;padding:64px 5%;border-bottom:1px solid var(--border)}
+        .rpl-gallery-wrap{max-width:1200px;margin:0 auto}
+        .rpl-gallery-heading{text-align:center;max-width:700px;margin:0 auto 28px}
+        .rpl-gallery-kicker{display:inline-block;color:var(--accent-teal);font-size:.72rem;font-weight:800;letter-spacing:1.8px;text-transform:uppercase}
+        .rpl-gallery-heading h2{color:var(--primary-blue);font-size:clamp(1.6rem,3vw,2.25rem);margin:8px 0}
+        .rpl-gallery-heading p{color:var(--muted);margin:0;font-size:14px}
+        .rpl-gallery-frame{display:block;overflow:hidden;background:#071d36;border-radius:20px;border:1px solid #dce5ed;box-shadow:0 18px 44px rgba(10,37,64,.12);transition:transform .2s,box-shadow .2s}
+        .rpl-gallery-frame:hover{transform:translateY(-3px);box-shadow:0 24px 56px rgba(10,37,64,.18)}
+        .rpl-gallery-frame img{display:block;width:100%;height:auto;object-fit:contain}
+        .rpl-gallery-caption{text-align:center;color:var(--muted);font-size:12px;margin:13px 0 0}
+        @media(max-width:680px){.rpl-gallery-section{padding:44px 4%}.rpl-gallery-heading h2{font-size:1.5rem}}
+
     </style>
 </head>
 <body>
@@ -578,6 +592,7 @@
             <a href="tests.html">Tests</a>
             <a href="book.html">Book Test</a>
             <a href="#about">About</a>
+            <a href="#gallery">Lab Gallery</a>
             <button class="patient-portal-btn" id="openPatientPortalBtn"><i class="fas fa-file-pdf"></i> My Reports</button>
             <button class="admin-login-btn" id="openLoginBtn"><i class="fas fa-lock"></i> Admin</button>
         </nav>
@@ -653,6 +668,23 @@
             </div>
         </div>
     </section>
+
+
+    <!-- RAJAN PATH LAB PHOTO GALLERY -->
+    <section id="gallery" class="rpl-gallery-section" aria-labelledby="rpl-gallery-title">
+        <div class="rpl-gallery-wrap">
+            <div class="rpl-gallery-heading">
+                <span class="rpl-gallery-kicker">OUR LAB • OUR PEOPLE</span>
+                <h2 id="rpl-gallery-title">RAJAN PATH LAB की एक झलक</h2>
+                <p>हमारी लैब, जाँच उपकरण, कार्यस्थल, संचालक और स्टाफ सदस्य से परिचय।</p>
+            </div>
+            <a class="rpl-gallery-frame" href="rpl-photo-gallery.webp" target="_blank" rel="noopener" aria-label="पूरी Rajan Path Lab फोटो गैलरी खोलें">
+                <img src="rpl-photo-gallery.webp" alt="Rajan Path Lab का बाहरी दृश्य, जाँच उपकरण, कार्यस्थल, संचालक Rajan Chandra और लैब स्टाफ सदस्य" loading="lazy" decoding="async">
+            </a>
+            <p class="rpl-gallery-caption">Rajan Path Lab • Manahar Bhushra, Palamu, Jharkhand</p>
+        </div>
+    </section>
+
 
     <!-- TRUST STRIP -->
     <div class="trust-strip">
