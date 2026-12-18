@@ -88,10 +88,10 @@ img,svg{display:block;max-width:100%}
 }
 .brand{display:flex;align-items:center;gap:13px;min-width:230px}
 .brand-mark{
-  width:52px;height:52px;border-radius:15px;display:grid;place-items:center;overflow:hidden;
-  background:linear-gradient(150deg,#0d1a2b,#132a44);
+  width:51px;height:51px;border-radius:15px;display:grid;place-items:center;overflow:hidden;
+  background:#fff;
   border:1px solid rgba(212,175,55,.35);
-  box-shadow:0 0 0 1px rgba(212,175,55,.08),0 8px 24px rgba(0,0,0,.5);
+  box-shadow:0 5px 18px rgba(0,0,0,.35);
   position:relative;
 }
 .brand-mark img{width:100%;height:100%;object-fit:contain}
@@ -290,14 +290,21 @@ section{scroll-margin-top:100px}
   box-shadow:0 0 0 26px rgba(212,175,55,.05),0 0 0 56px rgba(212,175,55,.028);
 }
 .about-logo{
-  position:relative;display:flex;flex-direction:column;align-items:center;gap:14px;
+  position:relative;
+  width:min(280px,86%);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  gap:12px;padding:8px;
+  border-radius:0;background:transparent;box-shadow:none;
 }
-.about-logo img{width:min(180px,72%);aspect-ratio:1;object-fit:contain;filter:drop-shadow(0 18px 26px rgba(0,0,0,.55))}
+.about-logo img{
+  display:block;width:min(190px,72%);height:auto;aspect-ratio:1;
+  object-fit:contain;filter:drop-shadow(0 16px 22px rgba(0,0,0,.28));
+}
 .about-logo strong{
-  font-family:'Playfair Display',serif;color:#fff;font-size:22px;letter-spacing:1.4px;text-align:center;
+  font-family:'Playfair Display',serif;color:#fff;font-size:21px;letter-spacing:1px;text-align:center;
 }
 .about-logo span{
-  color:var(--gold-2);font-size:9.5px;font-weight:800;letter-spacing:1.6px;text-align:center;
+  color:#f6d99e;font-size:10px;font-weight:800;letter-spacing:1.3px;text-align:center;
 }
 .about-stamp{
   position:absolute;bottom:22px;right:22px;padding:10px 15px;border-radius:11px;
@@ -603,8 +610,10 @@ details p{color:#8fa3b7;padding:0 0 17px;font-size:11.5px}
   padding:56px 0 24px;margin-top:20px;
 }
 .footer-grid{display:grid;grid-template-columns:1.25fr .75fr 1fr;gap:42px;padding-bottom:34px}
-.footer-brand{display:flex;align-items:center;gap:13px;margin-bottom:16px}
-.footer-brand .brand-mark{width:46px;height:46px}
+.footer-brand{display:flex;align-items:center;gap:12px;margin-bottom:15px}
+.footer-brand .brand-mark{width:45px;height:45px}
+.footer-brand .brand-name{color:#fff}
+.footer-brand .brand-tag{color:#9eb1c1}
 .footer p{color:#7e8fa3;font-size:11.5px;max-width:360px}
 .footer h4{
   color:var(--gold);margin:4px 0 16px;font-size:10.5px;letter-spacing:1.6px;font-weight:800;
@@ -683,7 +692,7 @@ details p{color:#8fa3b7;padding:0 0 17px;font-size:11.5px}
   .topbar-right{gap:12px}
   .nav{min-height:70px}
   .brand{min-width:0}
-  .brand-mark{width:46px;height:46px}
+  .brand-mark{width:45px;height:45px}
   .brand-name{font-size:14px}
   .brand-tag{font-size:7.5px;letter-spacing:1.1px}
   .menu-toggle{display:grid;place-items:center;margin-left:auto}
@@ -710,6 +719,7 @@ details p{color:#8fa3b7;padding:0 0 17px;font-size:11.5px}
   .section{padding:62px 0}
   .about-grid{grid-template-columns:1fr;gap:32px}
   .about-art{min-height:280px}
+  .about-logo{width:min(280px,86%)}
   .services-grid{grid-template-columns:repeat(2,1fr);gap:10px}
   .service-card{min-height:78px;padding:12px;gap:10px}
   .service-symbol{width:35px;height:35px;flex-basis:35px}
@@ -791,7 +801,7 @@ div>
   <div class="wrap nav">
     <a class="brand" href="#home" aria-label="Rajan Path Lab home">
       <span class="brand-mark">
-        <img src=rpl-logo-mark.png alt="Rajan Path Lab logo" onerror="this.style.display='none';this.nextElementSibling.style.display='grid'">
+        <img src="../rpl-logo-mark.png" alt="Rajan Path Lab logo" onerror="this.style.display='none';this.nextElementSibling.style.display='grid'">
         <span class="fallback">
           <svg width="30" height="30" viewBox="0 0 48 48" fill="none" aria-hidden="true">
             <defs>
@@ -834,8 +844,8 @@ div>
         <path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/>
       </svg>
     </button>
-  </div></
-header>
+  </div>
+</header>
 
 <main>
 
@@ -977,6 +987,8 @@ header>
       <div class="trust-item">
         <span class="trust-icon">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+            <path d="M4 4h16v16H4z" stroke="currentColor" stroke-width="1        <span class="trust-icon">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
             <path d="M4 4h16v16H4z" stroke="currentColor" stroke-width="1.8"/>
             <path d="M8 8h8M8 12h8M8 16h5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
           </svg>
@@ -994,7 +1006,7 @@ header>
     <div class="wrap about-grid">
       <div class="about-art reveal">
         <div class="about-logo">
-          <img src="rpl-logo-mark.png" alt="Rajan Path Lab emblem" onerror="this.style.display='none'">
+          <img src="../rpl-logo-mark.png" alt="Rajan Path Lab emblem" onerror="this.style.display='none'">
           <strong>RAJAN PATH LAB</strong>
           <span>SOLUTION OF YOUR HEALTHY LIFE</span>
         </div>
@@ -1029,7 +1041,7 @@ header>
           </div>
           <div class="fact">
             <span>Home Collection</span>
-            <strong            <strong>₹50 Charge</strong>
+            <strong>₹50 Charge</strong>
           </div>
         </div>
       </div>
@@ -1331,7 +1343,7 @@ header>
 
             <div class="rs-head">
               <div class="rs-logo">
-                <img src="rpl-logo-mark.png" alt="RPL logo" onerror="this.style.display='none';this.nextElementSibling.style.display='grid'">
+                <img src="../rpl-logo-mark.png" alt="RPL logo" onerror="this.style.display='none';this.nextElementSibling.style.display='grid'">
                 <span class="fallback">
                   <svg width="34" height="34" viewBox="0 0 48 48" fill="none">
                     <path d="M24 3 42 10v13c0 11-7.6 19-18 22C13.6 42 6 34 6 23V10L24 3Z" stroke="#d4af37" stroke-width="2" fill="rgba(212,175,55,.1)"/>
@@ -1575,7 +1587,7 @@ header>
       <div>
         <div class="footer-brand">
           <span class="brand-mark">
-            <img src="rpl-logo-mark.png" alt="Rajan Path Lab logo" onerror="this.style.display='none';this.nextElementSibling.style.display='grid'">
+            <img src="../rpl-logo-mark.png" alt="Rajan Path Lab logo" onerror="this.style.display='none';this.nextElementSibling.style.display='grid'">
             <span class="fallback">
               <svg width="26" height="26" viewBox="0 0 48 48" fill="none">
                 <path d="M24 3 42 10v13c0 11-7.6 19-18 22C13.6 42 6 34 6 23V10L24 3Z" stroke="#d4af37" stroke-width="2" fill="rgba(212,175,55,.1)"/>
