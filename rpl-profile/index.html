@@ -51,7 +51,7 @@ body{
   overflow-x:hidden;
 }
 a{color:inherit;text-decoration:none}
-button,input{font:inherit}
+button,input,select,textarea{font:inherit}
 button,a{-webkit-tap-highlight-color:transparent}
 img,svg{display:block;max-width:100%}
 .wrap{width:min(1180px,calc(100% - 40px));margin:0 auto}
@@ -120,6 +120,7 @@ img,svg{display:block;max-width:100%}
   padding:12px 20px;color:#0a0f18;background:var(--gold-grad);
   border-radius:11px;font-size:12px;font-weight:800;letter-spacing:.2px;
   box-shadow:0 10px 26px rgba(212,175,55,.22);transition:.25s;white-space:nowrap;
+  border:none;cursor:pointer;
 }
 .nav-cta:hover{transform:translateY(-2px);box-shadow:0 14px 32px rgba(212,175,55,.34)}
 .menu-toggle{
@@ -294,7 +295,6 @@ section{scroll-margin-top:100px}
   width:min(280px,86%);
   display:flex;flex-direction:column;align-items:center;justify-content:center;
   gap:12px;padding:8px;
-  border-radius:0;background:transparent;box-shadow:none;
 }
 .about-logo img{
   display:block;width:min(190px,72%);height:auto;aspect-ratio:1;
@@ -327,7 +327,7 @@ section{scroll-margin-top:100px}
 .fact strong{display:block;color:#fff;font-size:12.5px;font-weight:700}
 
 /* TESTS */
-.test-toolbar{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:22px}
+.test-toolbar{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:18px}
 .test-count{color:#7e8fa3;font-size:11px;font-weight:700;white-space:nowrap}
 .search-box{
   width:min(400px,100%);display:flex;align-items:center;gap:11px;padding:0 16px;
@@ -341,33 +341,46 @@ section{scroll-margin-top:100px}
   padding:13px 0;color:#fff;font-size:12.5px;
 }
 .search-box input::placeholder{color:#5f7186}
-.services-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
-.service-card{
-  min-height:92px;display:flex;align-items:center;gap:13px;padding:16px;
-  border:1px solid rgba(212,175,55,.13);border-radius:15px;
+
+.filter-row{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:22px;justify-content:center}
+.filter-chip{
+  padding:8px 15px;border-radius:999px;border:1px solid rgba(212,175,55,.22);
+  background:rgba(255,255,255,.03);color:#9fb0c2;font-size:11px;font-weight:700;
+  cursor:pointer;transition:.25s;
+}
+.filter-chip:hover{border-color:rgba(212,175,55,.45);color:var(--gold-2)}
+.filter-chip.active{background:var(--gold-grad);color:#0a0f18;border-color:transparent}
+
+.tests-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.tcard{
+  display:flex;flex-direction:column;gap:9px;padding:16px;
+  border:1px solid rgba(212,175,55,.14);border-radius:15px;
   background:linear-gradient(155deg,rgba(255,255,255,.04),rgba(255,255,255,.012));
   transition:.28s;position:relative;overflow:hidden;
 }
-.service-card::before{
+.tcard::before{
   content:"";position:absolute;left:0;top:0;bottom:0;width:2px;
   background:var(--gold-grad);opacity:0;transition:opacity .28s;
 }
-.service-card:hover{
-  transform:translateY(-4px);border-color:rgba(212,175,55,.4);
-  box-shadow:0 16px 34px rgba(0,0,0,.45);
+.tcard:hover{transform:translateY(-4px);border-color:rgba(212,175,55,.4);box-shadow:0 16px 34px rgba(0,0,0,.45)}
+.tcard:hover::before{opacity:1}
+.tcard-cat{font-size:8.5px;letter-spacing:1.1px;text-transform:uppercase;color:#7e8fa3;font-weight:800}
+.tcard h3{color:#fff;font-size:12.5px;font-weight:700;line-height:1.35}
+.tcard-price{display:flex;align-items:baseline;gap:8px;margin-top:auto;padding-top:4px}
+.tcard-price strong{color:var(--gold-2);font-size:15px;font-weight:800}
+.tcard-price s{color:#5f7186;font-size:10.5px}
+.tcard-book{
+  width:100%;padding:9px;border-radius:10px;
+  border:1px solid rgba(212,175,55,.35);background:rgba(212,175,55,.08);
+  color:var(--gold-2);font-size:11px;font-weight:800;cursor:pointer;transition:.25s;
 }
-.service-card:hover::before{opacity:1}
-.service-card[hidden]{display:none}
-.service-symbol{
-  width:40px;height:40px;flex:0 0 40px;display:grid;place-items:center;border-radius:11px;
-  color:var(--gold);background:rgba(212,175,55,.08);border:1px solid rgba(212,175,55,.18);
-}
-.service-card strong{display:block;color:#fff;font-size:12px;line-height:1.35;font-weight:700}
-.service-card small{display:block;color:#7e8fa3;font-size:9.5px;margin-top:4px}
+.tcard-book:hover{background:var(--gold-grad);color:#0a0f18;border-color:transparent}
+
 .no-results{
   display:none;text-align:center;padding:32px;border:1px dashed rgba(212,175,55,.3);
   border-radius:15px;color:#8fa3b7;font-size:13px;background:rgba(255,255,255,.02);
 }
+.no-results.show{display:block}
 
 /* HOME COLLECTION */
 .collection-band{padding:0 0 84px}
@@ -560,6 +573,10 @@ section{scroll-margin-top:100px}
   border-bottom:1px solid rgba(212,175,55,.14);
 }
 .info-card-head .service-symbol{width:44px;height:44px;flex-basis:44px}
+.service-symbol{
+  width:40px;height:40px;flex:0 0 40px;display:grid;place-items:center;border-radius:11px;
+  color:var(--gold);background:rgba(212,175,55,.08);border:1px solid rgba(212,175,55,.18);
+}
 .info-card h3{color:#fff;font-size:15.5px;font-weight:700;font-family:'Playfair Display',serif}
 .info-card-head small{color:#7e8fa3;display:block;font-size:10px;margin-top:2px}
 .detail-row{display:flex;gap:12px;align-items:flex-start;padding:9px 0}
@@ -673,6 +690,63 @@ details p{color:#8fa3b7;padding:0 0 17px;font-size:11.5px}
 }
 .qr-close:hover{background:rgba(212,175,55,.15)}
 
+/* BOOKING MODAL */
+.bk-modal{
+  position:fixed;inset:0;z-index:130;display:none;place-items:center;
+  background:rgba(2,5,10,.86);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);
+  padding:20px;overflow-y:auto;
+}
+.bk-modal.show{display:grid}
+.bk-box{
+  width:min(620px,100%);max-height:92vh;overflow-y:auto;
+  background:linear-gradient(160deg,#0b1726,#081019);
+  border:1px solid rgba(212,175,55,.3);border-radius:22px;padding:26px;
+  box-shadow:0 40px 90px rgba(0,0,0,.7);position:relative;
+}
+.bk-box h3{
+  font-family:'Playfair Display',serif;color:#fff;font-size:21px;margin-bottom:4px;
+  padding-right:40px;
+}
+.bk-sub{color:#8fa3b7;font-size:11.5px;margin-bottom:18px}
+.bk-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:12px}
+.bk-field{display:flex;flex-direction:column;gap:6px;margin-bottom:12px}
+.bk-field.full{grid-column:1 / -1}
+.bk-field label{color:#9fb0c2;font-size:10px;font-weight:800;letter-spacing:1px;text-transform:uppercase}
+.bk-field input,.bk-field select,.bk-field textarea{
+  width:100%;padding:12px 14px;border-radius:11px;
+  border:1px solid rgba(212,175,55,.22);background:rgba(3,8,14,.6);
+  color:#fff;font-size:13px;outline:none;transition:.25s;
+}
+.bk-field input:focus,.bk-field select:focus,.bk-field textarea:focus{
+  border-color:rgba(212,175,55,.6);box-shadow:0 0 0 4px rgba(212,175,55,.08);
+}
+.bk-field input::placeholder,.bk-field textarea::placeholder{color:#5f7186}
+.bk-field select option{background:#0b1726;color:#fff}
+.bk-field textarea{resize:vertical;min-height:64px}
+.bk-summary{
+  background:rgba(3,8,14,.6);border:1px dashed rgba(212,175,55,.3);
+  border-radius:13px;padding:14px 16px;margin:6px 0 16px;
+  display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;
+}
+.bk-summary .bk-total{color:var(--gold-2);font-size:18px;font-weight:800}
+.bk-summary small{color:#8fa3b7;font-size:11px;display:block}
+.bk-submit{width:100%}
+.bk-success{text-align:center;padding:14px 0 4px}
+.bk-success .ok-icon{
+  width:78px;height:78px;border-radius:50%;margin:0 auto 16px;display:grid;place-items:center;
+  background:linear-gradient(140deg,#12b3a4,#0b7a70);color:#fff;font-size:34px;
+  box-shadow:0 16px 40px rgba(15,155,142,.35);
+}
+.bk-success h3{font-family:'Playfair Display',serif;color:#fff;font-size:22px;margin-bottom:6px;padding:0}
+.bk-success p{color:#8fa3b7;font-size:12px;margin-bottom:14px}
+.bk-id{
+  display:inline-block;padding:11px 22px;border-radius:11px;margin-bottom:16px;
+  background:rgba(212,175,55,.1);border:1px dashed rgba(212,175,55,.5);
+  color:var(--gold-2);font-family:ui-monospace,Menlo,monospace;font-size:15px;
+  font-weight:800;letter-spacing:1px;
+}
+.bk-success-actions{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+
 /* REVEAL */
 .reveal{opacity:0;transform:translateY(26px);transition:opacity .7s ease,transform .7s ease}
 .reveal.in{opacity:1;transform:none}
@@ -682,7 +756,7 @@ details p{color:#8fa3b7;padding:0 0 17px;font-size:11.5px}
   .nav-links{gap:16px}
   .nav-links a{font-size:11.5px}
   .hero-grid{gap:34px}
-  .services-grid{grid-template-columns:repeat(3,1fr)}
+  .tests-grid{grid-template-columns:repeat(3,1fr)}
   .trust-item{padding:17px}
 }
 @media (max-width:820px){
@@ -720,10 +794,9 @@ details p{color:#8fa3b7;padding:0 0 17px;font-size:11.5px}
   .about-grid{grid-template-columns:1fr;gap:32px}
   .about-art{min-height:280px}
   .about-logo{width:min(280px,86%)}
-  .services-grid{grid-template-columns:repeat(2,1fr);gap:10px}
-  .service-card{min-height:78px;padding:12px;gap:10px}
-  .service-symbol{width:35px;height:35px;flex-basis:35px}
-  .service-card strong{font-size:11px}
+  .tests-grid{grid-template-columns:repeat(2,1fr);gap:10px}
+  .tcard{padding:13px}
+  .tcard h3{font-size:11.5px}
   .test-toolbar{flex-direction:column;align-items:stretch}
   .search-box{width:100%}
   .collection-band{padding-bottom:62px}
@@ -745,6 +818,7 @@ details p{color:#8fa3b7;padding:0 0 17px;font-size:11.5px}
   .rs-sign .sig{display:inline-block}
   .footer-grid{grid-template-columns:1fr 1fr;gap:30px}
   .footer-grid > div:first-child{grid-column:1 / -1}
+  .bk-grid{grid-template-columns:1fr}
 }
 @media (max-width:400px){
   .wrap{width:calc(100% - 24px)}
@@ -757,6 +831,7 @@ details p{color:#8fa3b7;padding:0 0 17px;font-size:11.5px}
   .rs-table thead th,.rs-table tbody td{padding:9px 8px;font-size:10.5px}
   .rs-field{flex-direction:column;gap:2px}
   .rs-field .k{flex:none;min-width:0}
+  .tests-grid{grid-template-columns:1fr}
 }
 
 /* PRINT */
@@ -778,8 +853,8 @@ details p{color:#8fa3b7;padding:0 0 17px;font-size:11.5px}
     animation-duration:.01ms!important;
   }
 }
-</style></
-head>
+</style>
+</head>
 <body>
 
 <!-- TOPBAR -->
@@ -793,8 +868,8 @@ head>
       <span>संपर्क:</span>
       <a href="tel:+918709946177">+91 87099 46177</a>
     </div>
-  </div></
-div>
+  </div>
+</div>
 
 <!-- HEADER -->
 <header class="site-header">
@@ -831,13 +906,12 @@ div>
       <a href="#contact">संपर्क</a>
     </nav>
 
-    <a class="nav-cta" href="https://wa.me/918709946177?text=Namaste%20Rajan%20Path%20Lab%2C%20mujhe%20jankari%20chahiye." target="_blank" rel="noopener">
+    <button class="nav-cta" type="button" onclick="openBook('')">
       <svg width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-        <path d="M20 11.5a8.4 8.4 0 0 1-12.4 7.4L4 20l1.2-3.5A8.4 8.4 0 1 1 20 11.5Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
-        <path d="M8.5 8.2c.2-.5.5-.5.8-.5h.5c.2 0 .4.1.5.4l.7 1.6c.1.2.1.4-.1.6l-.5.6c-.2.2-.2.3-.1.5.5.9 1.2 1.6 2.1 2.1.2.1.4.1.5-.1l.7-.8c.2-.2.4-.2.6-.1l1.5.7c.3.1.4.3.4.5 0 .4-.2 1.1-.7 1.5-.5.4-1.1.6-1.8.4-1-.2-2.2-.8-3.4-1.9-1-.9-1.8-2.1-2-3.1-.2-.9.1-1.6.3-2Z" fill="currentColor"/>
+        <path d="M8 3v3M16 3v3M4 8h16M5 6h14a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1Z" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
       </svg>
-      WhatsApp संपर्क
-    </a>
+      Book Test
+    </button>
 
     <button class="menu-toggle" id="menuToggle" aria-label="मेन्यू खोलें" aria-expanded="false" aria-controls="navLinks">
       <svg width="21" height="21" viewBox="0 0 24 24" fill="none" aria-hidden="true">
@@ -865,13 +939,13 @@ div>
         <p class="hero-hindi">आपकी स्वास्थ्य जाँच के लिए विश्वसनीय सेवा।</p>
 
         <div class="hero-actions">
-          <a class="btn btn-gold" href="https://wa.me/918709946177?text=Namaste%20Rajan%20Path%20Lab%2C%20mujhe%20test%20ke%20liye%20jankari%20chahiye." target="_blank" rel="noopener">
+          <button class="btn btn-gold" type="button" onclick="openBook('')">
             <svg width="17" height="17" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-              <path d="M20 11.5a8.4 8.4 0 0 1-12.4 7.4L4 20l1.2-3.5A8.4 8.4 0 1 1 20 11.5Z" stroke="currentColor" stroke-width="1.8"/>
-              <path d="M8.5 8.2c.2-.5.5-.5.8-.5h.5c.2 0 .4.1.5.4l.7 1.6c.1.2.1.4-.1.6l-.5.6c-.2.2-.2.3-.1.5.5.9 1.2 1.6 2.1 2.1.2.1.4.1.5-.1l.7-.8c.2-.2.4-.2.6-.1l1.5.7c.3.1.4.3.4.5 0 .4-.2 1.1-.7 1.5-.5.4-1.1.6-1.8.4-1-.2-2.2-.8-3.4-1.9-1-.9-1.8-2.1-2-3.1-.2-.9.1-1.6.3-2Z" fill="currentColor"/>
+              <path d="M8 3v3M16 3v3M4 8h16M5 6h14a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1Z" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="m9 14 2 2 4-4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
             </svg>
-            जाँच की जानकारी लें
-          </a>
+            Book Test
+          </button>
 
           <a class="btn btn-ghost" href="#report">
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
@@ -967,7 +1041,7 @@ div>
         </span>
         <div>
           <strong>विभिन्न लैब जाँच</strong>
-          <span>एक ही जगह पर कई जाँच सुविधाएँ</span>
+          <span>एक ही जगह पर 76 जाँच सुविधाएँ</span>
         </div>
       </div>
 
@@ -986,8 +1060,6 @@ div>
 
       <div class="trust-item">
         <span class="trust-icon">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
-            <path d="M4 4h16v16H4z" stroke="currentColor" stroke-width="1        <span class="trust-icon">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
             <path d="M4 4h16v16H4z" stroke="currentColor" stroke-width="1.8"/>
             <path d="M8 8h8M8 12h8M8 16h5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
@@ -1055,8 +1127,7 @@ div>
         <div class="section-kicker">Our Test Services</div>
         <h2>हमारी जाँच सुविधाएँ</h2>
         <p>
-          नीचे दी गई जाँचों में से अपनी जरूरत की जाँच खोजें। उपलब्धता और तैयारी की
-          जानकारी के लिए लैब से संपर्क करें।
+          नीचे दी गई 76 जाँचों में से अपनी जरूरत की जाँच खोजें और सीधे ऑनलाइन बुक करें।
         </p>
       </div>
 
@@ -1068,167 +1139,12 @@ div>
           </svg>
           <input id="testSearch" type="search" placeholder="जाँच का नाम खोजें... जैसे CBC, Thyroid" aria-label="जाँच का नाम खोजें">
         </label>
-        <span class="test-count" id="testCount" aria-live="polite">16 जाँच सुविधाएँ</span>
+        <span class="test-count" id="testCount" aria-live="polite">76 जाँच सुविधाएँ</span>
       </div>
 
-      <div class="services-grid" id="servicesGrid">
+      <div class="filter-row" id="filterRow"></div>
 
-        <article class="service-card" data-search="cbc complete blood count hematology">
-          <span class="service-symbol">
-            <svg width="19" height="19" viewBox="0 0 24 24" fill="none">
-              <path d="M12 3s6 6.5 6 11a6 6 0 0 1-12 0c0-4.5 6-11 6-11Z" stroke="currentColor" stroke-width="1.8"/>
-              <path d="M9 15a3 3 0 0 0 3 3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
-            </svg>
-          </span>
-          <div><strong>CBC</strong><small>Complete Blood Count</small></div>
-        </article>
-
-        <article class="service-card" data-search="widal typhoid serology">
-          <span class="service-symbol">
-            <svg width="19" height="19" viewBox="0 0 24 24" fill="none">
-              <path d="M9 3v6l-4 8a2.5 2.5 0 0 0 2.2 3.7h9.6A2.5 2.5 0 0 0 19 17l-4-8V3M8 3h8M7 15h10" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
-            </svg>
-          </span>
-          <div><strong>Widal</strong><small>Serology Test</small></div>
-        </article>
-
-        <article class="service-card" data-search="mp malaria parasite">
-          <span class="service-symbol">
-            <svg width="19" height="19" viewBox="0 0 24 24" fill="none">
-              <circle cx="12" cy="12" r="8.5" stroke="currentColor" stroke-width="1.8"/>
-              <path d="M12 7v5l3 2M5 5l2 2M19 5l-2 2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
-            </svg>
-          </span>
-          <div><strong>MP</strong><small>Malaria Parasite</small></div>
-        </article>
-
-        <article class="service-card" data-search="hemoglobin hb blood">
-          <span class="service-symbol">
-            <svg width="19" height="19" viewBox="0 0 24 24" fill="none">
-              <path d="M12 3s6 6.5 6 11a6 6 0 0 1-12 0c0-4.5 6-11 6-11Z" stroke="currentColor" stroke-width="1.8"/>
-              <path d="M9 14h6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
-            </svg>
-          </span>
-          <div><strong>Hemoglobin (Hb)</strong><small>Blood Test</small></div>
-        </article>
-
-        <article class="service-card" data-search="lft liver function test">
-          <span class="service-symbol">
-            <svg width="19" height="19" viewBox="0 0 24 24" fill="none">
-              <path d="M4 13c2-5 6-8 12-7 2 .3 4 2 4 4 0 5-5 9-11 9-3 0-5-2-5-6Z" stroke="currentColor" stroke-width="1.8"/>
-              <path d="M7 14c3 0 5-1 7-3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
-            </svg>
-          </span>
-          <div><strong>LFT</strong><small>Liver Function Test</small></div>
-        </article>
-
-        <article class="service-card" data-search="kft kidney function test renal">
-          <span class="service-symbol">
-            <svg width="19" height="19" viewBox="0 0 24 24" fill="none">
-              <path d="M9 4C5 3 3 7 4 12c.7 4 3 6 5 5 2-.8 2-3 2-5V7c0-1.5-.7-2.5-2-3ZM15 4c4-1 6 3 5 8-.7 4-3 6-5 5-2-.8-2-3-2-5V7c0-1.5.7-2.5 2-3Z" stroke="currentColor" stroke-width="1.7"/>
-            </svg>
-          </span>
-          <div><strong>KFT</strong><small>Kidney Function Test</small></div>
-        </article>
-
-        <article class="service-card" data-search="uric acid biochemistry">
-          <span class="service-symbol">
-            <svg width="19" height="19" viewBox="0 0 24 24" fill="none">
-              <path d="M12 3v18M3 12h18M5.6 5.6l12.8 12.8M18.4 5.6 5.6 18.4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
-            </svg>
-          </span>
-          <div><strong>Uric Acid</strong><small>Biochemistry</small></div>
-        </article>
-
-        <article class="service-card" data-search="crp c reactive protein">
-          <span class="service-symbol">
-            <svg width="19" height="19" viewBox="0 0 24 24" fill="none">
-              <path d="M3 4h18v16H3z" stroke="currentColor" stroke-width="1.5"/>
-              <path d="M4 13h4l2-6 4 11 2-5h4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
-            </svg>
-          </span>
-          <div><strong>CRP</strong><small>C-Reactive Protein</small></div>
-        </article>
-
-        <article class="service-card" data-search="esr erythrocyte sedimentation rate">
-          <span class="service-symbol">
-            <svg width="19" height="19" viewBox="0 0 24 24" fill="none">
-              <path d="M8 3h8M9 3v7l-4 7a2.5 2.5 0 0 0 2.2 3.7h9.6A2.5 2.5 0 0 0 19 17l-4-7V3M7 15h10" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
-            </svg>
-          </span>
-          <div><strong>ESR</strong><small>Blood Test</small></div>
-        </article>
-
-        <article class="service-card" data-search="bilirubin total direct indirect jaundice">
-          <span class="service-symbol">
-            <svg width="19" height="19" viewBox="0 0 24 24" fill="none">
-              <path d="M12 3s6 6.5 6 11a6 6 0 0 1-12 0c0-4.5 6-11 6-11Z" stroke="currentColor" stroke-width="1.8"/>
-              <path d="M9 15h6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
-            </svg>
-          </span>
-          <div><strong>Bilirubin</strong><small>Biochemistry</small></div>
-        </article>
-
-        <article class="service-card" data-search="bsr blood sugar random glucose">
-          <span class="service-symbol">
-            <svg width="19" height="19" viewBox="0 0 24 24" fill="none">
-              <path d="M12 3s6 6.5 6 11a6 6 0 0 1-12 0c0-4.5 6-11 6-11Z" stroke="currentColor" stroke-width="1.8"/>
-              <path d="m9 14 2 2 4-5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
-            </svg>
-          </span>
-          <div><strong>BSR</strong><small>Blood Sugar Random</small></div>
-        </article>
-
-        <article class="service-card" data-search="dengue ns1 igg igm profile">
-          <span class="service-symbol">
-            <svg width="19" height="19" viewBox="0 0 24 24" fill="none">
-              <path d="M12 3s6 6.5 6 11a6 6 0 0 1-12 0c0-4.5 6-11 6-11Z" stroke="currentColor" stroke-width="1.8"/>
-              <path d="M9 13h6M12 10v6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
-            </svg>
-          </span>
-          <div><strong>Dengue NS1 / IgG-IgM</strong><small>Dengue Profile</small></div>
-        </article>
-
-        <article class="service-card" data-search="typhidot typhoid serology">
-          <span class="service-symbol">
-            <svg width="19" height="19" viewBox="0 0 24 24" fill="none">
-              <path d="M7 4h10v16H7z" stroke="currentColor" stroke-width="1.8"/>
-              <path d="M9.5 9h5M9.5 13h5M9.5 16h3" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
-            </svg>
-          </span>
-          <div><strong>Typhidot</strong><small>Serology Test</small></div>
-        </article>
-
-        <article class="service-card" data-search="thyroid profile t3 t4 tsh">
-          <span class="service-symbol">
-            <svg width="19" height="19" viewBox="0 0 24 24" fill="none">
-              <path d="M12 3v5M12 8c-2-3-7-2-7 2 0 3 2 6 5 6 1 0 2-1 2-2 0 1 1 2 2 2 3 0 5-3 5-6 0-4-5-5-7-2Z" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
-            </svg>
-          </span>
-          <div><strong>Thyroid Profile</strong><small>T3, T4, TSH</small></div>
-        </article>
-
-        <article class="service-card" data-search="urine routine r e test">
-          <span class="service-symbol">
-            <svg width="19" height="19" viewBox="0 0 24 24" fill="none">
-              <path d="M8 3h8v3l2 3v10H6V9l2-3V3Z" stroke="currentColor" stroke-width="1.8"/>
-              <path d="M7 13h10M9 3h6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
-            </svg>
-          </span>
-          <div><strong>Urine Routine</strong><small>Urine R/E</small></div>
-        </article>
-
-        <article class="service-card" data-search="urine culture culture test">
-          <span class="service-symbol">
-            <svg width="19" height="19" viewBox="0 0 24 24" fill="none">
-              <path d="M8 3h8v3l2 3v10H6V9l2-3V3Z" stroke="currentColor" stroke-width="1.8"/>
-              <path d="M9 13h6M12 10v6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
-            </svg>
-          </span>
-          <div><strong>Urine Culture</strong><small>Culture Test</small></div>
-        </article>
-
-      </div>
+      <div class="tests-grid" id="testsGrid"></div>
 
       <div class="no-results" id="noResults">
         इस नाम की जाँच सूची में नहीं मिली। कृपया लैब से संपर्क करें।
@@ -1249,9 +1165,9 @@ div>
           </p>
           <span class="charge">Home Collection Charge: ₹50</span>
         </div>
-        <a class="btn btn-gold" href="https://wa.me/918709946177?text=Namaste%20Rajan%20Path%20Lab%2C%20mujhe%20Home%20Sample%20Collection%20book%20karna%20hai." target="_blank" rel="noopener">
+        <button class="btn btn-gold" type="button" onclick="openBook('')">
           अभी बुक करें <span aria-hidden="true">→</span>
-        </a>
+        </button>
       </div>
     </div>
   </section>
@@ -1561,7 +1477,7 @@ div>
 
         <details>
           <summary>कौन-कौन सी जाँच उपलब्ध हैं?</summary>
-          <p>वेबसाइट पर CBC, Widal, MP, Hb, LFT, KFT, Uric Acid, CRP, ESR, Bilirubin, BSR, Dengue, Typhidot, Thyroid Profile और Urine Tests की सूची दी गई है। किसी विशेष जाँच की उपलब्धता पहले पूछ लें।</p>
+          <p>वेबसाइट पर 76 जाँचों की सूची दी गई है — CBC, Widal, MP, Hb, LFT, KFT, Uric Acid, CRP, ESR, Bilirubin, BSR, Dengue, Typhidot, Thyroid Profile, Vitamin D, B12, Urine Tests आदि। किसी विशेष जाँच की उपलब्धता पहले पूछ लें।</p>
         </details>
 
         <details>
@@ -1572,6 +1488,11 @@ div>
         <details>
           <summary>रिपोर्ट कब तैयार होगी?</summary>
           <p>सामान्य जाँचों की रिपोर्ट उसी दिन या अगले दिन तक तैयार हो जाती है। कुछ विशेष जाँचों में अधिक समय लग सकता है। सटीक समय के लिए लैब से संपर्क करें।</p>
+        </details>
+
+        <details>
+          <summary>टेस्ट बुक कैसे करें?</summary>
+          <p>ऊपर <strong>Book Test</strong> बटन दबाएँ या किसी भी जाँच के कार्ड पर <strong>Book Now</strong> दबाएँ। नाम, मोबाइल, तारीख और समय भरकर बुकिंग कन्फर्म करें। बुकिंग ID तुरंत मिल जाएगी।</p>
         </details>
       </div>
     </div>
@@ -1662,6 +1583,107 @@ div>
   </div>
 </div>
 
+<!-- BOOK TEST MODAL -->
+<div class="bk-modal" id="bookModal" role="dialog" aria-modal="true" aria-label="Book Test">
+  <div class="bk-box">
+    <button class="qr-close" id="bookClose" aria-label="बंद करें">×</button>
+
+    <div id="bookFormWrap">
+      <h3>Book Your Test</h3>
+      <p class="bk-sub">जाँच चुनें और जानकारी भरें — बुकिंग तुरंत कन्फर्म हो जाएगी।</p>
+
+      <div class="bk-grid">
+        <div class="bk-field">
+          <label for="bkName">Full Name *</label>
+          <input id="bkName" type="text" placeholder="आपका नाम" autocomplete="name">
+        </div>
+        <div class="bk-field">
+          <label for="bkPhone">Mobile *</label>
+          <input id="bkPhone" type="tel" maxlength="10" inputmode="numeric" placeholder="10-digit mobile" autocomplete="tel">
+        </div>
+      </div>
+
+      <div class="bk-grid">
+        <div class="bk-field">
+          <label for="bkAge">Age</label>
+          <input id="bkAge" type="number" min="1" max="120" placeholder="जैसे 32">
+        </div>
+        <div class="bk-field">
+          <label for="bkGender">Gender</label>
+          <select id="bkGender">
+            <option value="Male">Male</option>
+            <option value="Female">Female</option>
+            <option value="Other">Other</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="bk-field full">
+        <label for="bkTest">Test / Package *</label>
+        <select id="bkTest"></select>
+      </div>
+
+      <div class="bk-grid">
+        <div class="bk-field">
+          <label for="bkCollection">Collection Type</label>
+          <select id="bkCollection">
+            <option value="lab">Visit Lab (Free)</option>
+            <option value="home">Home Collection (₹50)</option>
+          </select>
+        </div>
+        <div class="bk-field">
+          <label for="bkDate">Preferred Date</label>
+          <input id="bkDate" type="date">
+        </div>
+      </div>
+
+      <div class="bk-field full">
+        <label for="bkTime">Time Slot</label>
+        <select id="bkTime">
+          <option>8:00 AM – 11:00 AM</option>
+          <option>11:00 AM – 2:00 PM</option>
+          <option>4:00 PM – 7:00 PM</option>
+        </select>
+      </div>
+
+      <div class="bk-field full">
+        <label for="bkAddr">Address (Home Collection के लिए)</label>
+        <textarea id="bkAddr" placeholder="गाँव / मोहल्ला, पालामू"></textarea>
+      </div>
+
+      <div class="bk-summary" id="bkSummary">
+        <div><small>Total Payable</small><span class="bk-total">₹0</span></div>
+        <small>Test चुनने पर राशि दिखेगी</small>
+      </div>
+
+      <button class="btn btn-gold bk-submit" id="bkSubmit" type="button">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <path d="m9 12 2 2 4-4" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+          <circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.8"/>
+        </svg>
+        Confirm Booking
+      </button>
+    </div>
+
+    <div class="bk-success" id="bookSuccessWrap" style="display:none">
+      <div class="ok-icon">✓</div>
+      <h3>Booking Confirmed!</h3>
+      <p>हम आपको कॉल करके पुष्टि करेंगे।</p>
+      <div class="bk-id" id="bkIdBox">RPL-BK-0000</div>
+      <div class="bk-success-actions">
+        <a class="btn btn-teal" id="bkWaBtn" href="#" target="_blank" rel="noopener">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M20 11.5a8.4 8.4 0 0 1-12.4 7.4L4 20l1.2-3.5A8.4 8.4 0 1 1 20 11.5Z" stroke="currentColor" stroke-width="1.8"/>
+          </svg>
+          WhatsApp पर भेजें
+        </a>
+        <button class="btn btn-ghost" type="button" id="bkDoneBtn">बंद करें</button>
+      </div>
+    </div>
+
+  </div>
+</div>
+
 <!-- SCRIPTS -->
 <script src="https://unpkg.com/html5-qrcode@2.3.8/html5-qrcode.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
@@ -1669,7 +1691,6 @@ div>
 <script>
 /* ============================================================
    PATIENT REPORT DATABASE
-   नया पेशेंट जोड़ने के लिए PATIENTS में नई एंट्री जोड़ें।
    ============================================================ */
 const PATIENTS = {
 
@@ -1941,74 +1962,362 @@ $("qrModal").addEventListener("click", (e) => {
   }
 })();
 
-/* MOBILE NAV */
+/* ============================================================
+   76 TESTS CATALOG  (B1 se)
+   ============================================================ */
+const TEST_CATS = {
+  all:         "All Tests",
+  hematology:  "Hematology",
+  biochemistry:"Biochemistry",
+  hormone:     "Hormones",
+  vitamin:     "Vitamins",
+  serology:    "Serology",
+  urine:       "Urine / Stool",
+  special:     "Special / Other"
+};
+
+const TEST_CATALOG = [
+  /* -------- Hematology (15) -------- */
+  { n:"CBC (Complete Blood Count)", c:"hematology", p:299, m:500 },
+  { n:"Hemoglobin (Hb)", c:"hematology", p:99, m:150 },
+  { n:"TLC (Total Leukocyte Count)", c:"hematology", p:149, m:200 },
+  { n:"DLC (Differential Leukocyte Count)", c:"hematology", p:149, m:200 },
+  { n:"Platelet Count", c:"hematology", p:149, m:200 },
+  { n:"ESR", c:"hematology", p:99, m:150 },
+  { n:"PCV / Hematocrit", c:"hematology", p:149, m:200 },
+  { n:"Blood Group & Rh Factor", c:"hematology", p:99, m:150 },
+  { n:"BT / CT (Bleeding & Clotting Time)", c:"hematology", p:149, m:200 },
+  { n:"PT / INR", c:"hematology", p:399, m:600 },
+  { n:"APTT", c:"hematology", p:399, m:600 },
+  { n:"Reticulocyte Count", c:"hematology", p:249, m:350 },
+  { n:"Absolute Eosinophil Count", c:"hematology", p:199, m:300 },
+  { n:"MP (Malaria Parasite)", c:"hematology", p:149, m:250 },
+  { n:"Sickling Test", c:"hematology", p:249, m:400 },
+
+  /* -------- Biochemistry (28) -------- */
+  { n:"Fasting Blood Sugar", c:"biochemistry", p:99, m:150 },
+  { n:"Post Prandial Blood Sugar", c:"biochemistry", p:99, m:150 },
+  { n:"Random Blood Sugar (BSR)", c:"biochemistry", p:99, m:150 },
+  { n:"HbA1c (Glycated Hemoglobin)", c:"biochemistry", p:349, m:600 },
+  { n:"Lipid Profile", c:"biochemistry", p:449, m:800 },
+  { n:"Total Cholesterol", c:"biochemistry", p:149, m:250 },
+  { n:"Triglycerides", c:"biochemistry", p:149, m:250 },
+  { n:"HDL Cholesterol", c:"biochemistry", p:149, m:250 },
+  { n:"LDL Cholesterol", c:"biochemistry", p:149, m:250 },
+  { n:"LFT (Liver Function Test)", c:"biochemistry", p:549, m:900 },
+  { n:"Bilirubin Total", c:"biochemistry", p:99, m:150 },
+  { n:"Bilirubin Direct", c:"biochemistry", p:99, m:150 },
+  { n:"Bilirubin Indirect", c:"biochemistry", p:99, m:150 },
+  { n:"SGOT (AST)", c:"biochemistry", p:99, m:150 },
+  { n:"SGPT (ALT)", c:"biochemistry", p:99, m:150 },
+  { n:"Alkaline Phosphatase", c:"biochemistry", p:149, m:200 },
+  { n:"GGT (Gamma GT)", c:"biochemistry", p:249, m:400 },
+  { n:"Total Protein / Albumin", c:"biochemistry", p:199, m:300 },
+  { n:"KFT (Kidney Function Test)", c:"biochemistry", p:599, m:950 },
+  { n:"Urea", c:"biochemistry", p:99, m:150 },
+  { n:"Creatinine", c:"biochemistry", p:99, m:150 },
+  { n:"Uric Acid", c:"biochemistry", p:149, m:250 },
+  { n:"Calcium", c:"biochemistry", p:149, m:250 },
+  { n:"Phosphorus", c:"biochemistry", p:149, m:250 },
+  { n:"Sodium", c:"biochemistry", p:149, m:250 },
+  { n:"Potassium", c:"biochemistry", p:149, m:250 },
+  { n:"Amylase", c:"biochemistry", p:349, m:550 },
+  { n:"LDH", c:"biochemistry", p:299, m:450 },
+
+  /* -------- Hormones (10) -------- */
+  { n:"Thyroid Profile (T3, T4, TSH)", c:"hormone", p:399, m:700 },
+  { n:"T3 (Triiodothyronine)", c:"hormone", p:199, m:300 },
+  { n:"T4 (Thyroxine)", c:"hormone", p:199, m:300 },
+  { n:"TSH", c:"hormone", p:199, m:350 },
+  { n:"FSH", c:"hormone", p:349, m:550 },
+  { n:"LH", c:"hormone", p:349, m:550 },
+  { n:"Prolactin", c:"hormone", p:349, m:550 },
+  { n:"Testosterone", c:"hormone", p:449, m:700 },
+  { n:"Beta HCG (Pregnancy)", c:"hormone", p:399, m:600 },
+  { n:"Cortisol", c:"hormone", p:499, m:800 },
+
+  /* -------- Vitamins (3) -------- */
+  { n:"Vitamin D (25-OH)", c:"vitamin", p:799, m:1400 },
+  { n:"Vitamin B12", c:"vitamin", p:649, m:1100 },
+  { n:"Iron Studies / Ferritin", c:"vitamin", p:699, m:1200 },
+
+  /* -------- Serology (10) -------- */
+  { n:"Widal Test", c:"serology", p:199, m:350 },
+  { n:"Typhidot", c:"serology", p:249, m:400 },
+  { n:"Dengue NS1 / IgG-IgM", c:"serology", p:399, m:650 },
+  { n:"CRP (C-Reactive Protein)", c:"serology", p:349, m:600 },
+  { n:"RA Factor", c:"serology", p:249, m:400 },
+  { n:"ASO Titre", c:"serology", p:249, m:400 },
+  { n:"HIV 1 & 2", c:"serology", p:299, m:500 },
+  { n:"HBsAg", c:"serology", p:249, m:400 },
+  { n:"HCV", c:"serology", p:299, m:500 },
+  { n:"VDRL", c:"serology", p:199, m:300 },
+
+  /* -------- Urine / Stool (6) -------- */
+  { n:"Urine Routine & Microscopy", c:"urine", p:149, m:250 },
+  { n:"Urine Culture", c:"urine", p:499, m:800 },
+  { n:"Urine Microalbumin", c:"urine", p:349, m:550 },
+  { n:"Stool Routine", c:"urine", p:149, m:250 },
+  { n:"Stool Occult Blood", c:"urine", p:199, m:300 },
+  { n:"Pregnancy Test (Urine)", c:"urine", p:149, m:250 },
+
+  /* -------- Special / Other (4) -------- */
+  { n:"ECG", c:"special", p:299, m:500 },
+  { n:"Blood Culture", c:"special", p:599, m:950 },
+  { n:"D-Dimer", c:"special", p:599, m:950 },
+  { n:"TB Gold (IGRA)", c:"special", p:1499, m:2200 }
+];
+
+/* ===== TESTS RENDER ===== */
+let activeCat = "all";
+let searchTerm = "";
+
+function renderFilterChips() {
+  const row = $("filterRow");
+  if (!row) return;
+  row.innerHTML = Object.keys(TEST_CATS).map(k =>
+    `<button type="button" class="filter-chip ${k === activeCat ? "active" : ""}" data-cat="${k}">${TEST_CATS[k]}</button>`
+  ).join("");
+  row.querySelectorAll(".filter-chip").forEach(btn => {
+    btn.addEventListener("click", () => {
+      activeCat = btn.dataset.cat;
+      renderFilterChips();
+      renderTests();
+    });
+  });
+}
+
+function renderTests() {
+  const grid = $("testsGrid");
+  const noRes = $("noResults");
+  const countEl = $("testCount");
+  if (!grid) return;
+
+  const q = searchTerm.trim().toLowerCase();
+
+  const list = TEST_CATALOG.filter(t => {
+    if (activeCat !== "all" && t.c !== activeCat) return false;
+    if (q && !t.n.toLowerCase().includes(q)) return false;
+    return true;
+  });
+
+  if (countEl) countEl.textContent = list.length + " जाँच सुविधाएँ";
+
+  if (!list.length) {
+    grid.innerHTML = "";
+    if (noRes) noRes.classList.add("show");
+    return;
+  }
+  if (noRes) noRes.classList.remove("show");
+
+  grid.innerHTML = list.map(t => {
+    const idx = TEST_CATALOG.indexOf(t);
+    const off = t.m > t.p ? Math.round((t.m - t.p) / t.m * 100) : 0;
+    return `
+      <article class="tcard">
+        <span class="tcard-cat">${TEST_CATS[t.c] || "Test"}</span>
+        <h3>${t.n}</h3>
+        <div class="tcard-price">
+          <strong>₹${t.p}</strong>
+          ${t.m > t.p ? `<s>₹${t.m}</s>` : ""}
+          ${off ? `<span style="color:#7fe8c8;font-size:9.5px;font-weight:800">${off}% OFF</span>` : ""}
+        </div>
+        <button type="button" class="tcard-book" onclick="openBook(${idx})">Book Now</button>
+      </article>
+    `;
+  }).join("");
+}
+
+/* ===== BOOKING MODAL ===== */
+function fillBookSelect() {
+  const sel = $("bkTest");
+  if (!sel) return;
+  sel.innerHTML = '<option value="">-- Select Test --</option>' +
+    TEST_CATALOG.map((t, i) => `<option value="${i}">${t.n} — ₹${t.p}</option>`).join("");
+}
+
+function bkSelected() {
+  const v = $("bkTest").value;
+  if (v === "") return null;
+  return TEST_CATALOG[Number(v)] || null;
+}
+
+function updateBkSummary() {
+  const t = bkSelected();
+  const col = $("bkCollection").value;
+  const fee = col === "home" ? 50 : 0;
+  const total = t ? t.p + fee : 0;
+  const box = $("bkSummary");
+  if (!box) return;
+
+  if (!t) {
+    box.innerHTML = '<div><small>Total Payable</small><span class="bk-total">₹0</span></div><small>Test चुनने पर राशि दिखेगी</small>';
+    return;
+  }
+  box.innerHTML =
+    `<div><small>${t.n}</small><span class="bk-total">₹${total}</span></div>` +
+    `<small>Test ₹${t.p}${fee ? " + Collection ₹" + fee : " • Lab Visit Free"}</small>`;
+}
+
+function openBook(testIndex) {
+  $("bookModal").classList.add("show");
+  $("bookFormWrap").style.display = "";
+  $("bookSuccessWrap").style.display = "none";
+
+  // reset fields
+  ["bkName", "bkPhone", "bkAge", "bkAddr"].forEach(id => { $(id).value = ""; });
+  $("bkGender").value = "Male";
+  $("bkCollection").value = "lab";
+  $("bkTime").selectedIndex = 0;
+
+  fillBookSelect();
+  if (testIndex !== "" && testIndex !== null && testIndex !== undefined) {
+    $("bkTest").value = String(testIndex);
+  }
+
+  const today = new Date().toISOString().slice(0, 10);
+  const dateEl = $("bkDate");
+  dateEl.min = today;
+  dateEl.value = today;
+
+  updateBkSummary();
+}
+
+function closeBook() {
+  $("bookModal").classList.remove("show");
+}
+
+function submitBooking() {
+  const name = $("bkName").value.trim();
+  const phone = $("bkPhone").value.trim();
+  const age = $("bkAge").value.trim();
+  const gender = $("bkGender").value;
+  const t = bkSelected();
+  const col = $("bkCollection").value;
+  const date = $("bkDate").value;
+  const time = $("bkTime").value;
+  const addr = $("bkAddr").value.trim();
+
+  if (name.length < 2) { alert("कृपया अपना नाम लिखें।"); $("bkName").focus(); return; }
+  if (!/^\d{10}$/.test(phone)) { alert("कृपया सही 10-digit मोबाइल नंबर डालें।"); $("bkPhone").focus(); return; }
+  if (!t) { alert("कृपया टेस्ट चुनें।"); $("bkTest").focus(); return; }
+  if (!date) { alert("कृपया तारीख चुनें।"); $("bkDate").focus(); return; }
+
+  const fee = col === "home" ? 50 : 0;
+  const total = t.p + fee;
+
+  const booking = {
+    id: "RPL-BK-" + Date.now().toString(36).slice(-4).toUpperCase() + Math.floor(Math.random() * 90 + 10),
+    name, phone, age, gender,
+    test: t.n, price: t.p, collection: col, fee, total,
+    date, time, addr,
+    status: "pending",
+    createdAt: new Date().toISOString()
+  };
+
+  // save to localStorage
+  let bookings = [];
+  try { bookings = JSON.parse(localStorage.getItem("rpl_bookings") || "[]"); } catch (e) { bookings = []; }
+  bookings.unshift(booking);
+  localStorage.setItem("rpl_bookings", JSON.stringify(bookings));
+
+  // success screen
+  $("bookFormWrap").style.display = "none";
+  $("bookSuccessWrap").style.display = "block";
+  $("bkIdBox").textContent = booking.id;
+
+  const waMsg =
+    "Namaste Rajan Path Lab, maine booking ki hai.\n" +
+    "ID: " + booking.id + "\n" +
+    "Name: " + booking.name + "\n" +
+    "Mobile: " + booking.phone + "\n" +
+    "Test: " + booking.test + " (₹" + booking.total + ")\n" +
+    "Date: " + booking.date + " " + booking.time + "\n" +
+    "Collection: " + (booking.collection === "home" ? "Home (+₹50)" : "Lab Visit") +
+    "\nPlease confirm.";
+  $("bkWaBtn").href = "https://wa.me/918709946177?text=" + encodeURIComponent(waMsg);
+}
+
+/* booking events */
+$("bookClose").addEventListener("click", closeBook);
+$("bkDoneBtn").addEventListener("click", closeBook);
+$("bkSubmit").addEventListener("click", submitBooking);
+$("bkTest").addEventListener("change", updateBkSummary);
+$("bkCollection").addEventListener("change", updateBkSummary);
+$("bookModal").addEventListener("click", (e) => {
+  if (e.target === $("bookModal")) closeBook();
+});
+
+/* ===== TEST SEARCH ===== */
+$("testSearch").addEventListener("input", (e) => {
+  searchTerm = e.target.value;
+  renderTests();
+});
+
+/* ============================================================
+   MOBILE NAV / REVEAL / BACK TO TOP / YEAR
+   ============================================================ */
 const menuToggle = $("menuToggle");
 const navLinks = $("navLinks");
 
-menuToggle.addEventListener("click", () => {
-  const isOpen = navLinks.classList.toggle("open");
-  menuToggle.setAttribute("aria-expanded", String(isOpen));
-  menuToggle.setAttribute("aria-label", isOpen ? "मेन्यू बंद करें" : "मेन्यू खोलें");
-});
-
-navLinks.querySelectorAll("a").forEach((link) => {
-  link.addEventListener("click", () => {
-    navLinks.classList.remove("open");
-    menuToggle.setAttribute("aria-expanded", "false");
-    menuToggle.setAttribute("aria-label", "मेन्यू खोलें");
-  });
-});
-
-/* LIVE TEST SEARCH */
-const searchInput = $("testSearch");
-const serviceCards = Array.from(document.querySelectorAll(".service-card"));
-const testCount = $("testCount");
-const noResults = $("noResults");
-
-searchInput.addEventListener("input", () => {
-  const query = searchInput.value.trim().toLowerCase();
-  let visible = 0;
-
-  serviceCards.forEach((card) => {
-    const haystack = (card.innerText + " " + (card.dataset.search || "")).toLowerCase();
-    const match = haystack.includes(query);
-    card.hidden = !match;
-    if (match) visible++;
+if (menuToggle && navLinks) {
+  menuToggle.addEventListener("click", () => {
+    const open = navLinks.classList.toggle("open");
+    menuToggle.setAttribute("aria-expanded", open ? "true" : "false");
   });
 
-  testCount.textContent = `${visible} / ${serviceCards.length} जाँच सुविधाएँ`;
-  noResults.style.display = visible ? "none" : "block";
-});
+  navLinks.querySelectorAll("a").forEach(a => {
+    a.addEventListener("click", () => {
+      navLinks.classList.remove("open");
+      menuToggle.setAttribute("aria-expanded", "false");
+    });
+  });
+}
 
-/* BACK TO TOP + YEAR */
-const backTop = $("backTop");
+/* reveal on scroll */
+(function initReveal() {
+  const items = document.querySelectorAll(".reveal");
+  if (!items.length) return;
 
-window.addEventListener("scroll", () => {
-  backTop.classList.toggle("show", window.scrollY > 480);
-}, { passive: true });
+  if (!("IntersectionObserver" in window)) {
+    items.forEach(el => el.classList.add("in"));
+    return;
+  }
 
-backTop.addEventListener("click", () => {
-  window.scrollTo({ top: 0, behavior: "smooth" });
-});
-
-$("year").textContent = new Date().getFullYear();
-
-/* SCROLL REVEAL */
-if ("IntersectionObserver" in window) {
   const io = new IntersectionObserver((entries) => {
-    entries.forEach((entry) => {
+    entries.forEach(entry => {
       if (entry.isIntersecting) {
         entry.target.classList.add("in");
         io.unobserve(entry.target);
       }
     });
-  }, { threshold: 0.12 });
+  }, { threshold: 0.12, rootMargin: "0px 0px -40px 0px" });
 
-  document.querySelectorAll(".reveal").forEach((el) => io.observe(el));
-} else {
-  document.querySelectorAll(".reveal").forEach((el) => el.classList.add("in"));
+  items.forEach(el => io.observe(el));
+})();
+
+/* back to top */
+const backTop = $("backTop");
+if (backTop) {
+  window.addEventListener("scroll", () => {
+    if (window.scrollY > 420) backTop.classList.add("show");
+    else backTop.classList.remove("show");
+  }, { passive: true });
+
+  backTop.addEventListener("click", () => {
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  });
 }
-</script>
 
-</body></
-html>
+/* year */
+const yearEl = $("year");
+if (yearEl) yearEl.textContent = new Date().getFullYear();
+
+/* ===== INIT ===== */
+renderFilterChips();
+renderTests();
+fillBookSelect();
+updateBkSummary();
+</script>
+</body>
+</html>
