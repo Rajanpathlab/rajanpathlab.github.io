@@ -17,8 +17,7 @@
 
 <style>
 /* ============================================================
-   THEME: Custom Pathology Lab Theme (Navy–Teal–Gold)
-   Font stack: Inter (primary) → Segoe UI → Arial → sans-serif
+   Custom Pathology Lab Theme (Navy–Teal–Gold)
    ============================================================ */
 :root{
   --obsidian:#04070c;
@@ -119,13 +118,29 @@ img,svg{display:block;max-width:100%}
 }
 .nav-links a:hover{color:var(--gold-2)}
 .nav-links a:hover::after{width:100%}
+.nav-right{display:flex;align-items:center;gap:10px;margin-left:auto}
 .nav-cta{
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  padding:12px 20.nav-cta{
   display:inline-flex;align-items:center;justify-content:center;gap:8px;
   padding:12px 20px;color:#0a0f18;background:var(--gold-grad);
   border-radius:11px;font-size:12px;font-weight:800;letter-spacing:.2px;
   box-shadow:0 10px 26px rgba(212,175,55,.22);transition:.25s;white-space:nowrap;
 }
 .nav-cta:hover{transform:translateY(-2px);box-shadow:0 14px 32px rgba(212,175,55,.34)}
+
+/* THEME TOGGLE */
+.theme-toggle{
+  width:42px;height:42px;border-radius:11px;display:grid;place-items:center;cursor:pointer;
+  border:1px solid rgba(212,175,55,.28);background:rgba(255,255,255,.03);
+  color:var(--gold-2);transition:.25s;
+}
+.theme-toggle:hover{background:rgba(212,175,55,.12);transform:translateY(-2px)}
+.theme-toggle svg{width:19px;height:19px}
+.theme-toggle .icon-moon{display:none}
+html[data-theme="light"] .theme-toggle .icon-sun{display:none}
+html[data-theme="light"] .theme-toggle .icon-moon{display:block}
+
 .menu-toggle{
   display:none;border:1px solid rgba(212,175,55,.28);background:rgba(255,255,255,.03);
   color:var(--gold-2);border-radius:10px;width:44px;height:44px;cursor:pointer;
@@ -677,9 +692,328 @@ details p{color:#8fa3b7;padding:0 0 17px;font-size:11.5px}
 }
 .qr-close:hover{background:rgba(212,175,55,.15)}
 
+/* ============================================================
+   AI HEALTH ASSISTANT
+   ============================================================ */
+.ai-fab{
+  position:fixed;left:22px;bottom:22px;z-index:85;width:56px;height:56px;
+  display:grid;place-items:center;border-radius:50%;cursor:pointer;border:0;
+  background:linear-gradient(140deg,#d4af37,#a8842c);
+  color:#0a0f18;box-shadow:0 12px 30px rgba(212,175,55,.42);
+  transition:.25s;
+}
+.ai-fab:hover{transform:translateY(-4px) scale(1.05)}
+.ai-fab svg{width:26px;height:26px}
+.ai-fab::after{
+  content:"";position:absolute;inset:-6px;border-radius:50%;
+  border:1px solid rgba(212,175,55,.4);
+  animation:aiPulse 2.2s infinite;
+}
+@keyframes aiPulse{
+  0%{transform:scale(.9);opacity:.7}
+  100%{transform:scale(1.4);opacity:0}
+}
+.ai-fab .badge{
+  position:absolute;top:-4px;right:-4px;min-width:20px;height:20px;padding:0 5px;
+  display:grid;place-items:center;border-radius:99px;background:#e74c3c;color:#fff;
+  font-size:10px;font-weight:800;border:2px solid var(--obsidian);
+}
+
+.ai-panel{
+  position:fixed;left:22px;bottom:90px;z-index:86;
+  width:min(380px,calc(100vw - 44px));height:min(560px,calc(100vh - 130px));
+  display:none;flex-direction:column;overflow:hidden;
+  background:linear-gradient(160deg,#0b1726,#081019);
+  border:1px solid rgba(212,175,55,.32);border-radius:20px;
+  box-shadow:0 40px 90px rgba(0,0,0,.7);
+  animation:aiOpen .3s ease both;
+}
+.ai-panel.show{display:flex}
+@keyframes aiOpen{from{opacity:0;transform:translateY(20px) scale(.96)}to{opacity:1;transform:none}}
+
+.ai-head{
+  display:flex;align-items:center;gap:12px;padding:16px 18px;
+  background:linear-gradient(120deg,#0e2a3f,#0a4f4a);
+  border-bottom:1px solid rgba(212,175,55,.24);
+}
+.ai-avatar{
+  width:40px;height:40px;flex:0 0 40px;border-radius:12px;display:grid;place-items:center;
+  background:linear-gradient(140deg,#d4af37,#a8842c);color:#0a0f18;
+}
+.ai-avatar svg{width:22px;height:22px}
+.ai-head-info{flex:1;min-width:0}
+.ai-head-info strong{display:block;color:#fff;font-size:13px;font-weight:800;letter-spacing:.3px}
+.ai-head-info span{display:block;color:#7fe8c8;font-size:10px;margin-top:2px;font-weight:600}
+.ai-head-info span::before{
+  content:"";display:inline-block;width:6px;height:6px;border-radius:50%;
+  background:#7fe8c8;margin-right:5px;vertical-align:middle;
+  animation:pulse 2s infinite;
+}
+.ai-close{
+  width:32px;height:32px;border-radius:9px;border:1px solid rgba(212,175,55,.28);
+  background:rgba(255,255,255,.05);color:var(--gold-2);font-size:18px;line-height:1;
+  cursor:pointer;transition:.25s;
+}
+.ai-close:hover{background:rgba(212,175,55,.15)}
+
+.ai-body{
+  flex:1;overflow-y:auto;padding:16px;display:flex;flex-direction:column;gap:10px;
+  scrollbar-width:thin;scrollbar-color:rgba(212,175,55,.3) transparent;
+}
+.ai-body::-webkit-scrollbar{width:6px}
+.ai-body::-webkit-scrollbar-thumb{background:rgba(212,175,55,.3);border-radius:99px}
+
+.ai-msg{
+  max-width:85%;padding:11px 14px;border-radius:14px;font-size:12px;line-height:1.55;
+  animation:msgIn .3s ease both;
+}
+@keyframes msgIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.ai-msg.bot{
+  align-self:flex-start;background:rgba(212,175,55,.08);
+  border:1px solid rgba(212,175,55,.2);color:#e6eef5;
+  border-bottom-left-radius:4px;
+}
+.ai-msg.user{
+  align-self:flex-end;background:linear-gradient(120deg,#12b3a4,#0b7a70);
+  color:#fff;border-bottom-right-radius:4px;font-weight:600;
+}
+.ai-msg.bot strong{color:var(--gold-2)}
+.ai-msg.bot ul{margin:6px 0 0 16px;padding:0}
+.ai-msg.bot li{margin:3px 0}
+.ai-msg.bot a{color:var(--gold-2);font-weight:700;text-decoration:underline}
+
+.ai-quick{
+  display:flex;flex-wrap:wrap;gap:7px;padding:0 16px 10px;
+}
+.ai-chip{
+  padding:7px 12px;border-radius:99px;border:1px solid rgba(212,175,55,.28);
+  background:rgba(212,175,55,.06);color:var(--gold-2);
+  font-size:10.5px;font-weight:700;cursor:pointer;transition:.25s;white-space:nowrap;
+}
+.ai-chip:hover{background:rgba(212,175,55,.16);transform:translateY(-1px)}
+
+.ai-input-row{
+  display:flex;gap:8px;padding:12px 14px;border-top:1px solid rgba(212,175,55,.2);
+  background:rgba(3,8,14,.6);
+}
+.ai-input-row input{
+  flex:1;min-width:0;padding:11px 14px;border-radius:11px;
+  border:1px solid rgba(212,175,55,.24);background:rgba(255,255,255,.03);
+  color:#fff;font-size:12px;outline:0;transition:.25s;
+}
+.ai-input-row input:focus{border-color:rgba(212,175,55,.55);background:rgba(212,175,55,.05)}
+.ai-input-row input::placeholder{color:#5f7186}
+.ai-send{
+  width:44px;height:44px;flex:0 0 44px;border-radius:11px;border:0;cursor:pointer;
+  background:var(--gold-grad);color:#0a0f18;display:grid;place-items:center;
+  transition:.25s;
+}
+.ai-send:hover{transform:translateY(-2px);box-shadow:0 8px 20px rgba(212,175,55,.35)}
+.ai-send svg{width:18px;height:18px}
+
+.ai-typing{
+  align-self:flex-start;display:flex;gap:4px;padding:12px 14px;
+  background:rgba(212,175,55,.08);border:1px solid rgba(212,175,55,.2);
+  border-radius:14px;border-bottom-left-radius:4px;
+}
+.ai-typing span{
+  width:6px;height:6px;border-radius:50%;background:var(--gold);
+  animation:typing 1.4s infinite;
+}
+.ai-typing span:nth-child(2){animation-delay:.2s}
+.ai-typing span:nth-child(3){animation-delay:.4s}
+@keyframes typing{
+  0%,60%,100%{transform:translateY(0);opacity:.5}
+  30%{transform:translateY(-5px);opacity:1}
+}
+
 /* REVEAL */
 .reveal{opacity:0;transform:translateY(26px);transition:opacity .7s ease,transform .7s ease}
 .reveal.in{opacity:1;transform:none}
+
+/* ============================================================
+   LIGHT MODE OVERRIDES
+   ============================================================ */
+html[data-theme="light"]{
+  --obsidian:#f4f1ea;
+  --night:#ffffff;
+  --navy:#ffffff;
+  --navy-2:#eef2f7;
+  --ivory:#0e1c2f;
+  --ink:#0e1c2f;
+  --muted:#5b6b7d;
+  --line-dark:rgba(14,28,47,.12);
+  --shadow:0 20px 50px rgba(14,28,47,.12);
+}
+html[data-theme="light"] body{
+  color:#0e1c2f;
+  background:
+    radial-gradient(1100px 700px at 88% -12%, rgba(212,175,55,.14), transparent 62%),
+    radial-gradient(900px 650px at -12% 34%, rgba(15,155,142,.1), transparent 62%),
+    #f4f1ea;
+}
+html[data-theme="light"] .topbar{
+  background:#ffffff;border-bottom:1px solid rgba(14,28,47,.1);color:#5b6b7d;
+}
+html[data-theme="light"] .topbar a{color:#a8842c}
+html[data-theme="light"] .topbar a:hover{color:#0e1c2f}
+html[data-theme="light"] .site-header{
+  background:rgba(255,255,255,.85);border-bottom:1px solid rgba(14,28,47,.1);
+}
+html[data-theme="light"] .brand-name{
+  background:linear-gradient(120deg,#a8842c,#d4af37 42%,#8a6b1f 68%,#a8842c);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+}
+html[data-theme="light"] .brand-tag{color:#6b7a8c}
+html[data-theme="light"] .nav-links a{color:#3d4d60}
+html[data-theme="light"] .nav-links a:hover{color:#a8842c}
+html[data-theme="light"] .theme-toggle{
+  border-color:rgba(14,28,47,.16);background:rgba(14,28,47,.04);color:#a8842c;
+}
+html[data-theme="light"] .theme-toggle:hover{background:rgba(212,175,55,.14)}
+html[data-theme="light"] .menu-toggle{
+  border-color:rgba(14,28,47,.16);background:rgba(14,28,47,.04);color:#a8842c;
+}
+html[data-theme="light"] .hero h1{color:#0e1c2f}
+html[data-theme="light"] .hero-subtitle{color:#3d4d60}
+html[data-theme="light"] .hero-hindi{color:#5b6b7d}
+html[data-theme="light"] .hero-note{color:#5b6b7d}
+html[data-theme="light"] .hero-note strong{color:#a8842c}
+html[data-theme="light"] .hero-note .sep{color:#b8c2ce}
+html[data-theme="light"] .hero-panel{
+  background:linear-gradient(155deg,rgba(255,255,255,.9),rgba(255,255,255,.7));
+  border-color:rgba(212,175,55,.3);
+  box-shadow:0 20px 50px rgba(14,28,47,.12);
+}
+html[data-theme="light"] .panel-title{color:#0e1c2f}
+html[data-theme="light"] .schedule-row strong{color:#0e1c2f}
+html[data-theme="light"] .schedule-row span{color:#5b6b7d}
+html[data-theme="light"] .schedule-row{border-bottom-color:rgba(14,28,47,.08)}
+html[data-theme="light"] .panel-bottom small{color:#5b6b7d}
+html[data-theme="light"] .panel-bottom a{color:#a8842c}
+html[data-theme="light"] .panel-bottom a:hover{color:#0e1c2f}
+html[data-theme="light"] .trust-grid{
+  background:linear-gradient(160deg,rgba(255,255,255,.9),rgba(255,255,255,.7));
+  border-color:rgba(212,175,55,.3);
+  box-shadow:0 20px 50px rgba(14,28,47,.1);
+}
+html[data-theme="light"] .trust-item strong{color:#0e1c2f}
+html[data-theme="light"] .trust-item span{color:#5b6b7d}
+html[data-theme="light"] .trust-item + .trust-item{border-left-color:rgba(14,28,47,.08)}
+html[data-theme="light"] .section-heading h2{color:#0e1c2f}
+html[data-theme="light"] .section-heading p{color:#5b6b7d}
+html[data-theme="light"] .about-copy h2{color:#0e1c2f}
+html[data-theme="light"] .about-copy > p{color:#3d4d60}
+html[data-theme="light"] .about-copy > p strong{color:#a8842c}
+html[data-theme="light"] .fact{
+  background:rgba(255,255,255,.7);border-color:rgba(212,175,55,.24);
+}
+html[data-theme="light"] .fact span{color:#5b6b7d}
+html[data-theme="light"] .fact strong{color:#0e1c2f}
+html[data-theme="light"] .search-box{
+  background:rgba(255,255,255,.7);border-color:rgba(14,28,47,.14);
+}
+html[data-theme="light"] .search-box input{color:#0e1c2f}
+html[data-theme="light"] .search-box input::placeholder{color:#8a9bb0}
+html[data-theme="light"] .test-count{color:#5b6b7d}
+html[data-theme="light"] .service-card{
+  background:linear-gradient(155deg,rgba(255,255,255,.9),rgba(255,255,255,.7));
+  border-color:rgba(212,175,55,.2);
+}
+html[data-theme="light"] .service-card strong{color:#0e1c2f}
+html[data-theme="light"] .service-card small{color:#5b6b7d}
+html[data-theme="light"] .no-results{color:#5b6b7d;background:rgba(255,255,255,.6)}
+html[data-theme="light"] .portal{
+  background:
+    radial-gradient(circle at 12% 0%, rgba(212,175,55,.14), transparent 42%),
+    linear-gradient(160deg,rgba(255,255,255,.9),rgba(255,255,255,.7));
+  border-color:rgba(212,175,55,.3);
+  box-shadow:0 20px 50px rgba(14,28,47,.12);
+}
+html[data-theme="light"] .portal-head h2{color:#0e1c2f}
+html[data-theme="light"] .portal-head p{color:#5b6b7d}
+html[data-theme="light"] .portal-input{
+  background:rgba(255,255,255,.85);border-color:rgba(14,28,47,.14);
+}
+html[data-theme="light"] .portal-input input{color:#0e1c2f}
+html[data-theme="light"] .portal-input input::placeholder{color:#8a9bb0}
+html[data-theme="light"] .portal-hint{color:#5b6b7d}
+html[data-theme="light"] .info-card{
+  background:linear-gradient(160deg,rgba(255,255,255,.9),rgba(255,255,255,.7));
+  border-color:rgba(212,175,55,.24);
+  box-shadow:0 14px 40px rgba(14,28,47,.08);
+}
+html[data-theme="light"] .info-card h3{color:#0e1c2f}
+html[data-theme="light"] .info-card-head small{color:#5b6b7d}
+html[data-theme="light"] .detail-row strong{color:#0e1c2f}
+html[data-theme="light"] .detail-row span,html[data-theme="light"] .detail-row a{color:#3d4d60}
+html[data-theme="light"] .detail-row a:hover{color:#a8842c}
+html[data-theme="light"] .phone-link{
+  background:rgba(212,175,55,.08);border-color:rgba(212,175,55,.28);color:#a8842c;
+}
+html[data-theme="light"] .report-box{
+  background:linear-gradient(140deg,rgba(212,175,55,.14),rgba(212,175,55,.05));
+  border-color:rgba(212,175,55,.34);
+}
+html[data-theme="light"] .report-box h3{color:#0e1c2f}
+html[data-theme="light"] .report-box p{color:#3d4d60}
+html[data-theme="light"] details{
+  background:rgba(255,255,255,.7);border-color:rgba(212,175,55,.24);
+}
+html[data-theme="light"] details[open]{background:rgba(212,175,55,.06)}
+html[data-theme="light"] summary{color:#0e1c2f}
+html[data-theme="light"] details p{color:#3d4d60}
+html[data-theme="light"] .footer{
+  background:#ffffff;border-top:1px solid rgba(14,28,47,.1);
+}
+html[data-theme="light"] .footer p{color:#5b6b7d}
+html[data-theme="light"] .footer-links a{color:#3d4d60}
+html[data-theme="light"] .footer-links a:hover{color:#a8842c}
+html[data-theme="light"] .footer-bottom{color:#8a9bb0;border-top-color:rgba(14,28,47,.1)}
+html[data-theme="light"] .footer-bottom strong{color:#a8842c}
+html[data-theme="light"] .back-top{
+  background:rgba(255,255,255,.9);color:#a8842c;border-color:rgba(212,175,55,.4);
+}
+html[data-theme="light"] .ai-panel{
+  background:linear-gradient(160deg,#ffffff,#f4f1ea);
+  border-color:rgba(212,175,55,.4);
+}
+html[data-theme="light"] .ai-head{
+  background:linear-gradient(120deg,#eef2f7,#f8f5ee);
+  border-bottom-color:rgba(14,28,47,.1);
+}
+html[data-theme="light"] .ai-head-info strong{color:#0e1c2f}
+html[data-theme="light"] .ai-close{
+  border-color:rgba(14,28,47,.16);background:rgba(14,28,47,.04);color:#a8842c;
+}
+html[data-theme="light"] .ai-msg.bot{
+  background:rgba(212,175,55,.1);border-color:rgba(212,175,55,.3);color:#0e1c2f;
+}
+html[data-theme="light"] .ai-msg.bot strong{color:#a8842c}
+html[data-theme="light"] .ai-msg.bot a{color:#a8842c}
+html[data-theme="light"] .ai-chip{
+  background:rgba(212,175,55,.1);border-color:rgba(212,175,55,.34);color:#a8842c;
+}
+html[data-theme="light"] .ai-input-row{
+  background:rgba(255,255,255,.7);border-top-color:rgba(14,28,47,.1);
+}
+html[data-theme="light"] .ai-input-row input{
+  background:rgba(255,255,255,.9);border-color:rgba(14,28,47,.14);color:#0e1c2f;
+}
+html[data-theme="light"] .ai-input-row input::placeholder{color:#8a9bb0}
+html[data-theme="light"] .ai-typing{
+  background:rgba(212,175,55,.1);border-color:rgba(212,175,55,.3);
+}
+html[data-theme="light"] .ai-fab .badge{border-color:#ffffff}
+html[data-theme="light"] .qr-modal-box{
+  background:linear-gradient(160deg,#ffffff,#f4f1ea);
+  border-color:rgba(212,175,55,.4);
+}
+html[data-theme="light"] .qr-modal-box h3{color:#0e1c2f}
+html[data-theme="light"] .qr-modal-box p{color:#5b6b7d}
+html[data-theme="light"] .qr-close{
+  border-color:rgba(14,28,47,.16);background:rgba(14,28,47,.04);color:#a8842c;
+}
 
 /* RESPONSIVE */
 @media (max-width:980px){
@@ -699,8 +1033,9 @@ details p{color:#8fa3b7;padding:0 0 17px;font-size:11.5px}
   .brand-mark{width:45px;height:45px}
   .brand-name{font-size:14px}
   .brand-tag{font-size:7.5px;letter-spacing:1.1px}
-  .menu-toggle{display:grid;place-items:center;margin-left:auto}
+  .menu-toggle{display:grid;place-items:center}
   .nav-cta{display:none}
+  .theme-toggle{width:38px;height:38px}
   .nav-links{
     display:none;position:absolute;top:70px;left:0;right:0;
     padding:12px 22px 20px;background:rgba(6,10,17,.98);
@@ -708,8 +1043,12 @@ details p{color:#8fa3b7;padding:0 0 17px;font-size:11.5px}
     box-shadow:0 18px 34px rgba(0,0,0,.6);
     flex-direction:column;align-items:stretch;gap:0;
   }
+  html[data-theme="light"] .nav-links{
+    background:rgba(255,255,255,.98);border-bottom-color:rgba(14,28,47,.12);
+  }
   .nav-links.open{display:flex}
   .nav-links a{padding:13px 4px;border-bottom:1px solid rgba(255,255,255,.06);font-size:13px}
+  html[data-theme="light"] .nav-links a{border-bottom-color:rgba(14,28,47,.08)}
   .hero{padding:60px 0 74px}
   .hero-grid{grid-template-columns:1fr;gap:36px}
   .hero h1{font-size:clamp(38px,10.5vw,52px)}
@@ -720,6 +1059,7 @@ details p{color:#8fa3b7;padding:0 0 17px;font-size:11.5px}
   .trust-grid{grid-template-columns:1fr}
   .trust-item{padding:14px 18px}
   .trust-item + .trust-item{border-left:0;border-top:1px solid rgba(212,175,55,.14)}
+  html[data-theme="light"] .trust-item + .trust-item{border-top-color:rgba(14,28,47,.08)}
   .section{padding:62px 0}
   .about-grid{grid-template-columns:1fr;gap:32px}
   .about-art{min-height:280px}
@@ -749,6 +1089,15 @@ details p{color:#8fa3b7;padding:0 0 17px;font-size:11.5px}
   .rs-sign .sig{display:inline-block}
   .footer-grid{grid-template-columns:1fr 1fr;gap:30px}
   .footer-grid > div:first-child{grid-column:1 / -1}
+  .ai-fab{width:50px;height:50px;left:16px;bottom:16px}
+  .ai-fab svg{width:22px;height:22px}
+  .ai-panel{
+    left:16px;bottom:76px;width:calc(100vw - 32px);
+    height:min(500px,calc(100vh - 100px));
+  }
+  .floating-wa{right:16px;bottom:16px;width:50px;height:50px}
+  .floating-wa svg{width:22px;height:22px}
+  .back-top{right:20px;bottom:78px}
 }
 @media (max-width:400px){
   .wrap{width:calc(100% - 24px)}
@@ -773,6 +1122,7 @@ details p{color:#8fa3b7;padding:0 0 17px;font-size:11.5px}
     max-width:100%!important;box-shadow:none!important;border-radius:0!important;
   }
   .report-actions{display:none!important}
+  .ai-fab,.ai-panel,.floating-wa,.back-top{display:none!important}
 }
 
 @media (prefers-reduced-motion:reduce){
@@ -781,8 +1131,8 @@ details p{color:#8fa3b7;padding:0 0 17px;font-size:11.5px}
     transition-duration:.01ms!important;
     animation-duration:.01ms!important;
   }
-}
-</style>
+}</
+style>
 </head>
 <body>
 
@@ -797,8 +1147,8 @@ details p{color:#8fa3b7;padding:0 0 17px;font-size:11.5px}
       <span>संपर्क:</span>
       <a href="tel:+918709946177">+91 87099 46177</a>
     </div>
-  </div>
-</div>
+  </div></
+div>
 
 <!-- HEADER -->
 <header class="site-header">
@@ -826,7 +1176,7 @@ details p{color:#8fa3b7;padding:0 0 17px;font-size:11.5px}
       </span>
     </a>
 
-    <nav class="nav-links" id="navLinks" aria-label="Main navigation">
+    <nav class="    <nav class="nav-links" id="navLinks" aria-label="Main navigation">
       <a href="#home">होम</a>
       <a href="#about">हमारे बारे में</a>
       <a href="#tests">जाँच सुविधाएँ</a>
@@ -835,21 +1185,33 @@ details p{color:#8fa3b7;padding:0 0 17px;font-size:11.5px}
       <a href="#contact">संपर्क</a>
     </nav>
 
-    <a class="nav-cta" href="https://wa.me/918709946177?text=Namaste%20Rajan%20Path%20Lab%2C%20mujhe%20jankari%20chahiye." target="_blank" rel="noopener">
-      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-        <path d="M20 11.5a8.4 8.4 0 0 1-12.4 7.4L4 20l1.2-3.5A8.4 8.4 0 1 1 20 11.5Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
-        <path d="M8.5 8.2c.2-.5.5-.5.8-.5h.5c.2 0 .4.1.5.4l.7 1.6c.1.2.1.4-.1.6l-.5.6c-.2.2-.2.3-.1.5.5.9 1.2 1.6 2.1 2.1.2.1.4.1.5-.1l.7-.8c.2-.2.4-.2.6-.1l1.5.7c.3.1.4.3.4.5 0 .4-.2 1.1-.7 1.5-.5.4-1.1.6-1.8.4-1-.2-2.2-.8-3.4-1.9-1-.9-1.8-2.1-2-3.1-.2-.9.1-1.6.3-2Z" fill="currentColor"/>
-      </svg>
-      WhatsApp संपर्क
-    </a>
+    <div class="nav-right">
+      <button class="theme-toggle" id="themeToggle" aria-label="Theme बदलें" title="Dark / Light Mode">
+        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <circle cx="12" cy="12" r="4.5" stroke="currentColor" stroke-width="1.9"/>
+          <path d="M12 2v2.5M12 19.5V22M4.2 4.2l1.8 1.8M18 18l1.8 1.8M2 12h2.5M19.5 12H22M4.2 19.8 6 18M18 6l1.8-1.8" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/>
+        </svg>
+        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5Z" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/>
+        </svg>
+      </button>
 
-    <button class="menu-toggle" id="menuToggle" aria-label="मेन्यू खोलें" aria-expanded="false" aria-controls="navLinks">
-      <svg width="21" height="21" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-        <path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/>
-      </svg>
-    </button>
-  </div>
-</header>
+      <a class="nav-cta" href="https://wa.me/918709946177?text=Namaste%20Rajan%20Path%20Lab%2C%20mujhe%20jankari%20chahiye." target="_blank" rel="noopener">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <path d="M20 11.5a8.4 8.4 0 0 1-12.4 7.4L4 20l1.2-3.5A8.4 8.4 0 1 1 20 11.5Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
+          <path d="M8.5 8.2c.2-.5.5-.5.8-.5h.5c.2 0 .4.1.5.4l.7 1.6c.1.2.1.4-.1.6l-.5.6c-.2.2-.2.3-.1.5.5.9 1.2 1.6 2.1 2.1.2.1.4.1.5-.1l.7-.8c.2-.2.4-.2.6-.1l1.5.7c.3.1.4.3.4.5 0 .4-.2 1.1-.7 1.5-.5.4-1.1.6-1.8.4-1-.2-2.2-.8-3.4-1.9-1-.9-1.8-2.1-2-3.1-.2-.9.1-1.6.3-2Z" fill="currentColor"/>
+        </svg>
+        WhatsApp संपर्क
+      </a>
+
+      <button class="menu-toggle" id="menuToggle" aria-label="मेन्यू खोलें" aria-expanded="false" aria-controls="navLinks">
+        <svg width="21" height="21" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/>
+        </svg>
+      </button>
+    </div>
+  </div></
+header>
 
 <main>
 
@@ -1640,8 +2002,8 @@ details p{color:#8fa3b7;padding:0 0 17px;font-size:11.5px}
   </div>
 </footer>
 
-<!-- FLOATING BUTTONS -->
-<button class="back-top" id="backTop" aria-label="ऊपर जाएँ">
+<!-- FLOATING BUTTONS --><
+button class="back-top" id="backTop" aria-label="ऊपर जाएँ">
   <svg width="17" height="17" viewBox="0 0 24 24" fill="none">
     <path d="m6 14 6-6 6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
   </svg>
@@ -1651,8 +2013,66 @@ details p{color:#8fa3b7;padding:0 0 17px;font-size:11.5px}
   <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
     <path d="M20 11.5a8.4 8.4 0 0 1-12.4 7.4L4 20l1.2-3.5A8.4 8.4 0 1 1 20 11.5Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
     <path d="M8.5 8.2c.2-.5.5-.5.8-.5h.5c.2 0 .4.1.5.4l.7 1.6c.1.2.1.4-.1.6l-.5.6c-.2.2-.2.3-.1.5.5.9 1.2 1.6 2.1 2.1.2.1.4.1.5-.1l.7-.8c.2-.2.4-.2.6-.1l1.5.7c.3.1.4.3.4.5 0 .4-.2 1.1-.7 1.5-.5.4-1.1.6-1.8.4-1-.2-2.2-.8-3.4-1.9-1-.9-1.8-2.1-2-3.1-.2-.9.1-1.6.3-2Z" fill="currentColor"/>
+  </svg></
+a>
+
+<!-- AI HEALTH ASSISTANT -->
+<button class="ai-fab" id="aiFab" aria-label="AI Health Assistant खोलें" title="AI Health Assistant">
+  <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+    <path d="M12 3a7 7 0 0 0-7 7v1a3 3 0 0 0 0 6v1a3 3 0 0 0 3 3h1a2 2 0 0 0 2-2v-1a2 2 0 0 0-2-2H8v-1a4 4 0 0 1 8 0v1h-1a2 2 0 0 0-2 2v1a2 2 0 0 0 2 2h1a3 3 0 0 0 3-3v-1a3 3 0 0 0 0-6v-1a7 7 0 0 0-7-7Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
+    <circle cx="9.5" cy="10.5" r="1" fill="currentColor"/>
+    <circle cx="14.5" cy="10.5" r="1" fill="currentColor"/>
   </svg>
-</a>
+  <span class="badge" id="aiBadge">1</span></
+button>
+
+<div class="ai-panel" id="aiPanel" role="dialog" aria-label="AI Health Assistant">
+  <div class="ai-head">
+    <div class="ai-avatar">
+      <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+        <path d="M12 2 9 8h6l-3-6ZM8 8l-4 5 6-1-2-4ZM16 8l4 5-6-1 2-4ZM6 13l-2 5 5-3-3-2ZM18 13l2 5-5-3 3-2ZM9 15l3 7 3-7H9Z" fill="currentColor"/>
+      </svg>
+    </div>
+    <div class="ai-head-info">
+      <strong>RPL AI Assistant</strong>
+      <span>Online • आपकी मदद के लिए</span>
+    </div>
+    <button class="ai-close" id="aiClose" aria-label="बंद करें">×</button>
+  </div>
+
+  <div class="ai-body" id="aiBody">
+    <div class="ai-msg bot">
+      नमस्ते! 🙏 मैं <strong>RPL AI Assistant</strong> हूँ।<br>
+      आप मुझसे पूछ सकते हैं:
+      <ul>
+        <li>कौन-सी जाँच करानी चाहिए?</li>
+        <li>लैब का समय / पता</li>
+        <li>Home Collection की जानकारी</li>
+        <li>रिपोर्ट कैसे डाउनलोड करें</li>
+        <li>जाँच की कीमत / तैयारी</li>
+      </ul>
+      नीचे दिए बटन दबाएँ या अपना सवाल लिखें 👇
+    </div>
+  </div>
+
+  <div class="ai-quick" id="aiQuick">
+    <button class="ai-chip" data-q="लैब का समय क्या है?">लैब का समय</button>
+    <button class="ai-chip" data-q="Home collection की जानकारी">Home Collection</button>
+    <button class="ai-chip" data-q="रिपोर्ट कैसे डाउनलोड करें">रिपोर्ट डाउनलोड</button>
+    <button class="ai-chip" data-q="बुखार में कौन सी जाँच करानी चाहिए">बुखार की जाँच</button>
+    <button class="ai-chip" data-q="थायरॉइड की जाँच">Thyroid</button>
+    <button class="ai-chip" data-q="डायबिटीज की जाँच">Diabetes</button>
+  </div>
+
+  <div class="ai-input-row">
+    <input id="aiInput" type="text" placeholder="अपना सवाल लिखें..." aria-label="AI Assistant से सवाल पूछें">
+    <button class="ai-send" id="aiSend" aria-label="भेजें">
+      <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+        <path d="M22 2 11 13M22 2l-7 20-4-9-9-4 20-7Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+      </svg>
+    </button>
+  </div>
+</div>
 
 <!-- QR SCANNER MODAL -->
 <div class="qr-modal" id="qrModal" role="dialog" aria-modal="true" aria-label="QR स्कैनर">
@@ -1670,8 +2090,25 @@ details p{color:#8fa3b7;padding:0 0 17px;font-size:11.5px}
 
 <script>
 /* ============================================================
+   THEME TOGGLE (Dark / Light Mode)
+   ============================================================ */
+(function initTheme(){
+  const saved = localStorage.getItem("rpl-theme");
+  const prefersLight = window.matchMedia && window.matchMedia("(prefers-color-scheme: light)").matches;
+  const theme = saved || (prefersLight ? "light" : "dark");
+  document.documentElement.setAttribute("data-theme", theme);
+})();
+
+const themeToggle = document.getElementById("themeToggle");
+themeToggle.addEventListener("click", () => {
+  const cur = document.documentElement.getAttribute("data-theme") || "dark";
+  const next = cur === "dark" ? "light" : "dark";
+  document.documentElement.setAttribute("data-theme", next);
+  localStorage.setItem("rpl-theme", next);
+});
+
+/* ============================================================
    PATIENT REPORT DATABASE
-   नया पेशेंट जोड़ने के लिए PATIENTS में नई एंट्री जोड़ें।
    ============================================================ */
 const PATIENTS = {
 
@@ -1725,7 +2162,7 @@ const PATIENTS = {
     address: "MANAHAR BHUSHRA",
     mobile: "+91 87XXXXXX77",
     collection: "12-12-2026 09:05:00 AM",
-    receiving: "12-12-2026 09:14:22 AM",
+    receiving: "12-12-2026    receiving: "12-12-2026 09:14:22 AM",
     reporting: "12-12-2026 01:40:18 PM",
     status: "Final Report",
     tests: [
@@ -2010,7 +2447,242 @@ if ("IntersectionObserver" in window) {
 } else {
   document.querySelectorAll(".reveal").forEach((el) => el.classList.add("in"));
 }
+
+/* ============================================================
+   AI HEALTH ASSISTANT (Rule-based Smart Replies)
+   ============================================================ */
+const AI_KB = [
+  {
+    keywords: ["time", "samay", "समय", "khula", "khulti", "open", "close", "band", "timing", "hours"],
+    reply: `🕐 <strong>लैब का समय:</strong><br>
+      • <strong>Lab Hours:</strong> सुबह 8:00 – शाम 8:00 (Daily)<br>
+      • <strong>Report Collection:</strong> सुबह 8:00 – शाम 7:30<br><br>
+      किसी भी urgent जाँच के लिए पहले call कर लें: <a href="tel:+918709946177">87099 46177</a>`
+  },
+  {
+    keywords: ["address", "pata", "पता", "location", "kaha", "कहा", "where", "map", "maps", "direction", "rasta", "रास्ता"],
+    reply: `📍 <strong>लैब का पता:</strong><br>
+      Manahar Bhushra, Pandwa–Patan Road,<br>
+      Palamu, Jharkhand – 822123<br><br>
+      <a href="https://maps.app.goo.gl/RLhk18Rg734X6Rzf7?g_st=ac" target="_blank">Google Maps पर देखें →</a>`
+  },
+  {
+    keywords: ["home", "collection", "घर", "sample", "सैंपल", "collect", "बुक", "book", "charge", "fees", "price", "कीमत", "कितना"],
+    reply: `🏠 <strong>Home Sample Collection:</strong><br>
+      • घर बैठे सैंपल कलेक्शन उपलब्ध<br>
+      • <strong>Charge: ₹50</strong><br>
+      • बुकिंग के लिए WhatsApp करें<br><br>
+      <a href="https://wa.me/918709946177?text=Namaste%20Rajan%20Path%20Lab%2C%20mujhe%20Home%20Sample%20Collection%20book%20karna%20hai." target="_blank">WhatsApp पर बुक करें →</a>`
+  },
+  {
+    keywords: ["report", "रिपोर्ट", "download", "डाउनलोड", "pdf", "online", "portal", "patient id", "id"],
+    reply: `📄 <strong>रिपोर्ट डाउनलोड करने के तरीके:</strong><br>
+      1. ऊपर <strong>Report Portal</strong> section में जाएँ<br>
+      2. अपना <strong>Patient ID</strong> डालें (जैसे RPL-202612-2668)<br>
+      3. <strong>रिपोर्ट देखें</strong> दबाएँ<br>
+      4. <strong>PDF डाउनलोड करें</strong> बटन दबाएँ<br><br>
+      या रिपोर्ट पर दिया QR कोड स्कैन करें।`
+  },
+  {
+    keywords: ["fever", "बुखार", "bukhar", "temperature", "ज्वर", "typhoid", "टाइफाइड", "malaria", "मलेरिया", "dengue", "डेंगू"],
+    reply: `🌡️ <strong>बुखार में ये जाँचें आमतौर पर कराई जाती हैं:</strong><br>
+      • <strong>CBC</strong> (Complete Blood Count)<br>
+      • <strong>MP</strong> (Malaria Parasite)<br>
+      • <strong>Widal / Typhidot</strong> (Typhoid)<br>
+      • <strong>Dengue NS1 / IgG-IgM</strong><br>
+      • <strong>ESR, CRP</strong><br><br>
+      ⚠️ सही जाँच के लिए डॉक्टर से सलाह लें। हमसे पूछें: <a href="tel:+918709946177">87099 46177</a>`
+  },
+  {
+    keywords: ["thyroid", "थायरॉइड", "थायराइड", "tsh", "t3", "t4"],
+    reply: `🦋 <strong>Thyroid Profile:</strong><br>
+      इसमें 3 जाँचें होती हैं — <strong>T3, T4, TSH</strong><br>
+      • खाली पेट (8-10 घंटे) सैंपल देना बेहतर है<br>
+      • समय: सुबह 8:00 – 11:00<br><br>
+      जानकारी के लिए संपर्क करें: <a href="tel:+918709946177">87099 46177</a>`
+  },
+  {
+    keywords: ["diabetes", "डायबिटीज", "sugar", "शुगर", "glucose", "bsr", "bsf", "मधुमेह"],
+    reply: `🩸 <strong>Diabetes / Sugar जाँच:</strong><br>
+      • <strong>BSR</strong> (Blood Sugar Random) — कभी भी<br>
+      • <strong>BSF</strong> (Fasting) — 8 घंटे खाली पेट<br>
+      • <strong>HbA1c</strong> — 3 महीने का average<br><br>
+      जानकारी के लिए call करें: <a href="tel:+918709946177">87099 46177</a>`
+  },
+  {
+    keywords: ["liver", "लिवर", "lft", "jaundice", "पीलिया", "bilirubin"],
+    reply: `🫀 <strong>Liver Function Test (LFT):</strong><br>
+      इसमें शामिल हैं —<br>
+      • Bilirubin (Total, Direct, Indirect)<br>
+      • SGOT (AST), SGPT (ALT)<br>
+      • Alkaline Phosphatase<br><br>
+      खाली पेट सैंपल देना बेहतर है। संपर्क: <a href="tel:+918709946177">87099 46177</a>`
+  },
+  {
+    keywords: ["kidney", "किडनी", "kft", "renal", "गुर्दा"],
+    reply: `🫘 <strong>Kidney Function Test (KFT):</strong><br>
+      इसमें शामिल हैं —<br>
+      • Urea, Creatinine<br>
+      • Uric Acid<br>
+      • Electrolytes (Na, K, Cl)<br><br>
+      जानकारी के लिए संपर्क करें: <a href="tel:+918709946177">87099 46177</a>`
+  },
+  {
+    keywords: ["cbc", "blood", "खून", "hemoglobin", "hb", "wbc", "platelet"],
+    reply: `🩸 <strong>CBC (Complete Blood Count):</strong><br>
+      इसमें शामिल हैं —<br>
+      • Hemoglobin (Hb)<br>
+      • WBC, Platelet Count<br>
+      • RBC, MCV, MCH, etc.<br><br>
+      कोई खास तैयारी नहीं चाहिए। संपर्क: <a href="tel:+918709946177">87099 46177</a>`
+  },
+  {
+    keywords: ["urine", "यूरिन", "पेशाब", "routine", "culture"],
+    reply: `💧 <strong>Urine Tests:</strong><br>
+      • <strong>Urine Routine (R/E)</strong> — सामान्य जाँच<br>
+      • <strong>Urine Culture</strong> — infection के लिए<br><br>
+      सुबह की पहली urine सबसे अच्छी होती है। संपर्क: <a href="tel:+918709946177">87099 46177</a>`
+  },
+  {
+    keywords: ["contact", "phone", "call", "number", "संपर्क", "फोन", "whatsapp", "email", "मोबाइल"],
+    reply: `📞 <strong>संपर्क करें:</strong><br>
+      • <a href="tel:+918709946177">+91 87099 46177</a><br>
+      • <a href="tel:+919931002450">+91 99310 02450</a><br>
+      • <a href="tel:+918102788145">+91 81027 88145</a><br>
+      • <a href="mailto:rajanpathlab@gmail.com">rajanpathlab@gmail.com</a><br><br>
+      <a href="https://wa.me/918709946177" target="_blank">WhatsApp पर मैसेज करें →</a>`
+  },
+  {
+    keywords: ["test", "जाँच", "jaanch", "kaun", "कौन", "list", "सूची", "available", "उपलब्ध"],
+    reply: `🧪 <strong>उपलब्ध प्रमुख जाँचें:</strong><br>
+      • CBC, Hb, ESR, CRP<br>
+      • LFT, KFT, Bilirubin, Uric Acid<br>
+      • BSR (Sugar), Thyroid (T3/T4/TSH)<br>
+      • Widal, Typhidot, MP, Dengue<br>
+      • Urine Routine, Urine Culture<br><br>
+      पूरी सूची website पर <strong>जाँच सुविधाएँ</strong> section में देखें।`
+  },
+  {
+    keywords: ["hello", "hi", "namaste", "नमस्ते", "hey", "हाय"],
+    reply: `नमस्ते! 🙏 मैं <strong>RPL AI Assistant</strong> हूँ।<br>
+      बताइए, आपको किस जाँच या सेवा के बारे में जानकारी चाहिए?<br>
+      आप पूछ सकते हैं — <em>बुखार की जाँच, Thyroid, Home Collection, रिपोर्ट डाउनलोड</em> आदि।`
+  },
+  {
+    keywords: ["thanks", "thank", "धन्यवाद", "शुक्रिया", "bye", "goodbye"],
+    reply: `आपका स्वागत है! 🙏<br>
+      <strong>RAJAN PATH LAB</strong> — Accurate Results • Trusted Care<br>
+      किसी भी जरूरत के लिए संपर्क करें: <a href="tel:+918709946177">87099 46177</a>`
+  }
+];
+
+const aiFab = $("aiFab");
+const aiPanel = $("aiPanel");
+const aiClose = $("aiClose");
+const aiBody = $("aiBody");
+const aiInput = $("aiInput");
+const aiSend = $("aiSend");
+const aiQuick = $("aiQuick");
+const aiBadge = $("aiBadge");
+
+function openAI() {
+  aiPanel.classList.add("show");
+  if (aiBadge) aiBadge.style.display = "none";
+  setTimeout(() => aiInput.focus(), 200);
+}
+
+function closeAI() {
+  aiPanel.classList.remove("show");
+}
+
+aiFab.addEventListener("click", () => {
+  if (aiPanel.classList.contains("show")) closeAI();
+  else openAI();
+});
+aiClose.addEventListener("click", closeAI);
+
+function addMsg(text, who) {
+  const div = document.createElement("div");
+  div.className = "ai-msg " + who;
+  div.innerHTML = text;
+  aiBody.appendChild(div);
+  aiBody.scrollTop = aiBody.scrollHeight;
+}
+
+function showTyping() {
+  const t = document.createElement("div");
+  t.className = "ai-typing";
+  t.id = "aiTyping";
+  t.innerHTML = "<span></span><span></span><span></span>";
+  aiBody.appendChild(t);
+  aiBody.scrollTop = aiBody.scrollHeight;
+}
+
+function hideTyping() {
+  const t = $("aiTyping");
+  if (t) t.remove();
+}
+
+function getAIReply(query) {
+  const q = query.toLowerCase().trim();
+  if (!q) return "कृपया अपना सवाल लिखें।";
+
+  let bestMatch = null;
+  let bestScore = 0;
+
+  for (const item of AI_KB) {
+    let score = 0;
+    for (const kw of item.keywords) {
+      if (q.includes(kw.toLowerCase())) score += kw.length;
+    }
+    if (score > bestScore) {
+      bestScore = score;
+      bestMatch = item;
+    }
+  }
+
+  if (bestMatch) return bestMatch.reply;
+
+  return `माफ़ कीजिए, मैं यह सवाल ठीक से समझ नहीं पाया। 🤔<br><br>
+    आप इन विषयों में पूछ सकते हैं:
+    <ul>
+      <li>लैब का समय / पता</li>
+      <li>Home Collection / Charge</li>
+      <li>रिपोर्ट डाउनलोड</li>
+      <li>बुखार / Thyroid / Diabetes / Liver / Kidney जाँच</li>
+      <li>Contact नंबर</li>
+    </ul>
+    या सीधे call करें: <a href="tel:+918709946177">87099 46177</a>`;
+}
+
+function sendAI(query) {
+  const q = String(query || "").trim();
+  if (!q) return;
+
+  addMsg(q.replace(/</g, "&lt;"), "user");
+  aiInput.value = "";
+
+  showTyping();
+  setTimeout(() => {
+    hideTyping();
+    addMsg(getAIReply(q), "bot");
+  }, 550);
+}
+
+aiSend.addEventListener("click", () => sendAI(aiInput.value));
+aiInput.addEventListener("keydown", (e) => {
+  if (e.key === "Enter") {
+    e.preventDefault();
+    sendAI(aiInput.value);
+  }
+});
+
+aiQuick.addEventListener("click", (e) => {
+  const chip = e.target.closest(".ai-chip");
+  if (!chip) return;
+  sendAI(chip.dataset.q || chip.textContent);
+});
 </script>
 
-</body>
-</html>
+</body></
+html>
