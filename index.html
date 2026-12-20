@@ -1,22 +1,23 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Rajan Path Lab | Premium Diagnostics & Health Checkups</title>
-<meta name="description" content="Rajan Path Lab - Manahar Bhushra, Pandwa Patan Road. Blood tests, health packages, home collection at ₹50, fast digital reports in 24 hours." />
-<link rel="icon" href="rpl-logo-mark.png" />
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" />
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rajan Path Lab | Premium Diagnostics</title>
+<meta name="description" content="Rajan Path Lab - Manahar Bhushra, Pandwa Patan Road">
+<link rel="icon" href="rpl-logo-mark.png">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
 <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js" defer></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js" defer></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
-:root{--primary-blue:#0a2540;--primary-dark:#071b30;--accent-teal:#008080;--urgent-red:#d9383a;--text-dark:#2d3748;--gold:#d4af37;--green:#25D366;--border:#e5e9f0;--muted:#64748b;--shadow-sm:0 2px 8px rgba(10,37,64,.06);--shadow-md:0 8px 24px rgba(10,37,64,.10);--shadow-lg:0 20px 50px rgba(10,37,64,.16)}
+:root{--primary-blue:#0a2540;--primary-dark:#071b30;--accent-teal:#008080;--urgent-red:#d9383a;--text-dark:#2d3748;--gold:#d4af37;--green:#25D366;--border:#e5e9f0;--muted:#64748b;--shadow-md:0 8px 24px rgba(10,37,64,.10);--shadow-lg:0 20px 50px rgba(10,37,64,.16)}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
-body{font-family:'Segoe UI',Roboto,system-ui,-apple-system,sans-serif;margin:0;padding:0;background:#f7f9fc;color:var(--text-dark);line-height:1.6;-webkit-font-smoothing:antialiased}
-b,strong{font-weight:700}img{max-width:100%}a{color:inherit}
-#preloader{position:fixed;inset:0;background:#0a2540;z-index:99999;display:flex;flex-direction:column;align-items:center;justify-content:center;transition:opacity .55s,visibility .55s}
+body{font-family:'Segoe UI',Roboto,system-ui,sans-serif;margin:0;padding:0;background:#f7f9fc;color:var(--text-dark);line-height:1.6}
+img{max-width:100%}
+a{color:inherit}
+#preloader{position:fixed;inset:0;background:#0a2540;z-index:99999;display:flex;flex-direction:column;align-items:center;justify-content:center;transition:opacity .5s,visibility .5s}
 #preloader.hide{opacity:0;visibility:hidden;pointer-events:none}
 .preloader-logo{font-size:2.8rem;font-weight:700;color:#fff;text-align:center}
 .preloader-logo span{color:#008080}
@@ -28,7 +29,7 @@ b,strong{font-weight:700}img{max-width:100%}a{color:inherit}
 .preloader-dot:nth-child(4){animation-delay:.6s;background:#f0d060}
 @keyframes dotBounce{0%,100%{transform:translateY(0);opacity:.5}50%{transform:translateY(-16px);opacity:1}}
 #toastContainer{position:fixed;top:20px;right:20px;z-index:99999;display:flex;flex-direction:column;gap:10px;max-width:380px;width:100%;pointer-events:none}
-.toast{background:#1e293b;color:#f1f5f9;padding:14px 20px;border-radius:10px;box-shadow:0 10px 30px rgba(0,0,0,.3);display:flex;align-items:center;gap:12px;pointer-events:auto;transform:translateX(120%);transition:transform .4s cubic-bezier(.34,1.56,.64,1);border-left:5px solid #008080}
+.toast{background:#1e293b;color:#f1f5f9;padding:14px 20px;border-radius:10px;box-shadow:0 10px 30px rgba(0,0,0,.3);display:flex;align-items:center;gap:12px;pointer-events:auto;transform:translateX(120%);transition:transform .4s;border-left:5px solid #008080}
 .toast.show{transform:translateX(0)}
 .toast.success{border-left-color:#22c55e}
 .toast.error{border-left-color:#ef4444}
@@ -38,7 +39,7 @@ b,strong{font-weight:700}img{max-width:100%}a{color:inherit}
 .toast .toast-close{margin-left:auto;cursor:pointer;opacity:.6;font-size:1.2rem}
 .topbar{background:var(--primary-dark);color:#94a3b8;font-size:12.5px;padding:8px 5%;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px 24px}
 .topbar-left,.topbar-right{display:flex;align-items:center;gap:22px;flex-wrap:wrap}
-.topbar span,.topbar a{display:inline-flex;align-items:center;gap:7px;text-decoration:none;color:#94a3b8;transition:.2s}
+.topbar span,.topbar a{display:inline-flex;align-items:center;gap:7px;text-decoration:none;color:#94a3b8}
 .topbar a:hover{color:#fff}
 .topbar i{color:var(--gold);font-size:12px}
 .topbar .topbar-badge{background:rgba(37,211,102,.15);color:#4ade80;padding:2px 10px;border-radius:20px;font-weight:600;font-size:11px}
@@ -51,15 +52,15 @@ header{background:#fff;padding:12px 5%;display:flex;justify-content:space-betwee
 .header-logo .logo-main span{color:var(--accent-teal)}
 .header-logo .logo-tagline{font-size:.6rem;font-weight:600;letter-spacing:1.4px;text-transform:uppercase;color:#94a3b8;margin-top:2px}
 .header-logo .logo-tagline i{margin-right:3px;color:var(--gold);font-size:.55rem}
-.header-search{flex:1;min-width:220px;max-width:520px;display:flex;background:#f1f5f9;border:1.5px solid #e2e8f0;border-radius:11px;overflow:hidden;transition:.2s}
+.header-search{flex:1;min-width:220px;max-width:520px;display:flex;background:#f1f5f9;border:1.5px solid #e2e8f0;border-radius:11px;overflow:hidden}
 .header-search:focus-within{border-color:var(--accent-teal);background:#fff;box-shadow:0 0 0 4px rgba(0,128,128,.09)}
 .header-search input{flex:1;border:none;background:transparent;padding:11px 16px;font-size:14px;outline:none;color:var(--text-dark);min-width:0}
 .header-search button{background:var(--accent-teal);color:#fff;border:none;padding:0 20px;cursor:pointer;font-size:15px}
 .header-search button:hover{background:#006666}
 header nav{display:flex;align-items:center;gap:2px;flex-wrap:wrap}
-header nav a{color:#334155;text-decoration:none;font-weight:600;font-size:14px;padding:8px 12px;border-radius:8px;transition:.2s;white-space:nowrap}
+header nav a{color:#334155;text-decoration:none;font-weight:600;font-size:14px;padding:8px 12px;border-radius:8px;white-space:nowrap}
 header nav a:hover{background:#f1f5f9;color:var(--accent-teal)}
-.patient-portal-btn,.admin-login-btn{color:#fff;border:none;padding:9px 16px;border-radius:9px;font-weight:600;font-size:13px;cursor:pointer;transition:.2s;white-space:nowrap;display:inline-flex;align-items:center;gap:7px;margin-left:4px}
+.patient-portal-btn,.admin-login-btn{color:#fff;border:none;padding:9px 16px;border-radius:9px;font-weight:600;font-size:13px;cursor:pointer;white-space:nowrap;display:inline-flex;align-items:center;gap:7px;margin-left:4px}
 .patient-portal-btn{background:var(--green)}
 .patient-portal-btn:hover{background:#1a8d4a}
 .admin-login-btn{background:var(--primary-blue)}
@@ -71,9 +72,9 @@ header nav a:hover{background:#f1f5f9;color:var(--accent-teal)}
 .hero-left h1 span{background:linear-gradient(100deg,#20b2aa,#4dd0c4);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:#20b2aa}
 .hero-left p{font-size:1.05rem;color:#b6c7d8;max-width:520px;margin:0 0 30px;line-height:1.65}
 .hero-cta{display:flex;gap:14px;flex-wrap:wrap;margin-bottom:38px}
-.btn-hero-primary{background:linear-gradient(135deg,#d9383a,#e85a5c);color:#fff;padding:14px 30px;border-radius:11px;font-weight:700;font-size:15px;text-decoration:none;display:inline-flex;align-items:center;gap:9px;border:none;cursor:pointer;transition:.25s;box-shadow:0 10px 26px rgba(217,56,58,.35)}
+.btn-hero-primary{background:linear-gradient(135deg,#d9383a,#e85a5c);color:#fff;padding:14px 30px;border-radius:11px;font-weight:700;font-size:15px;text-decoration:none;display:inline-flex;align-items:center;gap:9px;border:none;cursor:pointer;box-shadow:0 10px 26px rgba(217,56,58,.35)}
 .btn-hero-primary:hover{transform:translateY(-2px)}
-.btn-hero-secondary{background:rgba(255,255,255,.08);color:#fff;padding:14px 28px;border-radius:11px;font-weight:700;font-size:15px;border:1.5px solid rgba(255,255,255,.22);cursor:pointer;display:inline-flex;align-items:center;gap:9px;transition:.25s}
+.btn-hero-secondary{background:rgba(255,255,255,.08);color:#fff;padding:14px 28px;border-radius:11px;font-weight:700;font-size:15px;border:1.5px solid rgba(255,255,255,.22);cursor:pointer;display:inline-flex;align-items:center;gap:9px}
 .btn-hero-secondary:hover{background:rgba(255,255,255,.16)}
 .hero-trust{display:flex;gap:34px;flex-wrap:wrap;padding-top:26px;border-top:1px solid rgba(255,255,255,.1)}
 .hero-trust div{display:flex;flex-direction:column}
@@ -93,7 +94,7 @@ header nav a:hover{background:#f1f5f9;color:var(--accent-teal)}
 .strip-item{font-weight:600;display:flex;align-items:center;color:var(--primary-blue)}
 .strip i{color:var(--accent-teal);margin-right:10px}
 .trust-strip{background:#fff;border-bottom:1px solid var(--border);padding:0 5%}
-.trust-strip-inner{max-width:1200px;margin:0 auto;display:grid;grid-template-columns:repeat(3,1fr);gap:0}
+.trust-strip-inner{max-width:1200px;margin:0 auto;display:grid;grid-template-columns:repeat(3,1fr)}
 .trust-item{display:flex;align-items:center;gap:14px;padding:22px 18px;border-right:1px solid #f1f5f9}
 .trust-item:last-child{border-right:none}
 .trust-item .ti-icon{width:46px;height:46px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:19px;flex-shrink:0}
@@ -125,13 +126,13 @@ header nav a:hover{background:#f1f5f9;color:var(--accent-teal)}
 .calc-result{margin-top:12px;padding:10px 12px;border-radius:8px;background:#f0fdfa;border:1px solid #99f6e4;color:#0f766e;font-size:13px;font-weight:600;display:none}
 .calc-result.show{display:block}
 .cat-grid{display:grid;grid-template-columns:repeat(8,1fr);gap:14px}
-.cat-card{background:#fff;border:1.5px solid var(--border);border-radius:16px;padding:22px 12px;text-align:center;cursor:pointer;transition:.25s;text-decoration:none;display:block}
+.cat-card{background:#fff;border:1.5px solid var(--border);border-radius:16px;padding:22px 12px;text-align:center;cursor:pointer;text-decoration:none;display:block}
 .cat-card:hover{border-color:var(--accent-teal);transform:translateY(-5px);box-shadow:var(--shadow-md)}
 .cat-card .cat-icon{width:56px;height:56px;border-radius:16px;margin:0 auto 12px;display:flex;align-items:center;justify-content:center;font-size:23px}
 .cat-card .cat-name{font-size:13px;font-weight:700;color:var(--primary-blue);line-height:1.3}
 .cat-card .cat-count{font-size:11px;color:var(--muted);margin-top:3px}
 .test-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:20px}
-.test-card{background:#fff;border:1.5px solid var(--border);border-radius:18px;padding:22px;transition:.28s;position:relative;display:flex;flex-direction:column}
+.test-card{background:#fff;border:1.5px solid var(--border);border-radius:18px;padding:22px;display:flex;flex-direction:column}
 .test-card:hover{border-color:var(--accent-teal);transform:translateY(-6px);box-shadow:var(--shadow-lg)}
 .test-card .tc-top{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:14px}
 .test-card .tc-icon{width:52px;height:52px;border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:22px;flex-shrink:0}
@@ -142,10 +143,10 @@ header nav a:hover{background:#f1f5f9;color:var(--accent-teal)}
 .test-card .tc-price-row{display:flex;align-items:baseline;gap:9px;margin-bottom:16px;margin-top:auto}
 .test-card .tc-price{font-size:1.5rem;font-weight:800;color:var(--primary-blue);letter-spacing:-.5px}
 .test-card .tc-mrp{font-size:13px;color:#94a3b8;text-decoration:line-through}
-.test-card .tc-book{width:100%;background:var(--primary-blue);color:#fff;border:none;padding:11px;border-radius:10px;font-weight:700;font-size:13.5px;cursor:pointer;transition:.22s;display:flex;align-items:center;justify-content:center;gap:8px;text-decoration:none}
+.test-card .tc-book{width:100%;background:var(--primary-blue);color:#fff;border:none;padding:11px;border-radius:10px;font-weight:700;font-size:13.5px;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px}
 .test-card .tc-book:hover{background:var(--accent-teal)}
 .pkg-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:24px}
-.pkg-card{background:#fff;border:1.5px solid var(--border);border-radius:22px;padding:30px 26px;transition:.28s;position:relative;display:flex;flex-direction:column}
+.pkg-card{background:#fff;border:1.5px solid var(--border);border-radius:22px;padding:30px 26px;position:relative;display:flex;flex-direction:column}
 .pkg-card:hover{transform:translateY(-7px);box-shadow:var(--shadow-lg);border-color:var(--accent-teal)}
 .pkg-card.featured{background:linear-gradient(160deg,#0a2540,#0f4c75);color:#fff;border-color:transparent;box-shadow:0 24px 60px rgba(10,37,64,.3)}
 .pkg-ribbon{position:absolute;top:18px;right:-34px;background:var(--gold);color:#fff;font-size:10.5px;font-weight:800;padding:5px 42px;transform:rotate(38deg);letter-spacing:.8px}
@@ -165,9 +166,9 @@ header nav a:hover{background:#f1f5f9;color:var(--accent-teal)}
 .pkg-card.featured .pkg-features li{color:#c7d8e8}
 .pkg-features li i{color:var(--accent-teal);font-size:13px;margin-top:3px;flex-shrink:0}
 .pkg-card.featured .pkg-features li i{color:#4dd0c4}
-.pkg-btn{width:100%;padding:13px;border-radius:12px;font-weight:700;font-size:14px;cursor:pointer;border:none;transition:.22s;display:flex;align-items:center;justify-content:center;gap:8px;text-decoration:none}
+.pkg-btn{width:100%;padding:13px;border-radius:12px;font-weight:700;font-size:14px;cursor:pointer;border:none;display:flex;align-items:center;justify-content:center;gap:8px;text-decoration:none}
 .pkg-btn-outline{background:#f1f5f9;color:var(--primary-blue);border:1.5px solid var(--border)}
-.pkg-btn-outline:hover{background:var(--primary-blue);color:#fff;border-color:var(--primary-blue)}
+.pkg-btn-outline:hover{background:var(--primary-blue);color:#fff}
 .pkg-btn-solid{background:linear-gradient(135deg,#d4af37,#f0d060);color:#5c4400}
 .why-wrap{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}
 .why-img{position:relative;border-radius:24px;overflow:hidden;box-shadow:var(--shadow-lg)}
@@ -177,14 +178,14 @@ header nav a:hover{background:#f1f5f9;color:var(--accent-teal)}
 .why-img-badge strong{display:block;font-size:15px;color:var(--primary-blue);font-weight:800;line-height:1.2}
 .why-img-badge span{font-size:12px;color:var(--muted)}
 .why-content h2{font-size:2rem;font-weight:800;color:var(--primary-blue);letter-spacing:-.7px;margin:0 0 14px;line-height:1.2}
-.why-content > p{color:var(--muted);font-size:15px;line-height:1.7;margin:0 0 28px}
+.why-content>p{color:var(--muted);font-size:15px;line-height:1.7;margin:0 0 28px}
 .why-features{display:grid;grid-template-columns:1fr 1fr;gap:18px}
 .why-feature{display:flex;gap:13px;align-items:flex-start}
 .why-feature .wf-icon{width:44px;height:44px;border-radius:12px;background:rgba(0,128,128,.09);color:var(--accent-teal);display:flex;align-items:center;justify-content:center;font-size:17px;flex-shrink:0}
 .why-feature strong{display:block;font-size:14px;font-weight:700;color:var(--primary-blue);margin-bottom:2px}
 .why-feature span{font-size:12.5px;color:var(--muted);line-height:1.45}
 .steps-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
-.step-card{background:#fff;border:1.5px solid var(--border);border-radius:20px;padding:34px 26px;text-align:center;transition:.28s;position:relative}
+.step-card{background:#fff;border:1.5px solid var(--border);border-radius:20px;padding:34px 26px;text-align:center;position:relative}
 .step-num{position:absolute;top:-18px;left:50%;transform:translateX(-50%);width:38px;height:38px;border-radius:50%;background:linear-gradient(135deg,#008080,#20b2aa);color:#fff;font-weight:800;font-size:15px;display:flex;align-items:center;justify-content:center}
 .step-card .step-icon{width:64px;height:64px;border-radius:18px;background:rgba(0,128,128,.08);color:var(--accent-teal);display:flex;align-items:center;justify-content:center;font-size:26px;margin:14px auto 18px}
 .step-card h3{font-size:1.1rem;font-weight:700;color:var(--primary-blue);margin:0 0 8px}
@@ -295,7 +296,7 @@ footer{background:var(--primary-dark);color:#94a3b8;padding:56px 5% 0}
 .admin-body{display:flex;flex:1;overflow:hidden}
 .admin-sidebar{width:240px;background:var(--primary-blue);color:#e2e8f0;padding:16px 0;flex-shrink:0;overflow-y:auto}
 .admin-sidebar .nav-label{font-size:11px;text-transform:uppercase;letter-spacing:.8px;color:#94a3b8;padding:10px 16px 4px;font-weight:600}
-.admin-sidebar a{display:flex;align-items:center;gap:10px;padding:9px 16px;color:#cbd5e1;text-decoration:none;font-weight:500;font-size:14px;cursor:pointer;transition:.2s;border-left:3px solid transparent}
+.admin-sidebar a{display:flex;align-items:center;gap:10px;padding:9px 16px;color:#cbd5e1;text-decoration:none;font-weight:500;font-size:14px;cursor:pointer;border-left:3px solid transparent}
 .admin-sidebar a:hover{background:rgba(0,128,128,.15);color:#fff}
 .admin-sidebar a.active{background:rgba(0,128,128,.2);border-left-color:var(--accent-teal);color:#fff}
 .admin-sidebar a i{width:20px;text-align:center}
@@ -360,9 +361,9 @@ footer{background:var(--primary-dark);color:#94a3b8;padding:56px 5% 0}
 @media (max-width:1024px){.hero-inner{grid-template-columns:1fr;gap:40px}.hero-left h1{font-size:2.4rem}.calc-grid{grid-template-columns:1fr}.cat-grid{grid-template-columns:repeat(4,1fr)}.why-wrap{grid-template-columns:1fr;gap:32px}.steps-grid{grid-template-columns:1fr}.visit-wrap{grid-template-columns:1fr}.footer-inner{grid-template-columns:1fr 1fr}.trust-strip-inner{grid-template-columns:1fr}.trust-item{border-right:none;border-bottom:1px solid #f1f5f9}.rpl-gallery-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}}
 @media (max-width:768px){header{flex-direction:column;text-align:center;padding:12px 16px}.header-search{max-width:100%;width:100%;order:3}header nav{justify-content:center;margin-top:6px;order:4;width:100%}.hero-new{padding:44px 5% 56px}.hero-left h1{font-size:1.9rem}.cat-grid{grid-template-columns:repeat(3,1fr)}.section{padding:44px 5%}.why-features{grid-template-columns:1fr}.test-grid,.pkg-grid{grid-template-columns:1fr}.footer-inner{grid-template-columns:1fr;gap:28px}.whatsapp-float span{display:none}.admin-body{flex-direction:column}.admin-sidebar{width:100%;display:flex;overflow-x:auto;padding:8px 0}.admin-sidebar a{white-space:nowrap;padding:8px 14px;border-left:none;border-bottom:3px solid transparent}.admin-sidebar a.active{border-bottom-color:var(--accent-teal);border-left:none}.admin-sidebar .nav-label{display:none}.stats-grid{grid-template-columns:1fr 1fr}.portal-header h1{font-size:1.3rem}.portal-body{padding:1.2rem}}
 @media (max-width:560px){.rpl-gallery-section{padding:46px 4%}.rpl-gallery-grid{grid-template-columns:1fr;gap:14px}}
-@media (max-width:480px){.hero-left h1{font-size:1.5rem}.cat-grid{grid-template-columns:repeat(2,1fr)}.section-head h2{font-size:1.35rem}.strip-content{flex-direction:column;gap:10px}}</
-style>
-</head>
+@media (max-width:480px){.hero-left h1{font-size:1.5rem}.cat-grid{grid-template-columns:repeat(2,1fr)}.section-head h2{font-size:1.35rem}.strip-content{flex-direction:column;gap:10px}}
+</style></
+head>
 <body>
 
 <div id="preloader">
@@ -387,31 +388,31 @@ style>
 <a href="tel:+918709946177"><i class="fas fa-phone"></i> 8709946177</a>
 <a href="tel:+919931002450"><i class="fas fa-phone"></i> 9931002450</a>
 <span class="topbar-badge"><i class="fas fa-check-circle" style="color:#4ade80;"></i> 15,000+ Happy Patients</span>
-</div>
-</div><
+</div></
+div>
 
-header>
+<header>
 <a href="#" class="header-logo">
-<div class="logo-icon"><img src="rpl-logo-mark.png" alt="Rajan Path Lab logo" /></div>
+<div class="logo-icon"><img src="rpl-logo-mark.png" alt="Rajan Path Lab logo"></div>
 <div class="logo-text-group">
 <div class="logo-main">RAJAN <span>PATH LAB</span></div>
 <div class="logo-tagline"><i class="fas fa-heartbeat"></i> SOLUTION OF YOUR HEALTHY LIFE</div>
 </div>
 </a>
 <div class="header-search">
-<input type="text" id="heroSearchInput" placeholder="Search tests, packages, health checkups..." /><
-button id="heroSearchBtn" aria-label="Search"><i class="fas fa-search"></i></button></
-div>
+<input type="text" id="heroSearchInput" placeholder="Search tests, packages, health checkups...">
+<button id="heroSearchBtn" aria-label="Search"><i class="fas fa-search"></i></button>
+</div>
 <nav>
 <a href="#">Home</a>
 <a href="tests.html">Tests</a>
 <a href="book.html">Book Test</a>
 <a href="#about">About</a>
-<a href="#gallery">Lab Gallery</a><
-button class="patient-portal-btn" id="openPatientPortalBtn"><i class="fas fa-file-pdf"></i> My Reports</button><
-button class="admin-login-btn" id="openLoginBtn"><i class="fas fa-lock"></i> Admin</button>
-</nav></
-header>
+<a href="#gallery">Lab Gallery</a>
+<button class="patient-portal-btn" id="openPatientPortalBtn"><i class="fas fa-file-pdf"></i> My Reports</button>
+<button class="admin-login-btn" id="openLoginBtn"><i class="fas fa-lock"></i> Admin</button>
+</nav>
+</header>
 
 <section class="hero-new">
 <div class="hero-inner">
@@ -420,8 +421,8 @@ header>
 <h1>Reliable Diagnostics with <span>Advanced Technology</span></h1>
 <p>Book blood tests, health packages &amp; full-body checkups from the comfort of your home. Get accurate reports delivered digitally within 24 hours.</p>
 <div class="hero-cta">
-<a class="btn-hero-primary" href="book.html"><i class="fas fa-calendar-check"></i> Book Test</a><
-button class="btn-hero-secondary" id="openPatientPortalBtn2"><i class="fas fa-file-pdf"></i> My Reports</button>
+<a class="btn-hero-primary" href="book.html"><i class="fas fa-calendar-check"></i> Book Test</a>
+<button class="btn-hero-secondary" id="openPatientPortalBtn2"><i class="fas fa-file-pdf"></i> My Reports</button>
 </div>
 <div class="hero-trust">
 <div><strong>15K+</strong><span>Happy Patients</span></div>
@@ -432,8 +433,8 @@ button class="btn-hero-secondary" id="openPatientPortalBtn2"><i class="fas fa-fi
 </div>
 <div class="hero-right">
 <div class="hero-img-wrap">
-<img src="lab-real-photo.webp?v=20261217" alt="Rajan Path Lab - Real Laboratory Interior" />
-</div>
+<img src="lab-real-photo.webp?v=20261217" alt="Rajan Path Lab - Real Laboratory Interior"></
+div>
 <div class="hero-float-card fc-1">
 <div class="fc-icon" style="background:#d1fae5;color:#059669;"><i class="fas fa-microscope"></i></div>
 <div><div class="fc-title">Modern Lab</div><div class="fc-sub">Advanced Equipment</div></div>
@@ -463,13 +464,13 @@ div>
 <div class="feature-item"><i class="fas fa-check-circle"></i> High-Precision Analyzers</div>
 <div class="feature-item"><i class="fas fa-check-circle"></i> Zero-Error Protocol</div>
 <div class="feature-item"><i class="fas fa-check-circle"></i> Fast Digital Reports</div>
-<div class="feature-item"><i class="fas fa-check-circle"></i> Transparent Billing</div></
-div>
+<div class="feature-item"><i class="fas fa-check-circle"></i> Transparent Billing</div>
+</div>
 </div>
 <div style="text-align:center;">
-<img src="https://cdn-icons-png.flaticon.com/512/3063/3063205.png" alt="Medical Icon" style="width:180px;opacity:0.9;" />
-</div>
-</div>
+<img src="https://cdn-icons-png.flaticon.com/512/3063/3063205.png" alt="Medical Icon" style="width:180px;opacity:0.9;">
+</div></
+div>
 </section>
 
 <section id="gallery" class="rpl-gallery-section">
@@ -481,40 +482,40 @@ div>
 </div>
 <div class="rpl-gallery-grid">
 <article class="rpl-gallery-card">
-<a href="lab-real-photo.webp?v=20261217" target="_blank" rel="noopener"><img src="lab-real-photo.webp?v=20261217" alt="Rajan Path Lab interior" loading="lazy" /></a>
+<a href="lab-real-photo.webp?v=20261217" target="_blank" rel="noopener"><img src="lab-real-photo.webp?v=20261217" alt="Rajan Path Lab interior" loading="lazy"></a>
 <div class="rpl-gallery-card-body"><h3>Our Laboratory Interior</h3><p>Real view of our analyzers, reporting desk and display certificates.</p></div>
 </article>
 <article class="rpl-gallery-card">
-<a href="lab-exterior.webp?v=20261217" target="_blank" rel="noopener"><img src="lab-exterior.webp?v=20261217" alt="Rajan Path Lab exterior" loading="lazy" /></a>
-<div class="rpl-gallery-card-body"><h3>Our Laboratory</h3><p>Exterior view and main entrance of Rajan Path Lab.</p></div></
-article>
+<a href="lab-exterior.webp?v=20261217" target="_blank" rel="noopener"><img src="lab-exterior.webp?v=20261217" alt="Rajan Path Lab exterior" loading="lazy"></a>
+<div class="rpl-gallery-card-body"><h3>Our Laboratory</h3><p>Exterior view and main entrance of Rajan Path Lab.</p></div>
+</article>
 <article class="rpl-gallery-card">
-<a href="lab-equipment.webp?v=20261217" target="_blank" rel="noopener"><img src="lab-equipment.webp?v=20261217" alt="Diagnostic machines" loading="lazy" /></a>
+<a href="lab-equipment.webp?v=20261217" target="_blank" rel="noopener"><img src="lab-equipment.webp?v=20261217" alt="Diagnostic machines" loading="lazy"></a>
 <div class="rpl-gallery-card-body"><h3>Diagnostic Equipment</h3><p>Actual diagnostic machines and testing equipment.</p></div>
 </article>
 <article class="rpl-gallery-card">
-<a href="owner-rajan-chandra.webp?v=20261217" target="_blank" rel="noopener"><img src="owner-rajan-chandra.webp?v=20261217" alt="Rajan Chandra" loading="lazy" /></a>
+<a href="owner-rajan-chandra.webp?v=20261217" target="_blank" rel="noopener"><img src="owner-rajan-chandra.webp?v=20261217" alt="Rajan Chandra" loading="lazy"></a>
 <div class="rpl-gallery-card-body"><h3>Rajan Chandra</h3><p>Owner and Proprietor, Rajan Path Lab.</p></div></
 article>
 <article class="rpl-gallery-card">
-<a href="lab-staff-member.webp?v=20261217" target="_blank" rel="noopener"><img src="lab-staff-member.webp?v=20261217" alt="Lab team member" loading="lazy" /></a>
+<a href="lab-staff-member.webp?v=20261217" target="_blank" rel="noopener"><img src="lab-staff-member.webp?v=20261217" alt="Lab team member" loading="lazy"></a>
 <div class="rpl-gallery-card-body"><h3>Our Team</h3><p>Meet a member of the Rajan Path Lab team.</p></div>
 </article>
 <article class="rpl-gallery-card">
-<a href="lab-workstation.webp?v=20261217" target="_blank" rel="noopener"><img src="lab-workstation.webp?v=20261217" alt="Lab workstation" loading="lazy" /></a>
-<div class="rpl-gallery-card-body"><h3>Lab Workstation</h3><p>Computer, microscope and reporting workspace.</p></div></
-article>
+<a href="lab-workstation.webp?v=20261217" target="_blank" rel="noopener"><img src="lab-workstation.webp?v=20261217" alt="Lab workstation" loading="lazy"></a>
+<div class="rpl-gallery-card-body"><h3>Lab Workstation</h3><p>Computer, microscope and reporting workspace.</p></div>
+</article>
 </div>
 <p class="rpl-gallery-caption">RAJAN PATH LAB • Manahar Bhushra, Pandwa–Patan Road, Palamu, Jharkhand</p>
-</div>
-</section>
+</div></
+section>
 
 <div class="trust-strip">
 <div class="trust-strip-inner">
 <div class="trust-item"><div class="ti-icon" style="background:#dbeafe;color:#2563eb;"><i class="fas fa-house-chimney-medical"></i></div><div class="ti-text"><strong>Home Collection</strong><span>Doorstep pickup at ₹50</span></div></div>
 <div class="trust-item"><div class="ti-icon" style="background:#fef3c7;color:#d97706;"><i class="fas fa-file-medical"></i></div><div class="ti-text"><strong>Fast Digital Reports</strong><span>Delivered in 24 hours</span></div></div>
-<div class="trust-item"><div class="ti-icon" style="background:#ede9fe;color:#7c3aed;"><i class="fas fa-shield-alt"></i></div><div class="ti-text"><strong>100% Secure</strong><span>Encrypted report portal</span></div></div></
-div>
+<div class="trust-item"><div class="ti-icon" style="background:#ede9fe;color:#7c3aed;"><i class="fas fa-shield-alt"></i></div><div class="ti-text"><strong>100% Secure</strong><span>Encrypted report portal</span></div></div>
+</div>
 </div>
 
 <section class="calc-section" id="calculators">
@@ -527,27 +528,27 @@ div>
 <div class="calc-grid">
 <div class="calc-card">
 <div class="calc-head"><div class="calc-icon" style="background:#e0f2fe;color:#0284c7;"><i class="fas fa-weight-scale"></i></div><div><h3>BMI Calculator</h3><span>Body Mass Index</span></div></div>
-<div class="calc-field"><label for="bmiWeight">Weight (kg)</label><input type="number" id="bmiWeight" placeholder="e.g. 65" min="1" /></div>
-<div class="calc-field"><label for="bmiHeight">Height (cm)</label><input type="number" id="bmiHeight" placeholder="e.g. 170" min="1" /></div>
+<div class="calc-field"><label for="bmiWeight">Weight (kg)</label><input type="number" id="bmiWeight" placeholder="e.g. 65" min="1"></div>
+<div class="calc-field"><label for="bmiHeight">Height (cm)</label><input type="number" id="bmiHeight" placeholder="e.g. 170" min="1"></div>
 <button type="button" class="calc-btn" id="calcBmiBtn">Calculate BMI</button>
-<div class="calc-result" id="bmiResult"></div></
-div>
+<div class="calc-result" id="bmiResult"></div>
+</div>
 <div class="calc-card">
 <div class="calc-head"><div class="calc-icon" style="background:#fef3c7;color:#d97706;"><i class="fas fa-droplet"></i></div><div><h3>Blood Sugar Check</h3><span>Fasting glucose</span></div></div>
-<div class="calc-field"><label for="sugarValue">Fasting Sugar (mg/dL)</label><input type="number" id="sugarValue" placeholder="e.g. 95" min="1" /></div>
-<button type="button" class="calc-btn" id="calcSugarBtn">Check Range</button>
-<div class="calc-result" id="sugarResult"></div>
-</div>
+<div class="calc-field"><label for="sugarValue">Fasting Sugar (mg/dL)</label><input type="number" id="sugarValue" placeholder="e.g. 95" min="1"></div><
+button type="button" class="calc-btn" id="calcSugarBtn">Check Range</button>
+<div class="calc-result" id="sugarResult"></div></
+div>
 <div class="calc-card">
 <div class="calc-head"><div class="calc-icon" style="background:#ede9fe;color:#7c3aed;"><i class="fas fa-ruler-vertical"></i></div><div><h3>Ideal Body Weight</h3><span>Based on height</span></div></div>
 <div class="calc-field"><label for="ibwGender">Gender</label><select id="ibwGender"><option value="male">Male</option><option value="female">Female</option></select></div>
-<div class="calc-field"><label for="ibwHeight">Height (cm)</label><input type="number" id="ibwHeight" placeholder="e.g. 170" min="1" /></div>
+<div class="calc-field"><label for="ibwHeight">Height (cm)</label><input type="number" id="ibwHeight" placeholder="e.g. 170" min="1"></div>
 <button type="button" class="calc-btn" id="calcIbwBtn">Calculate</button>
 <div class="calc-result" id="ibwResult"></div>
 </div>
+</div>
 </div></
-div>
-</section>
+section>
 
 <section class="section" id="categories">
 <div class="section-head">
@@ -572,8 +573,8 @@ div>
 <div class="section-head">
 <div class="eyebrow"><i class="fas fa-flask"></i> Popular Tests</div>
 <h2>Book Your Diagnostic Test</h2>
-<p>Accurate results, transparent pricing, and reports delivered to your phone.</p></
-div>
+<p>Accurate results, transparent pricing, and reports delivered to your phone.</p>
+</div>
 <div class="test-grid" id="testGrid">
 <div class="test-card" data-name="Complete Blood Count CBC"><div class="tc-top"><div class="tc-icon" style="background:#fee2e2;color:#dc2626;"><i class="fas fa-tint"></i></div><span class="tc-discount">12.5% OFF</span></div><h3>Complete Blood Count (CBC)</h3><div class="tc-params"><i class="fas fa-list-check"></i> 26 Parameters</div><div class="tc-price-row"><span class="tc-price">₹350</span><span class="tc-mrp">₹400</span></div><button class="tc-book" data-test="Complete Blood Count (CBC)"><i class="fas fa-calendar-check"></i> Book Now</button></div>
 <div class="test-card" data-name="Lipid Profile"><div class="tc-top"><div class="tc-icon" style="background:#dbeafe;color:#2563eb;"><i class="fas fa-heartbeat"></i></div><span class="tc-discount">10% OFF</span></div><h3>Lipid Profile</h3><div class="tc-params"><i class="fas fa-list-check"></i> 8 Parameters</div><div class="tc-price-row"><span class="tc-price">₹585</span><span class="tc-mrp">₹650</span></div><button class="tc-book" data-test="Lipid Profile"><i class="fas fa-calendar-check"></i> Book Now</button></div>
@@ -597,30 +598,30 @@ div>
 <div class="pkg-card">
 <h3>Basic Health Checkup</h3><div class="pkg-sub">Essential tests for regular monitoring</div>
 <div class="pkg-price-row"><span class="pkg-price">₹999</span><span class="pkg-mrp">₹1800</span><span class="pkg-save">Save ₹801</span></div>
-<ul class="pkg-features"><li><i class="fas fa-check-circle"></i> Complete Blood Count (CBC)</li><li><i class="fas fa-check-circle"></i> Blood Sugar (Fasting)</li><li><i class="fas fa-check-circle"></i> Lipid Profile</li><li><i class="fas fa-check-circle"></i> Liver Function Test</li><li><i class="fas fa-check-circle"></i> Kidney Function Test</li><li><i class="fas fa-check-circle"></i> Urine Routine</li></ul><
-button class="pkg-btn pkg-btn-outline" data-pkg="Basic Health Checkup (Package)"><i class="fas fa-shopping-cart"></i> Book Package</button>
+<ul class="pkg-features"><li><i class="fas fa-check-circle"></i> Complete Blood Count (CBC)</li><li><i class="fas fa-check-circle"></i> Blood Sugar (Fasting)</li><li><i class="fas fa-check-circle"></i> Lipid Profile</li><li><i class="fas fa-check-circle"></i> Liver Function Test</li><li><i class="fas fa-check-circle"></i> Kidney Function Test</li><li><i class="fas fa-check-circle"></i> Urine Routine</li></ul>
+<button class="pkg-btn pkg-btn-outline" data-pkg="Basic Health Checkup (Package)"><i class="fas fa-shopping-cart"></i> Book Package</button>
 </div>
 <div class="pkg-card featured">
 <div class="pkg-ribbon">POPULAR</div>
 <h3>Aarogyam C Pro</h3><div class="pkg-sub">Most comprehensive full-body checkup</div>
 <div class="pkg-price-row"><span class="pkg-price">₹2,499</span><span class="pkg-mrp">₹3,100</span><span class="pkg-save">Save ₹601</span></div>
 <ul class="pkg-features"><li><i class="fas fa-check-circle"></i> 69 Parameters Covered</li><li><i class="fas fa-check-circle"></i> Complete Blood Count</li><li><i class="fas fa-check-circle"></i> Diabetes Screening (HbA1c)</li><li><i class="fas fa-check-circle"></i> Thyroid Profile</li><li><i class="fas fa-check-circle"></i> Vitamin D &amp; B12</li><li><i class="fas fa-check-circle"></i> Liver &amp; Kidney Function</li><li><i class="fas fa-check-circle"></i> Iron Studies</li></ul>
-<button class="pkg-btn pkg-btn-solid" data-pkg="Aarogyam C Pro (Package)"><i class="fas fa-star"></i> Book Now</button>
-</div>
+<button class="pkg-btn pkg-btn-solid" data-pkg="Aarogyam C Pro (Package)"><i class="fas fa-star"></i> Book Now</button></
+div>
 <div class="pkg-card">
 <h3>Full Body Checkup</h3><div class="pkg-sub">Complete health assessment</div>
 <div class="pkg-price-row"><span class="pkg-price">₹1,955</span><span class="pkg-mrp">₹2,300</span><span class="pkg-save">Save ₹345</span></div>
-<ul class="pkg-features"><li><i class="fas fa-check-circle"></i> 45 Parameters Covered</li><li><i class="fas fa-check-circle"></i> CBC + ESR</li><li><i class="fas fa-check-circle"></i> Blood Sugar &amp; HbA1c</li><li><i class="fas fa-check-circle"></i> Lipid Profile</li><li><i class="fas fa-check-circle"></i> Thyroid Profile</li><li><i class="fas fa-check-circle"></i> Liver &amp; Kidney Function</li></ul><
-button class="pkg-btn pkg-btn-outline" data-pkg="Full Body Checkup (Package)"><i class="fas fa-shopping-cart"></i> Book Package</button>
-</div>
+<ul class="pkg-features"><li><i class="fas fa-check-circle"></i> 45 Parameters Covered</li><li><i class="fas fa-check-circle"></i> CBC + ESR</li><li><i class="fas fa-check-circle"></i> Blood Sugar &amp; HbA1c</li><li><i class="fas fa-check-circle"></i> Lipid Profile</li><li><i class="fas fa-check-circle"></i> Thyroid Profile</li><li><i class="fas fa-check-circle"></i> Liver &amp; Kidney Function</li></ul>
+<button class="pkg-btn pkg-btn-outline" data-pkg="Full Body Checkup (Package)"><i class="fas fa-shopping-cart"></i> Book Package</button>
 </div></
-section>
+div>
+</section>
 
 <div class="section-alt">
 <section class="section">
 <div class="why-wrap">
 <div class="why-img">
-<img src="lab-equipment.webp?v=20261217" alt="Rajan Path Lab diagnostic equipment" />
+<img src="lab-equipment.webp?v=20261217" alt="Rajan Path Lab diagnostic equipment">
 <div class="why-img-badge"><div class="wib-icon"><i class="fas fa-award"></i></div><div><strong>10+ Years</strong><span>Trusted Diagnostics</span></div></div>
 </div>
 <div class="why-content">
@@ -632,12 +633,12 @@ section>
 <div class="why-feature"><div class="wf-icon"><i class="fas fa-bolt"></i></div><div><strong>Fast Digital Reports</strong><span>Within 24 hours</span></div></div>
 <div class="why-feature"><div class="wf-icon"><i class="fas fa-rupee-sign"></i></div><div><strong>Transparent Billing</strong><span>No hidden charges</span></div></div>
 <div class="why-feature"><div class="wf-icon"><i class="fas fa-calendar-check"></i></div><div><strong>7 Days Open</strong><span>Including Sundays</span></div></div>
-<div class="why-feature"><div class="wf-icon"><i class="fas fa-user-check"></i></div><div><strong>Experienced Lab Technicians</strong><span>Trained &amp; qualified staff</span></div></div></
-div>
+<div class="why-feature"><div class="wf-icon"><i class="fas fa-user-check"></i></div><div><strong>Experienced Lab Technicians</strong><span>Trained &amp; qualified staff</span></div></div>
 </div>
-</div>
-</section></
+</div></
 div>
+</section>
+</div>
 
 <section class="section">
 <div class="section-head">
@@ -657,13 +658,13 @@ section>
 <div class="section-head">
 <div class="eyebrow"><i class="fas fa-map-marker-alt"></i> Our Network</div>
 <h2>Collection Centers</h2>
-<p>Convenient sample collection points near you.</p></
-div>
+<p>Convenient sample collection points near you.</p>
+</div>
 <div class="centers-grid">
 <div class="center-card"><div class="cc-icon" style="background:#fee2e2;color:#dc2626;"><i class="fas fa-hospital-user"></i></div><h3>J R Medical</h3><div class="cc-person">Jitendra Kr Mehta</div><p class="cc-addr">Chilbil Chowk, Manhar</p><span class="cc-tag"><i class="fas fa-clock"></i> Fasting Samples</span></div>
 <div class="center-card"><div class="cc-icon" style="background:#dbeafe;color:#2563eb;"><i class="fas fa-prescription-bottle-medical"></i></div><h3>Chandni Drug Store</h3><div class="cc-person">Prawesh Mehta</div><p class="cc-addr">Mehta Complex, Bhushra</p><span class="cc-tag"><i class="fas fa-clock"></i> Fasting Samples</span></div>
-<div class="center-card"><div class="cc-icon" style="background:#d1fae5;color:#059669;"><i class="fas fa-house-chimney"></i></div><h3>Home Collection</h3><div class="cc-person">Professional Pickup Service</div><p class="cc-addr">At your doorstep — safe &amp; hygienic</p><span class="cc-tag"><i class="fas fa-rupee-sign"></i> Only ₹50</span></div></
-div>
+<div class="center-card"><div class="cc-icon" style="background:#d1fae5;color:#059669;"><i class="fas fa-house-chimney"></i></div><h3>Home Collection</h3><div class="cc-person">Professional Pickup Service</div><p class="cc-addr">At your doorstep — safe &amp; hygienic</p><span class="cc-tag"><i class="fas fa-rupee-sign"></i> Only ₹50</span></div>
+</div>
 </section>
 </div>
 
@@ -676,8 +677,8 @@ div>
 <div class="partner-grid">
 <div class="partner-item"><div class="p-icon" style="background:#ffedd5;color:#ff6600;"><i class="fas fa-microscope"></i></div><p>Thyrocare</p><span>India's Largest Diagnostic Chain</span></div>
 <div class="partner-item"><div class="p-icon" style="background:#fee2e2;color:#ed1c24;"><i class="fas fa-vials"></i></div><p>Dr. Lal PathLabs</p><span>Trusted Since 1949</span></div>
-<div class="partner-item"><div class="p-icon" style="background:#ede9fe;color:#662d91;"><i class="fas fa-flask"></i></div><p>Pathkind Labs</p><span>Advanced Diagnostics</span></div>
-</div>
+<div class="partner-item"><div class="p-icon" style="background:#ede9fe;color:#662d91;"><i class="fas fa-flask"></i></div><p>Pathkind Labs</p><span>Advanced Diagnostics</span></div></
+div>
 </section>
 
 <div class="section-alt">
@@ -691,8 +692,8 @@ div>
 <div class="testi-card"><div style="width:56px;height:56px;border-radius:14px;background:#fef3c7;color:#d97706;display:flex;align-items:center;justify-content:center;font-size:22px;margin-bottom:14px;"><i class="fas fa-clock"></i></div><h3 style="font-size:1.05rem;color:var(--primary-blue);margin:0 0 8px;">समय पर रिपोर्ट</h3><p class="testi-text">24 घंटे के अंदर digital report — WhatsApp + Portal दोनों पर।</p></div>
 <div class="testi-card"><div style="width:56px;height:56px;border-radius:14px;background:#d1fae5;color:#059669;display:flex;align-items:center;justify-content:center;font-size:22px;margin-bottom:14px;"><i class="fas fa-microscope"></i></div><h3 style="font-size:1.05rem;color:var(--primary-blue);margin:0 0 8px;">Modern Machines</h3><p class="testi-text">Latest analyzers और quality-controlled reagents से हर test।</p></div>
 <div class="testi-card"><div style="width:56px;height:56px;border-radius:14px;background:#dbeafe;color:#2563eb;display:flex;align-items:center;justify-content:center;font-size:22px;margin-bottom:14px;"><i class="fas fa-rupee-sign"></i></div><h3 style="font-size:1.05rem;color:var(--primary-blue);margin:0 0 8px;">Transparent Price</h3><p class="testi-text">जो rate website पर दिखा, वही lab पर — कोई hidden charge नहीं।</p></div>
-</div></
-section>
+</div>
+</section>
 </div>
 
 <div class="cta-banner">
@@ -718,16 +719,16 @@ section>
 <div class="visit-item"><div class="vi-icon"><i class="fab fa-whatsapp"></i></div><div><strong>WhatsApp</strong><span>Chat with us for bookings &amp; queries</span></div></div>
 </div>
 <div class="visit-map">
-<iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3615.4217316374465!2d84.1485603!3d25.0232497!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x398da1c5188f6a91%3A0xc67e88383e589417!2sRajan%20Path%20Lab!5e0!3m2!1sen!2sin!4v1711234567890" allowfullscreen="" loading="lazy"></iframe>
-</div>
-</div>
+<iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3615.4217316374465!2d84.1485603!3d25.0232497!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x398da1c5188f6a91%3A0xc67e88383e589417!2sRajan%20Path%20Lab!5e0!3m2!1sen!2sin!4v1711234567890" allowfullscreen loading="lazy"></iframe>
+</div></
+div>
 </section>
 
 <footer>
 <div class="footer-inner">
 <div class="footer-brand">
 <div style="display:flex;align-items:center;gap:12px;margin-bottom:16px;">
-<img src="rpl-logo-mark.png" alt="Rajan Path Lab logo" width="48" height="48" style="display:block;width:48px;height:48px;object-fit:contain;" />
+<img src="rpl-logo-mark.png" alt="Rajan Path Lab logo" width="48" height="48" style="display:block;width:48px;height:48px;object-fit:contain;">
 <div><div style="font-size:1.35rem;font-weight:800;color:#fff;letter-spacing:-.5px;">RAJAN <span style="color:#20b2aa;">PATH LAB</span></div><div style="font-size:.6rem;letter-spacing:1.4px;text-transform:uppercase;color:#64748b;">Solution of your healthy life</div></div>
 </div>
 <p>Trusted diagnostics with advanced technology, clinical precision and ethical practices. Serving Manahar Bhushra &amp; nearby areas with fast, accurate reports.</p>
@@ -751,11 +752,11 @@ div>
 <h3><i class="fas fa-lock"></i> Admin Login</h3>
 <form id="loginForm"><
 label>Email</label>
-<input type="email" id="loginUsername" placeholder="Enter admin email" autocomplete="username" />
-<label>Password</label>
-<input type="password" id="loginPassword" placeholder="Enter password" autocomplete="current-password" />
-<button type="submit" style="width:100%;background:var(--accent-teal);color:#fff;border:none;padding:11px;border-radius:8px;font-weight:700;cursor:pointer;margin-top:6px;"><i class="fas fa-sign-in-alt"></i> Login</button>
-<button type="button" class="btn-close" id="closeLoginModal">Cancel</button>
+<input type="email" id="loginUsername" placeholder="Enter admin email" autocomplete="username"><
+label>Password</label>
+<input type="password" id="loginPassword" placeholder="Enter password" autocomplete="current-password">
+<button type="submit" style="width:100%;background:var(--accent-teal);color:#fff;border:none;padding:11px;border-radius:8px;font-weight:700;cursor:pointer;margin-top:6px;"><i class="fas fa-sign-in-alt"></i> Login</button><
+button type="button" class="btn-close" id="closeLoginModal">Cancel</button>
 </form>
 <div id="loginResult" style="margin-top:10px;font-weight:bold;color:red;"></div>
 </div>
@@ -768,16 +769,16 @@ label>Email</label>
 <div class="pay-detail-row"><span class="label">Patient</span><span class="value" id="payConfirmPatient">—</span></div>
 <div class="pay-detail-row"><span class="label">Patient ID</span><span class="value" id="payConfirmId">—</span></div>
 <div class="pay-detail-row"><span class="label">Test</span><span class="value" id="payConfirmTest">—</span></div>
-<div class="pay-detail-row"><span class="label">Due Amount</span><span class="value" id="payConfirmAmount" style="color:var(--urgent-red);">₹0</span></div></
-div>
+<div class="pay-detail-row"><span class="label">Due Amount</span><span class="value" id="payConfirmAmount" style="color:var(--urgent-red);">₹0</span></div>
+</div>
 <div class="pay-amount-large" id="payConfirmAmountDisplay">₹0</div>
 <div style="font-size:13px;color:#64748b;text-align:center;margin-bottom:8px;">Select Payment Method</div>
-<div class="pay-method-group" id="payMethodGroup">
-<label class="selected"><input type="radio" name="payMethod" value="Cash" checked /> 💵 Cash</label>
-<label><input type="radio" name="payMethod" value="UPI" /> 📱 UPI</label>
-<label><input type="radio" name="payMethod" value="Card" /> 💳 Card</label>
-<label><input type="radio" name="payMethod" value="Other" /> 🏦 Other</label></
-div>
+<div class="pay-method-group" id="payMethodGroup"><
+label class="selected"><input type="radio" name="payMethod" value="Cash" checked> 💵 Cash</label>
+<label><input type="radio" name="payMethod" value="UPI"> 📱 UPI</label>
+<label><input type="radio" name="payMethod" value="Card"> 💳 Card</label>
+<label><input type="radio" name="payMethod" value="Other"> 🏦 Other</label>
+</div>
 <div class="pay-btns">
 <button class="btn-cancel" id="payConfirmCancel">Cancel</button>
 <button class="btn btn-primary" id="payConfirmConfirm"><i class="fas fa-check"></i> Confirm Payment</button>
@@ -806,16 +807,16 @@ div>
 </tbody></table>
 <div style="margin-top:12px;font-size:12px;color:#64748b;text-align:center;">Thank you for choosing Rajan Path Lab</div>
 <div class="no-print"><button class="btn btn-outline" id="closeInvoiceBtn">Close</button><button class="btn btn-primary" id="printInvoiceBtn"><i class="fas fa-print"></i> Print</button></div>
+</div>
 </div></
 div>
-</div>
 
 <div class="upi-modal" id="upiModal">
 <div class="upi-modal-content">
 <h3><i class="fas fa-qrcode"></i> Scan to Pay (UPI)</h3>
 <div id="upiQR" style="display:flex;justify-content:center;margin:16px 0;"></div>
-<p style="color:var(--text-dark);">UPI: 8709946177@ybl</p><
-button class="btn-close" id="closeUpiModal">Close</button></
+<p style="color:var(--text-dark);">UPI: 8709946177@ybl</p>
+<button class="btn-close" id="closeUpiModal">Close</button></
 div>
 </div>
 
@@ -829,14 +830,14 @@ div>
 <div id="portalStep1">
 <div class="portal-input-group">
 <div class="portal-input-label"><span>🔍</span> PATIENT ID OR MOBILE</div>
-<input type="text" id="portalPatientId" class="portal-input" placeholder="Enter Patient ID or Mobile Number" autocomplete="off" /></
-div>
-<button id="portalSendOtpBtn" class="portal-btn"><span>📲</span> SEND OTP →</button>
+<input type="text" id="portalPatientId" class="portal-input" placeholder="Enter Patient ID or Mobile Number" autocomplete="off">
 </div>
+<button id="portalSendOtpBtn" class="portal-btn"><span>📲</span> SEND OTP →</button></
+div>
 <div id="portalStep2" style="display:none;">
 <div class="portal-input-group">
 <div class="portal-input-label"><span>🔐</span> ENTER OTP</div>
-<input type="text" id="portalOtpInput" class="portal-input" placeholder="6-digit OTP" maxlength="6" inputmode="numeric" autocomplete="one-time-code" style="letter-spacing:8px;text-align:center;font-size:1.3rem;font-weight:700;" />
+<input type="text" id="portalOtpInput" class="portal-input" placeholder="6-digit OTP" maxlength="6" inputmode="numeric" autocomplete="one-time-code" style="letter-spacing:8px;text-align:center;font-size:1.3rem;font-weight:700;">
 <div style="font-size:12.5px;color:#64748b;margin-top:8px;text-align:center;">OTP आपके WhatsApp/SMS पर भेजा गया है (10 मिनट valid)</div>
 </div>
 <button id="portalVerifyOtpBtn" class="portal-btn"><span>✅</span> VERIFY &amp; VIEW REPORTS →</button>
@@ -889,50 +890,50 @@ div>
 </div>
 <div style="display:grid;grid-template-columns:2fr 1fr;gap:16px;margin-bottom:20px;">
 <div style="background:#fff;border:1px solid #e2e8f0;border-radius:10px;padding:16px;"><h4><i class="fas fa-chart-line"></i> Weekly Reports</h4><canvas id="chartWeekly" style="max-height:180px;width:100%;"></canvas></div>
-<div style="background:#fff;border:1px solid #e2e8f0;border-radius:10px;padding:16px;"><h4><i class="fas fa-chart-pie"></i> Test-wise</h4><canvas id="chartPie" style="max-height:180px;width:100%;"></canvas></div>
-</div>
-<div class="table-wrap"><table><thead><tr><th>Patient</th><th>Test</th><th>Status</th><th>Due</th></tr></thead><tbody id="dRecentPatients"><tr><td colspan="4" style="text-align:center;padding:20px;">No patients yet</td></tr></tbody></table></div></
+<div style="background:#fff;border:1px solid #e2e8f0;border-radius:10px;padding:16px;"><h4><i class="fas fa-chart-pie"></i> Test-wise</h4><canvas id="chartPie" style="max-height:180px;width:100%;"></canvas></div></
 div>
+<div class="table-wrap"><table><thead><tr><th>Patient</th><th>Test</th><th>Status</th><th>Due</th></tr></thead><tbody id="dRecentPatients"><tr><td colspan="4" style="text-align:center;padding:20px;">No patients yet</td></tr></tbody></table></div>
+</div>
 
 <div class="admin-section" id="sec-patients">
 <h2 style="text-align:left;"><i class="fas fa-users"></i> Patient Management <span class="premium-badge">QR</span></h2>
-<div class="form-grid">
-<label>Patient ID <input type="text" id="patId" placeholder="Auto-generate or enter custom" list="patientIdList" /></label><
-label>Name <input type="text" id="patName" placeholder="Full name" /></label>
-<label>Phone <input type="text" id="patPhone" placeholder="9876543210 (optional)" /></label>
-<label>Test <input type="text" id="patTest" list="testList" placeholder="Type or select test" autocomplete="off" /></label>
-<label>Status <select id="patStatus"><option>pending</option><option>process</option><option>done</option></select></label>
-<label>Due <input type="number" id="patDue" placeholder="0" /></label>
+<div class="form-grid"><
+label>Patient ID <input type="text" id="patId" placeholder="Auto-generate or enter custom" list="patientIdList"></label>
+<label>Name <input type="text" id="patName" placeholder="Full name"></label><
+label>Phone <input type="text" id="patPhone" placeholder="9876543210 (optional)"></label>
+<label>Test <input type="text" id="patTest" list="testList" placeholder="Type or select test" autocomplete="off"></label>
+<label>Status <select id="patStatus"><option>pending</option><option>process</option><option>done</option></select></label><
+label>Due <input type="number" id="patDue" placeholder="0"></label>
 <div style="display:flex;gap:10px;align-items:flex-end;flex-wrap:wrap;"><button class="btn btn-primary" id="addPatientBtn"><i class="fas fa-plus"></i> Add</button><button class="btn btn-outline" id="clearPatientBtn"><i class="fas fa-undo"></i> Clear</button></div></
 div>
-<div class="toolbar"><div class="search-box"><i class="fas fa-search"></i><input type="text" id="patientSearch" placeholder="Search..." /></div><button class="btn btn-outline btn-sm" id="refreshPatients"><i class="fas fa-sync"></i></button></div>
+<div class="toolbar"><div class="search-box"><i class="fas fa-search"></i><input type="text" id="patientSearch" placeholder="Search..."></div><button class="btn btn-outline btn-sm" id="refreshPatients"><i class="fas fa-sync"></i></button></div>
 <div class="table-wrap"><table><thead><tr><th>ID</th><th>Name</th><th>Phone</th><th>Test</th><th>Status</th><th>Due</th><th>QR</th><th>Action</th></tr></thead><tbody id="patientTableBody"><tr><td colspan="8" style="text-align:center;padding:20px;">Loading...</td></tr></tbody></table></div></
 div>
 
 <div class="admin-section" id="sec-reports">
 <h2 style="text-align:left;"><i class="fas fa-file-pdf"></i> Report Management</h2>
-<div class="form-grid">
-<label>Patient ID <input type="text" id="reportPatientId" placeholder="RPL-062026-1186" list="patientIdList" /></label>
-<label>Test Name <input type="text" id="reportTestName" list="testList2" placeholder="Type or select test" autocomplete="off" /></label>
-<label>PDF <input type="file" accept=".pdf" id="reportFile" /></label>
+<div class="form-grid"><
+label>Patient ID <input type="text" id="reportPatientId" placeholder="RPL-062026-1186" list="patientIdList"></label><
+label>Test Name <input type="text" id="reportTestName" list="testList2" placeholder="Type or select test" autocomplete="off"></label>
+<label>PDF <input type="file" accept=".pdf" id="reportFile"></label>
 <label>Replace <select id="reportReplace"><option value="no">No</option><option value="yes">Yes</option></select></label>
 <div style="display:flex;gap:10px;align-items:flex-end;flex-wrap:wrap;"><button class="btn btn-primary" id="uploadReportBtn"><i class="fas fa-upload"></i> Upload</button><button class="btn btn-outline btn-sm" id="refreshReports"><i class="fas fa-sync"></i></button></div>
 </div>
 <div id="uploadMessage" style="margin:10px 0;font-weight:bold;color:red;"></div>
-<div class="table-wrap"><table><thead><tr><th>Patient</th><th>Test</th><th>Uploaded</th><th>Action</th></tr></thead><tbody id="reportsTableBody"><tr><td colspan="4" style="text-align:center;padding:20px;">No reports</td></tr></tbody></table></div></
-div>
+<div class="table-wrap"><table><thead><tr><th>Patient</th><th>Test</th><th>Uploaded</th><th>Action</th></tr></thead><tbody id="reportsTableBody"><tr><td colspan="4" style="text-align:center;padding:20px;">No reports</td></tr></tbody></table></div>
+</div>
 
 <div class="admin-section" id="sec-bookings">
 <h2 style="text-align:left;"><i class="fas fa-calendar-check"></i> Online Bookings <span class="premium-badge">NEW</span></h2>
 <div class="toolbar"><button class="btn btn-primary" id="refreshBookings"><i class="fas fa-sync"></i> Refresh</button></div>
-<div class="table-wrap"><table><thead><tr><th>ID</th><th>Name</th><th>Phone</th><th>Test</th><th>Type</th><th>Date</th><th>Status</th><th>Action</th></tr></thead><tbody id="bookingsTableBody"><tr><td colspan="8" style="text-align:center;padding:20px;">Loading...</td></tr></tbody></table></div></
-div>
+<div class="table-wrap"><table><thead><tr><th>ID</th><th>Name</th><th>Phone</th><th>Test</th><th>Type</th><th>Date</th><th>Status</th><th>Action</th></tr></thead><tbody id="bookingsTableBody"><tr><td colspan="8" style="text-align:center;padding:20px;">Loading...</td></tr></tbody></table></div>
+</div>
 
 <div class="admin-section" id="sec-whatsapp">
 <h2 style="text-align:left;"><i class="fab fa-whatsapp" style="color:#25D366;"></i> WhatsApp System</h2>
 <div class="template-box"><div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;"><span><i class="fas fa-pen"></i> <strong>Custom Template</strong></span><span class="badge-status paid"><i class="fas fa-bolt"></i> One-Click</span></div><div class="msg-preview" id="whatsappPreview">Dear {patient}, your report for {test} is ready. Thank you.</div></div>
-<div class="table-wrap"><table><thead><tr><th>Patient</th><th>Phone</th><th>Report</th><th>Status</th><th>Action</th></tr></thead><tbody id="whatsappPatientList"><tr><td colspan="5" style="text-align:center;padding:20px;">No patients</td></tr></tbody></table></div></
-div>
+<div class="table-wrap"><table><thead><tr><th>Patient</th><th>Phone</th><th>Report</th><th>Status</th><th>Action</th></tr></thead><tbody id="whatsappPatientList"><tr><td colspan="5" style="text-align:center;padding:20px;">No patients</td></tr></tbody></table></div>
+</div>
 
 <div class="admin-section" id="sec-payments">
 <h2 style="text-align:left;"><i class="fas fa-rupee-sign"></i> Payment / Dues <span class="premium-badge">UPI+QR</span></h2>
@@ -940,8 +941,8 @@ div>
 <div class="stat-card"><div class="icon green"><i class="fas fa-check-circle"></i></div><div class="info"><h4 id="pPaid">0</h4><p>Paid</p></div></div>
 <div class="stat-card"><div class="icon red"><i class="fas fa-times-circle"></i></div><div class="info"><h4 id="pUnpaid">0</h4><p>Unpaid</p></div></div>
 <div class="stat-card"><div class="icon orange"><i class="fas fa-clock"></i></div><div class="info"><h4 id="pTotalDue">₹0</h4><p>Total Due</p></div></div>
-<div class="stat-card"><div class="icon teal"><i class="fas fa-history"></i></div><div class="info"><h4 id="pHistoryCount">0</h4><p>Payments Recorded</p></div></div></
-div>
+<div class="stat-card"><div class="icon teal"><i class="fas fa-history"></i></div><div class="info"><h4 id="pHistoryCount">0</h4><p>Payments Recorded</p></div></div>
+</div>
 <div class="toolbar"><button class="btn btn-red" id="dueReminderBtn"><i class="fas fa-bell"></i> Due Reminder</button><button class="btn btn-primary" id="upiPayBtn"><i class="fas fa-qrcode"></i> UPI Payment</button><button class="btn btn-outline btn-sm" id="refreshPayments"><i class="fas fa-sync"></i></button></div>
 <div class="table-wrap"><table><thead><tr><th>Patient</th><th>Test</th><th>Amount</th><th>Status</th><th>Action</th></tr></thead><tbody id="paymentsTableBody"><tr><td colspan="5" style="text-align:center;padding:20px;">No patients</td></tr></tbody></table></div>
 <h4 style="margin:24px 0 8px;color:var(--primary-blue);"><i class="fas fa-history"></i> Payment History</h4>
@@ -951,14 +952,14 @@ div>
 <div class="admin-section" id="sec-settings">
 <h2 style="text-align:left;"><i class="fas fa-cog"></i> Lab Settings</h2>
 <div class="settings-group">
-<label>Lab Name</label><input type="text" id="setLabName" value="Rajan Path Lab" />
+<label>Lab Name</label><input type="text" id="setLabName" value="Rajan Path Lab">
 <label>Address</label><textarea id="setAddress">Manahar Bhushra, Pandwa Patan Road</textarea>
-<label>Phone</label><input type="text" id="setPhone" value="8709946177 / 9931002450" /><
-label>GST Number</label><input type="text" id="setGST" placeholder="GSTIN" />
-<label>Default Test Price</label><input type="number" id="setDefaultPrice" value="450" /><
-button class="btn btn-primary" id="saveSettingsBtn" style="margin-top:16px;"><i class="fas fa-save"></i> Save Settings</button>
-</div></
-div>
+<label>Phone</label><input type="text" id="setPhone" value="8709946177 / 9931002450">
+<label>GST Number</label><input type="text" id="setGST" placeholder="GSTIN">
+<label>Default Test Price</label><input type="number" id="setDefaultPrice" value="450">
+<button class="btn btn-primary" id="saveSettingsBtn" style="margin-top:16px;"><i class="fas fa-save"></i> Save Settings</button>
+</div>
+</div>
 
 <div class="admin-section" id="sec-analytics">
 <h2 style="text-align:left;"><i class="fas fa-chart-bar"></i> Reports &amp; Analytics</h2>
@@ -968,15 +969,15 @@ div>
 <div class="stat-card"><div class="icon purple"><i class="fas fa-vial"></i></div><div class="info"><h4 id="aTopTest">-</h4><p>Top Test</p></div></div>
 <div class="stat-card"><div class="icon orange"><i class="fas fa-rupee-sign"></i></div><div class="info"><h4 id="aRevenue">₹0</h4><p>Revenue</p></div></div>
 </div>
-<div class="table-wrap"><table><thead><tr><th>Test</th><th>Count</th><th>Revenue</th><th>Pending</th></tr></thead><tbody id="analyticsTable"><tr><td colspan="4" style="text-align:center;padding:20px;">No data</td></tr></tbody></table></div></
-div>
+<div class="table-wrap"><table><thead><tr><th>Test</th><th>Count</th><th>Revenue</th><th>Pending</th></tr></thead><tbody id="analyticsTable"><tr><td colspan="4" style="text-align:center;padding:20px;">No data</td></tr></tbody></table></div>
+</div>
 
 <div class="admin-section" id="sec-backup">
 <h2 style="text-align:left;"><i class="fas fa-database"></i> Backup &amp; Restore</h2>
 <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:14px;margin-bottom:16px;">
 <div class="stat-card" style="flex-direction:column;text-align:center;padding:18px;"><i class="fas fa-database" style="font-size:28px;color:var(--accent-teal);"></i><h4>DB Backup</h4><button class="btn btn-primary" id="backupDBBtn"><i class="fas fa-cloud-upload-alt"></i> Backup</button></div>
 <div class="stat-card" style="flex-direction:column;text-align:center;padding:18px;"><i class="fas fa-file-pdf" style="font-size:28px;color:var(--urgent-red);"></i><h4>PDF Backup</h4><button class="btn btn-primary" id="backupPDFBtn"><i class="fas fa-cloud-upload-alt"></i> Backup</button></div>
-<div class="stat-card" style="flex-direction:column;text-align:center;padding:18px;"><i class="fas fa-undo-alt" style="font-size:28px;color:#f59e0b;"></i><h4>Restore</h4><input type="file" id="restoreFile" style="margin:6px 0;" /><button class="btn btn-outline" id="restoreBtn"><i class="fas fa-upload"></i> Restore</button></div>
+<div class="stat-card" style="flex-direction:column;text-align:center;padding:18px;"><i class="fas fa-undo-alt" style="font-size:28px;color:#f59e0b;"></i><h4>Restore</h4><input type="file" id="restoreFile" style="margin:6px 0;"><button class="btn btn-outline" id="restoreBtn"><i class="fas fa-upload"></i> Restore</button></div>
 </div>
 <div class="table-wrap"><table><thead><tr><th>File</th><th>Type</th><th>Date</th><th>Action</th></tr></thead><tbody id="backupListBody"><tr><td colspan="4" style="text-align:center;padding:20px;">No backups</td></tr></tbody></table></div>
 </div>
@@ -1015,7 +1016,6 @@ var p = document.getElementById('preloader');
 if(p){ p.classList.add('hide'); p.style.display='none'; }
 },3000);
 
-// ─── TOAST ───
 window.showToast = function(message, type, duration){
 type = type || 'success';
 duration = duration || 3500;
@@ -1051,9 +1051,6 @@ else btn.innerHTML = '';
 }
 }
 
-// ═══════════════════════════════════════════════════════════
-// ─── SUPABASE SETUP ───
-// ═══════════════════════════════════════════════════════════
 var SUPABASE_URL = 'https://fafybuowcqgfgsmfwli.supabase.co';
 var SUPABASE_ANON_KEY = 'Sb_publishable_hgy4FKUnQoPeGUnZ0QHfvw_kiopCHTC';
 var supabase = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
@@ -1242,7 +1239,7 @@ patients = results[0];
 reports = results[1];
 payments = results[2];
 activityLogs = results[3].map(function(l){
-return { created_at:l.created_at, admin_user:l.admin_user, action:l.action, ip:l.ip };
+return { createdreturn { created_at:l.created_at, admin_user:l.admin_user, action:l.action, ip:l.ip };
 });
 settings = results[4];
 bookings = results[5];
@@ -1291,7 +1288,7 @@ this.closest('label').classList.add('selected');
 
 $('payConfirmConfirm').addEventListener('click', async function(){
 var patientId = pendingPayPatientId;
-if(!patientId){ showToast('No patientselected', 'error'); return; }
+if(!patientId){ showToast('No patient selected', 'error'); return; }
 var patient = patients.find(function(p){ return p.patient_id === patientId; });
 if(!patient){ showToast('Patient not found', 'error'); return; }
 var amount = patient.due_amount;
@@ -1384,9 +1381,6 @@ if(clean.indexOf('+') !== 0) clean = '+' + clean;
 window.open('https://wa.me/' + clean + '?text=' + encodeURIComponent(message), '_blank');
 }
 
-// ═══════════════════════════════════════════════════════════
-// ─── PATIENT PORTAL WITH OTP ───
-// ═══════════════════════════════════════════════════════════
 var portalVerifiedPatient = null;
 var portalOtpCode = null;
 
@@ -1589,7 +1583,6 @@ $('portalStatus').className = 'portal-status';
 $('portalStatus').textContent = '◆ Enter your Patient ID or Mobile Number and click "SEND OTP"';
 });
 
-// ─── ADMIN LOGIN (Supabase Auth) ───
 $('openLoginBtn').addEventListener('click', async function(){
 var s = await supabase.auth.getSession();
 if(s.data && s.data.session){ showAdmin(); }
@@ -2384,7 +2377,6 @@ invoiceModal.classList.remove('show');
 $('closeInvoiceBtn').addEventListener('click', closeInvoice);
 $('printInvoiceBtn').addEventListener('click', function(){ window.print(); });
 
-// ─── SEARCH FILTER + BOOK BUTTONS ───
 function runTestSearch(){
 var q = $('heroSearchInput').value.trim().toLowerCase();
 var cards = document.querySelectorAll('#testGrid .test-card');
@@ -2415,7 +2407,6 @@ document.getElementById('tests').scrollIntoView({ behavior:'smooth' });
 });
 });
 
-// ─── HEALTH CALCULATORS ───
 function showCalcResult(el, text, isWarn){
 el.textContent = text;
 el.classList.add('show');
@@ -2461,7 +2452,6 @@ var ibw = base + 2.3 * Math.max(0, inches - 60);
 showCalcResult(res, 'Ideal Body Weight: ' + ibw.toFixed(1) + ' kg (±10% सामान्य)', false);
 });
 
-// ─── Check session on load ───
 (async function checkSession(){
 try {
 var s = await supabase.auth.getSession();
