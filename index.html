@@ -14,7 +14,7 @@
         #preloader.hide{opacity:0;visibility:hidden;pointer-events:none}
         .preloader-logo{font-family:'Segoe UI',sans-serif;font-size:2.8rem;font-weight:700;color:#fff;text-align:center}
         .preloader-logo span{color:#008080}
-        .preloader-tagline{color:#94a3b8;font-size:.85rem;letter-spacing:1.2px;text-transform:uppercase;margin-bottom:2rem}
+        .preloader-tag        .preloader-tagline{color:#94a3b8;font-size:.85rem;letter-spacing:1.2px;text-transform:uppercase;margin-bottom:2rem}
         .preloader-dna-container{position:relative;width:90px;height:130px;margin-bottom:1.5rem}
         .dna-strand{position:absolute;width:4px;height:100%;border-radius:2px;background:linear-gradient(180deg,#008080,#20b2aa,#008080);left:50%;transform-origin:center;animation:dnaRotate1 2.2s ease-in-out infinite}
         .dna-strand:nth-child(2){animation-name:dnaRotate2;background:linear-gradient(180deg,#d4af37,#f0d060,#d4af37)}
@@ -110,7 +110,63 @@
         .hero-float-card.fc-2{bottom:26px;right:-22px;animation-delay:1.4s}
         @keyframes floatY{0%,100%{transform:translateY(0)}50%{transform:translateY(-11px)}}
 
-        /* STRIP (PURANA WALA) */
+        /* ═══════ FREE HEALTH TOOLS CSS (NEW) ═══════ */
+        .tools-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:22px}
+        .tool-card{background:#fff;border:1.5px solid var(--border);border-radius:20px;padding:26px 22px;transition:.28s;display:flex;flex-direction:column}
+        .tool-card:hover{transform:translateY(-6px);box-shadow:var(--shadow-lg);border-color:var(--accent-teal)}
+        .tool-card .tool-icon{width:54px;height:54px;border-radius:15px;display:flex;align-items:center;justify-content:center;font-size:22px;margin-bottom:14px}
+        .tool-card h3{font-size:1.05rem;font-weight:800;color:var(--primary-blue);margin:0 0 4px}
+        .tool-card .tool-desc{font-size:12.5px;color:var(--muted);margin-bottom:16px}
+        .tool-card input,.tool-card select{width:100%;padding:10px 14px;border:1.5px solid #e2e8f0;border-radius:10px;font-size:14px;margin-bottom:10px;outline:none;transition:.2s;background:#f8fafc}
+        .tool-card input:focus,.tool-card select:focus{border-color:var(--accent-teal);background:#fff;box-shadow:0 0 0 3px rgba(0,128,128,.08)}
+        .tool-card .tool-btn{width:100%;background:var(--primary-blue);color:#fff;border:none;padding:11px;border-radius:10px;font-weight:700;font-size:13.5px;cursor:pointer;transition:.22s;margin-top:4px}
+        .tool-card .tool-btn:hover{background:var(--accent-teal)}
+        .tool-result{margin-top:14px;background:#f0fdf9;border:1.5px dashed var(--accent-teal);border-radius:12px;padding:14px;text-align:center;font-size:13.5px;color:var(--text-dark);min-height:52px;display:flex;flex-direction:column;justify-content:center;gap:4px}
+        .tool-result strong{font-size:1.35rem;color:var(--accent-teal);letter-spacing:-.5px}
+        .tool-result .tr-note{font-size:11.5px;color:var(--muted)}
+        .bmi-scale{display:flex;height:8px;border-radius:6px;overflow:hidden;margin-top:8px}
+        .bmi-scale div{flex:1}
+        .bmi-marker{font-size:10.5px;color:var(--muted);margin-top:4px;text-align:center}
+
+        /* ═══════ AI HEALTH ASSISTANT CSS (NEW) ═══════ */
+        .ai-chat-fab{position:fixed;bottom:24px;left:24px;z-index:9998;background:linear-gradient(135deg,#0a2540,#0f4c75);color:#fff;border:none;padding:14px 22px;border-radius:50px;font-weight:700;font-size:14px;cursor:pointer;display:flex;align-items:center;gap:10px;box-shadow:0 10px 30px rgba(10,37,64,.45);transition:.25s;animation:aiPulse 2.6s infinite}
+        .ai-chat-fab:hover{transform:translateY(-3px) scale(1.03)}
+        .ai-chat-fab i{font-size:19px;color:#4dd0c4}
+        .ai-fab-dot{width:10px;height:10px;border-radius:50%;background:#22c55e;box-shadow:0 0 0 0 rgba(34,197,94,.6);animation:aiDot 1.8s infinite}
+        @keyframes aiDot{0%{box-shadow:0 0 0 0 rgba(34,197,94,.55)}70%{box-shadow:0 0 0 9px rgba(34,197,94,0)}100%{box-shadow:0 0 0 0 rgba(34,197,94,0)}}
+        @keyframes aiPulse{0%,100%{box-shadow:0 10px 30px rgba(10,37,64,.45)}50%{box-shadow:0 10px 34px rgba(0,128,128,.55)}}
+        .ai-chat-window{position:fixed;bottom:96px;left:24px;z-index:9999;width:380px;max-width:calc(100vw - 32px);height:540px;max-height:calc(100vh - 130px);background:#fff;border-radius:22px;box-shadow:0 30px 80px rgba(10,37,64,.4);display:none;flex-direction:column;overflow:hidden;border:1px solid var(--border)}
+        .ai-chat-window.open{display:flex;animation:aiSlideUp .3s cubic-bezier(.34,1.4,.64,1)}
+        @keyframes aiSlideUp{from{opacity:0;transform:translateY(24px) scale(.96)}to{opacity:1;transform:translateY(0) scale(1)}}
+        .ai-chat-header{background:linear-gradient(120deg,#0a2540,#0f4c75);color:#fff;padding:15px 18px;display:flex;align-items:center;gap:12px;flex-shrink:0}
+        .ai-bot-avatar{width:42px;height:42px;border-radius:13px;background:linear-gradient(135deg,#008080,#20b2aa);display:flex;align-items:center;justify-content:center;font-size:19px;flex-shrink:0}
+        .ai-chat-header .ai-hd-info{flex:1;line-height:1.25}
+        .ai-chat-header strong{display:block;font-size:14.5px}
+        .ai-chat-header span{font-size:11px;color:#9fd8d3}
+        .ai-chat-header span b{color:#4ade80;font-weight:600}
+        .ai-chat-close{background:rgba(255,255,255,.12);border:none;color:#fff;width:30px;height:30px;border-radius:9px;cursor:pointer;font-size:14px;transition:.2s}
+        .ai-chat-close:hover{background:rgba(255,255,255,.25)}
+        .ai-chat-body{flex:1;overflow-y:auto;padding:16px 14px;background:#f6f9fc;display:flex;flex-direction:column;gap:10px}
+        .ai-msg{max-width:85%;padding:10px 14px;border-radius:16px;font-size:13.5px;line-height:1.55;white-space:pre-line;animation:aiMsgIn .25s ease}
+        @keyframes aiMsgIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+        .ai-msg.bot{background:#fff;color:#1e293b;border:1px solid #e5e9f0;border-bottom-left-radius:5px;align-self:flex-start;box-shadow:0 2px 8px rgba(10,37,64,.05)}
+        .ai-msg.user{background:linear-gradient(135deg,#008080,#0f766e);color:#fff;border-bottom-right-radius:5px;align-self:flex-end}
+        .ai-msg.bot b{color:var(--accent-teal)}
+        .ai-typing{display:flex;gap:5px;padding:12px 16px;background:#fff;border:1px solid #e5e9f0;border-radius:16px;border-bottom-left-radius:5px;align-self:flex-start;width:fit-content}
+        .ai-typing span{width:7px;height:7px;border-radius:50%;background:#94a3b8;animation:aiTypingB 1.2s infinite}
+        .ai-typing span:nth-child(2){animation-delay:.18s}.ai-typing span:nth-child(3){animation-delay:.36s}
+        @keyframes aiTypingB{0%,60%,100%{transform:translateY(0);opacity:.4}30%{transform:translateY(-6px);opacity:1}}
+        .ai-quick-row{display:flex;gap:7px;padding:9px 12px;overflow-x:auto;background:#fff;border-top:1px solid #eef2f7;flex-shrink:0;scrollbar-width:none}
+        .ai-quick-row::-webkit-scrollbar{display:none}
+        .ai-chip{background:#f1f5f9;border:1.5px solid #e2e8f0;color:#334155;font-size:12px;font-weight:600;padding:6px 13px;border-radius:20px;cursor:pointer;white-space:nowrap;transition:.2s}
+        .ai-chip:hover{background:var(--accent-teal);color:#fff;border-color:var(--accent-teal)}
+        .ai-chat-input-row{display:flex;gap:9px;padding:12px 14px;background:#fff;border-top:1px solid #eef2f7;flex-shrink:0}
+        .ai-chat-input-row input{flex:1;border:1.5px solid #e2e8f0;border-radius:24px;padding:10px 16px;font-size:13.5px;outline:none;background:#f8fafc}
+        .ai-chat-input-row input:focus{border-color:var(--accent-teal);background:#fff}
+        .ai-chat-input-row button{width:42px;height:42px;border-radius:50%;background:linear-gradient(135deg,#008080,#20b2aa);color:#fff;border:none;cursor:pointer;font-size:15px;transition:.2s;flex-shrink:0}
+        .ai-chat-input-row button:hover{transform:scale(1.08)}
+
+        /* STRIP */
         .strip{background:#fff;border-bottom:1px solid #e2e8f0;padding:15px 20px;text-align:center}
         .strip-content{display:flex;justify-content:center;gap:40px;flex-wrap:wrap}
         .strip-item{font-weight:600;display:flex;align-items:center;color:var(--primary-blue)}
@@ -134,7 +190,7 @@
         .section-head h2{font-size:2.1rem;font-weight:800;color:var(--primary-blue);letter-spacing:-.7px;margin:0 0 12px;line-height:1.2}
         .section-head p{color:var(--muted);font-size:15px;margin:0;line-height:1.65}
 
-        /* ABOUT SECTION (PURANA WALA) */
+        /* ABOUT */
         .about-container{display:flex;align-items:center;gap:40px;text-align:left;flex-wrap:wrap}
         .about-text{flex:1;min-width:300px}
         .about-features{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:15px}
@@ -165,7 +221,6 @@
         .test-card .tc-mrp{font-size:13px;color:#94a3b8;text-decoration:line-through}
         .test-card .tc-book{width:100%;background:var(--primary-blue);color:#fff;border:none;padding:11px;border-radius:10px;font-weight:700;font-size:13.5px;cursor:pointer;transition:.22s;display:flex;align-items:center;justify-content:center;gap:8px;text-decoration:none}
         .test-card .tc-book:hover{background:var(--accent-teal);transform:translateY(-1px)}
-        .test-card .tc-tag{position:absolute;top:0;right:0;background:var(--gold);color:#fff;font-size:10px;font-weight:800;padding:5px 14px;border-bottom-left-radius:12px;letter-spacing:.5px}
 
         /* PACKAGES */
         .pkg-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:24px}
@@ -288,9 +343,7 @@
         /* WHATSAPP FLOAT */
         .whatsapp-float{position:fixed;bottom:24px;right:24px;background:#25D366;color:#fff;padding:14px 22px;border-radius:50px;text-decoration:none;font-weight:700;z-index:1000;box-shadow:0 8px 24px rgba(37,211,102,.4);display:flex;align-items:center;gap:9px;font-size:14px;transition:.25s}
         .whatsapp-float:hover{transform:translateY(-3px);box-shadow:0 12px 30px rgba(37,211,102,.5)}
-        .whatsapp-float i{font-size:20px}
-
-        /* ═══════════════ OLD MODALS & ADMIN CSS ═══════════════ */
+        .whatsapp-float i{font-size:20px}        /* ═══════════════ OLD MODALS & ADMIN CSS ═══════════════ */
         .login-modal,.upi-modal,.pay-confirm-modal,.invoice-modal{display:none;position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:10001;align-items:center;justify-content:center;padding:20px}
         .login-modal.show,.upi-modal.show,.pay-confirm-modal.show,.invoice-modal.show{display:flex}
         .login-modal-content{background:#fff;padding:30px;border-radius:14px;max-width:400px;width:100%;box-shadow:0 20px 60px rgba(0,0,0,.3)}
@@ -301,7 +354,6 @@
         .upi-modal-content{background:#fff;padding:30px;border-radius:14px;max-width:400px;width:100%;text-align:center}
         .upi-modal-content h3{color:var(--primary-blue);margin-top:0}
         .upi-modal-content .btn-close{background:#6c757d;border:none;padding:9px;width:100%;border-radius:8px;color:#fff;font-weight:600;cursor:pointer;margin-top:12px}
-
         .pay-confirm-content{background:#fff;max-width:480px;width:100%;border-radius:16px;padding:28px 30px;box-shadow:0 30px 60px rgba(0,0,0,.4)}
         .pay-confirm-content h3{color:var(--primary-blue);font-size:1.3rem;margin-top:0;display:flex;align-items:center;gap:10px}
         .pay-detail-row{display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid #f1f5f9;font-size:14px}
@@ -310,15 +362,11 @@
         .pay-amount-large{font-size:2rem;font-weight:800;color:var(--primary-blue);text-align:center;padding:12px 0;background:#f8fafc;border-radius:8px;margin:10px 0 14px}
         .pay-method-group{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 14px}
         .pay-method-group label{display:flex;align-items:center;gap:6px;background:#f1f5f9;padding:6px 14px;border-radius:20px;font-size:13px;font-weight:500;cursor:pointer;border:2px solid transparent;transition:.2s}
-        .pay-method-group label:hover{background:#e2e8f0}
         .pay-method-group input[type="radio"]{accent-color:var(--accent-teal)}
         .pay-method-group label.selected{border-color:var(--accent-teal);background:#e6f7f7}
         .pay-btns{display:flex;gap:12px;margin-top:18px}
-        .pay-btns .btn{flex:1;justify-content:center;padding:10px;font-size:15px}
         .pay-btns .btn-cancel{background:#e2e8f0;color:#1e293b;border:none;border-radius:8px;font-weight:600;cursor:pointer}
-        .pay-btns .btn-cancel:hover{background:#cbd5e1}
         .badge-pay-confirmed{background:#d1fae5;color:#065f46;font-size:10px;font-weight:700;padding:2px 10px;border-radius:20px}
-
         .invoice-modal-content{background:#fff;max-width:700px;width:100%;border-radius:16px;padding:30px;box-shadow:0 30px 60px rgba(0,0,0,.4);max-height:90vh;overflow-y:auto}
         .invoice-print-area .invoice-header{display:flex;justify-content:space-between;border-bottom:2px solid #0a2540;padding-bottom:12px;margin-bottom:16px}
         .invoice-print-area .invoice-header h2{margin:0;color:#0a2540}
@@ -328,7 +376,6 @@
         .invoice-print-area table td{padding:8px;border:1px solid #e2e8f0}
         .invoice-print-area .total-row{font-weight:700;font-size:1.1rem}
         .invoice-print-area .no-print{margin-top:20px;display:flex;gap:12px;justify-content:flex-end}
-
         .patient-portal-modal{display:none;position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:10050;overflow-y:auto;padding:20px;align-items:center;justify-content:center}
         .patient-portal-modal.active{display:flex}
         .patient-portal-content{max-width:860px;width:100%;background:#fff;border-radius:2rem;box-shadow:0 30px 45px -20px rgba(0,0,0,.35);overflow:hidden;max-height:95vh;overflow-y:auto}
@@ -341,8 +388,7 @@
         .portal-input-label{display:flex;align-items:center;gap:12px;font-weight:700;font-size:.75rem;text-transform:uppercase;color:#2c3f4c;margin-bottom:10px}
         .portal-input{width:100%;padding:1rem 1.3rem;font-size:1rem;border:1.5px solid #e2e8f0;border-radius:1.25rem;outline:none;font-weight:500}
         .portal-input:focus{border-color:#d4af37;box-shadow:0 4px 14px rgba(212,175,55,.2)}
-        .portal-btn{width:100%;background:linear-gradient(98deg,#075E54,#128C7E);border:none;padding:1rem;font-size:1rem;font-weight:700;color:#fff;border-radius:2rem;cursor:pointer;transition:.25s;display:flex;align-items:center;justify-content:center;gap:12px;box-shadow:0 8px 20px -8px rgba(7,94,84,.5)}
-        .portal-btn:hover{transform:translateY(-2px)}
+        .portal-btn{width:100%;background:linear-gradient(98deg,#075E54,#128C7E);border:none;padding:1rem;font-size:1rem;font-weight:700;color:#fff;border-radius:2rem;cursor:pointer;transition:.25s;display:flex;align-items:center;justify-content:center;gap:12px}
         .portal-status{margin-top:1.2rem;padding:.9rem 1.2rem;background:#f8fafd;border-radius:1rem;font-size:.85rem;color:#2c3e50;border-left:3px solid #c9a03d}
         .portal-status.success{background:#e6f4ea;border-left-color:#2b7a3e;color:#135c2c}
         .portal-status.error{background:#fef5f0;border-left-color:#d4873a;color:#8b5a2b}
@@ -350,13 +396,11 @@
         .portal-report-item{display:flex;justify-content:space-between;align-items:center;background:#f8fafc;padding:.8rem 1.2rem;border-radius:1rem;margin-bottom:.8rem;border:1px solid #edf2f7;flex-wrap:wrap;gap:8px}
         .portal-report-info .test-name{font-weight:600;color:#1a212c;display:block}
         .portal-report-info .upload-date{font-size:.8rem;color:#7890a3}
-        .portal-download-btn{background:#d4af37;border:none;padding:.4rem 1rem;border-radius:2rem;font-weight:600;color:#fff;cursor:pointer;font-size:.8rem;transition:.2s}
-        .portal-download-btn:hover{background:#b8960e}
+        .portal-download-btn{background:#d4af37;border:none;padding:.4rem 1rem;border-radius:2rem;font-weight:600;color:#fff;cursor:pointer;font-size:.8rem}
         .portal-download-btn:disabled{background:#b0b8c5;cursor:not-allowed;opacity:.6}
         .portal-due-badge{background:#fee2e2;color:#991b1b;padding:.2rem .8rem;border-radius:2rem;font-size:.7rem;font-weight:700;margin-right:8px}
         .portal-close-btn{background:#6c757d;border:none;padding:8px 16px;border-radius:2rem;font-weight:600;color:#fff;cursor:pointer;font-size:.8rem;margin-top:1rem}
         .portal-footer{padding:1rem 2rem;font-size:.7rem;color:#91a3bb;border-top:1px solid #edf2f9;display:flex;justify-content:space-between}
-
         #adminPanelWrapper{display:none;position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:9999;overflow-y:auto;padding:20px}
         #adminPanelWrapper.active{display:block}
         #adminPanelContainer{max-width:1400px;margin:0 auto;background:#f0f2f5;border-radius:16px;box-shadow:0 25px 70px rgba(0,0,0,.5);overflow:hidden;min-height:90vh;display:flex;flex-direction:column}
@@ -364,59 +408,40 @@
         .admin-header h2{color:#fff;margin:0;font-size:20px}
         .admin-user{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
         .admin-user span{color:#e2e8f0}
-        .logout-btn,.dark-toggle{background:var(--urgent-red);border:none;padding:6px 16px;border-radius:6px;color:#fff;font-weight:600;cursor:pointer;transition:.2s}
-        .logout-btn:hover{background:#b82d2f}
+        .logout-btn,.dark-toggle{background:var(--urgent-red);border:none;padding:6px 16px;border-radius:6px;color:#fff;font-weight:600;cursor:pointer}
         .dark-toggle{background:#4a5568}
-        .dark-toggle:hover{background:#2d3748}
         .admin-body{display:flex;flex:1;overflow:hidden}
         .admin-sidebar{width:var(--sidebar-width);background:var(--primary-blue);color:#e2e8f0;padding:16px 0;flex-shrink:0;overflow-y:auto}
         .admin-sidebar .nav-label{font-size:11px;text-transform:uppercase;letter-spacing:.8px;color:#94a3b8;padding:10px 16px 4px;font-weight:600}
-        .admin-sidebar a{display:flex;align-items:center;gap:10px;padding:9px 16px;color:#cbd5e1;text-decoration:none;font-weight:500;font-size:14px;cursor:pointer;transition:.2s;border-left:3px solid transparent}
-        .admin-sidebar a:hover{background:rgba(0,128,128,.15);color:#fff}
-        .admin-sidebar a.active{background:rgba(0,128,128,.2);border-left-color:var(--accent-teal);color:#fff}
-        .admin-sidebar a i{width:20px;text-align:center}
+        .admin-sidebar a{display:flex;align-items:center;gap:10px;padding:9px 16px;color:#cbd5e1;text-decoration:none;font-weight:500;font-size:14px;cursor:pointer;border-left:3px solid transparent}
+        .admin-sidebar a:hover,.admin-sidebar a.active{background:rgba(0,128,128,.2);color:#fff}
+        .admin-sidebar a.active{border-left-color:var(--accent-teal)}
         .admin-content{flex:1;padding:24px;overflow-y:auto;background:#f0f2f5}
         .admin-section{display:none;animation:fadeUp .3s ease}
         .admin-section.active{display:block}
         @keyframes fadeUp{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
         .stats-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:14px;margin-bottom:20px}
-        .stat-card{background:#fff;padding:16px 14px;border-radius:10px;border:1px solid #e2e8f0;display:flex;align-items:center;gap:12px;box-shadow:0 2px 6px rgba(0,0,0,.03);transition:.2s}
-        .stat-card:hover{box-shadow:0 6px 16px rgba(0,0,0,.06);transform:translateY(-2px)}
+        .stat-card{background:#fff;padding:16px 14px;border-radius:10px;border:1px solid #e2e8f0;display:flex;align-items:center;gap:12px}
         .stat-card .icon{width:44px;height:44px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:20px;flex-shrink:0}
-        .stat-card .icon.blue{background:#dbeafe;color:#2563eb}
-        .stat-card .icon.green{background:#d1fae5;color:#059669}
-        .stat-card .icon.red{background:#fee2e2;color:#dc2626}
-        .stat-card .icon.purple{background:#ede9fe;color:#7c3aed}
-        .stat-card .icon.orange{background:#fef3c7;color:#d97706}
-        .stat-card .icon.teal{background:#ccfbf1;color:#0d9488}
+        .stat-card .icon.blue{background:#dbeafe;color:#2563eb}.stat-card .icon.green{background:#d1fae5;color:#059669}.stat-card .icon.red{background:#fee2e2;color:#dc2626}.stat-card .icon.purple{background:#ede9fe;color:#7c3aed}.stat-card .icon.orange{background:#fef3c7;color:#d97706}.stat-card .icon.teal{background:#ccfbf1;color:#0d9488}
         .stat-card .info h4{font-size:22px;font-weight:700;margin:0}
         .stat-card .info p{font-size:12px;margin:2px 0 0;color:#64748b}
         .table-wrap{background:#fff;border:1px solid #e2e8f0;border-radius:10px;overflow:auto;margin-top:10px}
         .table-wrap table{width:100%;border-collapse:collapse;font-size:14px}
-        .table-wrap th{background:#f8fafc;font-weight:600;text-align:left;padding:10px 14px;border-bottom:2px solid #e2e8f0;font-size:12px;text-transform:uppercase;letter-spacing:.3px}
+        .table-wrap th{background:#f8fafc;font-weight:600;text-align:left;padding:10px 14px;border-bottom:2px solid #e2e8f0;font-size:12px;text-transform:uppercase}
         .table-wrap td{padding:9px 14px;border-bottom:1px solid #e2e8f0}
         .badge-status{display:inline-block;padding:2px 12px;border-radius:20px;font-size:12px;font-weight:600}
-        .badge-status.paid{background:#d1fae5;color:#065f46}
-        .badge-status.unpaid{background:#fee2e2;color:#991b1b}
-        .badge-status.pending{background:#fef3c7;color:#92400e}
-        .badge-status.process{background:#dbeafe;color:#1e40af}
-        .badge-status.done{background:#e0e7ff;color:#3730a3}
-        .btn{display:inline-flex;align-items:center;gap:6px;padding:6px 16px;border-radius:6px;font-weight:600;font-size:13px;border:none;cursor:pointer;transition:.2s;background:#f1f5f9;color:#1e293b;border:1px solid #e2e8f0}
+        .badge-status.paid{background:#d1fae5;color:#065f46}.badge-status.unpaid{background:#fee2e2;color:#991b1b}.badge-status.pending{background:#fef3c7;color:#92400e}.badge-status.process{background:#dbeafe;color:#1e40af}.badge-status.done{background:#e0e7ff;color:#3730a3}
+        .btn{display:inline-flex;align-items:center;gap:6px;padding:6px 16px;border-radius:6px;font-weight:600;font-size:13px;border:none;cursor:pointer;background:#f1f5f9;color:#1e293b;border:1px solid #e2e8f0}
         .btn-primary{background:var(--accent-teal);color:#fff;border-color:var(--accent-teal)}
-        .btn-primary:hover{background:#006666}
         .btn-red{background:var(--urgent-red);color:#fff;border-color:var(--urgent-red)}
-        .btn-red:hover{background:#b82d2f}
-        .btn-outline{background:transparent;border:1px solid #e2e8f0}
         .btn-sm{padding:3px 10px;font-size:12px}
         .btn-gold{background:#d4af37;color:#fff;border-color:#d4af37}
-        .btn-gold:hover{background:#b8960e}
         .btn-success{background:#22c55e;color:#fff;border-color:#22c55e}
-        .btn-success:hover{background:#16a34a}
-        .btn:disabled{opacity:.6;cursor:not-allowed;pointer-events:none}
+        .btn-outline{background:transparent}
         .form-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;background:#fff;padding:16px;border-radius:10px;border:1px solid #e2e8f0;margin-bottom:16px}
         .form-grid label{font-weight:600;font-size:13px;display:flex;flex-direction:column;gap:4px}
         .form-grid label input,.form-grid label select{padding:7px 10px;border-radius:6px;border:1px solid #e2e8f0;background:#f8fafc;font-size:14px}
-        .form-grid label input:focus,.form-grid label select:focus{outline:2px solid var(--accent-teal)}
         .toolbar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:12px}
         .toolbar .search-box{display:flex;align-items:center;background:#fff;border:1px solid #e2e8f0;border-radius:6px;padding:0 12px;flex:1;min-width:150px}
         .toolbar .search-box input{border:none;background:transparent;padding:7px 6px;font-size:14px;width:100%;outline:none}
@@ -426,97 +451,14 @@
         .settings-group{background:#fff;padding:20px;border-radius:10px;border:1px solid #e2e8f0;margin-bottom:16px}
         .settings-group label{font-weight:600;display:block;margin:12px 0 4px;font-size:13px}
         .settings-group input,.settings-group textarea{width:100%;padding:8px 12px;border:1px solid #e2e8f0;border-radius:6px;font-size:14px}
-        .settings-group textarea{resize:vertical;min-height:60px}
-
         body.admin-dark #adminPanelContainer{background:#0f172a}
         body.admin-dark .admin-content{background:#0f172a}
         body.admin-dark .stat-card,body.admin-dark .table-wrap,body.admin-dark .form-grid,body.admin-dark .template-box,body.admin-dark .settings-group{background:#1e293b;border-color:#334155;color:#f1f5f9}
-        body.admin-dark .stat-card .info p{color:#94a3b8}
         body.admin-dark .table-wrap th{background:#0f172a;color:#94a3b8}
         body.admin-dark .table-wrap td{border-color:#334155}
         body.admin-dark .form-grid label input,body.admin-dark .form-grid label select{background:#0f172a;border-color:#334155;color:#f1f5f9}
-        body.admin-dark .badge-status.paid{background:#064e3b;color:#6ee7b7}
-        body.admin-dark .badge-status.unpaid{background:#7f1d1d;color:#fca5a5}
-        body.admin-dark .badge-status.pending{background:#78350f;color:#fcd34d}
-        body.admin-dark .badge-status.process{background:#1e3a5f;color:#93c5fd}
-        body.admin-dark .badge-status.done{background:#312e81;color:#a5b4fc}
-        body.admin-dark .pay-confirm-content{background:#1e293b;color:#f1f5f9}
-        body.admin-dark .pay-confirm-content .pay-detail-row{border-color:#334155}
-        body.admin-dark .pay-confirm-content .pay-detail-row .label{color:#94a3b8}
-        body.admin-dark .pay-confirm-content .pay-amount-large{background:#0f172a;color:#f1f5f9}
-        body.admin-dark .pay-confirm-content .pay-method-group label{background:#0f172a;color:#e2e8f0}
-        body.admin-dark .pay-confirm-content .pay-method-group label.selected{border-color:var(--accent-teal);background:#134e4a}
-        body.admin-dark .pay-confirm-content .pay-btns .btn-cancel{background:#334155;color:#e2e8f0}
-        body.admin-dark .invoice-modal-content{background:#1e293b;color:#f1f5f9}
-        body.admin-dark .invoice-print-area .invoice-header h2{color:#f1f5f9}
-        body.admin-dark .invoice-print-area table th{background:#0f172a;border-color:#334155}
-        body.admin-dark .invoice-print-area table td{border-color:#334155}
 
-        @media (max-width:1024px){
-            .hero-inner{grid-template-columns:1fr;gap:40px}
-            .hero-left h1{font-size:2.4rem}
-            .hero-img-wrap img{height:340px}
-            .hero-float-card.fc-1{left:10px}
-            .hero-float-card.fc-2{right:10px}
-            .cat-grid{grid-template-columns:repeat(4,1fr)}
-            .why-wrap{grid-template-columns:1fr;gap:32px}
-            .why-img img{height:340px}
-            .steps-grid{grid-template-columns:1fr}
-            .visit-wrap{grid-template-columns:1fr}
-            .footer-inner{grid-template-columns:1fr 1fr}
-            .trust-strip-inner{grid-template-columns:1fr 1fr}
-            .trust-item:nth-child(2){border-right:none}
-        }
-        @media (max-width:768px){
-            header{flex-direction:column;text-align:center;padding:12px 16px}
-            .header-search{max-width:100%;width:100%;order:3}
-            header nav{justify-content:center;margin-top:6px;order:4;width:100%}
-            .header-logo .logo-main{font-size:1.3rem}
-            .hero-new{padding:44px 5% 56px}
-            .hero-left h1{font-size:1.9rem}
-            .hero-trust{gap:20px}
-            .hero-trust strong{font-size:1.3rem}
-            .hero-img-wrap img{height:260px}
-            .hero-float-card{padding:10px 14px}
-            .hero-float-card .fc-icon{width:34px;height:34px;font-size:15px}
-            .hero-float-card .fc-title{font-size:11.5px}
-            .hero-float.hero-float-card .fc-sub{font-size:10px}
-            .cat-grid{grid-template-columns:repeat(3,1fr)}
-            .section{padding:44px 5%}
-            .section-head h2{font-size:1.6rem}
-            .why-features{grid-template-columns:1fr}
-            .test-grid{grid-template-columns:1fr}
-            .pkg-grid{grid-template-columns:1fr}
-            .cta-banner{padding:40px 24px;margin:0 5% 44px}
-            .cta-banner h2{font-size:1.5rem}
-            .footer-inner{grid-template-columns:1fr;gap:28px}
-            .footer-bottom{flex-direction:column;text-align:center}
-            .trust-strip-inner{grid-template-columns:1fr}
-            .trust-item{border-right:none;border-bottom:1px solid #f1f5f9}
-            .trust-item:last-child{border-bottom:none}
-            .whatsapp-float{padding:12px 16px;font-size:13px;bottom:16px;right:16px}
-            .whatsapp-float span{display:none}
-            .admin-body{flex-direction:column}
-            .admin-sidebar{width:100%;display:flex;flex-wrap:nowrap;overflow-x:auto;padding:8px 0}
-            .admin-sidebar a{white-space:nowrap;padding:8px 14px;border-left:none;border-bottom:3px solid transparent}
-            .admin-sidebar a.active{border-bottom-color:var(--accent-teal);border-left:none}
-            .admin-sidebar .nav-label{display:none}
-            .stats-grid{grid-template-columns:1fr 1fr}
-            .pay-method-group label{font-size:12px;padding:4px 12px}
-            .portal-header h1{font-size:1.3rem}
-            .portal-body{padding:1.2rem}
-        }
-        @media (max-width:480px){
-            .hero-left h1{font-size:1.5rem}
-            .cat-grid{grid-template-columns:repeat(2,1fr)}
-            .hero-trust{gap:14px}
-            .hero-trust strong{font-size:1.1rem}
-            .hero-trust span{font-size:10.5px}
-            .section-head h2{font-size:1.35rem}
-            .strip-content{flex-direction:column;gap:10px}
-        }
-
-        /* RAJAN PATH LAB HD PHOTO GALLERY */
+        /* GALLERY CSS */
         .rpl-gallery-section{background:#f3f7fb;padding:68px 5%;border-bottom:1px solid var(--border)}
         .rpl-gallery-wrap{max-width:1240px;margin:0 auto}
         .rpl-gallery-heading{text-align:center;max-width:760px;margin:0 auto 34px}
@@ -524,7 +466,7 @@
         .rpl-gallery-heading h2{color:var(--primary-blue);font-size:clamp(1.7rem,3vw,2.4rem);margin:9px 0}
         .rpl-gallery-heading p{color:var(--muted);margin:0;font-size:14px}
         .rpl-gallery-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
-        .rpl-gallery-card{min-width:0;background:#fff;border:1px solid #dfe8f0;border-radius:18px;overflow:hidden;box-shadow:0 10px 28px rgba(10,37,64,.09);transition:transform .22s,box-shadow .22s}
+        .rpl-gallery-card{min-width:0;background:#fff;border:1px solid #dfe8f0;border-radius:18px;overflow:hidden;box-shadow:0 10px 28px rgba(10,37,64,.09);transition:.22s}
         .rpl-gallery-card:hover{transform:translateY(-4px);box-shadow:0 18px 38px rgba(10,37,64,.15)}
         .rpl-gallery-card a{display:block;background:#e9eff5;overflow:hidden;aspect-ratio:16/10}
         .rpl-gallery-card img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .35s}
@@ -533,40 +475,59 @@
         .rpl-gallery-card h3{color:var(--primary-blue);font-size:1rem;margin:0 0 5px}
         .rpl-gallery-card p{color:var(--muted);font-size:13px;line-height:1.55;margin:0}
         .rpl-gallery-caption{text-align:center;color:var(--muted);font-size:12px;margin:24px 0 0}
-        @media(max-width:900px){.rpl-gallery-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}}
-        @media(max-width:560px){.rpl-gallery-section{padding:46px 4%}.rpl-gallery-grid{grid-template-columns:1fr;gap:14px}.rpl-gallery-card a{aspect-ratio:16/9}.rpl-gallery-card-body{padding:14px 15px}}
 
+        @media (max-width:1024px){
+            .hero-inner{grid-template-columns:1fr;gap:40px}.hero-left h1{font-size:2.4rem}.hero-img-wrap img{height:340px}
+            .hero-float-card.fc-1{left:10px}.hero-float-card.fc-2{right:10px}
+            .cat-grid{grid-template-columns:repeat(4,1fr)}.why-wrap{grid-template-columns:1fr;gap:32px}.why-img img{height:340px}
+            .steps-grid{grid-template-columns:1fr}.visit-wrap{grid-template-columns:1fr}.footer-inner{grid-template-columns:1fr 1fr}
+            .trust-strip-inner{grid-template-columns:1fr 1fr}.trust-item:nth-child(2){border-right:none}
+            .rpl-gallery-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+        }
+        @media (max-width:768px){
+            header{flex-direction:column;text-align:center;padding:12px 16px}
+            .header-search{max-width:100%;width:100%;order:3}
+            header nav{justify-content:center;margin-top:6px;order:4;width:100%}
+            .hero-new{padding:44px 5% 56px}.hero-left h1{font-size:1.9rem}
+            .hero-trust{gap:20px}.hero-trust strong{font-size:1.3rem}.hero-img-wrap img{height:260px}
+            .cat-grid{grid-template-columns:repeat(3,1fr)}.section{padding:44px 5%}.section-head h2{font-size:1.6rem}
+            .why-features{grid-template-columns:1fr}.test-grid{grid-template-columns:1fr}.pkg-grid{grid-template-columns:1fr}
+            .cta-banner{padding:40px 24px;margin:0 5% 44px}.cta-banner h2{font-size:1.5rem}
+            .footer-inner{grid-template-columns:1fr;gap:28px}.footer-bottom{flex-direction:column;text-align:center}
+            .trust-strip-inner{grid-template-columns:1fr}.trust-item{border-right:none;border-bottom:1px solid #f1f5f9}
+            .whatsapp-float{padding:12px 16px;bottom:16px;right:16px}.whatsapp-float span{display:none}
+            .ai-chat-fab{bottom:16px;left:16px;padding:12px 18px;font-size:13px}
+            .ai-chat-window{bottom:84px;left:16px;height:480px}
+            .admin-body{flex-direction:column}.admin-sidebar{width:100%;display:flex;overflow-x:auto;padding:8px 0}
+            .admin-sidebar a{white-space:nowrap;border-left:none;border-bottom:3px solid transparent}
+            .admin-sidebar a.active{border-bottom-color:var(--accent-teal);border-left:none}
+            .admin-sidebar .nav-label{display:none}.stats-grid{grid-template-columns:1fr 1fr}
+            .portal-header h1{font-size:1.3rem}.portal-body{padding:1.2rem}
+        }
+        @media (max-width:480px){
+            .hero-left h1{font-size:1.5rem}.cat-grid{grid-template-columns:repeat(2,1fr)}
+            .hero-trust{gap:14px}.hero-trust strong{font-size:1.1rem}.section-head h2{font-size:1.35rem}
+            .rpl-gallery-grid{grid-template-columns:1fr}
+        }
     </style>
 </head>
-<body>
-
-    <!-- PRELOADER -->
+<body>    <!-- PRELOADER -->
     <div id="preloader">
         <div class="preloader-dna-container">
             <div class="preloader-pulse-ring"></div>
             <div class="preloader-pulse-ring"></div>
             <div class="dna-strand"></div>
             <div class="dna-strand"></div>
-            <div class="dna-rung"></div>
-            <div class="dna-rung"></div>
-            <div class="dna-rung"></div>
-            <div class="dna-rung"></div>
-            <div class="dna-rung"></div>
-            <div class="dna-rung"></div>
+            <div class="dna-rung"></div><div class="dna-rung"></div><div class="dna-rung"></div><div class="dna-rung"></div><div class="dna-rung"></div><div class="dna-rung"></div>
         </div>
         <div class="preloader-logo">RAJAN <span>PATH LAB</span></div>
         <div class="preloader-tagline">✦ Precision Diagnostics ✦</div>
-        <div class="preloader-dot-container">
-            <div class="preloader-dot"></div>
-            <div class="preloader-dot"></div>
-            <div class="preloader-dot"></div>
-            <div class="preloader-dot"></div>
-        </div>
+        <div class="preloader-dot-container"><div class="preloader-dot"></div><div class="preloader-dot"></div><div class="preloader-dot"></div><div class="preloader-dot"></div></div>
     </div>
 
     <div id="toastContainer"></div>
 
-    <!-- TOP BAR -->
+    <!-- TOP BAR (NABL REMOVED ✔) -->
     <div class="topbar">
         <div class="topbar-left">
             <span><i class="fas fa-map-marker-alt"></i> Manahar Bhushra, Pandwa Patan Road</span>
@@ -575,7 +536,7 @@
         <div class="topbar-right">
             <a href="tel:+918709946177"><i class="fas fa-phone"></i> 8709946177</a>
             <a href="tel:+919931002450"><i class="fas fa-phone"></i> 9931002450</a>
-            <span class="topbar-badge"><i class="fas fa-check-circle" style="color:#4ade80;"></i> NABL Certified</span>
+            <span class="topbar-badge"><i class="fas fa-check-circle" style="color:#4ade80;"></i> Trusted by 15,000+ Patients</span>
         </div>
     </div>
 
@@ -592,33 +553,29 @@
             <input type="text" id="heroSearchInput" placeholder="Search tests, packages, health checkups..." />
             <button id="heroSearchBtn"><i class="fas fa-search"></i></button>
         </div>
-        
-        <!-- NAVIGATION UPDATED AS REQUESTED -->
         <nav>
             <a href="#">Home</a>
             <a href="tests.html">Tests</a>
             <a href="book.html">Book Test</a>
             <a href="#about">About</a>
             <a href="#gallery">Lab Gallery</a>
+            <a href="#health-tools">Free Health Tools</a>
             <button class="patient-portal-btn" id="openPatientPortalBtn"><i class="fas fa-file-pdf"></i> My Reports</button>
             <button class="admin-login-btn" id="openLoginBtn"><i class="fas fa-lock"></i> Admin</button>
         </nav>
     </header>
 
-    <!-- HERO SECTION -->
+    <!-- HERO (REAL LAB PHOTO ✔ | NABL CARD DELETED ✔) -->
     <section class="hero-new">
         <div class="hero-inner">
             <div class="hero-left">
-                <div class="hero-badge"><i class="fas fa-shield-alt"></i> Trusted by 150,00+ Patients</div>
+                <div class="hero-badge"><i class="fas fa-shield-alt"></i> Trusted by 15,000+ Patients</div>
                 <h1>Reliable Diagnostics with <span>Advanced Technology</span></h1>
                 <p>Book blood tests, health packages &amp; full-body checkups from the comfort of your home. Get accurate reports delivered digitally within 24 hours.</p>
-                
-                <!-- HERO BUTTONS UPDATED AS REQUESTED -->
                 <div class="hero-cta">
                     <a class="btn-hero-primary" href="book.html"><i class="fas fa-calendar-check"></i> Book Test</a>
                     <button class="btn-hero-secondary" id="openPatientPortalBtn2"><i class="fas fa-file-pdf"></i> My Reports</button>
                 </div>
-                
                 <div class="hero-trust">
                     <div><strong>15K+</strong><span>Happy Patients</span></div>
                     <div><strong>10+</strong><span>Years Experience</span></div>
@@ -628,15 +585,9 @@
             </div>
             <div class="hero-right">
                 <div class="hero-img-wrap">
-                    <img src="https://images.unsplash.com/photo-1579154204601-01588f351e67?w=800&auto=format&fit=crop" alt="Rajan Path Lab - Advanced Diagnostics" />
+                    <img src="lab-hero.jpg" alt="Rajan Path Lab - Reception & Diagnostic Equipment" />
                 </div>
-                <div class="hero-float-card fc-1">
-                    <div class="fc-icon" style="background:#d1fae5;color:#059669;"><i class="fas fa-certificate"></i></div>
-                    <div>
-                        <div class="fc-title">NABL Certified</div>
-                        <div class="fc-sub">Quality Assured</div>
-                    </div>
-                </div>
+                <!-- fc-1 NABL CARD PERMANENTLY DELETED ✔ -->
                 <div class="hero-float-card fc-2">
                     <div class="fc-icon" style="background:#dbeafe;color:#2563eb;"><i class="fas fa-bolt"></i></div>
                     <div>
@@ -648,7 +599,7 @@
         </div>
     </section>
 
-    <!-- ADDRESS & PHONE STRIP (RESTORED) -->
+    <!-- STRIP -->
     <div class="strip">
         <div class="strip-content">
             <div class="strip-item"><i class="fas fa-map-marker-alt"></i> Manahar Bhushra Pandwa Patan Road</div>
@@ -656,7 +607,7 @@
         </div>
     </div>
 
-    <!-- ABOUT SECTION (RESTORED) -->
+    <!-- ABOUT -->
     <section id="about" style="background:white; padding: 60px 5%; border-bottom: 1px solid var(--border);">
         <div class="about-container" style="max-width: 1200px; margin: 0 auto;">
             <div class="about-text">
@@ -671,13 +622,12 @@
                 </div>
             </div>
             <div style="text-align:center;">
-                <img src="https://cdn-icons-png.flaticon.com/512/3063/3063205.png" alt="Medical Icon" style="width:180px;opacity:0.9;">
+                <img src="lab-blood-collection.jpg" alt="Blood collection at Rajan Path Lab" style="width:340px;border-radius:18px;box-shadow:var(--shadow-lg);">
             </div>
         </div>
     </section>
 
-
-    <!-- RAJAN PATH LAB HD PHOTO GALLERY -->
+    <!-- GALLERY -->
     <section id="gallery" class="rpl-gallery-section" aria-labelledby="rpl-gallery-title">
         <div class="rpl-gallery-wrap">
             <div class="rpl-gallery-heading">
@@ -687,52 +637,40 @@
             </div>
             <div class="rpl-gallery-grid">
                 <article class="rpl-gallery-card">
-                    <a href="lab-exterior.webp?v=20261217" target="_blank" rel="noopener" aria-label="View the laboratory exterior photo in full size">
-                        <img src="lab-exterior.webp?v=20261217" alt="Rajan Path Lab exterior and main signboard" loading="lazy" decoding="async" width="900" height="675">
-                    </a>
+                    <a href="lab-exterior.webp?v=20261217" target="_blank" rel="noopener"><img src="lab-exterior.webp?v=20261217" alt="Rajan Path Lab exterior" loading="lazy" width="900" height="675"></a>
                     <div class="rpl-gallery-card-body"><h3>Our Laboratory</h3><p>Exterior view and main entrance of Rajan Path Lab.</p></div>
                 </article>
                 <article class="rpl-gallery-card">
-                    <a href="lab-equipment.webp?v=20261217" target="_blank" rel="noopener" aria-label="View the diagnostic equipment photo in full size">
-                        <img src="lab-equipment.webp?v=20261217" alt="Diagnostic machines and equipment inside Rajan Path Lab" loading="lazy" decoding="async" width="900" height="507">
-                    </a>
-                    <div class="rpl-gallery-card-body"><h3>Diagnostic Equipment</h3><p>Actual diagnostic machines and testing equipment used at our laboratory.</p></div>
+                    <a href="lab-equipment.webp?v=20261217" target="_blank" rel="noopener"><img src="lab-equipment.webp?v=20261217" alt="Diagnostic machines" loading="lazy" width="900" height="507"></a>
+                    <div class="rpl-gallery-card-body"><h3>Diagnostic Equipment</h3><p>Actual machines and testing equipment used at our lab.</p></div>
                 </article>
                 <article class="rpl-gallery-card">
-                    <a href="owner-rajan-chandra.webp?v=20261217" target="_blank" rel="noopener" aria-label="View owner Rajan Chandra's photo in full size">
-                        <img src="owner-rajan-chandra.webp?v=20261217" alt="Rajan Chandra, Owner and Proprietor of Rajan Path Lab" loading="lazy" decoding="async" width="900" height="423">
-                    </a>
+                    <a href="owner-rajan-chandra.webp?v=20261217" target="_blank" rel="noopener"><img src="owner-rajan-chandra.webp?v=20261217" alt="Rajan Chandra, Owner" loading="lazy" width="900" height="423"></a>
                     <div class="rpl-gallery-card-body"><h3>Rajan Chandra</h3><p>Owner and Proprietor, Rajan Path Lab.</p></div>
                 </article>
                 <article class="rpl-gallery-card">
-                    <a href="lab-staff-member.webp?v=20261217" target="_blank" rel="noopener" aria-label="View a laboratory team member's photo in full size">
-                        <img src="lab-staff-member.webp?v=20261217" alt="A Rajan Path Lab team member in a laboratory coat" loading="lazy" decoding="async" width="900" height="675">
-                    </a>
+                    <a href="lab-staff-member.webp?v=20261217" target="_blank" rel="noopener"><img src="lab-staff-member.webp?v=20261217" alt="Lab team member" loading="lazy" width="900" height="675"></a>
                     <div class="rpl-gallery-card-body"><h3>Our Team</h3><p>Meet a member of the Rajan Path Lab team.</p></div>
                 </article>
                 <article class="rpl-gallery-card">
-                    <a href="lab-information-display.webp?v=20261217" target="_blank" rel="noopener" aria-label="View the laboratory information display in full size">
-                        <img src="lab-information-display.webp?v=20261217" alt="Laboratory information and certificates on display" loading="lazy" decoding="async" width="900" height="510">
-                    </a>
-                    <div class="rpl-gallery-card-body"><h3>Laboratory Information</h3><p>Information and certificates displayed at the laboratory.</p></div>
+                    <a href="lab-information-display.webp?v=20261217" target="_blank" rel="noopener"><img src="lab-information-display.webp?v=20261217" alt="Lab information display" loading="lazy" width="900" height="510"></a>
+                    <div class="rpl-gallery-card-body"><h3>Laboratory Information</h3><p>Information displayed at the laboratory.</p></div>
                 </article>
                 <article class="rpl-gallery-card">
-                    <a href="lab-workstation.webp?v=20261217" target="_blank" rel="noopener" aria-label="View the laboratory workstation photo in full size">
-                        <img src="lab-workstation.webp?v=20261217" alt="Computer and microscope workstation at Rajan Path Lab" loading="lazy" decoding="async" width="900" height="506">
-                    </a>
-                    <div class="rpl-gallery-card-body"><h3>Lab Workstation</h3><p>Computer, microscope and day-to-day reporting workspace.</p></div>
+                    <a href="lab-workstation.webp?v=20261217" target="_blank" rel="noopener"><img src="lab-workstation.webp?v=20261217" alt="Lab workstation" loading="lazy" width="900" height="506"></a>
+                    <div class="rpl-gallery-card-body"><h3>Lab Workstation</h3><p>Computer, microscope and reporting workspace.</p></div>
                 </article>
             </div>
             <p class="rpl-gallery-caption">RAJAN PATH LAB • Manahar Bhushra, Pandwa–Patan Road, Palamu, Jharkhand</p>
         </div>
     </section>
 
-    <!-- TRUST STRIP -->
+    <!-- TRUST STRIP (NABL REMOVED ✔) -->
     <div class="trust-strip">
         <div class="trust-strip-inner">
             <div class="trust-item">
-                <div class="ti-icon" style="background:#d1fae5;color:#059669;"><i class="fas fa-certificate"></i></div>
-                <div class="ti-text"><strong>NABL Certified Lab</strong><span>Highest quality standards</span></div>
+                <div class="ti-icon" style="background:#d1fae5;color:#059669;"><i class="fas fa-microscope"></i></div>
+                <div class="ti-text"><strong>Advanced Lab</strong><span>Modern diagnostic machines</span></div>
             </div>
             <div class="trust-item">
                 <div class="ti-icon" style="background:#dbeafe;color:#2563eb;"><i class="fas fa-house-chimney-medical"></i></div>
@@ -749,7 +687,65 @@
         </div>
     </div>
 
+    <!-- ═══════ FREE HEALTH TOOLS (NEW ✔) ═══════ -->
+    <section class="section" id="health-tools">
+        <div class="section-head">
+            <div class="eyebrow"><i class="fas fa-heart-pulse"></i> 100% Free</div>
+            <h2>Free Health Tools</h2>
+            <p>Apni health ab khud check kariye — BMI, Ideal Weight, Water Intake aur Calories. Sab kuch FREE!</p>
+        </div>
+        <div class="tools-grid">
+            <div class="tool-card">
+                <div class="tool-icon" style="background:#dbeafe;color:#2563eb;"><i class="fas fa-weight"></i></div>
+                <h3>BMI Calculator</h3>
+                <div class="tool-desc">Check kariye apna Body Mass Index</div>
+                <input type="number" id="bmiHeight" placeholder="Height (cm) — e.g. 165" />
+                <input type="number" id="bmiWeight" placeholder="Weight (kg) — e.g. 65" />
+                <button class="tool-btn" id="bmiBtn"><i class="fas fa-calculator"></i> Calculate BMI</button>
+                <div class="tool-result" id="bmiResult">Result yahan dikhega</div>
+                <div class="bmi-scale"><div style="background:#60a5fa;"></div><div style="background:#22c55e;"></div><div style="background:#f59e0b;"></div><div style="background:#ef4444;"></div></div>
+                <div class="bmi-marker">Underweight · Normal · Overweight · Obese</div>
+            </div>
+            <div class="tool-card">
+                <div class="tool-icon" style="background:#d1fae5;color:#059669;"><i class="fas fa-ruler-vertical"></i></div>
+                <h3>Ideal Weight</h3>
+                <div class="tool-desc">Height ke anusar ideal weight janiye</div>
+                <input type="number" id="iwHeight" placeholder="Height (cm) — e.g. 170" />
+                <select id="iwGender"><option value="male">👨 Male</option><option value="female">👩 Female</option></select>
+                <button class="tool-btn" id="iwBtn"><i class="fas fa-check"></i> Check Ideal Weight</button>
+                <div class="tool-result" id="iwResult">Result yahan dikhega</div>
+            </div>
+            <div class="tool-card">
+                <div class="tool-icon" style="background:#e0f2fe;color:#0284c7;"><i class="fas fa-glass-water"></i></div>
+                <h3>Water Intake</h3>
+                <div class="tool-desc">Daily kitna paani piye?</div>
+                <input type="number" id="waterWeight" placeholder="Weight (kg) — e.g. 70" />
+                <input type="number" id="waterMin" placeholder="Exercise (minutes/day) — e.g. 30" />
+                <button class="tool-btn" id="waterBtn"><i class="fas fa-tint"></i> Calculate Water Need</button>
+                <div class="tool-result" id="waterResult">Result yahan dikhega</div>
+            </div>
+            <div class="tool-card">
+                <div class="tool-icon" style="background:#fef3c7;color:#d97706;"><i class="fas fa-fire"></i></div>
+                <h3>Daily Calories</h3>
+                <div class="tool-desc">Kitni calories chahiye daily?</div>
+                <input type="number" id="calAge" placeholder="Age (years)" />
+                <select id="calGender"><option value="male">👨 Male</option><option value="female">👩 Female</option></select>
+                <input type="number" id="calWeight" placeholder="Weight (kg)" />
+                <input type="number" id="calHeight" placeholder="Height (cm)" />
+                <select id="calActivity">
+                    <option value="1.2">🛋️ Low Activity</option>
+                    <option value="1.375" selected>🚶 Light Exercise</option>
+                    <option value="1.55">🏃 Moderate Exercise</option>
+                    <option value="1.725">💪 Heavy Exercise</option>
+                </select>
+                <button class="tool-btn" id="calBtn"><i class="fas fa-bolt"></i> Calculate Calories</button>
+                <div class="tool-result" id="calResult">Result yahan dikhega</div>
+            </div>
+        </div>
+    </section>
+
     <!-- CATEGORIES -->
+    <div class="section-alt">
     <section class="section" id="categories">
         <div class="section-head">
             <div class="eyebrow"><i class="fas fa-th-large"></i> Popular Categories</div>
@@ -767,9 +763,7 @@
             <a href="#tests" class="cat-card"><div class="cat-icon" style="background:#fef9c3;color:#ca8a04;"><i class="fas fa-bone"></i></div><div class="cat-name">Vitamins</div><div class="cat-count">5+ Tests</div></a>
         </div>
     </section>
-
-    <!-- TESTS -->
-    <div class="section-alt">
+    </div>    <!-- TESTS -->
     <section class="section" id="tests">
         <div class="section-head">
             <div class="eyebrow"><i class="fas fa-flask"></i> Popular Tests</div>
@@ -835,7 +829,6 @@
             </div>
         </div>
     </section>
-    </div>
 
     <!-- PACKAGES -->
     <section class="section" id="packages">
@@ -848,11 +841,7 @@
             <div class="pkg-card">
                 <h3>Basic Health Checkup</h3>
                 <div class="pkg-sub">Essential tests for regular monitoring</div>
-                <div class="pkg-price-row">
-                    <span class="pkg-price">₹999</span>
-                    <span class="pkg-mrp">₹1800</span>
-                    <span class="pkg-save">Save ₹801</span>
-                </div>
+                <div class="pkg-price-row"><span class="pkg-price">₹999</span><span class="pkg-mrp">₹1800</span><span class="pkg-save">Save ₹801</span></div>
                 <ul class="pkg-features">
                     <li><i class="fas fa-check-circle"></i> Complete Blood Count (CBC)</li>
                     <li><i class="fas fa-check-circle"></i> Blood Sugar (Fasting)</li>
@@ -867,11 +856,7 @@
                 <div class="pkg-ribbon">POPULAR</div>
                 <h3>Aarogyam C Pro</h3>
                 <div class="pkg-sub">Most comprehensive full-body checkup</div>
-                <div class="pkg-price-row">
-                    <span class="pkg-price">₹2,499</span>
-                    <span class="pkg-mrp">₹3,100</span>
-                    <span class="pkg-save">Save ₹6,01</span>
-                </div>
+                <div class="pkg-price-row"><span class="pkg-price">₹2,499</span><span class="pkg-mrp">₹3,100</span><span class="pkg-save">Save ₹601</span></div>
                 <ul class="pkg-features">
                     <li><i class="fas fa-check-circle"></i> 69 Parameters Covered</li>
                     <li><i class="fas fa-check-circle"></i> Complete Blood Count</li>
@@ -886,11 +871,7 @@
             <div class="pkg-card">
                 <h3>Full Body Checkup</h3>
                 <div class="pkg-sub">Complete health assessment</div>
-                <div class="pkg-price-row">
-                    <span class="pkg-price">₹1,955</span>
-                    <span class="pkg-mrp">₹2,300</span>
-                    <span class="pkg-save">Save ₹3,45</span>
-                </div>
+                <div class="pkg-price-row"><span class="pkg-price">₹1,955</span><span class="pkg-mrp">₹2,300</span><span class="pkg-save">Save ₹345</span></div>
                 <ul class="pkg-features">
                     <li><i class="fas fa-check-circle"></i> 45 Parameters Covered</li>
                     <li><i class="fas fa-check-circle"></i> CBC + ESR</li>
@@ -904,48 +885,27 @@
         </div>
     </section>
 
-    <!-- WHY CHOOSE US -->
+    <!-- WHY CHOOSE US (REAL LAB PHOTO ✔ BP PHOTO DELETED) -->
     <div class="section-alt">
     <section class="section">
         <div class="why-wrap">
             <div class="why-img">
-                <img src="https://images.unsplash.com/photo-1631815588090-d4bfec5b1ccb?w=800&auto=format&fit=crop" alt="Scientist working in Rajan Path Lab" />
+                <img src="lab-blood-collection.jpg" alt="Blood sample collection at Rajan Path Lab" />
                 <div class="why-img-badge">
                     <div class="wib-icon"><i class="fas fa-award"></i></div>
-                    <div>
-                        <strong>15+ Years</strong>
-                        <span>Trusted Diagnostics</span>
-                    </div>
+                    <div><strong>15+ Years</strong><span>Trusted Diagnostics</span></div>
                 </div>
             </div>
             <div class="why-content">
                 <h2>Why Choose Rajan Path Lab?</h2>
                 <p>We combine advanced technology with clinical expertise to deliver accurate, reliable, and timely diagnostic reports. Your health is our priority.</p>
                 <div class="why-features">
-                    <div class="why-feature">
-                        <div class="wf-icon"><i class="fas fa-microscope"></i></div>
-                        <div><strong>High-Precision Analyzers</strong><span>Latest diagnostic equipment</span></div>
-                    </div>
-                    <div class="why-feature">
-                        <div class="wf-icon"><i class="fas fa-shield-alt"></i></div>
-                        <div><strong>Zero-Error Protocol</strong><span>Double-verified results</span></div>
-                    </div>
-                    <div class="why-feature">
-                        <div class="wf-icon"><i class="fas fa-bolt"></i></div>
-                        <div><strong>Fast Digital Reports</strong><span>Within 24 hours</span></div>
-                    </div>
-                    <div class="why-feature">
-                        <div class="wf-icon"><i class="fas fa-rupee-sign"></i></div>
-                        <div><strong>Transparent Billing</strong><span>No hidden charges</span></div>
-                    </div>
-                    <div class="why-feature">
-                        <div class="wf-icon"><i class="fas fa-calendar-check"></i></div>
-                        <div><strong>7 Days Open</strong><span>Including Sundays</span></div>
-                    </div>
-                    <div class="why-feature">
-                        <div class="wf-icon"><i class="fas fa-user-md"></i></div>
-                        <div><strong>Expert Pathology</strong><span>Experienced team</span></div>
-                    </div>
+                    <div class="why-feature"><div class="wf-icon"><i class="fas fa-microscope"></i></div><div><strong>High-Precision Analyzers</strong><span>Latest diagnostic equipment</span></div></div>
+                    <div class="why-feature"><div class="wf-icon"><i class="fas fa-shield-alt"></i></div><div><strong>Zero-Error Protocol</strong><span>Double-verified results</span></div></div>
+                    <div class="why-feature"><div class="wf-icon"><i class="fas fa-bolt"></i></div><div><strong>Fast Digital Reports</strong><span>Within 24 hours</span></div></div>
+                    <div class="why-feature"><div class="wf-icon"><i class="fas fa-rupee-sign"></i></div><div><strong>Transparent Billing</strong><span>No hidden charges</span></div></div>
+                    <div class="why-feature"><div class="wf-icon"><i class="fas fa-calendar-check"></i></div><div><strong>7 Days Open</strong><span>Including Sundays</span></div></div>
+                    <div class="why-feature"><div class="wf-icon"><i class="fas fa-user-md"></i></div><div><strong>Expert Pathology</strong><span>Experienced team</span></div></div>
                 </div>
             </div>
         </div>
@@ -960,24 +920,9 @@
             <p>Getting your health checkup done is now easier than ever.</p>
         </div>
         <div class="steps-grid">
-            <div class="step-card">
-                <div class="step-num">1</div>
-                <div class="step-icon"><i class="fas fa-calendar-plus"></i></div>
-                <h3>Book Your Test</h3>
-                <p>Choose your test or package and book online or via WhatsApp in seconds.</p>
-            </div>
-            <div class="step-card">
-                <div class="step-num">2</div>
-                <div class="step-icon"><i class="fas fa-house-chimney-medical"></i></div>
-                <h3>Sample Collection</h3>
-                <p>Visit our lab or get a home collection at your convenience — just ₹50.</p>
-            </div>
-            <div class="step-card">
-                <div class="step-num">3</div>
-                <div class="step-icon"><i class="fas fa-file-medical-alt"></i></div>
-                <h3>Get Digital Reports</h3>
-                <p>Download your reports securely from our patient portal within 24 hours.</p>
-            </div>
+            <div class="step-card"><div class="step-num">1</div><div class="step-icon"><i class="fas fa-calendar-plus"></i></div><h3>Book Your Test</h3><p>Choose your test or package and book online or via WhatsApp in seconds.</p></div>
+            <div class="step-card"><div class="step-num">2</div><div class="step-icon"><i class="fas fa-house-chimney-medical"></i></div><h3>Sample Collection</h3><p>Visit our lab or get a home collection at your convenience — just ₹50.</p></div>
+            <div class="step-card"><div class="step-num">3</div><div class="step-icon"><i class="fas fa-file-medical-alt"></i></div><h3>Get Digital Reports</h3><p>Download your reports securely from our patient portal within 24 hours.</p></div>
         </div>
     </section>
 
@@ -992,22 +937,19 @@
         <div class="centers-grid">
             <div class="center-card">
                 <div class="cc-icon" style="background:#fee2e2;color:#dc2626;"><i class="fas fa-hospital-user"></i></div>
-                <h3>J R Medical</h3>
-                <div class="cc-person">Jitendra Kr Mehta</div>
+                <h3>J R Medical</h3><div class="cc-person">Jitendra Kr Mehta</div>
                 <p class="cc-addr">Chilbil Chowk, Manhar</p>
                 <span class="cc-tag"><i class="fas fa-clock"></i> Fasting Samples</span>
             </div>
             <div class="center-card">
                 <div class="cc-icon" style="background:#dbeafe;color:#2563eb;"><i class="fas fa-prescription-bottle-medical"></i></div>
-                <h3>Chandni Drug Store</h3>
-                <div class="cc-person">Prawesh Mehta</div>
+                <h3>Chandni Drug Store</h3><div class="cc-person">Prawesh Mehta</div>
                 <p class="cc-addr">Mehta Complex, Bhushra</p>
                 <span class="cc-tag"><i class="fas fa-clock"></i> Fasting Samples</span>
             </div>
             <div class="center-card">
                 <div class="cc-icon" style="background:#d1fae5;color:#059669;"><i class="fas fa-house-chimney"></i></div>
-                <h3>Home Collection</h3>
-                <div class="cc-person">Professional Pickup Service</div>
+                <h3>Home Collection</h3><div class="cc-person">Professional Pickup Service</div>
                 <p class="cc-addr">At your doorstep — safe &amp; hygienic</p>
                 <span class="cc-tag"><i class="fas fa-rupee-sign"></i> Only ₹50</span>
             </div>
@@ -1023,21 +965,9 @@
             <p>We collaborate with India's leading diagnostic labs for quality assurance.</p>
         </div>
         <div class="partner-grid">
-            <div class="partner-item">
-                <div class="p-icon" style="background:#ffedd5;color:#ff6600;"><i class="fas fa-microscope"></i></div>
-                <p>Thyrocare</p>
-                <span>India's Largest Diagnostic Chain</span>
-            </div>
-            <div class="partner-item">
-                <div class="p-icon" style="background:#fee2e2;color:#ed1c24;"><i class="fas fa-vials"></i></div>
-                <p>Dr. Lal PathLabs</p>
-                <span>Trusted Since 1949</span>
-            </div>
-            <div class="partner-item">
-                <div class="p-icon" style="background:#ede9fe;color:#662d91;"><i class="fas fa-flask"></i></div>
-                <p>Pathkind Labs</p>
-                <span>Advanced Diagnostics</span>
-            </div>
+            <div class="partner-item"><div class="p-icon" style="background:#ffedd5;color:#ff6600;"><i class="fas fa-microscope"></i></div><p>Thyrocare</p><span>India's Largest Diagnostic Chain</span></div>
+            <div class="partner-item"><div class="p-icon" style="background:#fee2e2;color:#ed1c24;"><i class="fas fa-vials"></i></div><p>Dr. Lal PathLabs</p><span>Trusted Since 1949</span></div>
+            <div class="partner-item"><div class="p-icon" style="background:#ede9fe;color:#662d91;"><i class="fas fa-flask"></i></div><p>Pathkind Labs</p><span>Advanced Diagnostics</span></div>
         </div>
     </section>
 
@@ -1053,26 +983,17 @@
             <div class="testi-card">
                 <div class="testi-stars">★★★★★</div>
                 <p class="testi-text">"Very professional and clean lab. Got my reports within 24 hours on WhatsApp. Highly recommended for anyone looking for accurate diagnostics."</p>
-                <div class="testi-user">
-                    <div class="testi-avatar">RS</div>
-                    <div><strong>Rajesh Sharma</strong><span>Regular Patient</span></div>
-                </div>
+                <div class="testi-user"><div class="testi-avatar">RS</div><div><strong>Rajesh Sharma</strong><span>Regular Patient</span></div></div>
             </div>
             <div class="testi-card">
                 <div class="testi-stars">★★★★★</div>
                 <p class="testi-text">"Home collection service is very convenient. The technician was punctual and professional. Reports were delivered digitally without any hassle."</p>
-                <div class="testi-user">
-                    <div class="testi-avatar">PK</div>
-                    <div><strong>Priya Kumari</strong><span>Home Collection</span></div>
-                </div>
+                <div class="testi-user"><div class="testi-avatar">PK</div><div><strong>Priya Kumari</strong><span>Home Collection</span></div></div>
             </div>
             <div class="testi-card">
                 <div class="testi-stars">★★★★★</div>
                 <p class="testi-text">"Best pathology lab in the area. Transparent pricing, no hidden charges, and the staff is very helpful. Been using their services for 3 years now."</p>
-                <div class="testi-user">
-                    <div class="testi-avatar">AM</div>
-                    <div><strong>Amit Mehta</strong><span>Loyal Customer</span></div>
-                </div>
+                <div class="testi-user"><div class="testi-avatar">AM</div><div><strong>Amit Mehta</strong><span>Loyal Customer</span></div></div>
             </div>
         </div>
     </section>
@@ -1097,22 +1018,10 @@
         </div>
         <div class="visit-wrap">
             <div class="visit-info">
-                <div class="visit-item">
-                    <div class="vi-icon"><i class="fas fa-map-marker-alt"></i></div>
-                    <div><strong>Address</strong><span>Manahar Bhushra, Pandwa Patan Road</span></div>
-                </div>
-                <div class="visit-item">
-                    <div class="vi-icon"><i class="fas fa-phone"></i></div>
-                    <div><strong>Phone</strong><span>8709946177 / 9931002450</span></div>
-                </div>
-                <div class="visit-item">
-                    <div class="vi-icon"><i class="fas fa-clock"></i></div>
-                    <div><strong>Working Hours</strong><span>Open 7 Days · 7:00 AM – 8:00 PM</span></div>
-                </div>
-                <div class="visit-item">
-                    <div class="vi-icon"><i class="fab fa-whatsapp"></i></div>
-                    <div><strong>WhatsApp</strong><span>Chat with us for bookings &amp; queries</span></div>
-                </div>
+                <div class="visit-item"><div class="vi-icon"><i class="fas fa-map-marker-alt"></i></div><div><strong>Address</strong><span>Manahar Bhushra, Pandwa Patan Road</span></div></div>
+                <div class="visit-item"><div class="vi-icon"><i class="fas fa-phone"></i></div><div><strong>Phone</strong><span>8709946177 / 9931002450</span></div></div>
+                <div class="visit-item"><div class="vi-icon"><i class="fas fa-clock"></i></div><div><strong>Working Hours</strong><span>Open 7 Days · 7:00 AM – 8:00 PM</span></div></div>
+                <div class="visit-item"><div class="vi-icon"><i class="fab fa-whatsapp"></i></div><div><strong>WhatsApp</strong><span>Chat with us for bookings &amp; queries</span></div></div>
             </div>
             <div class="visit-map">
                 <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3615.4217316374465!2d84.1485603!3d25.0232497!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x398da1c5188f6a91%3A0xc67e88383e589417!2sRajan%20Path%20Lab!5e0!3m2!1sen!2sin!4v1711234567890" allowfullscreen="" loading="lazy"></iframe>
@@ -1143,7 +1052,7 @@
                 <ul>
                     <li><a href="#tests">Tests &amp; Packages</a></li>
                     <li><a href="#packages">Health Packages</a></li>
-                    <li><a href="#centers">Collection Centers</a></li>
+                    <li><a href="#health-tools">Free Health Tools</a></li>
                     <li><a href="#visit">Visit Us</a></li>
                 </ul>
             </div>
@@ -1173,7 +1082,33 @@
 
     <a href="https://wa.me/918709946177" class="whatsapp-float"><i class="fab fa-whatsapp"></i> <span>Chat on WhatsApp</span></a>
 
-    <!-- ═══════════════ OLD MODALS & ADMIN PANEL (Unchanged Logic) ═══════════════ -->
+    <!-- ═══════ AI HEALTH ASSISTANT (NEW ✔) ═══════ -->
+    <button class="ai-chat-fab" id="aiChatFab"><i class="fas fa-robot"></i> AI Health Assistant <span class="ai-fab-dot"></span></button>
+    <div class="ai-chat-window" id="aiChatWindow">
+        <div class="ai-chat-header">
+            <div class="ai-bot-avatar"><i class="fas fa-user-nurse"></i></div>
+            <div class="ai-hd-info">
+                <strong>Rajan Health Assistant 🩺</strong>
+                <span><b>● Online</b> · Free 24×7 Health Help</span>
+            </div>
+            <button class="ai-chat-close" id="aiChatClose"><i class="fas fa-times"></i></button>
+        </div>
+        <div class="ai-chat-body" id="aiChatBody"></div>
+        <div class="ai-quick-row" id="aiQuickRow">
+            <button class="ai-chip" data-q="CBC test ka price kya hai?">💰 CBC Price</button>
+            <button class="ai-chip" data-q="Full body checkup package">📦 Full Body Package</button>
+            <button class="ai-chip" data-q="Kya fasting zaroori hai?">🍽️ Fasting Info</button>
+            <button class="ai-chip" data-q="Lab kab khula rehta hai?">🕐 Lab Timing</button>
+            <button class="ai-chip" data-q="Home collection available hai?">🏠 Home Collection</button>
+            <button class="ai-chip" data-q="Sugar ka test kitne ka hai?">🩸 Sugar Test</button>
+            <button class="ai-chip" data-q="Thyroid test price">🦋 Thyroid Price</button>
+            <button class="ai-chip" data-q="Report kaise download kare?">📄 Report Download</button>
+        </div>
+        <div class="ai-chat-input-row">
+            <input type="text" id="aiChatInput" placeholder="Apna sawal likhiye... (Hindi/English)" />
+            <button id="aiChatSend"><i class="fas fa-paper-plane"></i></button>
+        </div>
+    </div>    <!-- ═══════ OLD MODALS (Unchanged) ═══════ -->
     <div class="login-modal" id="loginModal">
         <div class="login-modal-content">
             <h3><i class="fas fa-lock"></i> Admin Login</h3>
@@ -1277,6 +1212,7 @@
         </div>
     </div>
 
+    <!-- ═══════ ADMIN PANEL ═══════ -->
     <div id="adminPanelWrapper">
         <div id="adminPanelContainer">
             <div class="admin-header">
@@ -1303,20 +1239,19 @@
                     <a data-section="security"><i class="fas fa-shield-alt"></i> Security</a>
                 </div>
                 <div class="admin-content">
-
                     <div class="admin-section active" id="sec-dashboard">
-                        <h2 style="text-align:left;"><i class="fas fa-chart-pie"></i> Dashboard</h2>
+                        <h2><i class="fas fa-chart-pie"></i> Dashboard</h2>
                         <div class="stats-grid">
                             <div class="stat-card"><div class="icon blue"><i class="fas fa-user-injured"></i></div><div class="info"><h4 id="dToday">0</h4><p>Today's Patients</p></div></div>
                             <div class="stat-card"><div class="icon green"><i class="fas fa-file-alt"></i></div><div class="info"><h4 id="dTotalReports">0</h4><p>Total Reports</p></div></div>
                             <div class="stat-card"><div class="icon red"><i class="fas fa-clock"></i></div><div class="info"><h4 id="dPending">0</h4><p>Pending Reports</p></div></div>
-                            <div class="stat-card"><div class="icon purple"><i class="fas fa-flask"></i></div><div class="info"><h4 id="dCulture">0</h4><p>Urine Culture Process</p></div></div>
-                            <div class="stat-card"><div class="icon orange"><i class="fas fa-money-bill-wave"></i></div><div class="info"><h4 id="dDue">0</h4><p>Due Payment Patients</p></div></div>
+                            <div class="stat-card"><div class="icon purple"><i class="fas fa-flask"></i></div><div class="info"><h4 id="dCulture">0</h4><p>Urine Culture</p></div></div>
+                            <div class="stat-card"><div class="icon orange"><i class="fas fa-money-bill-wave"></i></div><div class="info"><h4 id="dDue">0</h4><p>Due Payments</p></div></div>
                             <div class="stat-card"><div class="icon teal"><i class="fas fa-calendar-check"></i></div><div class="info"><h4 id="dRevenue">₹0</h4><p>Monthly Revenue</p></div></div>
                         </div>
                         <div style="display:grid;grid-template-columns:2fr 1fr;gap:16px;margin-bottom:20px;">
-                            <div class="card" style="background:#fff;border:1px solid #e2e8f0;border-radius:10px;padding:16px;"><h4><i class="fas fa-chart-line"></i> Weekly Reports</h4><canvas id="chartWeekly" style="max-height:180px;width:100%;"></canvas></div>
-                            <div class="card" style="background:#fff;border:1px solid #e2e8f0;border-radius:10px;padding:16px;"><h4><i class="fas fa-chart-pie"></i> Test-wise</h4><canvas id="chartPie" style="max-height:180px;width:100%;"></canvas></div>
+                            <div style="background:#fff;border:1px solid #e2e8f0;border-radius:10px;padding:16px;"><h4><i class="fas fa-chart-line"></i> Weekly Reports</h4><canvas id="chartWeekly" style="max-height:180px;"></canvas></div>
+                            <div style="background:#fff;border:1px solid #e2e8f0;border-radius:10px;padding:16px;"><h4><i class="fas fa-chart-pie"></i> Test-wise</h4><canvas id="chartPie" style="max-height:180px;"></canvas></div>
                         </div>
                         <div class="table-wrap">
                             <table><thead><tr><th>Patient</th><th>Test</th><th>Status</th><th>Due</th></tr></thead><tbody id="dRecentPatients"><tr><td colspan="4" style="text-align:center;padding:20px;">No patients yet</td></tr></tbody></table>
@@ -1324,86 +1259,71 @@
                     </div>
 
                     <div class="admin-section" id="sec-patients">
-                        <h2 style="text-align:left;"><i class="fas fa-users"></i> Patient Management <span class="premium-badge">QR</span></h2>
+                        <h2><i class="fas fa-users"></i> Patient Management <span class="premium-badge">QR</span></h2>
                         <div class="form-grid">
-                            <label>Patient ID <input type="text" id="patId" placeholder="Auto-generate or enter custom" list="patientIdList" /></label>
+                            <label>Patient ID <input type="text" id="patId" placeholder="Auto" list="patientIdList" /></label>
                             <label>Name <input type="text" id="patName" placeholder="Full name" /></label>
-                            <label>Phone <input type="text" id="patPhone" placeholder="9876543210 (optional)" /></label>
-                            <label>Test
-                                <input type="text" id="patTest" list="testList" placeholder="Type or select test" autocomplete="off" />
-                                <datalist id="testList">
-                                    <option value="LIVER FUNCTION TEST"><option value="KIDNEY FUNCTION TEST (Fasting)"><option value="LIPID PROFILE (Fasting)"><option value="THYROID PROFILE"><option value="BETA HCG"><option value="HBA1C (3 Month Sugar)"><option value="C-REACTIVE PROTEIN (CRP)"><option value="ANTISTREPTOLYSIN O (ASO)"><option value="R A FACTOR"><option value="HCG PREGNANCY TEST"><option value="URINE ROUTINE"><option value="URINE CULTURE"><option value="SEMEN ANALYSIS"><option value="MANTOUX TEST"><option value="HBSAG"><option value="VDRL"><option value="HIV"><option value="HCV"><option value="BLOOD UREA"><option value="SERUM CREATININE"><option value="URIC ACID (Fasting)"><option value="BLOOD SUGAR"><option value="COMPLETE BLOOD COUNT (CBC)"><option value="PLATELETS TEST"><option value="DENGUE NS1 IGG IGM"><option value="TYPHIDOT IGG IGM"><option value="WIDAL"><option value="OPTIMAL"><option value="TC DC"><option value="BT CT"><option value="ESR"><option value="SMEAR OF MP"><option value="HB"><option value="BLOOD GROUP"><option value="TOTAL PARASITE"><option value="SMEAR OF MP (Repeat)"><option value="BILIRUBIN TEST"><option value="MP WIDAL HB"><option value="OPTIMAL WIDAL HB"><option value="CBC MP WIDAL"><option value="CBC WIDAL"><option value="HB WIDAL"><option value="MP WIDAL"><option value="OPTIMAL WIDAL"><option value="SODIUM"><option value="POTASSIUM"><option value="CBC + WIDAL + OPTIMAL"><option value="URINE CULTURE (Advanced)"><option value="PLATELET COUNT"><option value="KIDNEY COMPLETE (KFT + Electrolytes)"><option value="PREGNANCY COMBO (HCG + CBC + Urine)"><option value="DENGUE COMPLETE (NS1 + IgG/IgM + CBC)"><option value="HS-CRP (High Sensitivity CRP)"><option value="VITAMIN B12"><option value="VITAMIN D3 (25-Hydroxy)"><option value="TSH (Thyroid Stimulating Hormone)"><option value="T3 (Triiodothyronine)"><option value="T4 (Thyroxine)"><option value="FREE T3"><option value="FREE T4"><option value="PROLACTIN"><option value="LH (Luteinizing Hormone)"><option value="FSH (Follicle Stimulating Hormone)"><option value="TESTOSTERONE (Total)"><option value="IRON STUDIES (Iron/TIBC/Ferritin)"><option value="CBC WIDAL BSR">
-                                </datalist>
-                            </label>
+                            <label>Phone <input type="text" id="patPhone" placeholder="9876543210" /></label>
+                            <label>Test <input type="text" id="patTest" list="testList" placeholder="Type or select" autocomplete="off" /></label>
                             <label>Status <select id="patStatus"><option>pending</option><option>process</option><option>done</option></select></label>
                             <label>Due <input type="number" id="patDue" placeholder="0" /></label>
-                            <div style="display:flex;gap:10px;align-items:flex-end;flex-wrap:wrap;">
+                            <div style="display:flex;gap:10px;align-items:flex-end;">
                                 <button class="btn btn-primary" id="addPatientBtn"><i class="fas fa-plus"></i> Add</button>
                                 <button class="btn btn-outline" id="clearPatientBtn"><i class="fas fa-undo"></i> Clear</button>
                             </div>
                         </div>
+                        <datalist id="testList">
+                            <option value="LIVER FUNCTION TEST"><option value="KIDNEY FUNCTION TEST (Fasting)"><option value="LIPID PROFILE (Fasting)"><option value="THYROID PROFILE"><option value="BETA HCG"><option value="HBA1C (3 Month Sugar)"><option value="C-REACTIVE PROTEIN (CRP)"><option value="URINE ROUTINE"><option value="URINE CULTURE"><option value="SEMEN ANALYSIS"><option value="HBSAG"><option value="VDRL"><option value="HIV"><option value="HCV"><option value="BLOOD UREA"><option value="SERUM CREATININE"><option value="URIC ACID (Fasting)"><option value="BLOOD SUGAR"><option value="COMPLETE BLOOD COUNT (CBC)"><option value="PLATELETS TEST"><option value="DENGUE NS1 IGG IGM"><option value="TYPHIDOT IGG IGM"><option value="WIDAL"><option value="ESR"><option value="SMEAR OF MP"><option value="HB"><option value="BLOOD GROUP"><option value="VITAMIN B12"><option value="VITAMIN D3 (25-Hydroxy)"><option value="TSH"><option value="IRON STUDIES (Iron/TIBC/Ferritin)">
+                        </datalist>
                         <div class="toolbar">
                             <div class="search-box"><i class="fas fa-search"></i><input type="text" id="patientSearch" placeholder="Search..." /></div>
                             <button class="btn btn-outline btn-sm" id="refreshPatients"><i class="fas fa-sync"></i></button>
                         </div>
                         <div class="table-wrap">
-                            <table><thead><tr><th>ID</th><th>Name</th><th>Phone</th><th>Test</th><th>Status</th><th>Due</th><th>QR</th><th>Action</th></tr></thead><tbody id="patientTableBody"><tr><td colspan="8" style="text-align:center;padding:20px;">Loading...</td></tr></tbody></table>
+                            <table><thead><tr><th>ID</th><th>Name</th><th>Phone</th><th>Test</th><th>Status</th><th>Due</th><th>QR</th><th>Action</th></tr></thead><tbody id="patientTableBody"><tr><td colspan="8">Loading...</td></tr></tbody></table>
                         </div>
                     </div>
 
                     <div class="admin-section" id="sec-reports">
-                        <h2 style="text-align:left;"><i class="fas fa-file-pdf"></i> Report Management</h2>
+                        <h2><i class="fas fa-file-pdf"></i> Report Management</h2>
                         <div class="form-grid">
                             <label>Patient ID <input type="text" id="reportPatientId" placeholder="RPL-062026-1186" list="patientIdList" /></label>
-                            <label>Test Name
-                                <input type="text" id="reportTestName" list="testList2" placeholder="Type or select test" autocomplete="off" />
-                                <datalist id="testList2">
-                                    <option value="LIVER FUNCTION TEST"><option value="KIDNEY FUNCTION TEST (Fasting)"><option value="LIPID PROFILE (Fasting)"><option value="THYROID PROFILE"><option value="BETA HCG"><option value="HBA1C (3 Month Sugar)"><option value="C-REACTIVE PROTEIN (CRP)"><option value="ANTISTREPTOLYSIN O (ASO)"><option value="R A FACTOR"><option value="HCG PREGNANCY TEST"><option value="URINE ROUTINE"><option value="URINE CULTURE"><option value="SEMEN ANALYSIS"><option value="MANTOUX TEST"><option value="HBSAG"><option value="VDRL"><option value="HIV"><option value="HCV"><option value="BLOOD UREA"><option value="SERUM CREATININE"><option value="URIC ACID (Fasting)"><option value="BLOOD SUGAR"><option value="COMPLETE BLOOD COUNT (CBC)"><option value="PLATELETS TEST"><option value="DENGUE NS1 IGG IGM"><option value="TYPHIDOT IGG IGM"><option value="WIDAL"><option value="OPTIMAL"><option value="TC DC"><option value="BT CT"><option value="ESR"><option value="SMEAR OF MP"><option value="HB"><option value="BLOOD GROUP"><option value="TOTAL PARASITE"><option value="SMEAR OF MP (Repeat)"><option value="BILIRUBIN TEST"><option value="MP WIDAL HB"><option value="OPTIMAL WIDAL HB"><option value="CBC MP WIDAL"><option value="CBC WIDAL"><option value="HB WIDAL"><option value="MP WIDAL"><option value="OPTIMAL WIDAL"><option value="SODIUM"><option value="POTASSIUM"><option value="CBC + WIDAL + OPTIMAL"><option value="URINE CULTURE (Advanced)"><option value="PLATELET COUNT"><option value="KIDNEY COMPLETE (KFT + Electrolytes)"><option value="PREGNANCY COMBO (HCG + CBC + Urine)"><option value="DENGUE COMPLETE (NS1 + IgG/IgM + CBC)"><option value="HS-CRP (High Sensitivity CRP)"><option value="VITAMIN B12"><option value="VITAMIN D3 (25-Hydroxy)"><option value="TSH (Thyroid Stimulating Hormone)"><option value="T3 (Triiodothyronine)"><option value="T4 (Thyroxine)"><option value="FREE T3"><option value="FREE T4"><option value="PROLACTIN"><option value="LH (Luteinizing Hormone)"><option value="FSH (Follicle Stimulating Hormone)"><option value="TESTOSTERONE (Total)"><option value="IRON STUDIES (Iron/TIBC/Ferritin)"><option value="CBC WIDAL BSR">
-                                </datalist>
-                            </label>
+                            <label>Test Name <input type="text" id="reportTestName" list="testList" placeholder="Type or select" autocomplete="off" /></label>
                             <label>PDF <input type="file" accept=".pdf" id="reportFile" /></label>
                             <label>Replace <select id="reportReplace"><option value="no">No</option><option value="yes">Yes</option></select></label>
-                            <div style="display:flex;gap:10px;align-items:flex-end;flex-wrap:wrap;">
+                            <div style="display:flex;gap:10px;align-items:flex-end;">
                                 <button class="btn btn-primary" id="uploadReportBtn"><i class="fas fa-upload"></i> Upload</button>
                                 <button class="btn btn-outline btn-sm" id="refreshReports"><i class="fas fa-sync"></i></button>
                             </div>
                         </div>
-                        <div id="uploadMessage" style="margin:10px 0; font-weight:bold; color:red;"></div>
+                        <div id="uploadMessage" style="margin:10px 0;font-weight:bold;color:red;"></div>
                         <div class="table-wrap">
-                            <table><thead><tr><th>Patient</th><th>Test</th><th>Uploaded</th><th>Action</th></tr></thead><tbody id="reportsTableBody"><tr><td colspan="4" style="text-align:center;padding:20px;">No reports</td></tr></tbody></table>
+                            <table><thead><tr><th>Patient</th><th>Test</th><th>Uploaded</th><th>Action</th></tr></thead><tbody id="reportsTableBody"><tr><td colspan="4">No reports</td></tr></tbody></table>
                         </div>
                     </div>
 
                     <div class="admin-section" id="sec-whatsapp">
-                        <h2 style="text-align:left;"><i class="fab fa-whatsapp" style="color:#25D366;"></i> WhatsApp System</h2>
+                        <h2><i class="fab fa-whatsapp" style="color:#25D366;"></i> WhatsApp System</h2>
                         <div class="template-box">
-                            <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;">
-                                <span><i class="fas fa-pen"></i> <strong>Custom Template</strong></span>
-                                <span class="badge-status paid"><i class="fas fa-bolt"></i> One-Click</span>
-                            </div>
+                            <span><i class="fas fa-pen"></i> <strong>Custom Template</strong></span>
                             <div class="msg-preview" id="whatsappPreview">Dear {patient}, your report for {test} is ready. Thank you.</div>
-                            <div style="margin-top:10px;display:flex;gap:8px;flex-wrap:wrap;">
+                            <div style="margin-top:10px;display:flex;gap:8px;">
                                 <button class="btn btn-primary" style="background:#25D366;border-color:#25D366;" id="sendWAPatient"><i class="fab fa-whatsapp"></i> To Patient</button>
                                 <button class="btn btn-primary" id="sendWADoctor"><i class="fas fa-user-md"></i> To Doctor</button>
                             </div>
                         </div>
-                        <div class="template-box">
-                            <h4><i class="fas fa-flask"></i> Urine Culture Under Process</h4>
-                            <div class="msg-preview" style="border-left-color:#7c3aed;">Dear {patient}, your Urine Culture is under process. Results in 48 hrs.</div>
-                            <button class="btn btn-primary" style="background:#7c3aed;border-color:#7c3aed;margin-top:8px;" id="sendUrineUpdate"><i class="fas fa-paper-plane"></i> Send Update</button>
-                        </div>
                         <div class="table-wrap">
-                            <table><thead><tr><th>Patient</th><th>Phone</th><th>Report</th><th>Status</th><th>Action</th></tr></thead><tbody id="whatsappPatientList"><tr><td colspan="5" style="text-align:center;padding:20px;">No patients</td></tr></tbody></table>
+                            <table><thead><tr><th>Patient</th><th>Phone</th><th>Report</th><th>Status</th><th>Action</th></tr></thead><tbody id="whatsappPatientList"><tr><td colspan="5">No patients</td></tr></tbody></table>
                         </div>
                     </div>
 
                     <div class="admin-section" id="sec-payments">
-                        <h2 style="text-align:left;"><i class="fas fa-rupee-sign"></i> Payment / Dues <span class="premium-badge">UPI+QR</span></h2>
-                        <div class="stats-grid" style="grid-template-columns:repeat(auto-fit,minmax(130px,1fr));" id="paymentStats">
+                        <h2><i class="fas fa-rupee-sign"></i> Payment / Dues <span class="premium-badge">UPI+QR</span></h2>
+                        <div class="stats-grid" style="grid-template-columns:repeat(auto-fit,minmax(130px,1fr));">
                             <div class="stat-card"><div class="icon green"><i class="fas fa-check-circle"></i></div><div class="info"><h4 id="pPaid">0</h4><p>Paid</p></div></div>
                             <div class="stat-card"><div class="icon red"><i class="fas fa-times-circle"></i></div><div class="info"><h4 id="pUnpaid">0</h4><p>Unpaid</p></div></div>
                             <div class="stat-card"><div class="icon orange"><i class="fas fa-clock"></i></div><div class="info"><h4 id="pTotalDue">₹0</h4><p>Total Due</p></div></div>
-                            <div class="stat-card"><div class="icon teal"><i class="fas fa-history"></i></div><div class="info"><h4 id="pHistoryCount">0</h4><p>Payments Recorded</p></div></div>
+                            <div class="stat-card"><div class="icon teal"><i class="fas fa-history"></i></div><div class="info"><h4 id="pHistoryCount">0</h4><p>Payments</p></div></div>
                         </div>
                         <div class="toolbar">
                             <button class="btn btn-red" id="dueReminderBtn"><i class="fas fa-bell"></i> Due Reminder</button>
@@ -1411,33 +1331,28 @@
                             <button class="btn btn-outline btn-sm" id="refreshPayments"><i class="fas fa-sync"></i></button>
                         </div>
                         <div class="table-wrap">
-                            <table><thead><tr><th>Patient</th><th>Test</th><th>Amount</th><th>Status</th><th>Action</th></tr></thead><tbody id="paymentsTableBody"><tr><td colspan="5" style="text-align:center;padding:20px;">No patients</td></tr></tbody></table>
+                            <table><thead><tr><th>Patient</th><th>Test</th><th>Amount</th><th>Status</th><th>Action</th></tr></thead><tbody id="paymentsTableBody"><tr><td colspan="5">No patients</td></tr></tbody></table>
                         </div>
-                        <h4 style="margin:24px 0 8px;color:var(--primary-blue);"><i class="fas fa-history"></i> Payment History</h4>
-                        <div class="payment-history-wrap">
-                            <table><thead><tr><th>#</th><th>Patient</th><th>ID</th><th>Amount</th><th>Method</th><th>Confirmed By</th><th>Date</th></tr></thead><tbody id="paymentHistoryBody"><tr><td colspan="7" style="text-align:center;padding:20px;">No payments recorded yet</td></tr></tbody></table>
+                        <h4 style="margin:24px 0 8px;"><i class="fas fa-history"></i> Payment History</h4>
+                        <div class="table-wrap">
+                            <table><thead><tr><th>#</th><th>Patient</th><th>ID</th><th>Amount</th><th>Method</th><th>By</th><th>Date</th></tr></thead><tbody id="paymentHistoryBody"><tr><td colspan="7">No payments yet</td></tr></tbody></table>
                         </div>
                     </div>
 
                     <div class="admin-section" id="sec-settings">
-                        <h2 style="text-align:left;"><i class="fas fa-cog"></i> Lab Settings</h2>
+                        <h2><i class="fas fa-cog"></i> Lab Settings</h2>
                         <div class="settings-group">
-                            <label>Lab Name</label>
-                            <input type="text" id="setLabName" value="Rajan Path Lab" />
-                            <label>Address</label>
-                            <textarea id="setAddress">Manahar Bhushra, Pandwa Patan Road</textarea>
-                            <label>Phone</label>
-                            <input type="text" id="setPhone" value="8709946177 / 9931002450" />
-                            <label>GST Number</label>
-                            <input type="text" id="setGST" placeholder="GSTIN" />
-                            <label>Default Test Price</label>
-                            <input type="number" id="setDefaultPrice" value="450" />
+                            <label>Lab Name</label><input type="text" id="setLabName" value="Rajan Path Lab" />
+                            <label>Address</label><textarea id="setAddress">Manahar Bhushra, Pandwa Patan Road</textarea>
+                            <label>Phone</label><input type="text" id="setPhone" value="8709946177 / 9931002450" />
+                            <label>GST Number</label><input type="text" id="setGST" placeholder="GSTIN" />
+                            <label>Default Test Price</label><input type="number" id="setDefaultPrice" value="450" />
                             <button class="btn btn-primary" id="saveSettingsBtn" style="margin-top:16px;"><i class="fas fa-save"></i> Save Settings</button>
                         </div>
                     </div>
 
                     <div class="admin-section" id="sec-analytics">
-                        <h2 style="text-align:left;"><i class="fas fa-chart-bar"></i> Reports & Analytics</h2>
+                        <h2><i class="fas fa-chart-bar"></i> Reports & Analytics</h2>
                         <div class="stats-grid" style="grid-template-columns:repeat(auto-fit,minmax(130px,1fr));">
                             <div class="stat-card"><div class="icon blue"><i class="fas fa-calendar-day"></i></div><div class="info"><h4 id="aToday">0</h4><p>Today</p></div></div>
                             <div class="stat-card"><div class="icon green"><i class="fas fa-calendar-alt"></i></div><div class="info"><h4 id="aMonth">0</h4><p>This Month</p></div></div>
@@ -1445,67 +1360,30 @@
                             <div class="stat-card"><div class="icon orange"><i class="fas fa-rupee-sign"></i></div><div class="info"><h4 id="aRevenue">₹0</h4><p>Revenue</p></div></div>
                         </div>
                         <div class="table-wrap">
-                            <table><thead><tr><th>Test</th><th>Count</th><th>Revenue</th><th>Pending</th></tr></thead><tbody id="analyticsTable"><tr><td colspan="4" style="text-align:center;padding:20px;">No data</td></tr></tbody></table>
+                            <table><thead><tr><th>Test</th><th>Count</th><th>Revenue</th><th>Pending</th></tr></thead><tbody id="analyticsTable"><tr><td colspan="4">No data</td></tr></tbody></table>
                         </div>
                     </div>
 
                     <div class="admin-section" id="sec-backup">
-                        <h2 style="text-align:left;"><i class="fas fa-database"></i> Backup & Restore</h2>
+                        <h2><i class="fas fa-database"></i> Backup & Restore</h2>
                         <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:14px;margin-bottom:16px;">
-                            <div class="stat-card" style="flex-direction:column;text-align:center;padding:18px;">
-                                <i class="fas fa-database" style="font-size:28px;color:var(--accent-teal);"></i>
-                                <h4>DB Backup</h4>
-                                <button class="btn btn-primary" id="backupDBBtn"><i class="fas fa-cloud-upload-alt"></i> Backup</button>
-                            </div>
-                            <div class="stat-card" style="flex-direction:column;text-align:center;padding:18px;">
-                                <i class="fas fa-file-pdf" style="font-size:28px;color:var(--urgent-red);"></i>
-                                <h4>PDF Backup</h4>
-                                <button class="btn btn-primary" id="backupPDFBtn"><i class="fas fa-cloud-upload-alt"></i> Backup</button>
-                            </div>
-                            <div class="stat-card" style="flex-direction:column;text-align:center;padding:18px;">
-                                <i class="fas fa-undo-alt" style="font-size:28px;color:#f59e0b;"></i>
-                                <h4>Restore</h4>
-                                <input type="file" id="restoreFile" style="margin:6px 0;" />
-                                <button class="btn btn-outline" id="restoreBtn"><i class="fas fa-upload"></i> Restore</button>
-                            </div>
-                        </div>
-                        <div class="table-wrap">
-                            <table><thead><tr><th>File</th><th>Type</th><th>Date</th><th>Action</th></tr></thead><tbody id="backupListBody"><tr><td colspan="4" style="text-align:center;padding:20px;">No backups</td></tr></tbody></table>
+                            <div class="stat-card" style="flex-direction:column;text-align:center;padding:18px;"><i class="fas fa-database" style="font-size:28px;color:var(--accent-teal);"></i><h4>DB Backup</h4><button class="btn btn-primary" id="backupDBBtn"><i class="fas fa-cloud-upload-alt"></i> Backup</button></div>
+                            <div class="stat-card" style="flex-direction:column;text-align:center;padding:18px;"><i class="fas fa-undo-alt" style="font-size:28px;color:#f59e0b;"></i><h4>Restore</h4><input type="file" id="restoreFile" style="margin:6px 0;" /><button class="btn btn-outline" id="restoreBtn"><i class="fas fa-upload"></i> Restore</button></div>
                         </div>
                     </div>
 
                     <div class="admin-section" id="sec-security">
-                        <h2 style="text-align:left;"><i class="fas fa-shield-alt"></i> Security</h2>
-                        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:14px;margin-bottom:16px;">
-                            <div class="stat-card" style="flex-direction:column;text-align:center;padding:18px;">
-                                <i class="fas fa-lock" style="font-size:28px;color:var(--accent-teal);"></i>
-                                <h4>Login</h4>
-                                <button class="btn btn-outline" id="logoutBtn2"><i class="fas fa-sign-out-alt"></i> Logout</button>
-                            </div>
-                            <div class="stat-card" style="flex-direction:column;text-align:center;padding:18px;">
-                                <i class="fas fa-key" style="font-size:28px;color:#f59e0b;"></i>
-                                <h4>Change Password</h4>
-                                <button class="btn btn-primary" id="changePwdBtn"><i class="fas fa-edit"></i> Change</button>
-                            </div>
-                            <div class="stat-card" style="flex-direction:column;text-align:center;padding:18px;">
-                                <i class="fas fa-clipboard-list" style="font-size:28px;color:#7c3aed;"></i>
-                                <h4>Activity Log</h4>
-                                <button class="btn btn-outline" id="viewLogBtn"><i class="fas fa-eye"></i> View</button>
-                            </div>
-                        </div>
+                        <h2><i class="fas fa-shield-alt"></i> Security</h2>
                         <div class="table-wrap">
-                            <table><thead><tr><th>Time</th><th>User</th><th>Action</th><th>IP</th></tr></thead><tbody id="activityLogBody"><tr><td colspan="4" style="text-align:center;padding:20px;">No logs</td></tr></tbody></table>
+                            <table><thead><tr><th>Time</th><th>User</th><th>Action</th><th>IP</th></tr></thead><tbody id="activityLogBody"><tr><td colspan="4">No logs</td></tr></tbody></table>
                         </div>
                     </div>
-
                 </div>
             </div>
         </div>
     </div>
 
-    <datalist id="patientIdList"></datalist>
-
-    <script>
+    <datalist id="patientIdList"></datalist>    <script>
         (function() {
             'use strict';
 
@@ -1514,9 +1392,7 @@
                 const preloader = document.getElementById('preloader');
                 setTimeout(function() {
                     preloader.classList.add('hide');
-                    setTimeout(function() {
-                        if (preloader && preloader.parentNode) preloader.parentNode.removeChild(preloader);
-                    }, 600);
+                    setTimeout(function() { if (preloader && preloader.parentNode) preloader.parentNode.removeChild(preloader); }, 600);
                 }, 2200);
             });
 
@@ -1526,14 +1402,10 @@
                 const toast = document.createElement('div');
                 toast.className = `toast ${type}`;
                 const iconMap = { success: 'fa-check-circle', error: 'fa-times-circle', warning: 'fa-exclamation-triangle', info: 'fa-info-circle' };
-                const icon = iconMap[type] || 'fa-info-circle';
-                toast.innerHTML = `<i class="fas ${icon}"></i><span>${message}</span><span class="toast-close">&times;</span>`;
+                toast.innerHTML = `<i class="fas ${iconMap[type] || 'fa-info-circle'}"></i><span>${message}</span><span class="toast-close">&times;</span>`;
                 container.appendChild(toast);
-                requestAnimationFrame(() => { toast.classList.add('show'); });
-                const close = () => {
-                    toast.classList.remove('show');
-                    setTimeout(() => { if (toast.parentNode) toast.parentNode.removeChild(toast); }, 400);
-                };
+                requestAnimationFrame(() => toast.classList.add('show'));
+                const close = () => { toast.classList.remove('show'); setTimeout(() => { if (toast.parentNode) toast.parentNode.removeChild(toast); }, 400); };
                 toast.querySelector('.toast-close').addEventListener('click', close);
                 setTimeout(close, duration);
             };
@@ -1541,26 +1413,159 @@
 
             function setLoading(btn, loading = true) {
                 if (!btn) return;
-                if (loading) {
-                    btn.disabled = true;
-                    btn._origHtml = btn.innerHTML;
-                    btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Loading...';
-                } else {
-                    btn.disabled = false;
-                    if (btn._origHtml) btn.innerHTML = btn._origHtml;
-                    else btn.innerHTML = '';
-                }
+                if (loading) { btn.disabled = true; btn._origHtml = btn.innerHTML; btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Loading...'; }
+                else { btn.disabled = false; if (btn._origHtml) btn.innerHTML = btn._origHtml; }
             }
 
-            // ═══════════════════════════════════════════════════════════
+            // ═══════════════════════════════════════════
+            // ─── FREE HEALTH TOOLS LOGIC (NEW ✔) ───
+            // ═══════════════════════════════════════════
+            const $ = id => document.getElementById(id);
+
+            // BMI CALCULATOR
+            $('bmiBtn').addEventListener('click', function() {
+                const h = parseFloat($('bmiHeight').value);
+                const w = parseFloat($('bmiWeight').value);
+                const res = $('bmiResult');
+                if (!h || !w || h < 50 || h > 250 || w < 10 || w > 300) {
+                    res.innerHTML = '⚠️ Sahi height & weight daaliye';
+                    return;
+                }
+                const bmi = (w / ((h / 100) * (h / 100))).toFixed(1);
+                let cat, tip;
+                if (bmi < 18.5) { cat = 'Underweight 😟'; tip = 'Aahar badhaiye, protein lejiye'; }
+                else if (bmi < 25) { cat = 'Normal ✅'; tip = 'Shaandaar! Aise hi rakhiye'; }
+                else if (bmi < 30) { cat = 'Overweight ⚠️'; tip = 'Exercise & diet control kariye'; }
+                else { cat = 'Obese 🚨'; tip = 'Doctor se salah lein — Full Body Checkup kariye'; }
+                res.innerHTML = `<strong>${bmi}</strong><span>${cat}</span><span class="tr-note">${tip}</span>`;
+            });
+
+            // IDEAL WEIGHT (Devine Formula)
+            $('iwBtn').addEventListener('click', function() {
+                const h = parseFloat($('iwHeight').value);
+                const g = $('iwGender').value;
+                const res = $('iwResult');
+                if (!h || h < 120 || h > 230) { res.innerHTML = '⚠️ Sahi height daaliye (120-230 cm)'; return; }
+                const inchesOver5ft = (h - 152.4) / 2.54;
+                let ideal = g === 'male' ? 50 + (2.3 * inchesOver5ft) : 45.5 + (2.3 * inchesOver5ft);
+                const min = (ideal * 0.95).toFixed(1), max = (ideal * 1.05).toFixed(1);
+                res.innerHTML = `<strong>${ideal.toFixed(1)} kg</strong><span>Healthy Range: ${min} – ${max} kg</span><span class="tr-note">${g === 'male' ? '👨' : '👩'} ${h} cm height ke liye</span>`;
+            });
+
+            // WATER INTAKE
+            $('waterBtn').addEventListener('click', function() {
+                const w = parseFloat($('waterWeight').value);
+                const ex = parseFloat($('waterMin').value) || 0;
+                const res = $('waterResult');
+                if (!w || w < 10 || w > 300) { res.innerHTML = '⚠️ Sahi weight daaliye'; return; }
+                let liters = (w * 0.033) + (ex / 30 * 0.35);
+                const glasses = Math.round(liters / 0.25);
+                res.innerHTML = `<strong>${liters.toFixed(1)} L / day</strong><span>≈ ${glasses} glasses (250ml each)</span><span class="tr-note">Subah uthte hi 1-2 glass zaroor piyein</span>`;
+            });
+
+            // DAILY CALORIES (Mifflin-St Jeor)
+            $('calBtn').addEventListener('click', function() {
+                const age = parseFloat($('calAge').value);
+                const g = $('calGender').value;
+                const w = parseFloat($('calWeight').value);
+                const h = parseFloat($('calHeight').value);
+                const act = parseFloat($('calActivity').value);
+                const res = $('calResult');
+                if (!age || !w || !h || age < 2 || age > 120) { res.innerHTML = '⚠️ Sab details sahi daaliye'; return; }
+                const bmr = g === 'male' ? (10 * w) + (6.25 * h) - (5 * age) + 5 : (10 * w) + (6.25 * h) - (5 * age) - 161;
+                const tdee = Math.round(bmr * act);
+                res.innerHTML = `<strong>${tdee} kcal</strong><span>Weight loss: ${tdee - 500} kcal · Gain: ${tdee + 500} kcal</span><span class="tr-note">BMR: ${Math.round(bmr)} kcal</span>`;
+            });
+
+            // ═══════════════════════════════════════════
+            // ─── AI HEALTH ASSISTANT (NEW ✔) ───
+            // ═══════════════════════════════════════════
+            const aiFab = $('aiChatFab'), aiWin = $('aiChatWindow'), aiBody = $('aiChatBody'), aiInput = $('aiChatInput');
+            let aiOpened = false;
+
+            function aiToggle() {
+                aiWin.classList.toggle('open');
+                if (aiWin.classList.contains('open') && !aiOpened) {
+                    aiOpened = true;
+                    aiBotSay(`Namaste! 🙏 Main <b>Rajan Path Lab ka AI Health Assistant</b> hoon.\n\nMain aapki in cheezon mein madad kar sakta hoon:\n🧪 Test ki jaankari & price\n📦 Health packages\n🍽️ Fasting/khane-pine ki salah\n🕐 Lab timing & booking\n🏠 Home collection\n📄 Report download\n\nKuch bhi puchhiye — Hindi ya English mein! 😊`);
+                }
+                if (aiWin.classList.contains('open')) aiInput.focus();
+            }
+            aiFab.addEventListener('click', aiToggle);
+            $('aiChatClose').addEventListener('click', () => aiWin.classList.remove('open'));
+
+            function aiAddMsg(text, who) {
+                const div = document.createElement('div');
+                div.className = 'ai-msg ' + who;
+                div.innerHTML = text;
+                aiBody.appendChild(div);
+                aiBody.scrollTop = aiBody.scrollHeight;
+            }
+            function aiBotSay(text, delay) {
+                const t = document.createElement('div');
+                t.className = 'ai-typing';
+                t.innerHTML = '<span></span><span></span><span></span>';
+                aiBody.appendChild(t);
+                aiBody.scrollTop = aiBody.scrollHeight;
+                setTimeout(() => { t.remove(); aiAddMsg(text, 'bot'); }, delay || (600 + Math.random() * 500));
+            }
+
+            const LAB = { phone: '8709946177', wa: '918709946177' };
+            const TEST_PRICES = {
+                'cbc': '₹350 (MRP ₹400) — 26 Parameters', 'complete blood count': '₹350 (MRP ₹400)',
+                'lipid': '₹585 (MRP ₹650) — 8 Parameters, Fasting zaroori', 'hba1c': '₹585 (MRP ₹650) — 3 mahine ki average sugar',
+                'sugar': 'Blood Sugar ₹50 se shuru · HbA1c ₹585', 'thyroid': '₹495 (MRP ₹550) — T3, T4, TSH',
+                'tsh': 'TSH alag se ₹300 · Full Thyroid Profile ₹495', 'lft': '₹600 (MRP ₹750) — 12 Parameters',
+                'liver': '₹600 (MRP ₹750)', 'kft': '₹560 (MRP ₹700) — 10 Parameters', 'kidney': '₹560 (MRP ₹700)',
+                'vitamin d': '₹1999 (MRP ₹2499)', 'vitamin d3': '₹1999 (MRP ₹2499)', 'vitamin b12': '₹943 (MRP ₹1150)',
+                'urine': 'Urine Routine ₹100 · Culture ₹300', 'dengue': 'Dengue NS1 IgG/IgM ₹500',
+                'typhoid': 'Typhidot/Widal ₹300', 'pregnancy': 'Beta HCG ₹500', 'full body': 'Full Body Checkup ₹1955 (45 tests) · Aarogyam C Pro ₹2499 (69 tests)',
+                'package': 'Basic ₹999 · Full Body ₹1955 · Aarogyam C Pro ₹2499'
+            };
+
+            function aiAnswer(q) {
+                const t = q.toLowerCase();
+                // Price checks
+                for (const key in TEST_PRICES) { if (t.includes(key)) return `💰 <b>${key.toUpperCase()}</b> ka price: ${TEST_PRICES[key]}\n\nBook karne ke liye: wa.me/${LAB.wa} par message kariye ya ${LAB.phone} par call kariye.`; }
+                if (t.includes('price') || t.includes('rate') || t.includes('kitne ka') || t.includes('daam') || t.includes('cost')) return `💰 Humare popular tests ki keemat:\n• CBC — ₹350\n• Lipid Profile — ₹585\n• HbA1c — ₹585\n• Thyroid — ₹495\n• LFT — ₹600 · KFT — ₹560\n• Vitamin D3 — ₹1999 · B12 — ₹943\n\n📦 Packages: Basic ₹999 · Full Body ₹1955 · Aarogyam C Pro ₹2499\n\nKis test ki keemat janni hai? Naam likhiye!`;
+                if (t.includes('fasting') || t.includes('khana') || t.includes('nashta') || t.includes('bhookha')) return `🍽️ <b>Fasting Rules:</b>\n• Lipid Profile — 12 ghante khali pet ✅\n• Blood Sugar (Fasting) — 10-12 ghante\n• KFT — Fasting behtar\n• CBC, Thyroid, HbA1c — Fasting zaroori NAHI ❌\n\nPaani pi sakte hain ✅`;
+                if (t.includes('time') || t.includes('timing') || t.includes('kab khul') || t.includes('open') || t.includes('band')) return `🕐 <b>Lab Timing:</b>\nRoz khula — Subah 7:00 se Shaam 8:00 baje tak\nSaaton din khula (Sunday included) ✅\n\nFasting samples subah 7-11 baje tak behtar hain.`;
+                if (t.includes('home collection') || t.includes('ghar') || t.includes('home') || t.includes('pickup')) return `🏠 <b>Home Collection:</b> Haan bilkul!\nSirf ₹50 mein hamara technician aapke ghar aa kar sample lega.\n\nBook: ${LAB.phone} ya wa.me/${LAB.wa}`;
+                if (t.includes('report') || t.includes('download') || t.includes('result')) return `📄 <b>Report Download:</b>\n1. Upar "My Reports" button dabaiye\n2. Patient ID ya Mobile number daaliye\n3. Report PDF download kariye\n\nReports 24 ghante mein taiyar hote hain ✅`;
+                if (t.includes('book') || t.includes('appointment') || t.includes('booking')) return `📅 <b>Book karne ke 3 tarike:</b>\n1. WhatsApp: wa.me/${LAB.wa}\n2. Call: ${LAB.phone} / 9931002450\n3. Website par "Book Test" button\n\nHome collection bhi available hai (₹50) 🏠`;
+                if (t.includes('address') || t.includes('kahan') || t.includes('location') || t.includes('kaha hai')) return `📍 <b>Address:</b>\nManahar Bhushra, Pandwa Patan Road\nPalamu, Jharkhand\n\nGoogle Maps par "Rajan Path Lab" search kariye 🗺️`;
+                if (t.includes('bmi') || t.includes('motapa') || t.includes('weight')) return `⚖️ BMI janne ke liye upar <b>"Free Health Tools"</b> section mein BMI Calculator use kariye!\n\n• Normal BMI: 18.5 – 24.9\n• 25+ : Overweight\n• 30+ : Obese — Full Body Checkup karwana behtar hoga`;
+                if (t.includes('sugar') || t.includes('diabetes') || t.includes('madhumeh')) return `🩸 <b>Sugar Tests:</b>\n• Blood Sugar Fasting/PP — ₹50\n• HbA1c (3 mahine average) — ₹585\n\nDiabetes ke liye HbA1c sabse best hai — 3 mahine ka average dikhata hai.`;
+                if (t.includes('thyroid')) return `🦋 Thyroid Profile (T3+T4+TSH) — ₹495\n\nSymptoms: thakan, weight badhna/ghatna, baal jhadna, thand lagna.\nSubah khali pet test behtar hota hai.`;
+                if (t.includes('thank') || t.includes('dhanyavad') || t.includes('shukriya')) return `Aapka swagat hai! 🙏 Kuch bhi aur puchhna ho to bataiye. Sehat rahein! 😊`;
+                if (t.includes('hello') || t.includes('hi') || t.includes('namaste') || t.includes('hey')) return `Namaste! 😊 Main aapki kaise madad kar sakta hoon? Test price, timing, booking — kuch bhi puchhiye!`;
+                return `Main samajh nahi paya 🤔 Lekin aap ye puchh sakte hain:\n• "CBC ka price?"\n• "Fasting zaroori hai?"\n• "Lab timing?"\n• "Home collection?"\n\nYa seedha call kariye: ${LAB.phone} 📞`;
+            }
+
+            function aiSend() {
+                const q = aiInput.value.trim();
+                if (!q) return;
+                aiAddMsg(q, 'user');
+                aiInput.value = '';
+                aiBotSay(aiAnswer(q));
+            }
+            $('aiChatSend').addEventListener('click', aiSend);
+            aiInput.addEventListener('keypress', e => { if (e.key === 'Enter') aiSend(); });
+            document.querySelectorAll('.ai-chip').forEach(chip => {
+                chip.addEventListener('click', () => {
+                    aiAddMsg(chip.dataset.q, 'user');
+                    aiBotSay(aiAnswer(chip.dataset.q));
+                });
+            });
+
+            // ═══════════════════════════════════════════
             // ─── SUPABASE SETUP ───
-            // ═══════════════════════════════════════════════════════════
+            // ═══════════════════════════════════════════
             const SUPABASE_URL = 'https://fafybuowcqgfgsmfwli.supabase.co';
             const SUPABASE_ANON_KEY = 'Sb_publishable_hgy4FKUnQoPeGUnZ0QHfvw_kiopCHTC';
             const supabase = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
             const STORAGE_BUCKET = 'Report';
 
-            // ─── Storage helpers ───
             async function uploadPDF(file, reportId) {
                 const filePath = `${reportId}_${file.name}`;
                 const { error } = await supabase.storage.from(STORAGE_BUCKET).upload(filePath, file, { upsert: true });
@@ -1568,37 +1573,30 @@
                 const { data } = supabase.storage.from(STORAGE_BUCKET).getPublicUrl(filePath);
                 return data.publicUrl;
             }
-
             async function downloadPDF(reportId, fileName) {
                 try {
                     const filePath = `${reportId}_${fileName}`;
                     const { data } = supabase.storage.from(STORAGE_BUCKET).getPublicUrl(filePath);
-                    const url = data.publicUrl;
-                    const response = await fetch(url);
-                    if (!response.ok) throw new Error('Network response not ok');
+                    const response = await fetch(data.publicUrl);
+                    if (!response.ok) throw new Error('Network error');
                     const blob = await response.blob();
                     const link = document.createElement('a');
                     link.href = URL.createObjectURL(blob);
                     link.download = fileName || 'report.pdf';
-                    document.body.appendChild(link);
-                    link.click();
-                    document.body.removeChild(link);
+                    document.body.appendChild(link); link.click(); document.body.removeChild(link);
                     setTimeout(() => URL.revokeObjectURL(link.href), 5000);
-                } catch (error) {
-                    console.warn('Download fallback:', error.message);
+                } catch (e) {
                     const filePath = `${reportId}_${fileName}`;
                     const { data } = supabase.storage.from(STORAGE_BUCKET).getPublicUrl(filePath);
                     window.open(data.publicUrl, '_blank');
                 }
             }
-
             async function deletePDF(reportId, fileName) {
                 const filePath = `${reportId}_${fileName}`;
                 const { error } = await supabase.storage.from(STORAGE_BUCKET).remove([filePath]);
                 if (error) console.warn('Delete error:', error.message);
             }
 
-            // ─── DB loaders (Supabase tables) ───
             async function loadPatients() {
                 const { data, error } = await supabase.from('patients').select('*').order('id', { ascending: true });
                 if (error) { console.warn(error.message); return []; }
@@ -1615,7 +1613,6 @@
                     if (error) throw new Error(error.message);
                 }
             }
-
             async function loadReports() {
                 const { data, error } = await supabase.from('reports').select('*').order('id', { ascending: true });
                 if (error) { console.warn(error.message); return []; }
@@ -1628,39 +1625,20 @@
                 const toDelete = existingIds.filter(id => !newIds.includes(id));
                 if (toDelete.length) await supabase.from('reports').delete().in('id', toDelete);
                 if (arr.length) {
-                    const clean = arr.map(r => ({
-                        id: r.id, patient_id: r.patient_id, name: r.name,
-                        test_name: r.test_name, file_name: r.file_name,
-                        uploaded_at: r.uploaded_at, url: r.url
-                    }));
+                    const clean = arr.map(r => ({ id: r.id, patient_id: r.patient_id, name: r.name, test_name: r.test_name, file_name: r.file_name, uploaded_at: r.uploaded_at, url: r.url }));
                     const { error } = await supabase.from('reports').upsert(clean, { onConflict: 'id' });
                     if (error) throw new Error(error.message);
                 }
             }
-
             async function loadPayments() {
                 const { data, error } = await supabase.from('payments_store').select('*').eq('id', 1).single();
                 if (error || !data) return { total_paid: 0, total_due: 0, paid_count: 0, unpaid_count: 0, history: [] };
-                return {
-                    total_paid: Number(data.total_paid) || 0,
-                    total_due: Number(data.total_due) || 0,
-                    paid_count: data.paid_count || 0,
-                    unpaid_count: data.unpaid_count || 0,
-                    history: data.history || []
-                };
+                return { total_paid: Number(data.total_paid) || 0, total_due: Number(data.total_due) || 0, paid_count: data.paid_count || 0, unpaid_count: data.unpaid_count || 0, history: data.history || [] };
             }
             async function savePayments(obj) {
-                const { error } = await supabase.from('payments_store').upsert({
-                    id: 1,
-                    total_paid: obj.total_paid || 0,
-                    total_due: obj.total_due || 0,
-                    paid_count: obj.paid_count || 0,
-                    unpaid_count: obj.unpaid_count || 0,
-                    history: obj.history || []
-                }, { onConflict: 'id' });
+                const { error } = await supabase.from('payments_store').upsert({ id: 1, total_paid: obj.total_paid || 0, total_due: obj.total_due || 0, paid_count: obj.paid_count || 0, unpaid_count: obj.unpaid_count || 0, history: obj.history || [] }, { onConflict: 'id' });
                 if (error) throw new Error(error.message);
             }
-
             async function loadLogs() {
                 const { data, error } = await supabase.from('activity_logs').select('*').order('id', { ascending: false }).limit(100);
                 if (error) return [];
@@ -1669,29 +1647,18 @@
             async function saveLogs(arr) {
                 await supabase.from('activity_logs').delete().neq('id', 0);
                 if (arr.length) {
-                    const clean = arr.slice(0, 100).map(l => ({
-                        created_at: l.created_at, admin_user: l.admin_user,
-                        action: l.action, ip: l.ip
-                    }));
+                    const clean = arr.slice(0, 100).map(l => ({ created_at: l.created_at, admin_user: l.admin_user, action: l.action, ip: l.ip }));
                     const { error } = await supabase.from('activity_logs').insert(clean);
                     if (error) console.warn(error.message);
                 }
             }
-
             async function loadSettings() {
                 const { data, error } = await supabase.from('settings_store').select('*').eq('id', 1).single();
                 if (error || !data) return {};
                 return data;
             }
             async function saveSettings(obj) {
-                const { error } = await supabase.from('settings_store').upsert({
-                    id: 1,
-                    lab_name: obj.lab_name || 'Rajan Path Lab',
-                    address: obj.address || '',
-                    phone: obj.phone || '',
-                    gst: obj.gst || '',
-                    default_price: obj.default_price || 450
-                }, { onConflict: 'id' });
+                const { error } = await supabase.from('settings_store').upsert({ id: 1, lab_name: obj.lab_name || 'Rajan Path Lab', address: obj.address || '', phone: obj.phone || '', gst: obj.gst || '', default_price: obj.default_price || 450 }, { onConflict: 'id' });
                 if (error) throw new Error(error.message);
             }
 
@@ -1712,16 +1679,7 @@
             let settings = {};
 
             async function addPaymentHistory(patientId, patientName, amount, method, adminUser) {
-                const entry = {
-                    id: Date.now(),
-                    patient_id: patientId,
-                    patient_name: patientName,
-                    amount: amount,
-                    method: method || 'Cash',
-                    confirmed_by: adminUser || 'Admin',
-                    confirmed_at: new Date().toLocaleString(),
-                    timestamp: new Date().toISOString()
-                };
+                const entry = { id: Date.now(), patient_id: patientId, patient_name: patientName, amount: amount, method: method || 'Cash', confirmed_by: adminUser || 'Admin', confirmed_at: new Date().toLocaleString(), timestamp: new Date().toISOString() };
                 payments.history = payments.history || [];
                 payments.history.unshift(entry);
                 if (payments.history.length > 200) payments.history = payments.history.slice(0, 200);
@@ -1731,29 +1689,15 @@
             }
 
             async function refreshAllData() {
-                const [p, r, pay, logs, s] = await Promise.all([
-                    loadPatients(), loadReports(), loadPayments(), loadLogs(), loadSettings()
-                ]);
-                patients = p;
-                reports = r;
-                payments = pay;
-                activityLogs = logs.map(l => ({
-                    created_at: l.created_at, admin_user: l.admin_user,
-                    action: l.action, ip: l.ip
-                }));
+                const [p, r, pay, logs, s] = await Promise.all([loadPatients(), loadReports(), loadPayments(), loadLogs(), loadSettings()]);
+                patients = p; reports = r; payments = pay;
+                activityLogs = logs.map(l => ({ created_at: l.created_at, admin_user: l.admin_user, action: l.action, ip: l.ip }));
                 settings = s;
                 if (!payments.history) payments.history = [];
                 updatePatientIdDatalist();
             }
 
-            const $ = id => document.getElementById(id);
-            const loginModal = $('loginModal');
-            const adminWrapper = $('adminPanelWrapper');
-            const upiModal = $('upiModal');
-            const portalModal = $('patientPortalModal');
-            const payConfirmModal = $('payConfirmModal');
-            const invoiceModal = $('invoiceModal');
-
+            const loginModal = $('loginModal'), adminWrapper = $('adminPanelWrapper'), upiModal = $('upiModal'), portalModal = $('patientPortalModal'), payConfirmModal = $('payConfirmModal'), invoiceModal = $('invoiceModal');
             let pendingPayPatientId = null;
 
             function openPayConfirm(patientId) {
@@ -1772,12 +1716,9 @@
                 $('payConfirmStatus').textContent = '';
                 payConfirmModal.classList.add('show');
             }
-
             function closePayConfirm() { payConfirmModal.classList.remove('show'); pendingPayPatientId = null; }
-
             $('payConfirmCancel').addEventListener('click', closePayConfirm);
             payConfirmModal.addEventListener('click', e => { if (e.target === payConfirmModal) closePayConfirm(); });
-
             document.querySelectorAll('#payMethodGroup input[type="radio"]').forEach(radio => {
                 radio.addEventListener('change', function() {
                     document.querySelectorAll('#payMethodGroup label').forEach(l => l.classList.remove('selected'));
@@ -1794,36 +1735,24 @@
                 if (amount <= 0) { showToast('No due amount.', 'warning'); return; }
                 const method = document.querySelector('#payMethodGroup input[type="radio"]:checked')?.value || 'Cash';
                 const adminUser = $('adminUsername').textContent || 'Admin';
-
                 setLoading(this, true);
                 try {
                     patient.due_amount = 0;
                     await savePatients(patients);
                     await addPaymentHistory(patient.patient_id, patient.name, amount, method, adminUser);
-
                     const duePatients = patients.filter(p => p.due_amount > 0);
                     payments.unpaid_count = duePatients.length;
                     payments.total_due = duePatients.reduce((s, p) => s + Number(p.due_amount), 0);
                     await savePayments(payments);
-
-                    const log = {
-                        created_at: new Date().toLocaleString(),
-                        admin_user: adminUser,
-                        action: `Payment confirmed for ${patient.name} (${patient.patient_id}) ₹${amount} via ${method}`,
-                        ip: 'local'
-                    };
-                    activityLogs.unshift(log);
+                    activityLogs.unshift({ created_at: new Date().toLocaleString(), admin_user: adminUser, action: `Payment confirmed for ${patient.name} (${patient.patient_id}) ₹${amount} via ${method}`, ip: 'local' });
                     if (activityLogs.length > 100) activityLogs = activityLogs.slice(0, 100);
                     await saveLogs(activityLogs);
-
                     await refreshAllData();
                     refreshAllSections();
-
                     $('payConfirmStatus').style.color = 'green';
                     $('payConfirmStatus').textContent = '✅ Payment confirmed! Report unlocked.';
                     showToast(`Payment of ₹${amount} confirmed for ${patient.name}`, 'success');
                     setTimeout(() => closePayConfirm(), 1200);
-
                     if (patient.phone) {
                         const msg = `✅ Payment Confirmed!\nPatient: ${patient.name}\nAmount: ₹${amount}\nMethod: ${method}\nThank you for choosing Rajan Path Lab.`;
                         sendWhatsApp(patient.phone, msg);
@@ -1838,31 +1767,20 @@
                 if (patient.due_amount <= 0) { showToast('Already paid', 'warning'); return; }
                 const amount = patient.due_amount;
                 const adminUser = $('adminUsername').textContent || 'Admin';
-
                 try {
                     patient.due_amount = 0;
                     await savePatients(patients);
                     await addPaymentHistory(patient.patient_id, patient.name, amount, 'Cash (Quick)', adminUser);
-
                     const duePatients = patients.filter(p => p.due_amount > 0);
                     payments.unpaid_count = duePatients.length;
                     payments.total_due = duePatients.reduce((s, p) => s + Number(p.due_amount), 0);
                     await savePayments(payments);
-
-                    const log = {
-                        created_at: new Date().toLocaleString(),
-                        admin_user: adminUser,
-                        action: `Quick Mark Paid: ${patient.name} (${patient.patient_id}) ₹${amount} (Cash)`,
-                        ip: 'local'
-                    };
-                    activityLogs.unshift(log);
+                    activityLogs.unshift({ created_at: new Date().toLocaleString(), admin_user: adminUser, action: `Quick Mark Paid: ${patient.name} (${patient.patient_id}) ₹${amount} (Cash)`, ip: 'local' });
                     if (activityLogs.length > 100) activityLogs = activityLogs.slice(0, 100);
                     await saveLogs(activityLogs);
-
                     await refreshAllData();
                     refreshAllSections();
                     showToast(`✅ ${patient.name} marked as paid (₹${amount})`, 'success');
-
                     if (patient.phone) {
                         const msg = `✅ Payment Confirmed (Quick)\nPatient: ${patient.name}\nAmount: ₹${amount}\nMethod: Cash\nThank you for choosing Rajan Path Lab.`;
                         sendWhatsApp(patient.phone, msg);
@@ -1903,77 +1821,38 @@
 
             $('portalFetchBtn').addEventListener('click', async function() {
                 const searchValue = $('portalPatientId').value.trim();
-                const statusDiv = $('portalStatus');
-                const listDiv = $('portalReportList');
-                if (!searchValue) {
-                    statusDiv.className = 'portal-status error';
-                    statusDiv.innerHTML = '⚠️ Please enter your Patient ID or Mobile Number.';
-                    listDiv.style.display = 'none';
-                    return;
-                }
+                const statusDiv = $('portalStatus'), listDiv = $('portalReportList');
+                if (!searchValue) { statusDiv.className = 'portal-status error'; statusDiv.innerHTML = '⚠️ Please enter your Patient ID or Mobile Number.'; listDiv.style.display = 'none'; return; }
                 await refreshAllData();
                 const normalizedSearch = normalizePhone(searchValue);
                 let patient = patients.find(p => p.patient_id === searchValue);
                 if (!patient) patient = patients.find(p => normalizePhone(p.phone || '') === normalizedSearch || p.phone === searchValue);
                 if (!patient && normalizedSearch.length >= 4) patient = patients.find(p => normalizePhone(p.phone || '').includes(normalizedSearch) || (p.phone || '').includes(searchValue));
-                if (!patient) {
-                    statusDiv.className = 'portal-status error';
-                    statusDiv.innerHTML = '❌ No patient found with ID or Mobile: ' + searchValue;
-                    listDiv.style.display = 'none';
-                    return;
-                }
+                if (!patient) { statusDiv.className = 'portal-status error'; statusDiv.innerHTML = '❌ No patient found with ID or Mobile: ' + searchValue; listDiv.style.display = 'none'; return; }
                 const patientReports = reports.filter(r => r.patient_id === patient.patient_id);
-                if (patientReports.length === 0) {
-                    statusDiv.className = 'portal-status';
-                    statusDiv.innerHTML = 'ℹ️ No reports found for patient: ' + patient.name;
-                    listDiv.style.display = 'none';
-                    return;
-                }
+                if (patientReports.length === 0) { statusDiv.className = 'portal-status'; statusDiv.innerHTML = 'ℹ️ No reports found for patient: ' + patient.name; listDiv.style.display = 'none'; return; }
                 const dueAmount = Number(patient.due_amount);
                 const isPaid = dueAmount === 0;
                 const foundBy = searchValue === patient.patient_id ? 'Patient ID' : 'Mobile Number';
                 statusDiv.className = 'portal-status ' + (isPaid ? 'success' : 'error');
-                statusDiv.innerHTML = '✅ Found ' + patientReports.length + ' report(s) for ' + patient.name +
-                    ' (via ' + foundBy + '). Status: ' + (isPaid ? '✅ Paid' : '⚠️ ₹' + dueAmount + ' Due') +
-                    (isPaid ? ' — Reports are <b>unlocked</b>.' : ' — <b>LOCKED</b> until payment is confirmed.');
-
+                statusDiv.innerHTML = '✅ Found ' + patientReports.length + ' report(s) for ' + patient.name + ' (via ' + foundBy + '). Status: ' + (isPaid ? '✅ Paid' : '⚠️ ₹' + dueAmount + ' Due') + (isPaid ? ' — Reports are <b>unlocked</b>.' : ' — <b>LOCKED</b> until payment is confirmed.');
                 let html = '<h3 style="margin-bottom:1rem;">📋 Your Reports</h3>';
                 for (const report of patientReports) {
                     const canDownload = isPaid;
                     const dueBadge = !isPaid ? '<span class="portal-due-badge">₹' + dueAmount + ' DUE — LOCKED</span>' : '';
-                    html += `
-                            <div class="portal-report-item">
-                                <div class="portal-report-info">
-                                    <span class="test-name">${report.test_name}</span>
-                                    <span class="upload-date">📅 ${report.uploaded_at}</span>
-                                </div>
-                                <div class="portal-report-actions">
-                                    ${dueBadge}
-                                    <button class="portal-download-btn" data-report-id="${report.id}" data-file-name="${report.file_name}" ${canDownload ? '' : 'disabled'}>
-                                        ${canDownload ? '⬇️ Download' : '🔒 Locked'}
-                                    </button>
-                                </div>
-                            </div>`;
+                    html += `<div class="portal-report-item"><div class="portal-report-info"><span class="test-name">${report.test_name}</span><span class="upload-date">📅 ${report.uploaded_at}</span></div><div class="portal-report-actions">${dueBadge}<button class="portal-download-btn" data-report-id="${report.id}" data-file-name="${report.file_name}" ${canDownload ? '' : 'disabled'}>${canDownload ? '⬇️ Download' : '🔒 Locked'}</button></div></div>`;
                 }
                 listDiv.innerHTML = html;
                 listDiv.style.display = 'block';
-
                 listDiv.querySelectorAll('.portal-download-btn').forEach(btn => {
                     btn.addEventListener('click', async function() {
                         const patId = patient.patient_id;
                         const freshPatient = patients.find(p => p.patient_id === patId);
                         const freshDue = freshPatient ? Number(freshPatient.due_amount) : dueAmount;
-                        if (freshDue !== 0) {
-                            statusDiv.className = 'portal-status error';
-                            statusDiv.innerHTML = '❌ Payment pending (₹' + freshDue + '). Please clear dues.';
-                            return;
-                        }
+                        if (freshDue !== 0) { statusDiv.className = 'portal-status error'; statusDiv.innerHTML = '❌ Payment pending (₹' + freshDue + '). Please clear dues.'; return; }
                         const reportId = parseInt(this.dataset.reportId);
                         const fileName = this.dataset.fileName;
-                        try { await downloadPDF(reportId, fileName); showToast('Download started', 'success'); } catch (e) {
-                            statusDiv.className = 'portal-status error';
-                            statusDiv.innerHTML = '❌ Error: ' + e.message;
-                        }
+                        try { await downloadPDF(reportId, fileName); showToast('Download started', 'success'); } catch (e) { statusDiv.className = 'portal-status error'; statusDiv.innerHTML = '❌ Error: ' + e.message; }
                     });
                 });
             });
@@ -1994,14 +1873,10 @@
                 const result = $('loginResult');
                 if (!username || !password) { result.style.color = 'red'; result.textContent = 'Please enter credentials'; return; }
                 if (VALID_USERS.hasOwnProperty(username) && VALID_USERS[username] === password) {
-                    result.style.color = 'green';
-                    result.textContent = '✅ Login successful!';
+                    result.style.color = 'green'; result.textContent = '✅ Login successful!';
                     loginModal.classList.remove('show');
                     showAdmin();
-                } else {
-                    result.style.color = 'red';
-                    result.textContent = '❌ Invalid username or password';
-                }
+                } else { result.style.color = 'red'; result.textContent = '❌ Invalid username or password'; }
             });
 
             async function showAdmin() {
@@ -2010,7 +1885,6 @@
                 $('adminUsername').textContent = 'Rajan5530';
                 showToast('Loading data from Supabase...', 'info');
                 await refreshAllData();
-                applySettingsToUI();
                 refreshAllSections();
                 showAdminSection('dashboard');
                 setTimeout(() => generateAllQRCodes(), 300);
@@ -2019,27 +1893,18 @@
                     if ($('reportPatientId')) $('reportPatientId').value = getPatientIdPrefix();
                 }, 100);
             }
-
             function hideAdmin() { adminWrapper.classList.remove('active'); document.body.style.overflow = ''; }
             function logout() { hideAdmin(); showToast('Logged out', 'warning'); }
             $('logoutBtn').addEventListener('click', logout);
-            $('logoutBtn2')?.addEventListener('click', logout);
 
             let adminDark = false;
             $('adminDarkToggle').addEventListener('click', function() {
                 adminDark = !adminDark;
                 document.body.classList.toggle('admin-dark', adminDark);
                 this.innerHTML = adminDark ? '<i class="fas fa-sun"></i>' : '<i class="fas fa-moon"></i>';
-                showToast(adminDark ? 'Dark mode enabled' : 'Light mode enabled', 'success');
             });
 
-            const adminSections = {
-                dashboard: $('sec-dashboard'), patients: $('sec-patients'),
-                reports: $('sec-reports'), whatsapp: $('sec-whatsapp'),
-                payments: $('sec-payments'), settings: $('sec-settings'),
-                analytics: $('sec-analytics'), backup: $('sec-backup'),
-                security: $('sec-security')
-            };
+            const adminSections = { dashboard: $('sec-dashboard'), patients: $('sec-patients'), reports: $('sec-reports'), whatsapp: $('sec-whatsapp'), payments: $('sec-payments'), settings: $('sec-settings'), analytics: $('sec-analytics'), backup: $('sec-backup'), security: $('sec-security') };
             const sidebarLinks = document.querySelectorAll('#adminSidebar a[data-section]');
 
             function showAdminSection(id) {
@@ -2056,10 +1921,7 @@
                 if (id === 'security') refreshSecurity();
                 if (id === 'patients') setTimeout(() => generateAllQRCodes(), 200);
             }
-            sidebarLinks.forEach(a => a.addEventListener('click', function(e) {
-                e.preventDefault();
-                showAdminSection(this.dataset.section);
-            }));
+            sidebarLinks.forEach(a => a.addEventListener('click', function(e) { e.preventDefault(); showAdminSection(this.dataset.section); }));
 
             function generateAllQRCodes() {
                 document.querySelectorAll('[id^="qr-"]').forEach(el => {
@@ -2078,29 +1940,22 @@
             }
 
             function refreshDashboard() {
-                const total = patients.length;
-                const totalRep = reports.length;
+                const total = patients.length, totalRep = reports.length;
                 const pending = patients.filter(p => p.status === 'pending').length;
                 const culture = patients.filter(p => p.test && p.test.includes('Urine')).length;
                 const due = patients.filter(p => Number(p.due_amount) > 0).length;
                 const revenue = patients.reduce((s, p) => s + Number(p.due_amount), 0);
-                $('dToday').textContent = total;
-                $('dTotalReports').textContent = totalRep;
-                $('dPending').textContent = pending;
-                $('dCulture').textContent = culture;
-                $('dDue').textContent = due;
-                $('dRevenue').textContent = '₹' + revenue;
+                $('dToday').textContent = total; $('dTotalReports').textContent = totalRep;
+                $('dPending').textContent = pending; $('dCulture').textContent = culture;
+                $('dDue').textContent = due; $('dRevenue').textContent = '₹' + revenue;
                 const tbody = $('dRecentPatients');
                 if (patients.length) {
-                    tbody.innerHTML = patients.slice(0, 5).map(p =>
-                        `<tr><td><b>${p.name}</b></td><td>${p.test}</td><td><span class="badge-status ${p.status}">${p.status}</span></td><td>₹${p.due_amount}</td></tr>`
-                    ).join('');
+                    tbody.innerHTML = patients.slice(0, 5).map(p => `<tr><td><b>${p.name}</b></td><td>${p.test}</td><td><span class="badge-status ${p.status}">${p.status}</span></td><td>₹${p.due_amount}</td></tr>`).join('');
                 } else tbody.innerHTML = '<tr><td colspan="4">No patients yet</td></tr>';
                 updateCharts();
             }
 
             let chartWeeklyInstance = null, chartPieInstance = null;
-
             function updateCharts() {
                 const days = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
                 const weeklyData = days.map(() => 0);
@@ -2114,47 +1969,23 @@
                 const testMap = {};
                 patients.forEach(p => { if (p.test) testMap[p.test] = (testMap[p.test] || 0) + 1; });
                 const labels = Object.keys(testMap), data = Object.values(testMap);
-
                 const ctx1 = $('chartWeekly')?.getContext('2d');
                 if (ctx1) {
                     if (chartWeeklyInstance) chartWeeklyInstance.destroy();
-                    chartWeeklyInstance = new Chart(ctx1, {
-                        type: 'bar',
-                        data: { labels: days, datasets: [{ label: 'Patients', data: weeklyData, backgroundColor: 'rgba(0,128,128,0.6)', borderColor: '#008080', borderWidth: 2 }] },
-                        options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false } }, scales: { y: { beginAtZero: true, ticks: { stepSize: 1 } } } }
-                    });
+                    chartWeeklyInstance = new Chart(ctx1, { type: 'bar', data: { labels: days, datasets: [{ label: 'Patients', data: weeklyData, backgroundColor: 'rgba(0,128,128,0.6)', borderColor: '#008080', borderWidth: 2 }] }, options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false } }, scales: { y: { beginAtZero: true, ticks: { stepSize: 1 } } } } });
                 }
                 const ctx2 = $('chartPie')?.getContext('2d');
                 if (ctx2) {
                     if (chartPieInstance) chartPieInstance.destroy();
                     const colors = ['#008080', '#20b2aa', '#0a2540', '#d9383a', '#f59e0b', '#7c3aed', '#ec407a', '#ff6600'];
-                    chartPieInstance = new Chart(ctx2, {
-                        type: 'doughnut',
-                        data: { labels: labels.length ? labels : ['No Data'], datasets: [{ data: labels.length ? data : [1], backgroundColor: labels.length ? colors.slice(0, labels.length) : ['#ccc'], borderWidth: 2, borderColor: '#fff' }] },
-                        options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { position: 'bottom', labels: { boxWidth: 12, font: { size: 11 } } } } }
-                    });
+                    chartPieInstance = new Chart(ctx2, { type: 'doughnut', data: { labels: labels.length ? labels : ['No Data'], datasets: [{ data: labels.length ? data : [1], backgroundColor: labels.length ? colors.slice(0, labels.length) : ['#ccc'], borderWidth: 2, borderColor: '#fff' }] }, options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { position: 'bottom', labels: { boxWidth: 12, font: { size: 11 } } } } } });
                 }
             }
 
             function refreshPatients() {
                 const tbody = $('patientTableBody');
                 if (patients.length) {
-                    tbody.innerHTML = patients.map(p => `
-                            <tr>
-                                <td><b>${p.patient_id}</b></td><td>${p.name}</td>
-                                <td>${p.phone || '—'}</td>
-                                <td>${p.test}</td><td><span class="badge-status ${p.status}">${p.status}</span></td>
-                                <td>₹${p.due_amount}</td>
-                                <td><div id="qr-${p.patient_id}" style="width:50px;height:50px;"></div></td>
-                                <td>
-                                    ${Number(p.due_amount) > 0 ? `
-                                        <button class="btn btn-sm btn-gold btn-pay-confirm" data-id="${p.patient_id}"><i class="fas fa-check-circle"></i> Pay</button>
-                                        <button class="btn btn-sm btn-success btn-mark-paid" data-id="${p.patient_id}"><i class="fas fa-check"></i> Mark Paid</button>
-                                    ` : `<span class="badge-status paid">Paid</span>`}
-                                    <button class="btn btn-sm btn-primary btn-invoice" data-id="${p.patient_id}" ${Number(p.due_amount)>0?'':'disabled'}><i class="fas fa-file-invoice"></i></button>
-                                    <button class="btn btn-sm btn-red btn-del-patient" data-id="${p.patient_id}"><i class="fas fa-trash"></i></button>
-                                </td>
-                            </tr>`).join('');
+                    tbody.innerHTML = patients.map(p => `<tr><td><b>${p.patient_id}</b></td><td>${p.name}</td><td>${p.phone || '—'}</td><td>${p.test}</td><td><span class="badge-status ${p.status}">${p.status}</span></td><td>₹${p.due_amount}</td><td><div id="qr-${p.patient_id}" style="width:50px;height:50px;"></div></td><td>${Number(p.due_amount) > 0 ? `<button class="btn btn-sm btn-gold btn-pay-confirm" data-id="${p.patient_id}"><i class="fas fa-check-circle"></i> Pay</button> <button class="btn btn-sm btn-success btn-mark-paid" data-id="${p.patient_id}"><i class="fas fa-check"></i> Mark Paid</button>` : `<span class="badge-status paid">Paid</span>`} <button class="btn btn-sm btn-red btn-del-patient" data-id="${p.patient_id}"><i class="fas fa-trash"></i></button></td></tr>`).join('');
                     setTimeout(() => generateAllQRCodes(), 100);
                 } else tbody.innerHTML = '<tr><td colspan="8">No patients</td></tr>';
                 updatePatientIdDatalist();
@@ -2164,29 +1995,32 @@
                 if (e.target.closest('.btn-pay-confirm')) { openPayConfirm(e.target.closest('.btn-pay-confirm').dataset.id); }
                 if (e.target.closest('.btn-mark-paid')) {
                     const id = e.target.closest('.btn-mark-paid').dataset.id;
-                    if (confirm('Mark this patient as paid? This will set due to 0 and log as Cash (Quick).')) markAsPaid(id);
+                    if (confirm('Mark this patient as paid?')) markAsPaid(id);
                 }
-                if (e.target.closest('.btn-invoice')) generateInvoice(e.target.closest('.btn-invoice').dataset.id);
                 if (e.target.closest('.btn-del-patient')) {
                     const id = e.target.closest('.btn-del-patient').dataset.id;
                     if (confirm('Delete this patient?')) {
                         patients = patients.filter(p => p.patient_id !== id);
-                        savePatients(patients).then(() => {
-                            refreshAllData(); refreshAllSections(); showToast('Patient deleted', 'success');
-                        });
+                        savePatients(patients).then(() => { refreshAllData(); refreshAllSections(); showToast('Patient deleted', 'success'); });
+                    }
+                }
+                if (e.target.closest('.btn-wa')) {
+                    const id = e.target.closest('.btn-wa').dataset.id;
+                    const p = patients.find(x => x.patient_id === id);
+                    if (p) {
+                        const template = $('whatsappPreview').textContent || "Dear {patient}, your report for {test} is ready.";
+                        const msg = template.replace('{patient}', p.name).replace('{test}', p.test);
+                        sendWhatsApp(p.phone, msg);
                     }
                 }
             });
 
             function getPatientIdPrefix() {
                 const today = new Date();
-                const month = String(today.getMonth() + 1).padStart(2, '0');
-                const year = today.getFullYear();
-                return 'RPL-' + month + year + '-';
+                return 'RPL-' + String(today.getMonth() + 1).padStart(2, '0') + today.getFullYear() + '-';
             }
-
             function updatePatientIdDatalist() {
-                const datalist = document.getElementById('patientIdList');
+                const datalist = $('patientIdList');
                 if (!datalist) return;
                 const uniqueIds = [...new Set(patients.map(p => p.patient_id).filter(id => id))];
                 datalist.innerHTML = uniqueIds.map(id => `<option value="${id}">`).join('');
@@ -2199,91 +2033,47 @@
                 const test = $('patTest').value.trim();
                 const status = $('patStatus').value;
                 const due = parseFloat($('patDue').value) || 0;
-
                 if (!name) { showToast('❌ Name is required.', 'error'); return; }
-
                 let id = patientId;
                 const prefix = getPatientIdPrefix();
-
                 if (!id || id === prefix) {
                     let maxSeq = 0;
                     patients.forEach(p => {
                         if (p.patient_id && p.patient_id.startsWith(prefix)) {
-                            const seqStr = p.patient_id.substring(prefix.length);
-                            const seq = parseInt(seqStr, 10);
+                            const seq = parseInt(p.patient_id.substring(prefix.length), 10);
                             if (!isNaN(seq) && seq > maxSeq) maxSeq = seq;
                         }
                     });
                     id = prefix + String(maxSeq + 1).padStart(4, '0');
                 }
-
                 const normalizedPhone = normalizePhone(phone);
-                if (!/^\d{10}$/.test(normalizedPhone) && phone) {
-                    showToast('❌ Invalid phone number. Enter 10 digits.', 'error');
-                    return;
-                }
-
-                const newPatient = {
-                    patient_id: id,
-                    name: name,
-                    phone: normalizedPhone,
-                    test: test,
-                    status: status,
-                    due_amount: due,
-                    created_at: new Date().toISOString()
-                };
-
+                if (!/^\d{10}$/.test(normalizedPhone) && phone) { showToast('❌ Invalid phone number.', 'error'); return; }
+                const newPatient = { patient_id: id, name: name, phone: normalizedPhone, test: test, status: status, due_amount: due, created_at: new Date().toISOString() };
                 setLoading(this, true);
                 try {
                     patients.push(newPatient);
                     await savePatients(patients);
-                    
-                    const log = {
-                        created_at: new Date().toLocaleString(),
-                        admin_user: $('adminUsername').textContent || 'Admin',
-                        action: `New patient added: ${name} (${id})`,
-                        ip: 'local'
-                    };
-                    activityLogs.unshift(log);
+                    activityLogs.unshift({ created_at: new Date().toLocaleString(), admin_user: $('adminUsername').textContent || 'Admin', action: `New patient added: ${name} (${id})`, ip: 'local' });
                     await saveLogs(activityLogs);
-                    
                     await refreshAllData();
                     refreshAllSections();
                     showToast(`✅ Patient ${name} added successfully.`, 'success');
-                    
-                    $('patId').value = getPatientIdPrefix();
-                    $('patName').value = '';
-                    $('patPhone').value = '';
-                    $('patTest').value = '';
-                    $('patDue').value = '';
-                } catch (err) {
-                    showToast('Error: ' + err.message, 'error');
-                }
+                    $('patId').value = getPatientIdPrefix(); $('patName').value = ''; $('patPhone').value = ''; $('patTest').value = ''; $('patDue').value = '';
+                } catch (err) { showToast('Error: ' + err.message, 'error'); }
                 setLoading(this, false);
             });
 
             $('clearPatientBtn').addEventListener('click', function() {
-                $('patId').value = getPatientIdPrefix();
-                $('patName').value = '';
-                $('patPhone').value = '';
-                $('patTest').value = '';
-                $('patDue').value = '';
+                $('patId').value = getPatientIdPrefix(); $('patName').value = ''; $('patPhone').value = ''; $('patTest').value = ''; $('patDue').value = '';
             });
-
             $('patientSearch').addEventListener('input', function() {
                 const query = this.value.toLowerCase();
-                const rows = document.querySelectorAll('#patientTableBody tr');
-                rows.forEach(row => {
-                    row.style.display = row.textContent.toLowerCase().includes(query) ? '' : 'none';
-                });
+                document.querySelectorAll('#patientTableBody tr').forEach(row => { row.style.display = row.textContent.toLowerCase().includes(query) ? '' : 'none'; });
             });
-
             $('refreshPatients').addEventListener('click', async function() {
                 setLoading(this, true);
-                await refreshAllData();
-                refreshPatients();
-                setLoading(this, false);
-                showToast('Patients refreshed', 'success');
+                await refreshAllData(); refreshPatients();
+                setLoading(this, false); showToast('Patients refreshed', 'success');
             });
 
             $('uploadReportBtn').addEventListener('click', async function() {
@@ -2292,118 +2082,51 @@
                 const fileInput = $('reportFile');
                 const replace = $('reportReplace').value === 'yes';
                 const msgDiv = $('uploadMessage');
-
-                msgDiv.textContent = '';
-                msgDiv.style.color = 'red';
-
-                if (!patientId || !testName) {
-                    msgDiv.textContent = '❌ Patient ID and Test Name are required.';
-                    return;
-                }
-                if (!fileInput.files.length) {
-                    msgDiv.textContent = '❌ Please select a PDF file.';
-                    return;
-                }
-
+                msgDiv.textContent = ''; msgDiv.style.color = 'red';
+                if (!patientId || !testName) { msgDiv.textContent = '❌ Patient ID and Test Name are required.'; return; }
+                if (!fileInput.files.length) { msgDiv.textContent = '❌ Please select a PDF file.'; return; }
                 const file = fileInput.files[0];
-                if (file.type !== 'application/pdf') {
-                    msgDiv.textContent = '❌ Only PDF files are allowed.';
-                    return;
-                }
-
+                if (file.type !== 'application/pdf') { msgDiv.textContent = '❌ Only PDF files are allowed.'; return; }
                 setLoading(this, true);
                 try {
                     const existingReport = reports.find(r => r.patient_id === patientId && r.test_name === testName);
                     let reportId;
-                    
-                    if (existingReport && !replace) {
-                        msgDiv.textContent = '❌ Report already exists. Choose "Replace: Yes" to overwrite.';
-                        setLoading(this, false);
-                        return;
-                    } else if (existingReport && replace) {
-                        reportId = existingReport.id;
-                        await deletePDF(reportId, existingReport.file_name); 
-                    } else {
-                        reportId = Date.now();
-                    }
-
+                    if (existingReport && !replace) { msgDiv.textContent = '❌ Report already exists. Choose "Replace: Yes".'; setLoading(this, false); return; }
+                    else if (existingReport && replace) { reportId = existingReport.id; await deletePDF(reportId, existingReport.file_name); }
+                    else { reportId = Date.now(); }
                     const publicUrl = await uploadPDF(file, reportId);
-                    
                     const patient = patients.find(p => p.patient_id === patientId);
-                    const newReport = {
-                        id: reportId,
-                        patient_id: patientId,
-                        name: patient ? patient.name : 'Unknown',
-                        test_name: testName,
-                        file_name: file.name,
-                        uploaded_at: new Date().toLocaleString(),
-                        url: publicUrl
-                    };
-
-                    if (existingReport && replace) {
-                        const idx = reports.findIndex(r => r.id === reportId);
-                        reports[idx] = newReport;
-                    } else {
-                        reports.push(newReport);
-                    }
-
+                    const newReport = { id: reportId, patient_id: patientId, name: patient ? patient.name : 'Unknown', test_name: testName, file_name: file.name, uploaded_at: new Date().toLocaleString(), url: publicUrl };
+                    if (existingReport && replace) { const idx = reports.findIndex(r => r.id === reportId); reports[idx] = newReport; }
+                    else { reports.push(newReport); }
                     await saveReports(reports);
-                    
-                    const log = {
-                        created_at: new Date().toLocaleString(),
-                        admin_user: $('adminUsername').textContent || 'Admin',
-                        action: `Report uploaded for ${patient ? patient.name : patientId} - ${testName}`,
-                        ip: 'local'
-                    };
-                    activityLogs.unshift(log);
+                    activityLogs.unshift({ created_at: new Date().toLocaleString(), admin_user: $('adminUsername').textContent || 'Admin', action: `Report uploaded for ${patient ? patient.name : patientId} - ${testName}`, ip: 'local' });
                     await saveLogs(activityLogs);
-
                     await refreshAllData();
                     refreshReports();
                     showToast('✅ Report uploaded successfully', 'success');
-                    msgDiv.style.color = 'green';
-                    msgDiv.textContent = '✅ Report uploaded successfully!';
-                    $('reportTestName').value = '';
-                    fileInput.value = '';
-                } catch (err) {
-                    msgDiv.textContent = '❌ Error: ' + err.message;
-                }
+                    msgDiv.style.color = 'green'; msgDiv.textContent = '✅ Report uploaded successfully!';
+                    $('reportTestName').value = ''; fileInput.value = '';
+                } catch (err) { msgDiv.textContent = '❌ Error: ' + err.message; }
                 setLoading(this, false);
             });
-
             $('refreshReports').addEventListener('click', async function() {
                 setLoading(this, true);
-                await refreshAllData();
-                refreshReports();
-                setLoading(this, false);
-                showToast('Reports refreshed', 'success');
+                await refreshAllData(); refreshReports();
+                setLoading(this, false); showToast('Reports refreshed', 'success');
             });
 
             function refreshReports() {
                 const tbody = $('reportsTableBody');
                 if (reports.length) {
-                    tbody.innerHTML = reports.map(r => `
-                            <tr>
-                                <td><b>${r.name}</b> (${r.patient_id})</td>
-                                <td>${r.test_name}</td>
-                                <td>${r.uploaded_at}</td>
-                                <td>
-                                    <button class="btn btn-sm btn-primary btn-dl-report" data-id="${r.id}" data-file="${r.file_name}"><i class="fas fa-download"></i></button>
-                                    <button class="btn btn-sm btn-red btn-del-report" data-id="${r.id}" data-file="${r.file_name}"><i class="fas fa-trash"></i></button>
-                                </td>
-                            </tr>`).join('');
-                } else {
-                    tbody.innerHTML = '<tr><td colspan="4">No reports</td></tr>';
-                }
+                    tbody.innerHTML = reports.map(r => `<tr><td><b>${r.name}</b> (${r.patient_id})</td><td>${r.test_name}</td><td>${r.uploaded_at}</td><td><button class="btn btn-sm btn-primary btn-dl-report" data-id="${r.id}" data-file="${r.file_name}"><i class="fas fa-download"></i></button> <button class="btn btn-sm btn-red btn-del-report" data-id="${r.id}" data-file="${r.file_name}"><i class="fas fa-trash"></i></button></td></tr>`).join('');
+                } else tbody.innerHTML = '<tr><td colspan="4">No reports</td></tr>';
             }
 
             document.addEventListener('click', async function(e) {
                 if (e.target.closest('.btn-dl-report')) {
                     const btn = e.target.closest('.btn-dl-report');
-                    try {
-                        await downloadPDF(btn.dataset.id, btn.dataset.file);
-                        showToast('Download started', 'success');
-                    } catch(err) { showToast('Download failed', 'error'); }
+                    try { await downloadPDF(btn.dataset.id, btn.dataset.file); showToast('Download started', 'success'); } catch (err) { showToast('Download failed', 'error'); }
                 }
                 if (e.target.closest('.btn-del-report')) {
                     const btn = e.target.closest('.btn-del-report');
@@ -2411,8 +2134,7 @@
                         await deletePDF(btn.dataset.id, btn.dataset.file);
                         reports = reports.filter(r => r.id != btn.dataset.id);
                         await saveReports(reports);
-                        refreshReports();
-                        showToast('Report deleted', 'success');
+                        refreshReports(); showToast('Report deleted', 'success');
                     }
                 }
             });
@@ -2421,79 +2143,35 @@
                 const tbody = $('whatsappPatientList');
                 if (patients.length) {
                     tbody.innerHTML = patients.map(p => {
-                        const patientReports = reports.filter(r => r.patient_id === p.patient_id);
-                        const hasReport = patientReports.length > 0;
-                        return `
-                            <tr>
-                                <td><b>${p.name}</b></td>
-                                <td>${p.phone || '—'}</td>
-                                <td>${hasReport ? '✅ Ready' : '❌ Pending'}</td>
-                                <td><span class="badge-status ${p.due_amount > 0 ? 'unpaid' : 'paid'}">${p.due_amount > 0 ? 'Due' : 'Paid'}</span></td>
-                                <td>
-                                    <button class="btn btn-sm btn-primary btn-wa" data-id="${p.patient_id}" ${!p.phone ? 'disabled' : ''}><i class="fab fa-whatsapp"></i> Send</button>
-                                </td>
-                            </tr>`;
+                        const hasReport = reports.filter(r => r.patient_id === p.patient_id).length > 0;
+                        return `<tr><td><b>${p.name}</b></td><td>${p.phone || '—'}</td><td>${hasReport ? '✅ Ready' : '❌ Pending'}</td><td><span class="badge-status ${p.due_amount > 0 ? 'unpaid' : 'paid'}">${p.due_amount > 0 ? 'Due' : 'Paid'}</span></td><td><button class="btn btn-sm btn-primary btn-wa" data-id="${p.patient_id}" ${!p.phone ? 'disabled' : ''}><i class="fab fa-whatsapp"></i> Send</button></td></tr>`;
                     }).join('');
                 } else tbody.innerHTML = '<tr><td colspan="5">No patients</td></tr>';
             }
-
-            document.addEventListener('click', function(e) {
-                if (e.target.closest('.btn-wa')) {
-                    const id = e.target.closest('.btn-wa').dataset.id;
-                    const p = patients.find(x => x.patient_id === id);
-                    if (p) {
-                        const template = $('whatsappPreview').textContent || "Dear {patient}, your report for {test} is ready.";
-                        const msg = template.replace('{patient}', p.name).replace('{test}', p.test);
-                        sendWhatsApp(p.phone, msg);
-                    }
-                }
-            });
-
-            $('sendWAPatient').addEventListener('click', () => showToast('Select a patient from the table to send', 'info'));
-            $('sendWADoctor').addEventListener('click', () => showToast('Feature coming soon', 'info'));
-            $('sendUrineUpdate').addEventListener('click', () => showToast('Select a patient from the table', 'info'));
 
             function refreshPayments() {
                 const paid = patients.filter(p => Number(p.due_amount) === 0).length;
                 const unpaid = patients.filter(p => Number(p.due_amount) > 0).length;
                 const totalDue = patients.reduce((s, p) => s + Number(p.due_amount), 0);
-                
-                $('pPaid').textContent = paid;
-                $('pUnpaid').textContent = unpaid;
+                $('pPaid').textContent = paid; $('pUnpaid').textContent = unpaid;
                 $('pTotalDue').textContent = '₹' + totalDue;
                 $('pHistoryCount').textContent = (payments.history || []).length;
-
                 const tbody = $('paymentsTableBody');
                 if (patients.length) {
-                    tbody.innerHTML = patients.map(p => `
-                            <tr>
-                                <td><b>${p.name}</b></td>
-                                <td>${p.test}</td>
-                                <td>₹${p.due_amount}</td>
-                                <td><span class="badge-status ${p.due_amount > 0 ? 'unpaid' : 'paid'}">${p.due_amount > 0 ? 'Unpaid' : 'Paid'}</span></td>
-                                <td>
-                                    ${p.due_amount > 0 ? `<button class="btn btn-sm btn-gold btn-pay-confirm" data-id="${p.patient_id}">Collect</button>` : '—'}
-                                </td>
-                            </tr>`).join('');
+                    tbody.innerHTML = patients.map(p => `<tr><td><b>${p.name}</b></td><td>${p.test}</td><td>₹${p.due_amount}</td><td><span class="badge-status ${p.due_amount > 0 ? 'unpaid' : 'paid'}">${p.due_amount > 0 ? 'Unpaid' : 'Paid'}</span></td><td>${p.due_amount > 0 ? `<button class="btn btn-sm btn-gold btn-pay-confirm" data-id="${p.patient_id}">Collect</button>` : '—'}</td></tr>`).join('');
                 } else tbody.innerHTML = '<tr><td colspan="5">No patients</td></tr>';
-
                 const hBody = $('paymentHistoryBody');
                 if (payments.history && payments.history.length) {
-                    hBody.innerHTML = payments.history.map((h, i) => `
-                            <tr>
-                                <td>${i+1}</td><td>${h.patient_name}</td><td>${h.patient_id}</td>
-                                <td>₹${h.amount}</td><td>${h.method}</td><td>${h.confirmed_by}</td><td>${h.confirmed_at}</td>
-                            </tr>`).join('');
+                    hBody.innerHTML = payments.history.map((h, i) => `<tr><td>${i+1}</td><td>${h.patient_name}</td><td>${h.patient_id}</td><td>₹${h.amount}</td><td>${h.method}</td><td>${h.confirmed_by}</td><td>${h.confirmed_at}</td></tr>`).join('');
                 } else hBody.innerHTML = '<tr><td colspan="7">No payments recorded yet</td></tr>';
             }
-
             $('refreshPayments').addEventListener('click', () => { refreshAllData(); refreshPayments(); showToast('Payments refreshed', 'success'); });
             $('dueReminderBtn').addEventListener('click', () => {
                 const duePatients = patients.filter(p => p.due_amount > 0 && p.phone);
                 if (!duePatients.length) { showToast('No pending dues with phone numbers', 'info'); return; }
-                if (confirm(`Send payment reminders to ${duePatients.length} patients via WhatsApp?`)) {
+                if (confirm(`Send payment reminders to ${duePatients.length} patients?`)) {
                     duePatients.forEach(p => {
-                        const msg = `Dear ${p.name}, this is a gentle reminder that ₹${p.due_amount} is pending for your test (${p.test}) at Rajan Path Lab. Please clear your dues to download your report.`;
+                        const msg = `Dear ${p.name}, ₹${p.due_amount} is pending for your test (${p.test}) at Rajan Path Lab. Please clear dues to download your report.`;
                         sendWhatsApp(p.phone, msg);
                     });
                 }
@@ -2513,49 +2191,29 @@
                 if (settings.gst) $('setGST').value = settings.gst;
                 if (settings.default_price) $('setDefaultPrice').value = settings.default_price;
             }
-            
-            function applySettingsToUI() {}
-
             $('saveSettingsBtn').addEventListener('click', async function() {
                 setLoading(this, true);
                 try {
-                    const newSettings = {
-                        lab_name: $('setLabName').value.trim(),
-                        address: $('setAddress').value.trim(),
-                        phone: $('setPhone').value.trim(),
-                        gst: $('setGST').value.trim(),
-                        default_price: parseFloat($('setDefaultPrice').value) || 450
-                    };
+                    const newSettings = { lab_name: $('setLabName').value.trim(), address: $('setAddress').value.trim(), phone: $('setPhone').value.trim(), gst: $('setGST').value.trim(), default_price: parseFloat($('setDefaultPrice').value) || 450 };
                     await saveSettings(newSettings);
                     settings = newSettings;
                     showToast('✅ Settings saved', 'success');
-                } catch (err) {
-                    showToast('Error saving settings', 'error');
-                }
+                } catch (err) { showToast('Error saving settings', 'error'); }
                 setLoading(this, false);
             });
 
             function refreshAnalytics() {
                 const today = new Date().toLocaleDateString();
                 const todayCount = patients.filter(p => p.created_at && new Date(p.created_at).toLocaleDateString() === today).length;
-                
                 const thisMonth = new Date().getMonth();
                 const monthCount = patients.filter(p => p.created_at && new Date(p.created_at).getMonth() === thisMonth).length;
-                
                 const testMap = {};
                 patients.forEach(p => { if (p.test) testMap[p.test] = (testMap[p.test] || 0) + 1; });
                 let topTest = '-', maxCount = 0;
-                for (const [test, count] of Object.entries(testMap)) {
-                    if (count > maxCount) { maxCount = count; topTest = test; }
-                }
-                
+                for (const [test, count] of Object.entries(testMap)) { if (count > maxCount) { maxCount = count; topTest = test; } }
                 const revenue = patients.reduce((s, p) => s + (Number(p.due_amount) === 0 ? 450 : 0), 0);
-
-                $('aToday').textContent = todayCount;
-                $('aMonth').textContent = monthCount;
-                $('aTopTest').textContent = topTest;
-                $('aRevenue').textContent = '₹' + revenue;
-
+                $('aToday').textContent = todayCount; $('aMonth').textContent = monthCount;
+                $('aTopTest').textContent = topTest; $('aRevenue').textContent = '₹' + revenue;
                 const tbody = $('analyticsTable');
                 const rows = Object.entries(testMap).map(([test, count]) => {
                     const pending = patients.filter(p => p.test === test && p.status !== 'done').length;
@@ -2565,35 +2223,17 @@
             }
 
             function refreshBackup() {
-                const tbody = $('backupListBody');
-                tbody.innerHTML = `
-                    <tr>
-                        <td>Database (Supabase)</td>
-                        <td>Cloud</td>
-                        <td>Live</td>
-                        <td><button class="btn btn-sm btn-primary" onclick="alert('Supabase handles automatic backups.')">Info</button></td>
-                    </tr>
-                    <tr>
-                        <td>PDF Reports (Storage)</td>
-                        <td>Cloud</td>
-                        <td>Live</td>
-                        <td><button class="btn btn-sm btn-primary" onclick="alert('Supabase handles automatic backups.')">Info</button></td>
-                    </tr>
-                `;
+                $('backupListBody').innerHTML = `<tr><td>Database (Supabase)</td><td>Cloud</td><td>Live</td><td><button class="btn btn-sm btn-primary" onclick="alert('Supabase handles automatic backups.')">Info</button></td></tr><tr><td>PDF Reports (Storage)</td><td>Cloud</td><td>Live</td><td><button class="btn btn-sm btn-primary" onclick="alert('Supabase handles automatic backups.')">Info</button></td></tr>`;
             }
-
             $('backupDBBtn').addEventListener('click', () => {
                 const data = { patients, reports, payments, settings, activityLogs };
                 const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
                 const url = URL.createObjectURL(blob);
                 const a = document.createElement('a');
-                a.href = url;
-                a.download = `RajanPathLab_Backup_${new Date().toISOString().split('T')[0]}.json`;
-                a.click();
+                a.href = url; a.download = `RajanPathLab_Backup_${new Date().toISOString().split('T')[0]}.json`; a.click();
                 URL.revokeObjectURL(url);
                 showToast('Database backup downloaded', 'success');
             });
-
             $('restoreBtn').addEventListener('click', function() {
                 const file = $('restoreFile').files[0];
                 if (!file) { showToast('Please select a backup file', 'warning'); return; }
@@ -2607,13 +2247,10 @@
                             if (data.payments) await savePayments(data.payments);
                             if (data.settings) await saveSettings(data.settings);
                             if (data.activityLogs) await saveLogs(data.activityLogs);
-                            await refreshAllData();
-                            refreshAllSections();
+                            await refreshAllData(); refreshAllSections();
                             showToast('Data restored successfully', 'success');
                         }
-                    } catch (err) {
-                        showToast('Invalid backup file', 'error');
-                    }
+                    } catch (err) { showToast('Invalid backup file', 'error'); }
                 };
                 reader.readAsText(file);
             });
@@ -2621,53 +2258,34 @@
             function refreshSecurity() {
                 const tbody = $('activityLogBody');
                 if (activityLogs.length) {
-                    tbody.innerHTML = activityLogs.map(l => `
-                        <tr><td>${l.created_at}</td><td>${l.admin_user}</td><td>${l.action}</td><td>${l.ip}</td></tr>
-                    `).join('');
+                    tbody.innerHTML = activityLogs.map(l => `<tr><td>${l.created_at}</td><td>${l.admin_user}</td><td>${l.action}</td><td>${l.ip}</td></tr>`).join('');
                 } else tbody.innerHTML = '<tr><td colspan="4">No logs</td></tr>';
             }
-
-            $('changePwdBtn').addEventListener('click', () => {
-                showToast('Password change feature is disabled in demo.', 'info');
-            });
-            
-            $('viewLogBtn').addEventListener('click', () => {
-                refreshSecurity();
-                showToast('Logs refreshed', 'info');
-            });
 
             function generateInvoice(patientId) {
                 const patient = patients.find(p => p.patient_id === patientId);
                 if (!patient) return;
-                
                 $('invPatientName').textContent = patient.name;
                 $('invPatientId').textContent = patient.patient_id;
                 $('invTestName').textContent = patient.test;
                 $('invDate').textContent = new Date().toLocaleDateString();
                 $('invTestDesc').textContent = patient.test;
-                
                 const amount = patient.due_amount > 0 ? (patient.due_amount + 450) : 450;
                 $('invAmount').textContent = '₹' + amount;
                 $('invTotal').textContent = '₹' + amount;
-                
                 invoiceModal.classList.add('show');
             }
-            
-            function closeInvoice() {
-                invoiceModal.classList.remove('show');
-            }
-
+            function closeInvoice() { invoiceModal.classList.remove('show'); }
             $('closeInvoiceBtn').addEventListener('click', closeInvoice);
             $('printInvoiceBtn').addEventListener('click', () => window.print());
 
-            // ─── NEW UI LOGIC (Search & Book Buttons) ───
+            // ─── SEARCH & BOOK BUTTONS ───
             $('heroSearchBtn').addEventListener('click', function() {
                 const query = $('heroSearchInput').value.toLowerCase();
                 if (!query) return;
                 document.getElementById('tests').scrollIntoView({ behavior: 'smooth' });
                 showToast(`Showing results for "${query}"`, 'info');
             });
-
             document.querySelectorAll('.tc-book, .pkg-btn').forEach(btn => {
                 btn.addEventListener('click', function(e) {
                     e.preventDefault();
