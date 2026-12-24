@@ -7,6 +7,7 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" />
     <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js" defer></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js" defer></script>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
     <style>
         :root{--primary-blue:#0a2540;--primary-dark:#071b30;--accent-teal:#008080;--accent-teal-light:#20b2aa;--urgent-red:#d9383a;--text-dark:#2d3748;--gold:#d4af37;--green:#25D366;--border:#e5e9f0;--muted:#64748b;--sidebar-width:240px;--shadow-sm:0 2px 8px rgba(10,37,64,.06);--shadow-md:0 8px 24px rgba(10,37,64,.10);--shadow-lg:0 20px 50px rgba(10,37,64,.16)}
         *{box-sizing:border-box}html{scroll-behavior:smooth}
@@ -15,7 +16,7 @@
 
         /* PRELOADER */
         #preloader{position:fixed;inset:0;background:#0a2540;z-index:99999;display:flex;flex-direction:column;align-items:center;justify-content:center;transition:opacity .55s,visibility .55s}
-        #preloader.hide{opacity:0;visibility:hidden;        #preloader.hide{opacity:0;visibility:hidden;pointer-events:none}
+        #preloader.hide{opacity:0;visibility:hidden;pointer-events:none}
         .preloader-logo{font-size:2.8rem;font-weight:700;color:#fff}.preloader-logo span{color:#008080}
         .preloader-tagline{color:#94a3b8;font-size:.85rem;letter-spacing:1.2px;text-transform:uppercase;margin-bottom:2rem}
         .preloader-dna-container{position:relative;width:90px;height:130px;margin-bottom:1.5rem}
@@ -301,7 +302,7 @@
         .bmi-scale div{flex:1}
         .bmi-marker{font-size:10.5px;color:var(--muted);margin-top:4px;text-align:center}
 
-        /* AI ASSISTANT */
+        /* AI HEALTH ASSISTANT */
         .ai-chat-fab{position:fixed;bottom:24px;left:24px;z-index:9998;background:linear-gradient(135deg,#0a2540,#0f4c75);color:#fff;border:none;padding:14px 22px;border-radius:50px;font-weight:700;font-size:14px;cursor:pointer;display:flex;align-items:center;gap:10px;box-shadow:0 10px 30px rgba(10,37,64,.45);transition:.25s}
         .ai-chat-fab:hover{transform:translateY(-3px) scale(1.03)}
         .ai-chat-fab i{font-size:19px;color:#4dd0c4}
@@ -446,7 +447,7 @@
         .table-wrap td{padding:9px 14px;border-bottom:1px solid #e2e8f0}
         .badge-status{display:inline-block;padding:2px 12px;border-radius:20px;font-size:12px;font-weight:600}
         .badge-status.paid{background:#d1fae5;color:#065f46}.badge-status.unpaid{background:#fee2e2;color:#991b1b}.badge-status.pending{background:#fef3c7;color:#92400e}.badge-status.process{background:#dbeafe;color:#1e40af}.badge-status.done{background:#e0e7ff;color:#3730a3}
-        .btn{display:inline-flex;align-items:center;gap:6px;padding        .btn{display:inline-flex;align-items:center;gap:6px;padding:6px 16px;border-radius:6px;font-weight:600;font-size:13px;border:1px solid #e2e8f0;cursor:pointer;background:#f1f5f9;color:#1e293b}
+        .btn{display:inline-flex;align-items:center;gap:6px;padding:6px 16px;border-radius:6px;font-weight:600;font-size:13px;border:1px solid #e2e8f0;cursor:pointer;background:#f1f5f9;color:#1e293b}
         .btn-primary{background:var(--accent-teal);color:#fff;border-color:var(--accent-teal)}
         .btn-red{background:var(--urgent-red);color:#fff;border-color:var(--urgent-red)}
         .btn-sm{padding:3px 10px;font-size:12px}
@@ -486,7 +487,7 @@
             .header-search{max-width:100%;width:100%;order:3}
             header nav{justify-content:center;margin-top:6px;order:4;width:100%}
             .hero-new{padding:44px 5% 56px}.hero-left h1{font-size:1.9rem}
-            .hero-trust{gap:20px}.hero-trust strong{font-size:1.3rem}.hero-img-wrap img{height:260px}
+            .hero-trust{gap:20px}.hero-trust strong{font-size            .hero-trust{gap:20px}.hero-trust strong{font-size:1.3rem}.hero-img-wrap img{height:260px}
             .strip-item{font-size:16px!important}.strip i{font-size:18px!important}.strip-content{gap:16px}
             .cat-grid{grid-template-columns:repeat(3,1fr)}.section{padding:44px 5%}.section-head h2{font-size:1.6rem}
             .why-features{grid-template-columns:1fr}.test-grid{grid-template-columns:1fr}.pkg-grid{grid-template-columns:1fr}
@@ -1155,8 +1156,8 @@
         <div class="login-modal-content">
             <h3><i class="fas fa-lock"></i> Admin Login</h3>
             <form id="loginForm">
-                <label>Email</label>
-                <input type="email" id="loginUsername" placeholder="Enter admin email" />
+                <label>Username</label>
+                <input type="text" id="loginUsername" placeholder="Enter username" />
                 <label>Password</label>
                 <input type="password" id="loginPassword" placeholder="Enter password" />
                 <button type="submit" style="width:100%;background:var(--accent-teal);color:#fff;border:none;padding:11px;border-radius:8px;font-weight:700;cursor:pointer;margin-top:6px;"><i class="fas fa-sign-in-alt"></i> Login</button>
@@ -1237,24 +1238,20 @@
         </div>
     </div>
 
-    <!-- PATIENT PORTAL (ID + Mobile DONO zaroori ✔) -->
+    <!-- PATIENT PORTAL -->
     <div class="patient-portal-modal" id="patientPortalModal">
         <div class="patient-portal-content">
             <div class="portal-header">
                 <h1>📄 PATIENT REPORT PORTAL <span class="portal-badge">DOWNLOAD</span></h1>
-                <div class="portal-sub">◆ Enter Patient ID AND Mobile Number (dono) to view &amp; download reports ◆</div>
+                <div class="portal-sub">◆ Enter Patient ID OR Mobile Number to view &amp; download reports ◆</div>
             </div>
             <div class="portal-body">
                 <div class="portal-input-group">
-                    <div class="portal-input-label"><span>🆔</span> PATIENT ID</div>
-                    <input type="text" id="portalPatientId" class="portal-input" placeholder="e.g. RPL-062026-0001" autocomplete="off">
-                </div>
-                <div class="portal-input-group">
-                    <div class="portal-input-label"><span>📱</span> MOBILE NUMBER</div>
-                    <input type="tel" id="portalMobile" class="portal-input" placeholder="e.g. 9876543210" autocomplete="off" maxlength="10">
+                    <div class="portal-input-label"><span>🔍</span> PATIENT ID OR MOBILE</div>
+                    <input type="text" id="portalPatientId" class="portal-input" placeholder="Enter Patient ID or Mobile Number" autocomplete="off">
                 </div>
                 <button id="portalFetchBtn" class="portal-btn"><span>🔍</span> VIEW MY REPORTS →</button>
-                <div id="portalStatus" class="portal-status">◆ Enter your Patient ID AND Mobile Number and click "VIEW MY REPORTS"</div>
+                <div id="portalStatus" class="portal-status">◆ Enter your Patient ID or Mobile Number and click "VIEW MY REPORTS"</div>
                 <div id="portalReportList" class="portal-report-list" style="display:none;"></div>
                 <button class="portal-close-btn" id="closePortalBtn">✕ Close Portal</button>
             </div>
@@ -1299,7 +1296,7 @@
                             <div class="stat-card"><div class="icon orange"><i class="fas fa-money-bill-wave"></i></div><div class="info"><h4 id="dDue">0</h4><p>Due Payments</p></div></div>
                             <div class="stat-card"><div class="icon teal"><i class="fas fa-calendar-check"></i></div><div class="info"><h4 id="dRevenue">₹0</h4><p>Monthly Revenue</p></div></div>
                         </div>
-                        <div style="display:grid;grid                        <div style="display:grid;grid-template-columns:2fr 1fr;gap:16px;margin-bottom:20px;">
+                        <div style="display:grid;grid-template-columns:2fr 1fr;gap:16px;margin-bottom:20px;">
                             <div style="background:#fff;border:1px solid #e2e8f0;border-radius:10px;padding:16px;"><h4><i class="fas fa-chart-line"></i> Weekly Reports</h4><canvas id="chartWeekly" style="max-height:180px;"></canvas></div>
                             <div style="background:#fff;border:1px solid #e2e8f0;border-radius:10px;padding:16px;"><h4><i class="fas fa-chart-pie"></i> Test-wise</h4><canvas id="chartPie" style="max-height:180px;"></canvas></div>
                         </div>
@@ -1323,7 +1320,7 @@
                             </div>
                         </div>
                         <datalist id="testList">
-                            <option value="LIVER FUNCTION TEST"><option value="KIDNEY FUNCTION TEST (Fasting)"><option value="LIPID PROFILE (Fasting)"><option value="THYROID PROFILE"><option value="BETA HCG"><option value="HBA1C (3 Month Sugar)"><option value="C-REACTIVE PROTEIN (CRP)"><option value="URINE ROUTINE"><option value="URINE CULTURE"><option value="SEMEN ANALYSIS"><option value="HBSAG"><option value="VDRL"><option value="HIV"><option value="HCV"><option value="BLOOD UREA"><option value="SERUM CREATININE"><option value="URIC ACID (Fasting)"><option value="BLOOD SUGAR"><option value="COMPLETE BLOOD COUNT (CBC)"><option value="PLATELETS TEST"><option value="DENGUE NS1 IGG IGM"><option value="TYPHIDOT IGG IGM"><option value="WIDAL"><option value="ESR"><option value="SMEAR OF MP"><option value="HB"><option value="BLOOD GROUP"><option value="VITAMIN B12"><option value="VITAMIN D3 (25-Hydroxy)"><option value="TSH"><option value="IRON STUDIES (Iron/TIBC/Ferritin)">
+                            <option value="LIVER FUNCTION TEST"><option value="KIDNEY FUNCTION TEST (Fasting)"><option value="LIPID PROFILE (Fasting)"><option value="THYROID PROFILE"><option value="BETA HCG"><option value="HBA1C (3 Month Sugar)"><option value="C-REACTIVE PROTEIN (CRP)"><option value="URINE ROUTINE"><option value="URINE CULTURE"><option value="SEMEN ANALYSIS"><option value="HBSAG"><option value="VDRL"><option value="HIV"><option value="HCV"><option value="BLOOD UREA"><option value="SERUM CREATININE"><option value="URIC ACID (Fasting)"><option value="BLOOD SUGAR"><option value="COMPLETE<option value="COMPLETE BLOOD COUNT (CBC)"><option value="PLATELETS TEST"><option value="DENGUE NS1 IGG IGM"><option value="TYPHIDOT IGG IGM"><option value="WIDAL"><option value="ESR"><option value="SMEAR OF MP"><option value="HB"><option value="BLOOD GROUP"><option value="VITAMIN B12"><option value="VITAMIN D3 (25-Hydroxy)"><option value="TSH"><option value="IRON STUDIES (Iron/TIBC/Ferritin)">
                         </datalist>
                         <div class="toolbar">
                             <div class="search-box"><i class="fas fa-search"></i><input type="text" id="patientSearch" placeholder="Search..." /></div>
@@ -1622,7 +1619,7 @@
                 if (t.includes('fasting') || t.includes('khana') || t.includes('nashta') || t.includes('bhookha')) return `🍽️ <b>Fasting Rules:</b>\n• Lipid Profile — 12 ghante khali pet ✅\n• Blood Sugar (Fasting) — 10-12 ghante\n• KFT — Fasting behtar\n• CBC, Thyroid, HbA1c — Fasting zaroori NAHI ❌\n\nPaani pi sakte hain ✅`;
                 if (t.includes('time') || t.includes('timing') || t.includes('kab khul') || t.includes('open') || t.includes('band')) return `🕐 <b>Lab Timing:</b>\nRoz khula — Subah 7:00 se Shaam 8:00 baje tak\nSaaton din khula (Sunday included) ✅\n\nFasting samples subah 7-11 baje tak behtar hain.`;
                 if (t.includes('home collection') || t.includes('ghar') || t.includes('home') || t.includes('pickup')) return `🏠 <b>Home Collection:</b> Haan bilkul!\nSirf ₹50 mein hamara technician aapke ghar aa kar sample lega.\n\nBook: ${LAB.phone} ya wa.me/${LAB.wa}`;
-                if (t.includes('report') || t.includes('download') || t.includes('result')) return `📄 <b>Report Download:</b>\n1. Upar "My Reports" button dabaiye\n2. Patient ID aur Mobile number DONO daaliye\n3. Report PDF download kariye\n\nReports 24 ghante mein taiyar hote hain ✅`;
+                if (t.includes('report') || t.includes('download') || t.includes('result')) return `📄 <b>Report Download:</b>\n1. Upar "My Reports" button dabaiye\n2. Patient ID ya Mobile number daaliye\n3. Report PDF download kariye\n\nReports 24 ghante mein taiyar hote hain ✅`;
                 if (t.includes('book') || t.includes('appointment') || t.includes('booking')) return `📅 <b>Book karne ke 3 tarike:</b>\n1. WhatsApp: wa.me/${LAB.wa}\n2. Call: ${LAB.phone} / 9931002450\n3. Website par "Book Test" button\n\nHome collection bhi available hai (₹50) 🏠`;
                 if (t.includes('address') || t.includes('kahan') || t.includes('location') || t.includes('kaha hai')) return `📍 <b>Address:</b>\nManahar Bhushra, Pandwa Patan Road\nPalamu, Jharkhand\n\nGoogle Maps par "Rajan Path Lab" search kariye 🗺️`;
                 if (t.includes('bmi') || t.includes('motapa') || t.includes('weight')) return `⚖️ BMI janne ke liye upar <b>"Free Health Tools"</b> section mein BMI Calculator use kariye!\n\n• Normal BMI: 18.5 – 24.9\n• 25+ : Overweight\n• 30+ : Obese — Full Body Checkup karwana behtar hoga`;
@@ -1649,80 +1646,128 @@
             });
 
             // ═══════════════════════════════════════════
-            // ─── GOOGLE APPS SCRIPT BACKEND (NEW ✔) ───
+            // ─── SUPABASE SETUP ───
             // ═══════════════════════════════════════════
-            // ⭐ YAHAN APNA APPS SCRIPT WEB APP URL DAALIYE:
-            const APPS_SCRIPT_URL = 'PASTE_YOUR_WEB_APP_URL_HERE';
+            const SUPABASE_URL = 'https://fafybuowcqgfgsmfwli.supabase.co';
+            const SUPABASE_ANON_KEY = 'Sb_publishable_hgy4FKUnQoPeGUnZ0QHfvw_kiopCHTC';
+            const supabase = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+            const STORAGE_BUCKET = 'Report';
 
-            let authToken = sessionStorage.getItem('rpl_token') || '';
-
-            async function apiPost(payload) {
-                const res = await fetch(APPS_SCRIPT_URL, {
-                    method: 'POST',
-                    headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-                    body: JSON.stringify(payload)
-                });
-                const data = await res.json();
-                if (!data.ok) throw new Error(data.error || 'Server error');
+            async function uploadPDF(file, reportId) {
+                const filePath = `${reportId}_${file.name}`;
+                const { error } = await supabase.storage.from(STORAGE_BUCKET).upload(filePath, file, { upsert: true });
+                if (error) throw new Error(error.message);
+                const { data } = supabase.storage.from(STORAGE_BUCKET).getPublicUrl(filePath);
+                return data.publicUrl;
+            }
+            async function downloadPDF(reportId, fileName) {
+                try {
+                    const filePath = `${reportId}_${fileName}`;
+                    const { data } = supabase.storage.from(STORAGE_BUCKET).getPublicUrl(filePath);
+                    const response = await fetch(data.publicUrl);
+                    if (!response.ok) throw new Error('Network error');
+                    const blob = await response.blob();
+                    const link = document.createElement('a');
+                    link.href = URL.createObjectURL(blob);
+                    link.download = fileName || 'report.pdf';
+                    document.body.appendChild(link); link.click(); document.body.removeChild(link);
+                    setTimeout(() => URL.revokeObjectURL(link.href), 5000);
+                } catch (e) {
+                    const filePath = `${reportId}_${fileName}`;
+                    const { data } = supabase.storage.from(STORAGE_BUCKET).getPublicUrl(filePath);
+                    window.open(data.publicUrl, '_blank');
+                }
+            }
+            async function deletePDF(reportId, fileName) {
+                const filePath = `${reportId}_${fileName}`;
+                const { error } = await supabase.storage.from(STORAGE_BUCKET).remove([filePath]);
+                if (error) console.warn('Delete error:', error.message);
+            }
+            async function loadPatients() {
+                const { data, error } = await supabase.from('patients').select('*').order('id', { ascending: true });
+                if (error) { console.warn(error.message); return []; }
+                return data || [];
+            }
+            async function savePatients(arr) {
+                const { data: existing } = await supabase.from('patients').select('patient_id');
+                const existingIds = (existing || []).map(e => e.patient_id);
+                const newIds = arr.map(p => p.patient_id);
+                const toDelete = existingIds.filter(id => !newIds.includes(id));
+                if (toDelete.length) await supabase.from('patients').delete().in('patient_id', toDelete);
+                if (arr.length) {
+                    const { error } = await supabase.from('patients').upsert(arr, { onConflict: 'patient_id' });
+                    if (error) throw new Error(error.message);
+                }
+            }
+            async function loadReports() {
+                const { data, error } = await supabase.from('reports').select('*').order('id', { ascending: true });
+                if (error) { console.warn(error.message); return []; }
+                return data || [];
+            }
+            async function saveReports(arr) {
+                const { data: existing } = await supabase.from('reports').select('id');
+                const existingIds = (existing || []).map(e => e.id);
+                const newIds = arr.map(r => r.id).filter(id => id != null);
+                const toDelete = existingIds.filter(id => !newIds.includes(id));
+                if (toDelete.length) await supabase.from('reports').delete().in('id', toDelete);
+                if (arr.length) {
+                    const clean = arr.map(r => ({ id: r.id, patient_id: r.patient_id, name: r.name, test_name: r.test_name, file_name: r.file_name, uploaded_at: r.uploaded_at, url: r.url }));
+                    const { error } = await supabase.from('reports').upsert(clean, { onConflict: 'id' });
+                    if (error) throw new Error(error.message);
+                }
+            }
+            async function loadPayments() {
+                const { data, error } = await supabase.from('payments_store').select('*').eq('id', 1).single();
+                if (error || !data) return { total_paid: 0, total_due: 0, paid_count: 0, unpaid_count: 0, history: [] };
+                return { total_paid: Number(data.total_paid) || 0, total_due: Number(data.total_due) || 0, paid_count: data.paid_count || 0, unpaid_count: data.unpaid_count || 0, history: data.history || [] };
+            }
+            async function savePayments(obj) {
+                const { error } = await supabase.from('payments_store').upsert({ id: 1, total_paid: obj.total_paid || 0, total_due: obj.total_due || 0, paid_count: obj.paid_count || 0, unpaid_count: obj.unpaid_count || 0, history: obj.history || [] }, { onConflict: 'id' });
+                if (error) throw new Error(error.message);
+            }
+            async function loadLogs() {
+                const { data, error } = await supabase.from('activity_logs').select('*').order('id', { ascending: false }).limit(100);
+                if (error) return [];
+                return data || [];
+            }
+            async function saveLogs(arr) {
+                await supabase.from('activity_logs').delete().neq('id', 0);
+                if (arr.length) {
+                    const clean = arr.slice(0, 100).map(l => ({ created_at: l.created_at, admin_user: l.admin_user, action: l.action, ip: l.ip }));
+                    const { error } = await supabase.from('activity_logs').insert(clean);
+                    if (error) console.warn(error.message);
+                }
+            }
+            async function loadSettings() {
+                const { data, error } = await supabase.from('settings_store').select('*').eq('id', 1).single();
+                if (error || !data) return {};
                 return data;
             }
-
-            async function apiGet(params) {
-                const qs = new URLSearchParams(params).toString();
-                const res = await fetch(APPS_SCRIPT_URL + '?' + qs);
-                const data = await res.json();
-                if (!data.ok) throw new Error(data.error || 'Server error');
-                return data;
-            }
-
-            // PDF: base64 → download (portal + admin dono use karte hain)
-            function downloadPDFFromB64(b64, fileName) {
-                const byteChars = atob(b64);
-                const byteNumbers = new Array(byteChars.length);
-                for (let i = 0; i < byteChars.length; i++) byteNumbers[i] = byteChars.charCodeAt(i);
-                const blob = new Blob([new Uint8Array(byteNumbers)], { type: 'application/pdf' });
-                const link = document.createElement('a');
-                link.href = URL.createObjectURL(blob);
-                link.download = fileName || 'report.pdf';
-                document.body.appendChild(link); link.click(); document.body.removeChild(link);
-                setTimeout(() => URL.revokeObjectURL(link.href), 5000);
-            }
-
-            // Admin PDF download (token ke saath)
-            async function adminDownloadPDF(reportId, fileName) {
-                const data = await apiGet({ action: 'dl', rid: reportId, t: authToken });
-                downloadPDFFromB64(data.b64, data.name || fileName);
-            }
-
-            // Admin PDF upload (file → base64 → Drive)
-            function fileToBase64(file) {
-                return new Promise((resolve, reject) => {
-                    const reader = new FileReader();
-                    reader.onload = () => {
-                        const result = reader.result;
-                        resolve(result.substring(result.indexOf(',') + 1));
-                    };
-                    reader.onerror = reject;
-                    reader.readAsDataURL(file);
-                });
+            async function saveSettings(obj) {
+                const { error } = await supabase.from('settings_store').upsert({ id: 1, lab_name: obj.lab_name || 'Rajan Path Lab', address: obj.address || '', phone: obj.phone || '', gst: obj.gst || '', default_price: obj.default_price || 450 }, { onConflict: 'id' });
+                if (error) throw new Error(error.message);
             }
 
             // ═══════════════════════════════════════════
-            // ─── STATE ───
+            // ─── ADMIN CREDENTIALS (UPDATED ✔) ───
+            // Username: RAJAN5530  |  Password: Rkchandra@5530
+            // Case-insensitive login supported
             // ═══════════════════════════════════════════
-            let patients = [], reports = [];
-            let payments = { total_paid: 0, total_due: 0, paid_count: 0, unpaid_count: 0, history: [] };
-            let activityLogs = [];
-            let settings = {};
+            const VALID_USERS = { 'RAJAN5530': 'Rkchandra@5530' };
 
             function normalizePhone(phone) {
                 if (!phone) return '';
-                let cleaned = String(phone).replace(/[\s\-\(\)\.]/g, '');
+                let cleaned = phone.replace(/[\s\-\(\)\.]/g, '');
                 if (cleaned.startsWith('+91')) cleaned = cleaned.substring(3);
                 if (cleaned.startsWith('91') && cleaned.length > 10) cleaned = cleaned.substring(2);
                 if (cleaned.startsWith('0')) cleaned = cleaned.substring(1);
                 return cleaned;
             }
+
+            let patients = [], reports = [];
+            let payments = { total_paid: 0, total_due: 0, paid_count: 0, unpaid_count: 0, history: [] };
+            let activityLogs = [];
+            let settings = {};
 
             async function addPaymentHistory(patientId, patientName, amount, method, adminUser) {
                 const entry = { id: Date.now(), patient_id: patientId, patient_name: patientName, amount: amount, method: method || 'Cash', confirmed_by: adminUser || 'Admin', confirmed_at: new Date().toLocaleString(), timestamp: new Date().toISOString() };
@@ -1731,16 +1776,14 @@
                 if (payments.history.length > 200) payments.history = payments.history.slice(0, 200);
                 payments.paid_count = (payments.paid_count || 0) + 1;
                 payments.total_paid = (payments.total_paid || 0) + amount;
-                await apiPost({ action: 'savePayments', token: authToken, payments: payments });
+                await savePayments(payments);
             }
 
             async function refreshAllData() {
-                const data = await apiPost({ action: 'getAll', token: authToken });
-                patients = data.patients || [];
-                reports = data.reports || [];
-                payments = data.payments || { total_paid: 0, total_due: 0, paid_count: 0, unpaid_count: 0, history: [] };
-                activityLogs = data.logs || [];
-                settings = data.settings || {};
+                const [p, r, pay, logs, s] = await Promise.all([loadPatients(), loadReports(), loadPayments(), loadLogs(), loadSettings()]);
+                patients = p; reports = r; payments = pay;
+                activityLogs = logs.map(l => ({ created_at: l.created_at, admin_user: l.admin_user, action: l.action, ip: l.ip }));
+                settings = s;
                 if (!payments.history) payments.history = [];
                 updatePatientIdDatalist();
             }
@@ -1759,9 +1802,8 @@
                 $('payConfirmAmount').textContent = '₹' + patient.due_amount;
                 $('payConfirmAmountDisplay').textContent = '₹' + patient.due_amount;
                 document.querySelectorAll('#payMethodGroup label').forEach(l => l.classList.remove('selected'));
-                const cashRadio = document.querySelector('#payMethodGroup input[value="Cash"]');
-                cashRadio.checked = true;
-                cashRadio.closest('label').classList.add('selected');
+                document.querySelector('#payMethodGroup input[value="Cash"]').checked = true;
+                document.querySelector('#payMethodGroup label:has(input[value="Cash"])')?.classList.add('selected');
                 $('payConfirmStatus').textContent = '';
                 payConfirmModal.classList.add('show');
             }
@@ -1787,15 +1829,15 @@
                 setLoading(this, true);
                 try {
                     patient.due_amount = 0;
-                    await apiPost({ action: 'savePatients', token: authToken, patients: patients });
+                    await savePatients(patients);
                     await addPaymentHistory(patient.patient_id, patient.name, amount, method, adminUser);
                     const duePatients = patients.filter(p => p.due_amount > 0);
                     payments.unpaid_count = duePatients.length;
                     payments.total_due = duePatients.reduce((s, p) => s + Number(p.due_amount), 0);
-                    await apiPost({ action: 'savePayments', token: authToken, payments: payments });
+                    await savePayments(payments);
                     activityLogs.unshift({ created_at: new Date().toLocaleString(), admin_user: adminUser, action: `Payment confirmed for ${patient.name} (${patient.patient_id}) ₹${amount} via ${method}`, ip: 'local' });
                     if (activityLogs.length > 100) activityLogs = activityLogs.slice(0, 100);
-                    await apiPost({ action: 'saveLogs', token: authToken, logs: activityLogs });
+                    await saveLogs(activityLogs);
                     await refreshAllData();
                     refreshAllSections();
                     $('payConfirmStatus').style.color = 'green';
@@ -1818,15 +1860,15 @@
                 const adminUser = $('adminUsername').textContent || 'Admin';
                 try {
                     patient.due_amount = 0;
-                    await apiPost({ action: 'savePatients', token: authToken, patients: patients });
+                    await savePatients(patients);
                     await addPaymentHistory(patient.patient_id, patient.name, amount, 'Cash (Quick)', adminUser);
                     const duePatients = patients.filter(p => p.due_amount > 0);
                     payments.unpaid_count = duePatients.length;
                     payments.total_due = duePatients.reduce((s, p) => s + Number(p.due_amount), 0);
-                    await apiPost({ action: 'savePayments', token: authToken, payments: payments });
+                    await savePayments(payments);
                     activityLogs.unshift({ created_at: new Date().toLocaleString(), admin_user: adminUser, action: `Quick Mark Paid: ${patient.name} (${patient.patient_id}) ₹${amount} (Cash)`, ip: 'local' });
                     if (activityLogs.length > 100) activityLogs = activityLogs.slice(0, 100);
-                    await apiPost({ action: 'saveLogs', token: authToken, logs: activityLogs });
+                    await saveLogs(activityLogs);
                     await refreshAllData();
                     refreshAllSections();
                     showToast(`✅ ${patient.name} marked as paid (₹${amount})`, 'success');
@@ -1846,23 +1888,21 @@
                 window.open('https://wa.me/' + clean + '?text=' + encodeURIComponent(message), '_blank');
             }
 
-            // ═══════════════════════════════════════════
-            // ─── PATIENT PORTAL (ID + Mobile DONO ✔) ───
-            // ═══════════════════════════════════════════
             function openPortal() {
                 portalModal.classList.add('active');
                 document.body.style.overflow = 'hidden';
-                $('portalStatus').className = 'portal-status';
-                $('portalStatus').textContent = '◆ Enter your Patient ID AND Mobile Number and click "VIEW MY REPORTS"';
-                $('portalReportList').style.display = 'none';
-                $('portalPatientId').value = '';
-                $('portalMobile').value = '';
+                refreshAllData().then(() => {
+                    $('portalStatus').className = 'portal-status';
+                    $('portalStatus').textContent = '◆ Enter your Patient ID or Mobile Number and click "VIEW MY REPORTS"';
+                    $('portalReportList').style.display = 'none';
+                    $('portalPatientId').value = '';
+                });
             }
             function closePortal() {
                 portalModal.classList.remove('active');
                 document.body.style.overflow = '';
                 $('portalStatus').className = 'portal-status';
-                $('portalStatus').textContent = '◆ Enter your Patient ID AND Mobile Number and click "VIEW MY REPORTS"';
+                $('portalStatus').textContent = '◆ Enter your Patient ID or Mobile Number and click "VIEW MY REPORTS"';
                 $('portalReportList').style.display = 'none';
             }
             $('openPatientPortalBtn').addEventListener('click', e => { e.preventDefault(); openPortal(); });
@@ -1871,47 +1911,46 @@
             portalModal.addEventListener('click', e => { if (e.target === portalModal) closePortal(); });
 
             $('portalFetchBtn').addEventListener('click', async function() {
-                const pid = $('portalPatientId').value.trim();
-                const phone = $('portalMobile').value.trim();
+                const searchValue = $('portalPatientId').value.trim();
                 const statusDiv = $('portalStatus'), listDiv = $('portalReportList');
-                if (!pid || !phone) { statusDiv.className = 'portal-status error'; statusDiv.innerHTML = '⚠️ Patient ID aur Mobile Number DONO zaroori hain.'; listDiv.style.display = 'none'; return; }
-                setLoading(this, true);
-                try {
-                    const data = await apiPost({ action: 'portal', pid: pid, phone: phone });
-                    statusDiv.className = 'portal-status success';
-                    statusDiv.innerHTML = `✅ Found ${data.reports.length} report(s) for <b>${data.name}</b> — Reports are <b>unlocked</b>.`;
-                    let html = '<h3 style="margin-bottom:1rem;">📋 Your Reports</h3>';
-                    for (const report of data.reports) {
-                        html += `<div class="portal-report-item"><div class="portal-report-info"><span class="test-name">${report.test_name}</span><span class="upload-date">📅 ${report.uploaded_at}</span></div><div class="portal-report-actions"><button class="portal-download-btn" data-rid="${report.id}" data-fname="${report.file_name}">⬇️ Download</button></div></div>`;
-                    }
-                    listDiv.innerHTML = html;
-                    listDiv.style.display = 'block';
-                    listDiv.querySelectorAll('.portal-download-btn').forEach(btn => {
-                        btn.addEventListener('click', async function() {
-                            setLoading(this, true);
-                            try {
-                                const dl = await apiGet({ action: 'dl', pid: pid, phone: phone, rid: this.dataset.rid });
-                                downloadPDFFromB64(dl.b64, dl.name || this.dataset.fname);
-                                showToast('Download started', 'success');
-                            } catch (err) {
-                                statusDiv.className = 'portal-status error';
-                                statusDiv.innerHTML = '❌ Error: ' + err.message;
-                            }
-                            setLoading(this, false);
-                        });
-                    });
-                } catch (err) {
-                    statusDiv.className = 'portal-status error';
-                    statusDiv.innerHTML = '❌ ' + err.message;
-                    listDiv.style.display = 'none';
+                if (!searchValue) { statusDiv.className = 'portal-status error'; statusDiv.innerHTML = '⚠️ Please enter your Patient ID or Mobile Number.'; listDiv.style.display = 'none'; return; }
+                await refreshAllData();
+                const normalizedSearch = normalizePhone(searchValue);
+                let patient = patients.find(p => p.patient_id === searchValue);
+                if (!patient) patient = patients.find(p => normalizePhone(p.phone || '') === normalizedSearch || p.phone === searchValue);
+                if (!patient && normalizedSearch.length >= 4) patient = patients.find(p => normalizePhone(p.phone || '').includes(normalizedSearch) || (p.phone || '').includes(searchValue));
+                if (!patient) { statusDiv.className = 'portal-status error'; statusDiv.innerHTML = '❌ No patient found with ID or Mobile: ' + searchValue; listDiv.style.display = 'none'; return; }
+                const patientReports = reports.filter(r => r.patient_id === patient.patient_id);
+                if (patientReports.length === 0) { statusDiv.className = 'portal-status'; statusDiv.innerHTML = 'ℹ️ No reports found for patient: ' + patient.name; listDiv.style.display = 'none'; return; }
+                const dueAmount = Number(patient.due_amount);
+                const isPaid = dueAmount === 0;
+                const foundBy = searchValue === patient.patient_id ? 'Patient ID' : 'Mobile Number';
+                statusDiv.className = 'portal-status ' + (isPaid ? 'success' : 'error');
+                statusDiv.innerHTML = '✅ Found ' + patientReports.length + ' report(s) for ' + patient.name + ' (via ' + foundBy + '). Status: ' + (isPaid ? '✅ Paid' : '⚠️ ₹' + dueAmount + ' Due') + (isPaid ? ' — Reports are <b>unlocked</b>.' : ' — <b>LOCKED</b> until payment is confirmed.');
+                let html = '<h3 style="margin-bottom:1rem;">📋 Your Reports</h3>';
+                for (const report of patientReports) {
+                    const canDownload = isPaid;
+                    const dueBadge = !isPaid ? '<span class="portal-due-badge">₹' + dueAmount + ' DUE — LOCKED</span>' : '';
+                    html += `<div class="portal-report-item"><div class="portal-report-info"><span class="test-name">${report.test_name}</span><span class="upload-date">📅 ${report.uploaded_at}</span></div><div class="portal-report-actions">${dueBadge}<button class="portal-download-btn" data-report-id="${report.id}" data-file-name="${report.file_name}" ${canDownload ? '' : 'disabled'}>${canDownload ? '⬇️ Download' : '🔒 Locked'}</button></div></div>`;
                 }
-                setLoading(this, false);
+                listDiv.innerHTML = html;
+                listDiv.style.display = 'block';
+                listDiv.querySelectorAll('.portal-download-btn').forEach(btn => {
+                    btn.addEventListener('click', async function() {
+                        const patId = patient.patient_id;
+                        const freshPatient = patients.find(p => p.patient_id === patId);
+                        const freshDue = freshPatient ? Number(freshPatient.due_amount) : dueAmount;
+                        if (freshDue !== 0) { statusDiv.className = 'portal-status error'; statusDiv.innerHTML = '❌ Payment pending (₹' + freshDue + '). Please clear dues.'; return; }
+                        const reportId = parseInt(this.dataset.reportId);
+                        const fileName = this.dataset.fileName;
+                        try { await downloadPDF(reportId, fileName); showToast('Download started', 'success'); } catch (e) { statusDiv.className = 'portal-status error'; statusDiv.innerHTML = '❌ Error: ' + e.message; }
+                    });
+                });
             });
-            $('portalMobile').addEventListener('keypress', e => { if (e.key === 'Enter') $('portalFetchBtn').click(); });
             $('portalPatientId').addEventListener('keypress', e => { if (e.key === 'Enter') $('portalFetchBtn').click(); });
 
             // ═══════════════════════════════════════════
-            // ─── ADMIN LOGIN (Apps Script se ✔) ───
+            // ─── LOGIN (UPDATED ✔ Case-insensitive) ───
             // ═══════════════════════════════════════════
             $('openLoginBtn').addEventListener('click', () => loginModal.classList.add('show'));
             $('closeLoginModal').addEventListener('click', () => loginModal.classList.remove('show'));
@@ -1921,31 +1960,25 @@
                 if (e.target === payConfirmModal) closePayConfirm();
                 if (e.target === invoiceModal) closeInvoice();
             });
-            $('loginForm').addEventListener('submit', async function(e) {
+            $('loginForm').addEventListener('submit', function(e) {
                 e.preventDefault();
-                const email = $('loginUsername').value.trim();
-                const pass = $('loginPassword').value.trim();
+                const username = $('loginUsername').value.trim();
+                const password = $('loginPassword').value.trim();
                 const result = $('loginResult');
-                if (!email || !pass) { result.style.color = 'red'; result.textContent = 'Please enter credentials'; return; }
-                setLoading($('loginForm').querySelector('button[type="submit"]'), true);
-                try {
-                    const data = await apiPost({ action: 'login', email: email, pass: pass });
-                    authToken = data.token;
-                    sessionStorage.setItem('rpl_token', authToken);
+                if (!username || !password) { result.style.color = 'red'; result.textContent = 'Please enter credentials'; return; }
+                const enteredUser = username.toUpperCase();
+                if (VALID_USERS.hasOwnProperty(enteredUser) && VALID_USERS[enteredUser] === password) {
                     result.style.color = 'green'; result.textContent = '✅ Login successful!';
                     loginModal.classList.remove('show');
                     showAdmin();
-                } catch (err) {
-                    result.style.color = 'red'; result.textContent = '❌ ' + err.message;
-                }
-                setLoading($('loginForm').querySelector('button[type="submit"]'), false);
+                } else { result.style.color = 'red'; result.textContent = '❌ Invalid username or password'; }
             });
 
             async function showAdmin() {
                 adminWrapper.classList.add('active');
                 document.body.style.overflow = 'hidden';
-                $('adminUsername').textContent = 'Admin';
-                showToast('Loading data from Google Sheets...', 'info');
+                $('adminUsername').textContent = 'RAJAN5530';
+                showToast('Loading data from Supabase...', 'info');
                 await refreshAllData();
                 refreshAllSections();
                 showAdminSection('dashboard');
@@ -1956,23 +1989,8 @@
                 }, 100);
             }
             function hideAdmin() { adminWrapper.classList.remove('active'); document.body.style.overflow = ''; }
-            function logout() {
-                hideAdmin();
-                authToken = '';
-                sessionStorage.removeItem('rpl_token');
-                showToast('Logged out', 'warning');
-            }
+            function logout() { hideAdmin(); showToast('Logged out', 'warning'); }
             $('logoutBtn').addEventListener('click', logout);
-
-            // Auto-login agar token valid hai
-            if (authToken) {
-                apiPost({ action: 'getAll', token: authToken }).then(() => {
-                    showAdmin();
-                }).catch(() => {
-                    authToken = '';
-                    sessionStorage.removeItem('rpl_token');
-                });
-            }
 
             let adminDark = false;
             $('adminDarkToggle').addEventListener('click', function() {
@@ -2034,7 +2052,6 @@
 
             let chartWeeklyInstance = null, chartPieInstance = null;
             function updateCharts() {
-                if (typeof Chart === 'undefined') return;
                 const days = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
                 const weeklyData = days.map(() => 0);
                 patients.forEach(p => {
@@ -2079,7 +2096,7 @@
                     const id = e.target.closest('.btn-del-patient').dataset.id;
                     if (confirm('Delete this patient?')) {
                         patients = patients.filter(p => p.patient_id !== id);
-                        apiPost({ action: 'savePatients', token: authToken, patients: patients }).then(() => { refreshAllData(); refreshAllSections(); showToast('Patient deleted', 'success'); });
+                        savePatients(patients).then(() => { refreshAllData(); refreshAllSections(); showToast('Patient deleted', 'success'); });
                     }
                 }
                 if (e.target.closest('.btn-wa')) {
@@ -2130,9 +2147,9 @@
                 setLoading(this, true);
                 try {
                     patients.push(newPatient);
-                    await apiPost({ action: 'savePatients', token: authToken, patients: patients });
+                    await savePatients(patients);
                     activityLogs.unshift({ created_at: new Date().toLocaleString(), admin_user: $('adminUsername').textContent || 'Admin', action: `New patient added: ${name} (${id})`, ip: 'local' });
-                    await apiPost({ action: 'saveLogs', token: authToken, logs: activityLogs });
+                    await saveLogs(activityLogs);
                     await refreshAllData();
                     refreshAllSections();
                     showToast(`✅ Patient ${name} added successfully.`, 'success');
@@ -2154,9 +2171,6 @@
                 setLoading(this, false); showToast('Patients refreshed', 'success');
             });
 
-            // ═══════════════════════════════════════════
-            // ─── REPORT UPLOAD (Drive base64 ✔) ───
-            // ═══════════════════════════════════════════
             $('uploadReportBtn').addEventListener('click', async function() {
                 const patientId = $('reportPatientId').value.trim();
                 const testName = $('reportTestName').value.trim();
@@ -2173,17 +2187,16 @@
                     const existingReport = reports.find(r => r.patient_id === patientId && r.test_name === testName);
                     let reportId;
                     if (existingReport && !replace) { msgDiv.textContent = '❌ Report already exists. Choose "Replace: Yes".'; setLoading(this, false); return; }
-                    else if (existingReport && replace) { reportId = existingReport.id; await apiPost({ action: 'deleteFile', token: authToken, reportId: reportId, fileName: existingReport.file_name }); }
+                    else if (existingReport && replace) { reportId = existingReport.id; await deletePDF(reportId, existingReport.file_name); }
                     else { reportId = Date.now(); }
-                    const b64 = await fileToBase64(file);
-                    await apiPost({ action: 'upload', token: authToken, reportId: reportId, fileName: file.name, b64: b64 });
+                    const publicUrl = await uploadPDF(file, reportId);
                     const patient = patients.find(p => p.patient_id === patientId);
-                    const newReport = { id: reportId, patient_id: patientId, name: patient ? patient.name : 'Unknown', test_name: testName, file_name: file.name, uploaded_at: new Date().toLocaleString() };
+                    const newReport = { id: reportId, patient_id: patientId, name: patient ? patient.name : 'Unknown', test_name: testName, file_name: file.name, uploaded_at: new Date().toLocaleString(), url: publicUrl };
                     if (existingReport && replace) { const idx = reports.findIndex(r => r.id === reportId); reports[idx] = newReport; }
                     else { reports.push(newReport); }
-                    await apiPost({ action: 'saveReports', token: authToken, reports: reports });
+                    await saveReports(reports);
                     activityLogs.unshift({ created_at: new Date().toLocaleString(), admin_user: $('adminUsername').textContent || 'Admin', action: `Report uploaded for ${patient ? patient.name : patientId} - ${testName}`, ip: 'local' });
-                    await apiPost({ action: 'saveLogs', token: authToken, logs: activityLogs });
+                    await saveLogs(activityLogs);
                     await refreshAllData();
                     refreshReports();
                     showToast('✅ Report uploaded successfully', 'success');
@@ -2208,17 +2221,15 @@
             document.addEventListener('click', async function(e) {
                 if (e.target.closest('.btn-dl-report')) {
                     const btn = e.target.closest('.btn-dl-report');
-                    try { await adminDownloadPDF(btn.dataset.id, btn.dataset.file); showToast('Download started', 'success'); } catch (err) { showToast('Download failed: ' + err.message, 'error'); }
+                    try { await downloadPDF(btn.dataset.id, btn.dataset.file); showToast('Download started', 'success'); } catch (err) { showToast('Download failed', 'error'); }
                 }
                 if (e.target.closest('.btn-del-report')) {
                     const btn = e.target.closest('.btn-del-report');
                     if (confirm('Delete this report?')) {
-                        try {
-                            await apiPost({ action: 'deleteFile', token: authToken, reportId: btn.dataset.id, fileName: btn.dataset.file });
-                            reports = reports.filter(r => String(r.id) !== String(btn.dataset.id));
-                            await apiPost({ action: 'saveReports', token: authToken, reports: reports });
-                            refreshReports(); showToast('Report deleted', 'success');
-                        } catch (err) { showToast('Error: ' + err.message, 'error'); }
+                        await deletePDF(btn.dataset.id, btn.dataset.file);
+                        reports = reports.filter(r => r.id != btn.dataset.id);
+                        await saveReports(reports);
+                        refreshReports(); showToast('Report deleted', 'success');
                     }
                 }
             });
@@ -2242,18 +2253,14 @@
                 $('pHistoryCount').textContent = (payments.history || []).length;
                 const tbody = $('paymentsTableBody');
                 if (patients.length) {
-                    tbody.innerHTML = patients.map(p => `<tr><td><b>${p.name}</b></td><td>${p.test}</td><td>₹${p.due_amount}</td><td><span class="badge-status ${p.due_amount > 0 ? 'unpaid' : 'paid'}">${p.due_amount > 0 ? 'Unpaid' : 'Paid'}</span></td><td>${p.due_amount > 0 ? `<button class="btn btn-sm btn-gold btn-pay-confirm" data-id="${p.patient_id}">Collect</button>` : '—'}</td></tr>`).join('');
+                    tbody.innerHTML = patients.map(p => `<tr><td><b>${p.name}</</b></td><td>${p.test}</td><td>₹${p.due_amount}</td><td><span class="badge-status ${p.due_amount > 0 ? 'unpaid' : 'paid'}">${p.due_amount > 0 ? 'Unpaid' : 'Paid'}</span></td><td>${p.due_amount > 0 ? `<button class="btn btn-sm btn-gold btn-pay-confirm" data-id="${p.patient_id}">Collect</button>` : '—'}</td></tr>`).join('');
                 } else tbody.innerHTML = '<tr><td colspan="5">No patients</td></tr>';
                 const hBody = $('paymentHistoryBody');
-                if (payments.history && payments.history.length)                if (payments.history && payments.history.length) {
+                if (payments.history && payments.history.length) {
                     hBody.innerHTML = payments.history.map((h, i) => `<tr><td>${i+1}</td><td>${h.patient_name}</td><td>${h.patient_id}</td><td>₹${h.amount}</td><td>${h.method}</td><td>${h.confirmed_by}</td><td>${h.confirmed_at}</td></tr>`).join('');
                 } else hBody.innerHTML = '<tr><td colspan="7">No payments recorded yet</td></tr>';
             }
-            $('refreshPayments').addEventListener('click', async function() {
-                setLoading(this, true);
-                await refreshAllData(); refreshPayments();
-                setLoading(this, false); showToast('Payments refreshed', 'success');
-            });
+            $('refreshPayments').addEventListener('click', () => { refreshAllData(); refreshPayments(); showToast('Payments refreshed', 'success'); });
             $('dueReminderBtn').addEventListener('click', () => {
                 const duePatients = patients.filter(p => p.due_amount > 0 && p.phone);
                 if (!duePatients.length) { showToast('No pending dues with phone numbers', 'info'); return; }
@@ -2268,15 +2275,10 @@
                 upiModal.classList.add('show');
                 const qrContainer = $('upiQR');
                 qrContainer.innerHTML = '';
-                if (typeof QRCode !== 'undefined') {
-                    new QRCode(qrContainer, { text: 'upi://pay?pa=rajanpathlab@upi&pn=Rajan%20Path%20Lab', width: 180, height: 180 });
-                }
+                new QRCode(qrContainer, { text: 'upi://pay?pa=rajanpathlab@upi&pn=Rajan%20Path%20Lab', width: 180, height: 180 });
             });
             $('closeUpiModal').addEventListener('click', () => upiModal.classList.remove('show'));
 
-            // ═══════════════════════════════════════════
-            // ─── SETTINGS ───
-            // ═══════════════════════════════════════════
             function refreshSettings() {
                 if (settings.lab_name) $('setLabName').value = settings.lab_name;
                 if (settings.address) $('setAddress').value = settings.address;
@@ -2288,16 +2290,13 @@
                 setLoading(this, true);
                 try {
                     const newSettings = { lab_name: $('setLabName').value.trim(), address: $('setAddress').value.trim(), phone: $('setPhone').value.trim(), gst: $('setGST').value.trim(), default_price: parseFloat($('setDefaultPrice').value) || 450 };
-                    await apiPost({ action: 'saveSettings', token: authToken, settings: newSettings });
+                    await saveSettings(newSettings);
                     settings = newSettings;
                     showToast('✅ Settings saved', 'success');
-                } catch (err) { showToast('Error saving settings: ' + err.message, 'error'); }
+                } catch (err) { showToast('Error saving settings', 'error'); }
                 setLoading(this, false);
             });
 
-            // ═══════════════════════════════════════════
-            // ─── ANALYTICS ───
-            // ═══════════════════════════════════════════
             function refreshAnalytics() {
                 const today = new Date().toLocaleDateString();
                 const todayCount = patients.filter(p => p.created_at && new Date(p.created_at).toLocaleDateString() === today).length;
@@ -2307,22 +2306,22 @@
                 patients.forEach(p => { if (p.test) testMap[p.test] = (testMap[p.test] || 0) + 1; });
                 let topTest = '-', maxCount = 0;
                 for (const [test, count] of Object.entries(testMap)) { if (count > maxCount) { maxCount = count; topTest = test; } }
-                const revenue = patients.reduce((s, p) => s + (Number(p.due_amount) === 0 ? (settings.default_price || 450) : 0), 0);
+                const revenue = patients.reduce((s, p) => s + (Number(p.due_amount) === 0 ? 450 : 0), 0);
                 $('aToday').textContent = todayCount; $('aMonth').textContent = monthCount;
                 $('aTopTest').textContent = topTest; $('aRevenue').textContent = '₹' + revenue;
                 const tbody = $('analyticsTable');
                 const rows = Object.entries(testMap).map(([test, count]) => {
                     const pending = patients.filter(p => p.test === test && p.status !== 'done').length;
-                    return `<tr><td>${test}</td><td>${count}</td><td>₹${count * (settings.default_price || 450)}</td><td>${pending}</td></tr>`;
+                    return `<tr><td>${test}</td><td>${count}</td><td>₹${count * 450}</td><td>${pending}</td></tr>`;
                 }).join('');
                 tbody.innerHTML = rows || '<tr><td colspan="4">No data</td></tr>';
             }
 
-            // ═══════════════════════════════════════════
-            // ─── BACKUP & RESTORE ───
-            // ═══════════════════════════════════════════
             function refreshBackup() {
-                $('backupListBody').innerHTML = `<tr><td>Database (Google Sheets)</td><td>Cloud</td><td><span class="badge-status done">Live</span></td><td><button class="btn btn-sm btn-primary" onclick="alert('Google Sheets automatically saves all changes.')">Info</button></td></tr><tr><td>PDF Reports (Google Drive)</td><td>Cloud</td><td><span class="badge-status done">Live</span></td><td><button class="btn btn-sm btn-primary" onclick="alert('Google Drive automatically saves all files.')">Info</button></td></tr>`;
+                const tbody = $('backupListBody');
+                if (tbody) {
+                    tbody.innerHTML = `<tr><td>Database (Supabase)</td><td>Cloud</td><td><span class="badge-status paid">Live</span></td><td><button class="btn btn-sm btn-primary" onclick="alert('Supabase handles automatic backups.')">Info</button></td></tr><tr><td>PDF Reports (Storage)</td><td>Cloud</td><td><span class="badge-status paid">Live</span></td><td><button class="btn btn-sm btn-primary" onclick="alert('Supabase handles automatic backups.')">Info</button></td></tr>`;
+                }
             }
             $('backupDBBtn').addEventListener('click', () => {
                 const data = { patients, reports, payments, settings, activityLogs };
@@ -2341,11 +2340,11 @@
                     try {
                         const data = JSON.parse(e.target.result);
                         if (confirm('This will overwrite current data. Continue?')) {
-                            if (data.patients) await apiPost({ action: 'savePatients', token: authToken, patients: data.patients });
-                            if (data.reports) await apiPost({ action: 'saveReports', token: authToken, reports: data.reports });
-                            if (data.payments) await apiPost({ action: 'savePayments', token: authToken, payments: data.payments });
-                            if (data.settings) await apiPost({ action: 'saveSettings', token: authToken, settings: data.settings });
-                            if (data.activityLogs) await apiPost({ action: 'saveLogs', token: authToken, logs: data.activityLogs });
+                            if (data.patients) await savePatients(data.patients);
+                            if (data.reports) await saveReports(data.reports);
+                            if (data.payments) await savePayments(data.payments);
+                            if (data.settings) await saveSettings(data.settings);
+                            if (data.activityLogs) await saveLogs(data.activityLogs);
                             await refreshAllData(); refreshAllSections();
                             showToast('Data restored successfully', 'success');
                         }
@@ -2354,9 +2353,6 @@
                 reader.readAsText(file);
             });
 
-            // ═══════════════════════════════════════════
-            // ─── SECURITY LOGS ───
-            // ═══════════════════════════════════════════
             function refreshSecurity() {
                 const tbody = $('activityLogBody');
                 if (activityLogs.length) {
@@ -2364,9 +2360,6 @@
                 } else tbody.innerHTML = '<tr><td colspan="4">No logs</td></tr>';
             }
 
-            // ═══════════════════════════════════════════
-            // ─── INVOICE ───
-            // ═══════════════════════════════════════════
             function generateInvoice(patientId) {
                 const patient = patients.find(p => p.patient_id === patientId);
                 if (!patient) return;
@@ -2375,21 +2368,16 @@
                 $('invTestName').textContent = patient.test;
                 $('invDate').textContent = new Date().toLocaleDateString();
                 $('invTestDesc').textContent = patient.test;
-                const amount = patient.due_amount > 0 ? (patient.due_amount + (settings.default_price || 450)) : (settings.default_price || 450);
+                const amount = patient.due_amount > 0 ? (patient.due_amount + 450) : 450;
                 $('invAmount').textContent = '₹' + amount;
                 $('invTotal').textContent = '₹' + amount;
-                if (settings.address) $('invLabAddress').textContent = settings.address;
-                if (settings.phone) $('invLabPhone').textContent = settings.phone;
-                $('invLabGST').textContent = 'GST: ' + (settings.gst || 'NA');
                 invoiceModal.classList.add('show');
             }
             function closeInvoice() { invoiceModal.classList.remove('show'); }
             $('closeInvoiceBtn').addEventListener('click', closeInvoice);
             $('printInvoiceBtn').addEventListener('click', () => window.print());
 
-            // ═══════════════════════════════════════════
             // ─── SEARCH & BOOK BUTTONS ───
-            // ═══════════════════════════════════════════
             $('heroSearchBtn').addEventListener('click', function() {
                 const query = $('heroSearchInput').value.toLowerCase();
                 if (!query) return;
