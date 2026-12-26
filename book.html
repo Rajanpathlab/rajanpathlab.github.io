@@ -139,13 +139,8 @@ input:focus,select:focus,textarea:focus{border-color:#0F5B8C;box-shadow:0 0 0 3p
           <label>Referred By (Doctor/Self)</label>
           <select id="refbySelect">
             <option value="">-- Select Doctor --</option>
-            <option value="Self">Self</option>
-            <option value="Dr. R.K. Singh">Dr. R.K. Singh</option>
-            <option value="Dr. Mehta">Dr. Mehta</option>
-            <option value="Dr. Sharma">Dr. Sharma</option>
-            <option value="Dr. Patel">Dr. Patel</option>
           </select>
-          <input type="text" id="refbyOther" placeholder="Or type other name" style="margin-top:6px;">
+          <input type="text" id="refbyOther" placeholder="Or type other doctor name" style="margin-top:6px;">
         </div>
         <div class="form-group">
           <label>Test / Sample Date & Time <span style="color:#e74c3c;">*</span></label>
@@ -233,6 +228,37 @@ input:focus,select:focus,textarea:focus{border-color:#0F5B8C;box-shadow:0 0 0 3p
 </div>
 
 <script>
+// ==================== DOCTOR MASTER LIST (27 DOCTORS) ====================
+const doctorMasterList = [
+  "PRAWESH MEHTA",
+  "PARSHNATH MEHTA",
+  "DHARMENDRA MEHTA",
+  "JITENDRA KR MEHTA",
+  "CHHOTU GUPTA",
+  "SUNIL KUMAR",
+  "KIRAN VERMA",
+  "SUNIL ANAND",
+  "PANKAJ KUMAR (B.H.M.S)",
+  "ARUN KUMAR (B.A.M.S)",
+  "RAJESH KUMAR (B.A.M.S)",
+  "SELF",
+  "ALOK MEHTA",
+  "BITTU KUMAR",
+  "BALWANT PANDEY",
+  "RAMESHWAR PRASAD",
+  "R.L. RAM",
+  "RAJU VISHWAKARMA",
+  "SUDAMA PRAJAPATI",
+  "AJIJ ANSARI",
+  "MERAJ ALAM",
+  "S. SHARMA",
+  "MD MAZHAR HUSSAIN",
+  "VIKASH KR MEHTA",
+  "SAKENDRA KUMAR",
+  "SAPHIK ANSARI",
+  "DILIP KR RAM"
+];
+
 // ==================== TEST DATABASE (65 TESTS) ====================
 const testsData = [
   {sno:1,name:"LIVER FUNCTION TEST",price:600,volume:"3-4 ml Fasting serum (8-10 hrs)",vial:"Gold SST",vialColour:"Gold",colourHex:"#D4AF37",desc:"Evaluates liver enzymes, proteins, bilirubin."},
@@ -303,12 +329,24 @@ const testsData = [
 ];
 
 // ==================== STATE ====================
-let selectedTests = []; // [{name, price}]
+let selectedTests = [];
 const COLLECTION_FEE = 50;
 const WHATSAPP_NUMBER = "918709946177";
 const SITE_URL = "https://rajanpathlab.github.io/";
+const SUPPORT_NUMBERS = "8709946177 | 8102788145";
 
-// ==================== AUTOCMPLETE ====================
+// ==================== FILL DOCTOR DROPDOWN ====================
+function fillDoctorDropdown(){
+  const sel = document.getElementById('refbySelect');
+  doctorMasterList.forEach(doc => {
+    const opt = document.createElement('option');
+    opt.value = doc;
+    opt.textContent = doc;
+    sel.appendChild(opt);
+  });
+}
+
+// ==================== AUTOCOMPLETE ====================
 const testAutocomplete = document.getElementById('testAutocomplete');
 const suggestionsList = document.getElementById('suggestionsList');
 
@@ -425,7 +463,7 @@ document.getElementById('paid').addEventListener('input', calculateTotals);
 function updateLiveTime(){
   const now = new Date();
   const options = {
-    weekday:'short', day:'2-digit', month:'short', year:'numeric',
+    day:'2-digit', month:'short', year:'numeric',
     hour:'2-digit', minute:'2-digit', second:'2-digit', hour12:true
   };
   const formatted = now.toLocaleString('en-IN', options);
@@ -449,9 +487,31 @@ window.addEventListener('load', function(){
   }
 });
 
+// ==================== GET REFERRAL (Doctor / Self / Custom) ====================
+function getReferredBy(){
+  const custom = document.getElementById('refbyOther').value.trim();
+  if(custom) return custom;
+  const selected = document.getElementById('refbySelect').value;
+  return selected || 'Self';
+}
+
+// ==================== FORMAT DATE (26 Dec 2026 | 04:13 PM) ====================
+function formatBookingDate(){
+  const now = new Date();
+  const day = String(now.getDate()).padStart(2,'0');
+  const months = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+  const month = months[now.getMonth()];
+  const year = now.getFullYear();
+  let h = now.getHours();
+  const m = String(now.getMinutes()).padStart(2,'0');
+  const ap = h >= 12 ? 'PM' : 'AM';
+  h = h % 12 || 12;
+  const hh = String(h).padStart(2,'0');
+  return `${day} ${month} ${year} | ${hh}:${m} ${ap}`;
+}
+
 // ==================== WHATSAPP MESSAGE ====================
 function sendFormattedWhatsApp(){
-  // Validation
   const name = document.getElementById('name').value.trim();
   if(!name){ alert('❌ Patient ka naam zaroori hai.'); return; }
   if(selectedTests.length === 0 && !document.getElementById('customTestName').value.trim()){
@@ -461,7 +521,7 @@ function sendFormattedWhatsApp(){
   const age = document.getElementById('age').value.trim() || 'N/A';
   const mobile = document.getElementById('mobile').value.trim() || 'N/A';
   const address = document.getElementById('address').value.trim() || 'N/A';
-  const refby = document.getElementById('refbySelect').value || document.getElementById('refbyOther').value.trim() || 'Self';
+  const referredBy = getReferredBy();
   const customTest = document.getElementById('customTestName').value.trim();
   const collectionType = getCollectionType();
   const paymentMode = getPaymentMode();
@@ -472,64 +532,60 @@ function sendFormattedWhatsApp(){
   const due = grandTotal - paid;
   const reportRequest = document.getElementById('reportRequest').checked;
   const bookingId = 'RPL-' + new Date().getFullYear() + String(new Date().getMonth()+1).padStart(2,'0') + String(new Date().getDate()).padStart(2,'0') + '-' + Math.floor(1000 + Math.random()*9000);
-  const dt = document.getElementById('datetimeDisplay').value;
+  const dtFormatted = formatBookingDate();
 
-  // Build message
-  let m = '🏥 *RAJAN PATH LAB*\n';
-  m += 'Accurate Diagnostics • Trusted Care\n';
-  m += '━━━━━━━━━━━━━━━━━━━━━━\n';
-  m += '🧾 *BOOKING DETAILS*\n';
-  m += `Booking ID: ${bookingId}\n`;
-  m += `Patient: ${name}\n`;
-  m += `Age: ${age}\n`;
-  m += `Mobile: ${mobile}\n`;
-  m += `Address: ${address}\n`;
-  m += `Date & Time: ${dt}\n`;
-  m += `Referred By: ${refby}\n`;
-  m += '━━━━━━━━━━━━━━━━━━━━━━\n';
-  m += '🧪 *SELECTED TESTS*\n';
+  const numEmojis = ['1️⃣','2️⃣','3️⃣','4️⃣','5️⃣','6️⃣','7️⃣','8️⃣','9️⃣','🔟'];
+
+  let m = '🏥 RAJAN PATH LAB (RPL)\n';
+  m += '🧬 Accurate Diagnostics • Trusted Care\n';
+  m += '━━━━━━━━━━━━━━━━━━━━━━━━━━━\n';
+  m += '🧾 BOOKING DETAILS\n';
+  m += `🆔 ID: ${bookingId}\n`;
+  m += `👤 Patient: ${name} (${age} Yrs)\n`;
+  m += `📱 Mobile: ${mobile}\n`;
+  m += `📍 Address: ${address}\n`;
+  m += `📅 ${dtFormatted}\n`;
+  m += `👨‍⚕️ Referred By: ${referredBy}\n`;
+  m += '━━━━━━━━━━━━━━━━━━━━━━━━━━━\n';
+  m += '🧪 SELECTED TESTS\n';
   if(selectedTests.length){
-    selectedTests.forEach(t => { m += `• ${t.name} — ₹${t.price}\n`; });
+    selectedTests.forEach((t, i) => {
+      const emoji = numEmojis[i] || '•';
+      m += `${emoji} ${t.name} — ₹${t.price}\n`;
+    });
   }
   if(customTest){
-    m += `• ${customTest} — (price on confirmation)\n`;
+    const idx = selectedTests.length;
+    const emoji = numEmojis[idx] || '•';
+    m += `${emoji} ${customTest} — (price on confirmation)\n`;
   }
-  m += '━━━━━━━━━━━━━━━━━━━━━━\n';
-  m += '💰 *PAYMENT DETAILS*\n';
-  m += `Test Total: ₹${testTotal}\n`;
-  m += `Collection: ${collectionType === 'home' ? 'Home Collection (+₹50)' : 'Lab Collection (FREE)'}\n`;
-  m += `Collection Charge: ₹${collectionFee}\n`;
-  m += `*Grand Total: ₹${grandTotal}*\n`;
-  m += `Payment Mode: ${paymentMode}\n`;
-  m += `Amount Paid: ₹${paid}\n`;
-  m += `Outstanding Due: ₹${due > 0 ? due : 0}\n`;
-  if(paymentMode === 'UPI'){
-    m += `UPI ID: 8709946177@okbizaxis\n`;
-  }
-  m += '━━━━━━━━━━━━━━━━━━━━━━\n';
-  m += '🧫 *SAMPLE INFORMATION*\n';
-  m += `Sample Type: Blood Collection\n`;
-  m += `Sample Status: Pending\n`;
-  m += `Sample Received: Auto at collection\n`;
-  m += '━━━━━━━━━━━━━━━━━━━━━━\n';
-  m += '📄 *REPORT TRACKING*\n';
-  m += `Booking Status: Confirmed\n`;
-  m += `Testing Status: Pending\n`;
-  m += `Verification Status: Pending\n`;
-  m += `Report Status: Pending\n`;
-  m += `Report Delivery: ${reportRequest ? 'Digital Copy (WhatsApp)' : 'Physical Copy'}\n`;
-  m += `🔗 Report Download: ${SITE_URL} (Patient ID: ${bookingId})\n`;
-  m += '━━━━━━━━━━━━━━━━━━━━━━\n';
-  m += '📞 *PATIENT SUPPORT*\n';
-  m += '+91 87099 46177\n';
-  m += '+91 99310 02450\n';
-  m += `🌐 Website: ${SITE_URL}\n`;
-  m += 'Phir se booking karne ke liye website par jayein.\n';
-  m += '━━━━━━━━━━━━━━━━━━━━━━\n';
-  m += '🏥 *RAJAN PATH LAB*\n';
-  m += 'Accurate Diagnostics • Trusted Care\n';
-  m += '🙏 Thank You for Choosing RAJAN PATH LAB (RPL)\n';
-  m += '*SOLUTION OF YOUR HEALTHY LIFE*';
+  m += '━━━━━━━━━━━━━━━━━━━━━━━━━━━\n';
+  m += '💰 PAYMENT DETAILS\n';
+  m += `🧾 Test Total: ₹${testTotal}\n`;
+  m += `🏠 Home Collection: ₹${collectionFee}\n`;
+  m += `💵 Grand Total: ₹${grandTotal}\n`;
+  m += `💳 ${paymentMode} Paid: ₹${paid}\n`;
+  m += `⏳ Outstanding Due: ₹${due > 0 ? due : 0}\n`;
+  m += '━━━━━━━━━━━━━━━━━━━━━━━━━━━\n';
+  m += '🩸 SAMPLE STATUS\n';
+  m += `🧫 Sample Type: Blood Collection\n`;
+  m += `⏳ Sample Status: Pending\n`;
+  m += '━━━━━━━━━━━━━━━━━━━━━━━━━━━\n';
+  m += '📄 REPORT TRACKING\n';
+  m += `✅ Booking: Confirmed\n`;
+  m += `🔬 Testing: Pending\n`;
+  m += `📲 Delivery: ${reportRequest ? 'WhatsApp (PDF)' : 'Physical Copy'}\n`;
+  m += '━━━━━━━━━━━━━━━━━━━━━━━━━━━\n';
+  m += '☎️ PATIENT SUPPORT\n';
+  m += `📞 ${SUPPORT_NUMBERS}\n`;
+  m += `📱 9931002450\n`;
+  m += `💬 https://wa.me/918709946177\n`;
+  m += `🌐 ${SITE_URL}\n`;
+  m += '━━━━━━━━━━━━━━━━━━━━━━━━━━━\n';
+  m += '🏥 RAJAN PATH LAB (RPL)\n';
+  m += '🧬 Accurate Diagnostics • Trusted Care\n';
+  m += '🙏 Thank You for Choosing RPL\n';
+  m += 'SOLUTION OF YOUR HEALTHY LIFE';
 
   const url = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(m)}`;
   window.open(url, '_blank');
@@ -542,7 +598,6 @@ function resetBooking(){
   document.getElementById('bookingForm').reset();
   selectedTests = [];
 
-  // Reset radio visuals
   collectionGroup.querySelectorAll('.radio-opt').forEach((opt, i) => {
     opt.classList.toggle('selected', i === 0);
     opt.querySelector('input').checked = i === 0;
@@ -563,6 +618,7 @@ function resetBooking(){
 
 // ==================== INIT ====================
 document.addEventListener('DOMContentLoaded', function(){
+  fillDoctorDropdown();
   document.getElementById('selectedTestsList').innerHTML = '<small style="color:#8ba9c9;">Abhi koi test select nahi kiya.</small>';
   calculateTotals();
 });
