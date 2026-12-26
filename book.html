@@ -2,848 +2,570 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
-<title>Rajan Path Lab - Universal Booking | Live Time with Seconds & AM/PM</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rajan Path Lab - Universal Booking</title>
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;800&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
 <script src="https://cdn.jsdelivr.net/npm/qrcodejs@1.0.0/qrcode.min.js"></script>
 <style>
-* { margin: 0; padding: 0; box-sizing: border-box; }
-
-body {
-    font-family: 'Poppins', sans-serif;
-    background: linear-gradient(145deg, #f0f4fa 0%, #e9f0f5 100%);
-    color: #1a2c3e;
-    min-height: 100vh;
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Poppins',sans-serif;background:linear-gradient(145deg,#f0f4fa 0%,#e9f0f5 100%);color:#1a2c3e;min-height:100vh}
+.hero{background:linear-gradient(135deg,#0a3f66,#0F5B8C);padding:35px 20px;text-align:center;color:white;box-shadow:0 8px 20px rgba(0,0,0,0.1)}
+.hero h1{font-family:'Playfair Display',serif;font-size:2.5rem;letter-spacing:-0.5px;margin-bottom:6px}
+.hero h2{font-weight:400;font-size:1rem;opacity:0.95;margin-bottom:10px}
+.hero p{max-width:750px;margin:0 auto;line-height:1.5;font-size:0.85rem}
+.container{max-width:1300px;margin:-35px auto 40px;padding:20px}
+.landscape-card{background:#fff;border-radius:28px;padding:28px 32px;box-shadow:0 20px 40px -12px rgba(0,0,0,0.2)}
+.qr-float{float:right;width:130px;margin-left:20px;margin-bottom:15px;background:#fafdff;border-radius:20px;padding:12px 10px;text-align:center;box-shadow:0 5px 15px rgba(0,0,0,0.05);border:1px solid #e2edf7}
+.qr-float .qr-title{font-weight:700;color:#0F5B8C;font-size:0.75rem;margin-bottom:8px;display:flex;align-items:center;justify-content:center;gap:5px}
+#qrcode{display:flex;justify-content:center}
+#qrcode img,#qrcode canvas{width:85px!important;height:85px!important;border-radius:10px}
+.upi-mini-text{font-size:0.6rem;margin-top:6px;background:#f0f9ff;padding:4px;border-radius:10px;font-weight:600;color:#0a5c2e;word-break:break-all}
+.scan-small-note{font-size:0.55rem;color:#6c8db0;margin-top:5px}
+.clearfix::after{content:"";clear:both;display:table}
+.section-title{font-size:1.2rem;font-weight:700;color:#0F5B8C;margin:20px 0 12px 0;padding-bottom:6px;border-bottom:3px solid #e2edf7;display:flex;align-items:center;gap:8px}
+.section-title:first-of-type{margin-top:0}
+.form-grid-2cols{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.form-group{margin-bottom:16px}
+label{font-weight:600;margin-bottom:5px;display:block;font-size:0.8rem;color:#1e4a76}
+input,select,textarea{width:100%;padding:10px 12px;border:1.5px solid #e2eaf2;border-radius:12px;font-size:0.85rem;font-family:'Poppins',sans-serif;transition:0.2s;outline:none;background:#fff}
+input:focus,select:focus,textarea:focus{border-color:#0F5B8C;box-shadow:0 0 0 3px rgba(15,91,140,0.1)}
+.test-area{background:#fafdff;border-radius:18px;padding:15px;margin:10px 0;border:1px solid #dce8f2}
+.autocomplete-wrapper{position:relative;flex:1}
+.autocomplete-suggestions{position:absolute;top:100%;left:0;right:0;background:white;border-radius:12px;box-shadow:0 10px 25px rgba(0,0,0,0.15);max-height:220px;overflow-y:auto;z-index:1000;margin-top:4px;border:1px solid #dce8f2}
+.suggestion-item{padding:8px 12px;cursor:pointer;display:flex;justify-content:space-between;font-size:0.8rem;border-bottom:1px solid #f0f4f8}
+.suggestion-item:hover{background:#eef5fc}
+.suggestion-item:last-child{border-bottom:none}
+.test-row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.test-row .autocomplete-wrapper{flex:3}
+.test-row .add-btn{flex:0.5;background:#0F5B8C;color:white;border:none;padding:10px 12px;border-radius:40px;font-weight:500;cursor:pointer;font-size:0.75rem;white-space:nowrap;transition:0.2s}
+.test-row .add-btn:hover{background:#0a486e;transform:translateY(-1px)}
+.selected-tests{margin-top:12px}
+.test-badge{background:#eef2fa;padding:4px 10px;border-radius:40px;font-size:0.7rem;display:inline-flex;align-items:center;gap:6px;margin:3px 5px 3px 0}
+.remove-test{background:#ffe0e0;border:none;border-radius:50%;width:18px;height:18px;cursor:pointer;font-size:0.7rem;font-weight:bold;transition:0.1s}
+.remove-test:hover{background:#e74c3c;color:white}
+.price-summary{margin-top:10px;font-weight:700;font-size:0.85rem;background:#eef7f0;padding:6px 12px;border-radius:12px}
+.whatsapp-btn{width:100%;border:none;padding:14px;border-radius:50px;background:#25D366;color:white;font-size:0.95rem;font-weight:700;cursor:pointer;margin-top:20px;display:flex;align-items:center;justify-content:center;gap:10px;transition:0.2s}
+.whatsapp-btn:hover{transform:translateY(-2px);background:#1da859}
+.payment-row{display:grid;grid-template-columns:1fr 1fr;gap:15px}
+.payment-hint{font-size:0.7rem;color:#0f6b44;margin-top:5px;background:#eef7f0;padding:4px 8px;border-radius:10px;display:inline-block}
+.reset-note{text-align:right;font-size:0.7rem;color:#8ba9c9;margin-top:8px;border-top:1px solid #eef2f7;padding-top:10px}
+.optional-badge{font-size:0.6rem;background:#e2edf7;padding:2px 8px;border-radius:20px;margin-left:8px;font-weight:normal;color:#0F5B8C}
+.live-time-badge{background:#e8f5e9;border-left:3px solid #2e7d32;padding:6px 12px;border-radius:12px;font-size:0.7rem;margin-top:5px;display:inline-flex;align-items:center;gap:8px}
+.datetime-readonly{background:#f5f9ff;font-family:monospace;font-size:0.9rem;font-weight:600;color:#0a3f66}
+.radio-group{display:flex;gap:10px;flex-wrap:wrap}
+.radio-opt{flex:1;min-width:130px;display:flex;align-items:center;gap:8px;padding:8px 12px;border:1.5px solid #e2eaf2;border-radius:10px;cursor:pointer;font-size:0.8rem;font-weight:500;background:#fafdff;transition:.2s}
+.radio-opt:hover{border-color:#0F5B8C}
+.radio-opt input{width:auto;margin:0}
+.radio-opt.selected{border-color:#0F5B8C;background:#eaf4fc}
+.new-booking-btn{width:100%;border:none;padding:14px;border-radius:50px;background:#e2edf7;color:#0F5B8C;font-size:0.95rem;font-weight:700;cursor:pointer;margin-top:10px;display:flex;align-items:center;justify-content:center;gap:10px;transition:0.2s}
+.new-booking-btn:hover{background:#c9e0f2}
+@media (max-width:900px){
+  .form-grid-2cols{grid-template-columns:1fr;gap:12px}
+  .qr-float{float:none;width:100%;margin:0 0 15px 0;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap}
+  .qr-float>div{flex:1;text-align:center}
+  .landscape-card{padding:20px}
+  .test-row{flex-direction:column}
+  .test-row .add-btn{width:100%}
+  .payment-row{grid-template-columns:1fr}
 }
-
-.hero {
-    background: linear-gradient(135deg, #0a3f66, #0F5B8C);
-    padding: 35px 20px;
-    text-align: center;
-    color: white;
-    box-shadow: 0 8px 20px rgba(0,0,0,0.1);
-}
-.hero h1 { font-family: 'Playfair Display', serif; font-size: 2.5rem; letter-spacing: -0.5px; margin-bottom: 6px; }
-.hero h2 { font-weight: 400; font-size: 1rem; opacity: 0.95; margin-bottom: 10px; }
-.hero p { max-width: 750px; margin: 0 auto; line-height: 1.5; font-size: 0.85rem; }
-
-.container { max-width: 1300px; margin: -35px auto 40px; padding: 20px; }
-
-.landscape-card {
-    background: #ffffff;
-    border-radius: 28px;
-    padding: 28px 32px;
-    box-shadow: 0 20px 40px -12px rgba(0, 0, 0, 0.2);
-}
-
-.qr-float {
-    float: right;
-    width: 130px;
-    margin-left: 20px;
-    margin-bottom: 15px;
-    background: #fafdff;
-    border-radius: 20px;
-    padding: 12px 10px;
-    text-align: center;
-    box-shadow: 0 5px 15px rgba(0,0,0,0.05);
-    border: 1px solid #e2edf7;
-}
-.qr-float .qr-title {
-    font-weight: 700; color: #0F5B8C; font-size: 0.75rem; margin-bottom: 8px;
-    display: flex; align-items: center; justify-content: center; gap: 5px;
-}
-#qrcode { display: flex; justify-content: center; }
-#qrcode img, #qrcode canvas { width: 85px !important; height: 85px !important; border-radius: 10px; }
-.upi-mini-text {
-    font-size: 0.6rem; margin-top: 6px; background: #f0f9ff; padding: 4px;
-    border-radius: 10px; font-weight: 600; color: #0a5c2e; word-break: break-all;
-}
-.qr-amount { font-size: 0.62rem; font-weight: 700; color: #c0392b; margin-top: 4px; }
-.scan-small-note { font-size: 0.55rem; color: #6c8db0; margin-top: 5px; }
-
-.clearfix::after { content: ""; clear: both; display: table; }
-
-.section-title {
-    font-size: 1.2rem; font-weight: 700; color: #0F5B8C; margin: 20px 0 12px 0;
-    padding-bottom: 6px; border-bottom: 3px solid #e2edf7;
-    display: flex; align-items: center; gap: 8px;
-}
-.section-title:first-of-type { margin-top: 0; }
-
-.form-grid-2cols { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
-.form-group { margin-bottom: 16px; }
-
-label {
-    font-weight: 600; margin-bottom: 5px; display: block;
-    font-size: 0.8rem; color: #1e4a76;
-}
-
-input, select, textarea {
-    width: 100%; padding: 10px 12px; border: 1.5px solid #e2eaf2;
-    border-radius: 12px; font-size: 0.85rem; font-family: 'Poppins', sans-serif;
-    transition: 0.2s; outline: none; background: #fff;
-}
-input:focus, select:focus, textarea:focus {
-    border-color: #0F5B8C; box-shadow: 0 0 0 3px rgba(15,91,140,0.1);
-}
-
-.test-area {
-    background: #fafdff; border-radius: 18px; padding: 15px;
-    margin: 10px 0; border: 1px solid #dce8f2;
-}
-
-.autocomplete-wrapper { position: relative; flex: 1; }
-.autocomplete-suggestions {
-    position: absolute; top: 100%; left: 0; right: 0; background: white;
-    border-radius: 12px; box-shadow: 0 10px 25px rgba(0,0,0,0.15);
-    max-height: 200px; overflow-y: auto; z-index: 1000; margin-top: 4px;
-    border: 1px solid #dce8f2;
-}
-.suggestion-item {
-    padding: 8px 12px; cursor: pointer; display: flex;
-    justify-content: space-between; font-size: 0.8rem;
-}
-.suggestion-item:hover { background: #eef5fc; }
-
-.test-row { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
-.test-row .autocomplete-wrapper { flex: 3; }
-.test-row .add-btn {
-    flex: 0.5; background: #0F5B8C; color: white; border: none;
-    padding: 10px 12px; border-radius: 40px; font-weight: 500;
-    cursor: pointer; font-size: 0.75rem; white-space: nowrap; transition: 0.2s;
-}
-.test-row .add-btn:hover { background: #0a486e; transform: translateY(-1px); }
-
-.selected-tests { margin-top: 12px; }
-.test-badge {
-    background: #eef2fa; padding: 4px 10px; border-radius: 40px;
-    font-size: 0.7rem; display: inline-flex; align-items: center;
-    gap: 6px; margin: 3px 5px 3px 0;
-}
-.remove-test {
-    background: #ffe0e0; border: none; border-radius: 50%;
-    width: 18px; height: 18px; cursor: pointer; font-size: 0.7rem;
-    font-weight: bold; transition: 0.1s;
-}
-.remove-test:hover { background: #e74c3c; color: white; }
-
-.price-summary {
-    margin-top: 10px; font-weight: 700; font-size: 0.85rem;
-    background: #eef7f0; padding: 6px 12px; border-radius: 12px;
-}
-
-.whatsapp-btn {
-    width: 100%; border: none; padding: 14px; border-radius: 50px;
-    background: #25D366; color: white; font-size: 0.95rem; font-weight: 700;
-    cursor: pointer; margin-top: 20px; display: flex; align-items: center;
-    justify-content: center; gap: 10px; transition: 0.2s;
-}
-.whatsapp-btn:hover { transform: translateY(-2px); background: #1da859; }
-
-.preview-toggle {
-    width: 100%; border: 1.5px dashed #b9d4ea; padding: 11px;
-    border-radius: 50px; background: #f5faff; color: #0F5B8C;
-    font-size: 0.78rem; font-weight: 600; cursor: pointer;
-    margin-top: 16px; display: flex; align-items: center;
-    justify-content: center; gap: 8px; transition: 0.2s;
-    font-family: 'Poppins', sans-serif;
-}
-.preview-toggle:hover { background: #e8f3fd; border-color: #0F5B8C; }
-
-.preview-box {
-    margin-top: 12px; background: #0b1f2e; color: #d7f0ff;
-    border-radius: 16px; padding: 16px; font-size: 0.72rem;
-    line-height: 1.55; max-height: 430px; overflow-y: auto;
-    border: 1px solid #1c3d55;
-}
-.preview-box pre {
-    white-space: pre-wrap; word-wrap: break-word;
-    font-family: 'Poppins', sans-serif; font-size: 0.72rem;
-    margin: 0; color: #d7f0ff;
-}
-.preview-head {
-    font-size: 0.68rem; font-weight: 700; color: #7fd4ff;
-    margin-bottom: 10px; letter-spacing: 0.5px;
-    display: flex; align-items: center; gap: 6px;
-}
-
-.payment-row { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; }
-.payment-hint {
-    font-size: 0.7rem; color: #0f6b44; margin-top: 5px;
-    background: #eef7f0; padding: 4px 8px; border-radius: 10px;
-    display: inline-block;
-}
-.reset-note {
-    text-align: right; font-size: 0.7rem; color: #8ba9c9;
-    margin-top: 8px; border-top: 1px solid #eef2f7; padding-top: 10px;
-}
-.optional-badge {
-    font-size: 0.6rem; background: #e2edf7; padding: 2px 8px;
-    border-radius: 20px; margin-left: 8px; font-weight: normal; color: #0F5B8C;
-}
-.live-time-badge {
-    background: #e8f5e9; border-left: 3px solid #2e7d32;
-    padding: 6px 12px; border-radius: 12px; font-size: 0.7rem;
-    margin-top: 5px; display: inline-flex; align-items: center; gap: 8px;
-}
-.datetime-readonly {
-    background: #f5f9ff; font-family: monospace; font-size: 0.9rem;
-    font-weight: 600; color: #0a3f66;
-}
-
-@media (max-width: 900px) {
-    .form-grid-2cols { grid-template-columns: 1fr; gap: 12px; }
-    .qr-float {
-        float: none; width: 100%; margin: 0 0 15px 0;
-        display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap;
-    }
-    .qr-float > div { flex: 1; text-align: center; }
-    .landscape-card { padding: 20px; }
-    .test-row { flex-direction: column; }
-    .test-row .add-btn { width: 100%; }
-}
-@media (min-width: 901px) { .qr-float { width: 140px; } }
-</style></
-head>
+@media (min-width:901px){.qr-float{width:140px}}
+</style>
+</head>
 <body>
 
 <section class="hero">
-    <h1>🔬 RAJAN PATH LAB</h1>
-    <h2>Trusted Diagnostics • Accurate Results • Digital Reports</h2>
-    <p>⏰ Live Auto Time (Seconds & AM/PM) | Mobile Optional | Instant Booking</p>
+  <h1>🔬 RAJAN PATH LAB</h1>
+  <h2>Trusted Diagnostics • Accurate Results • Digital Reports</h2>
+  <p>⏰ Live Auto Time (Seconds & AM/PM) | Mobile Optional | Instant Booking</p>
 </section>
 
 <div class="container">
-    <div class="landscape-card clearfix">
+  <div class="landscape-card clearfix">
 
-        <div class="qr-float">
-            <div class="qr-title"><i class="fas fa-qrcode"></i> SCAN & PAY</div>
-            <div id="qrcode"></div>
-            <div class="upi-mini-text">8709946177@okbizaxis</div>
-            <div class="qr-amount" id="qrAmount">₹0</div>
-            <div class="scan-small-note"><i class="fas fa-mobile-alt"></i> GPay | PhonePe</div>
+    <div class="qr-float">
+      <div class="qr-title"><i class="fas fa-qrcode"></i> SCAN & PAY</div>
+      <div id="qrcode"></div>
+      <div class="upi-mini-text">8709946177@okbizaxis</div>
+      <div class="scan-small-note"><i class="fas fa-mobile-alt"></i> GPay | PhonePe</div>
+    </div>
+
+    <form id="bookingForm" autocomplete="off">
+
+      <div class="section-title"><i class="fas fa-user-circle"></i> Patient Information</div>
+      <div class="form-grid-2cols">
+        <div class="form-group">
+          <label>Patient Name <span style="color:#e74c3c;">*</span></label>
+          <input type="text" id="name" placeholder="Full name">
+        </div>
+        <div class="form-group">
+          <label>Age (Years)</label>
+          <input type="number" id="age" placeholder="Age">
+        </div>
+        <div class="form-group">
+          <label>Mobile Number <span class="optional-badge">Optional</span></label>
+          <input type="tel" id="mobile" placeholder="9876543210 (can be left empty)">
+        </div>
+        <div class="form-group">
+          <label>Address</label>
+          <input type="text" id="address" placeholder="Complete address">
+        </div>
+      </div>
+
+      <div class="section-title"><i class="fas fa-microscope"></i> Select Tests (Type to search)</div>
+      <div class="test-area">
+        <div class="test-row">
+          <div class="autocomplete-wrapper">
+            <input type="text" id="testAutocomplete" placeholder="e.g., CBC, Thyroid, Urine Culture, Vitamin B12..." autocomplete="off">
+            <div id="suggestionsList" class="autocomplete-suggestions" style="display:none;"></div>
+          </div>
+          <button type="button" id="quickAddBtn" class="add-btn"><i class="fas fa-plus"></i> Add Test</button>
         </div>
 
-        <form id="bookingForm" autocomplete="off">
-            <div class="section-title"><i class="fas fa-user-circle"></i> Patient Information</div>
-            <div class="form-grid-2cols">
-                <div class="form-group">
-                    <label>Patient Name <span style="color:#e74c3c;">*</span></label>
-                    <input type="text" id="name" placeholder="Full name">
-                </div>
-                <div class="form-group">
-                    <label>Age (Years)</label>
-                    <input type="number" id="age" placeholder="Age">
-                </div>
-                <div class="form-group">
-                    <label>Mobile Number <span class="optional-badge">Optional</span></label>
-                    <input type="tel" id="mobile" placeholder="9876543210 (can be left empty)">
-                </div>
-                <div class="form-group">
-                    <label>Address</label>
-                    <input type="text" id="address" placeholder="Complete address">
-                </div>
-            </div>
+        <div class="selected-tests" id="selectedTestsContainer">
+          <div id="selectedTestsList"></div>
+          <div id="totalPriceSpan" class="price-summary">💰 Total Test Value: ₹0</div>
+        </div>
 
-            <div class="section-title"><i class="fas fa-microscope"></i> Select Tests (Type to search)</div>
-            <div class="test-area">
-                <div class="test-row">
-                    <div class="autocomplete-wrapper">
-                        <input type="text" id="testAutocomplete" placeholder="e.g., CBC, Thyroid, Urine Culture, Vitamin B12..." autocomplete="off">
-                        <div id="suggestionsList" class="autocomplete-suggestions" style="display: none;"></div>
-                    </div>
-                    <button type="button" id="quickAddBtn" class="add-btn"><i class="fas fa-plus"></i> Add Test</button>
-                </div>
+        <div class="form-group" style="margin-top:10px;">
+          <label>📝 Any other test (not in list)</label>
+          <input type="text" id="customTestName" placeholder="e.g., Vitamin D, Allergy Panel">
+        </div>
+      </div>
 
-                <div class="selected-tests" id="selectedTestsContainer">
-                    <div id="selectedTestsList"></div>
-                    <div id="totalPriceSpan" class="price-summary">💰 Total Test Value: ₹0</div>
-                </div>
+      <div class="section-title"><i class="fas fa-user-md"></i> Referral & Schedule</div>
+      <div class="form-grid-2cols">
+        <div class="form-group">
+          <label>Referred By (Doctor/Self)</label>
+          <select id="refbySelect">
+            <option value="">-- Select Doctor --</option>
+            <option value="Self">Self</option>
+            <option value="Dr. R.K. Singh">Dr. R.K. Singh</option>
+            <option value="Dr. Mehta">Dr. Mehta</option>
+            <option value="Dr. Sharma">Dr. Sharma</option>
+            <option value="Dr. Patel">Dr. Patel</option>
+          </select>
+          <input type="text" id="refbyOther" placeholder="Or type other name" style="margin-top:6px;">
+        </div>
+        <div class="form-group">
+          <label>Test / Sample Date & Time <span style="color:#e74c3c;">*</span></label>
+          <input type="text" id="datetimeDisplay" readonly class="datetime-readonly" style="background:#f0f7ff;font-weight:600;">
+          <div class="live-time-badge">
+            <i class="fas fa-clock" style="color:#2e7d32;"></i>
+            <span id="liveTimeLabel">Updating live time...</span>
+          </div>
+        </div>
+      </div>
 
-                <div class="form-group" style="margin-top: 10px;">
-                    <label>📝 Any other test (not in list)</label>
-                    <input type="text" id="customTestName" placeholder="e.g., Vitamin D, Allergy Panel">
-                </div>
-            </div>
+      <div class="section-title"><i class="fas fa-truck"></i> Collection Type</div>
+      <div class="form-group">
+        <div class="radio-group" id="collectionGroup">
+          <label class="radio-opt selected">
+            <input type="radio" name="collection" value="lab" checked>
+            <i class="fas fa-flask" style="color:#2e7d32;"></i> Lab Collection <b style="color:#2e7d32;">FREE</b>
+          </label>
+          <label class="radio-opt">
+            <input type="radio" name="collection" value="home">
+            <i class="fas fa-house-chimney-medical" style="color:#0F5B8C;"></i> Home Collection <b style="color:#c0392b;">+₹50</b>
+          </label>
+        </div>
+      </div>
 
-            <div class="section-title"><i class="fas fa-user-md"></i> Referral & Schedule</div>
-            <div class="form-grid-2cols">
-                <div class="form-group">
-                    <label>Referred By (Doctor/Self)</label>
-                    <select id="refbySelect">
-                        <option value="">-- Select Doctor --</option>
-                    </select>
-                    <input type="text" id="refbyOther" placeholder="Or type other name" style="margin-top: 6px;">
-                </div>
-                <div class="form-group">
-                    <label>Test / Sample Date & Time <span style="color:#e74c3c;">*</span></label>
-                    <input type="text" id="datetimeDisplay" readonly class="datetime-readonly" style="background:#f0f7ff; font-weight:600;">
-                    <div class="live-time-badge">
-                        <i class="fas fa-clock" style="color:#2e7d32;"></i>
-                        <span id="liveTimeLabel">Updating live time...</span>
-                    </div>
-                </div>
-            </div>
+      <div class="section-title"><i class="fas fa-rupee-sign"></i> Payment Summary</div>
+      <div class="payment-row">
+        <div class="form-group">
+          <label>💰 Total Test Value</label>
+          <input type="text" id="totalDisplay" readonly style="background:#eef2fa;font-weight:700;color:#0a4b6e;">
+        </div>
+        <div class="form-group">
+          <label>🚚 Collection Charge</label>
+          <input type="text" id="collectionChargeDisplay" readonly style="background:#eef7f0;font-weight:700;color:#0f6b44;" value="₹0">
+        </div>
+        <div class="form-group">
+          <label>🧾 Grand Total</label>
+          <input type="text" id="grandTotalDisplay" readonly style="background:#fff5e8;font-weight:800;color:#c0392b;font-size:1rem;">
+        </div>
+        <div class="form-group">
+          <label>✅ Amount Paid (₹)</label>
+          <input type="number" id="paid" placeholder="Enter paid amount" value="0" step="1">
+          <div class="payment-hint"><i class="fas fa-magic"></i> Auto-calculates due</div>
+        </div>
+        <div class="form-group">
+          <label>⏳ Outstanding Due (₹)</label>
+          <input type="number" id="due" placeholder="Auto updates" readonly style="background:#fff5e8;font-weight:600;color:#c0392b;">
+        </div>
+        <div class="form-group">
+          <label>Payment Mode <span style="color:#e74c3c;">*</span></label>
+          <div class="radio-group" id="paymentGroup">
+            <label class="radio-opt selected">
+              <input type="radio" name="payment" value="Cash" checked>
+              <i class="fas fa-money-bill-wave" style="color:#d97706;"></i> Cash
+            </label>
+            <label class="radio-opt">
+              <input type="radio" name="payment" value="UPI">
+              <i class="fas fa-mobile-screen-button" style="color:#7c3aed;"></i> UPI
+            </label>
+          </div>
+        </div>
+      </div>
 
-            <div class="section-title"><i class="fas fa-rupee-sign"></i> Payment Summary</div>
-            <div class="payment-row">
-                <div class="form-group">
-                    <label>💰 Total Test Value</label>
-                    <input type="text" id="totalDisplay" readonly style="background:#eef2fa; font-weight:700; color:#0a4b6e;">
-                </div>
-                <div class="form-group">
-                    <label>✅ Amount Paid (₹)</label>
-                    <input type="number" id="paid" placeholder="Enter paid amount" value="0" step="1">
-                    <div class="payment-hint"><i class="fas fa-magic"></i> Auto-calculates due</div>
-                </div>
-                <div class="form-group">
-                    <label>⏳ Outstanding Due (₹)</label>
-                    <input type="number" id="due" placeholder="Auto updates" readonly style="background:#fff5e8; font-weight:600; color:#c0392b;">
-                </div>
-            </div>
+      <div class="section-title"><i class="fas fa-file-pdf"></i> Report Request</div>
+      <div class="form-group">
+        <label style="display:flex;align-items:center;gap:10px;cursor:pointer;">
+          <input type="checkbox" id="reportRequest" checked style="width:18px;height:18px;">
+          <span>✅ Request Digital Copy of Lab Report (WhatsApp delivery)</span>
+        </label>
+      </div>
 
-            <div class="section-title"><i class="fas fa-file-pdf"></i> Report Request</div>
-            <div class="form-group">
-                <label style="display: flex; align-items: center; gap: 10px; cursor: pointer;">
-                    <input type="checkbox" id="reportRequest" checked style="width: 18px; height: 18px;">
-                    <span>✅ Request Digital Copy of Lab Report (WhatsApp delivery)</span>
-                </label>
-            </div>
+      <button type="button" class="whatsapp-btn" onclick="sendFormattedWhatsApp()">
+        <i class="fab fa-whatsapp fa-lg"></i> 📄 Send Booking & Report Request
+      </button>
 
-            <button type="button" class="preview-toggle" onclick="togglePreview()">
-                <i class="fas fa-eye"></i> <span id="previewToggleText">Show Live Message Preview</span>
-            </button>
-            <div class="preview-box" id="previewBox" style="display:none;">
-                <div class="preview-head"><i class="fas fa-whatsapp"></i> LIVE WHATSAPP MESSAGE PREVIEW (AUTO-GENERATED)</div>
-                <pre id="messagePreview"></pre>
-            </div>
+      <button type="button" class="new-booking-btn" onclick="resetBooking()">
+        <i class="fas fa-plus-circle"></i> New Booking / Naya Patient
+      </button>
 
-            <button type="button" class="whatsapp-btn" onclick="sendFormattedWhatsApp()">
-                <i class="fab fa-whatsapp fa-lg"></i> 📄 Send Booking & Report Request
-            </button>
-            <div class="reset-note">
-                <i class="fas fa-sync-alt"></i> Live time auto-updates with Seconds & AM/PM | Mobile optional | 65+ Tests Available
-            </div>
-        </form>
-    </div>
+      <div class="reset-note">
+        <i class="fas fa-sync-alt"></i> Live time auto-updates with Seconds & AM/PM | Mobile optional | 65+ Tests Available
+      </div>
+    </form>
+  </div>
 </div>
 
 <script>
-// ==================== ENHANCED TEST DATABASE (65 TESTS) ====================
+// ==================== TEST DATABASE (65 TESTS) ====================
 const testsData = [
-    { sno:1, name:"LIVER FUNCTION TEST", price:600, volume:"3-4 ml Fasting serum (8-10 hrs)", vial:"Gold SST (Serum Separator Tube)", vialColour:"Gold", colourHex:"#D4AF37", desc:"Evaluates liver enzymes, proteins, bilirubin; screens for hepatitis, cirrhosis." },
-    { sno:2, name:"KIDNEY FUNCTION TEST (Fasting)", price:600, volume:"2-3 ml Fasting serum", vial:"Red top / Gold SST", vialColour:"Gold / Red", colourHex:"#D4AF37,#E34234", desc:"Measures Urea, Creatinine, Uric acid – renal health marker." },
-    { sno:3, name:"LIPID PROFILE (Fasting)", price:600, volume:"3 ml Fasting (12hrs)", vial:"Red top / SST", vialColour:"Red / Gold", colourHex:"#E34234,#D4AF37", desc:"Total Cholesterol, HDL, LDL, Triglycerides – cardiac risk." },
-    { sno:4, name:"THYROID PROFILE", price:550, volume:"2 ml Serum (non-fasting)", vial:"Gold SST", vialColour:"Gold", colourHex:"#D4AF37", desc:"T3, T4, TSH – regulates metabolism." },
-    { sno:5, name:"BETA HCG", price:1000, volume:"3 ml Serum", vial:"Gold / Plain red", vialColour:"Gold / Red", colourHex:"#D4AF37,#E34234", desc:"Quantitative pregnancy & tumor marker." },
-    { sno:6, name:"HBA1C (3 Month Sugar)", price:600, volume:"2 ml Whole blood", vial:"Lavender top (EDTA)", vialColour:"Lavender (Purple)", colourHex:"#967BB6", desc:"Avg glucose over 3 months – diabetes monitoring." },
-    { sno:7, name:"C-REACTIVE PROTEIN (CRP)", price:400, volume:"2 ml Serum", vial:"Gold SST", vialColour:"Gold", colourHex:"#D4AF37", desc:"Inflammation marker – infection, autoimmune." },
-    { sno:8, name:"ANTISTREPTOLYSIN O (ASO)", price:400, volume:"2 ml Serum", vial:"Gold SST", vialColour:"Gold", colourHex:"#D4AF37", desc:"Detects past strep infection; rheumatic fever." },
-    { sno:9, name:"R A FACTOR", price:400, volume:"2 ml Serum", vial:"Gold SST", vialColour:"Gold", colourHex:"#D4AF37", desc:"Rheumatoid arthritis marker." },
-    { sno:10, name:"HCG PREGNANCY TEST", price:100, volume:"Urine (mid-stream)", vial:"Sterile container", vialColour:"Plain container", colourHex:"#FFFFFF", desc:"Rapid qualitative pregnancy detection." },
-    { sno:11, name:"URINE ROUTINE", price:100, volume:"10-15 ml Urine", vial:"Sterile universal container", vialColour:"Transparent", colourHex:"#F0F4F5", desc:"Microscopic & chemical analysis for UTI, diabetes." },
-    { sno:12, name:"URINE CULTURE", price:400, volume:"Mid-stream urine", vial:"Sterile container", vialColour:"Sterile cup", colourHex:"#D9E0E5", desc:"Identifies bacterial infection & sensitivity." },
-    { sno:13, name:"SEMEN ANALYSIS", price:250, volume:"Whole ejaculate", vial:"Sterile wide-mouth", vialColour:"Sterile cup", colourHex:"#D9E0E5", desc:"Fertility assessment: count, motility, morphology." },
-    { sno:14, name:"MANTOUX TEST", price:200, volume:"Intradermal (0.1ml)", vial:"Tuberculin syringe", vialColour:"Syringe", colourHex:"#AAAAAA", desc:"TB screening (PPD skin test)." },
-    { sno:15, name:"HBSAG", price:150, volume:"2 ml Serum", vial:"Gold SST", vialColour:"Gold", colourHex:"#D4AF37", desc:"Hepatitis B surface antigen screening." },
-    { sno:16, name:"VDRL", price:100, volume:"1 ml Serum", vial:"Plain red / Gold", vialColour:"Red / Gold", colourHex:"#E34234,#D4AF37", desc:"Syphilis screening test." },
-    { sno:17, name:"HIV", price:300, volume:"2 ml Serum/Plasma", vial:"Gold or EDTA", vialColour:"Gold / Lavender", colourHex:"#D4AF37,#967BB6", desc:"HIV I & II antibody detection." },
-    { sno:18, name:"HCV", price:200, volume:"2 ml Serum", vial:"Gold SST", vialColour:"Gold", colourHex:"#D4AF37", desc:"Hepatitis C antibody test." },
-    { sno:19, name:"BLOOD UREA", price:150, volume:"2 ml Serum/Plasma", vial:"Red / Green top", vialColour:"Red / Green", colourHex:"#E34234,#3A9B5E", desc:"Kidney function nitrogen waste marker." },
-    { sno:20, name:"SERUM CREATININE", price:150, volume:"2 ml Serum", vial:"Gold SST", vialColour:"Gold", colourHex:"#D4AF37", desc:"Kidney filtration marker." },
-    { sno:21, name:"URIC ACID (Fasting)", price:150, volume:"2 ml Fasting Serum", vial:"Gold SST", vialColour:"Gold", colourHex:"#D4AF37", desc:"Gout & renal assessment." },
-    { sno:22, name:"BLOOD SUGAR", price:50, volume:"1 ml Fluoride", vial:"Grey top (Sodium Fluoride)", vialColour:"Grey", colourHex:"#A9B7C0", desc:"Glucose level – diabetes screening." },
-    { sno:23, name:"COMPLETE BLOOD COUNT (CBC)", price:350, volume:"2 ml Whole blood", vial:"Lavender top (EDTA)", vialColour:"Lavender (Purple)", colourHex:"#967BB6", desc:"Hb, TLC, RBC indices, platelets – general health." },
-    { sno:24, name:"PLATELETS TEST", price:150, volume:"1 ml EDTA blood", vial:"Lavender top", vialColour:"Lavender", colourHex:"#967BB6", desc:"Platelet count – dengue, bleeding disorders." },
-    { sno:25, name:"DENGUE NS1 IGG IGM", price:650, volume:"3 ml Serum", vial:"Gold SST", vialColour:"Gold", colourHex:"#D4AF37", desc:"Early dengue antigen & antibodies." },
-    { sno:26, name:"TYPHIDOT IGG IGM", price:250, volume:"2 ml Serum", vial:"Gold SST", vialColour:"Gold", colourHex:"#D4AF37", desc:"Typhoid fever antibodies detection." },
-    { sno:27, name:"WIDAL", price:100, volume:"2 ml Serum", vial:"Plain red / Gold", vialColour:"Red / Gold", colourHex:"#E34234,#D4AF37", desc:"Salmonella typhi antibody test." },
-    { sno:28, name:"OPTIMAL", price:200, volume:"2 ml Serum", vial:"Gold SST", vialColour:"Gold", colourHex:"#D4AF37", desc:"Thyroid/wellness marker panel (custom)." },
-    { sno:29, name:"TC DC", price:120, volume:"1 ml EDTA blood", vial:"Lavender top", vialColour:"Lavender", colourHex:"#967BB6", desc:"Total & differential leukocyte count." },
-    { sno:30, name:"BT CT", price:120, volume:"Capillary blood", vial:"Capillary tube", vialColour:"Capillary tube", colourHex:"#D3D3D3", desc:"Bleeding time & Clotting time – hemostasis." },
-    { sno:31, name:"ESR", price:120, volume:"2 ml Sodium citrate", vial:"Black top (Citrate)", vialColour:"Black", colourHex:"#2C2C2C", desc:"Inflammation marker (Westergren method)." },
-    { sno:32, name:"SMEAR OF MP", price:100, volume:"Thick/thin smear", vial:"EDTA blood / slide", vialColour:"Lavender / slide", colourHex:"#967BB6", desc:"Malarial parasite detection." },
-    { sno:33, name:"HB", price:50, volume:"Capillary / 1ml EDTA", vial:"Lavender top", vialColour:"Lavender", colourHex:"#967BB6", desc:"Hemoglobin level – anemia screen." },
-    { sno:34, name:"BLOOD GROUP", price:50, volume:"1 ml EDTA blood", vial:"Lavender top", vialColour:"Lavender", colourHex:"#967BB6", desc:"ABO & Rh typing." },
-    { sno:35, name:"TOTAL PARASITE", price:250, volume:"2 ml EDTA blood", vial:"Lavender top", vialColour:"Lavender", colourHex:"#967BB6", desc:"Malaria & filaria parasite count." },
-    { sno:36, name:"SMEAR OF MP (Repeat)", price:100, volume:"Blood smear", vial:"Slide / EDTA", vialColour:"Lavender / slide", colourHex:"#967BB6", desc:"Malaria parasite microscopy." },
-    { sno:37, name:"BILIRUBIN TEST", price:200, volume:"2 ml Serum", vial:"Gold SST", vialColour:"Gold", colourHex:"#D4AF37", desc:"Jaundice assessment (total/direct)." },
-    { sno:38, name:"MP WIDAL HB", price:250, volume:"2 ml + smear", vial:"EDTA & gold", vialColour:"Lavender + Gold", colourHex:"#967BB6,#D4AF37", desc:"Malaria + Widal + Hb combo." },
-    { sno:39, name:"OPTIMAL WIDAL HB", price:350, volume:"2 ml Serum", vial:"Gold SST/EDTA", vialColour:"Gold / Lavender", colourHex:"#D4AF37,#967BB6", desc:"Wellness combo: liver/thyroid/ widal." },
-    { sno:40, name:"CBC MP WIDAL", price:550, volume:"3 ml EDTA", vial:"Lavender + gold", vialColour:"Lavender + Gold", colourHex:"#967BB6,#D4AF37", desc:"Complete triple infection panel." },
-    { sno:41, name:"CBC WIDAL", price:450, volume:"3 ml EDTA + Serum", vial:"Lavender & Gold", vialColour:"Lavender + Gold", colourHex:"#967BB6,#D4AF37", desc:"CBC plus typhoid screen." },
-    { sno:42, name:"HB WIDAL", price:150, volume:"2 ml EDTA", vial:"Lavender top", vialColour:"Lavender", colourHex:"#967BB6", desc:"Hemoglobin + Widal test." },
-    { sno:43, name:"MP WIDAL", price:200, volume:"2 ml EDTA", vial:"Lavender top", vialColour:"Lavender", colourHex:"#967BB6", desc:"Malaria smear + Widal combo." },
-    { sno:44, name:"OPTIMAL WIDAL", price:300, volume:"3 ml Serum", vial:"Gold SST", vialColour:"Gold", colourHex:"#D4AF37", desc:"Optimal wellness + typhoid." },
-    { sno:45, name:"Sodium", price:200, volume:"1 ml Serum/Plasma", vial:"Green top (Heparin) / Gold", vialColour:"Green / Gold", colourHex:"#3A9B5E,#D4AF37", desc:"Electrolyte balance – hyponatremia." },
-    { sno:46, name:"Potassium", price:200, volume:"1 ml Serum/Plasma", vial:"Green top / Gold", vialColour:"Green / Gold", colourHex:"#3A9B5E,#D4AF37", desc:"Cardiac & muscle function electrolyte." },
-    { sno:47, name:"CBC WIDAL OPTIMAL", price:650, volume:"3 ml EDTA + Serum", vial:"Lavender & Gold SST", vialColour:"Lavender + Gold", colourHex:"#967BB6,#D4AF37", desc:"Comprehensive wellness: CBC, typhoid antibodies, liver/thyroid markers (Optimal)." },
-    { sno:48, name:"CBC OPTIMAL WIDAL URINE CULTURE (Advanced)", price:1050, volume:"Mid-stream urine", vial:"Sterile container", vialColour:"Sterile cup", colourHex:"#D9E0E5", desc:"Urine culture & sensitivity at discounted rate." },
-    { sno:49, name:"PLATELET COUNT", price:150, volume:"1 ml EDTA blood", vial:"Lavender top", vialColour:"Lavender", colourHex:"#967BB6", desc:"Rapid platelet count monitoring for dengue/thrombocytopenia." },
-    { sno:50, name:"KIDNEY COMPLETE (KFT + Electrolytes)", price:900, volume:"3 ml Fasting serum", vial:"Gold SST / Green (Heparin)", vialColour:"Gold / Green", colourHex:"#D4AF37,#3A9B5E", desc:"Urea, Creatinine, Uric acid + Sodium, Potassium, Chloride – full renal panel." },
-    { sno:51, name:"PREGNANCY COMBO (HCG + CBC + Urine)", price:650, volume:"2 ml EDTA + 2 ml Urine", vial:"Lavender + Sterile container", vialColour:"Lavender + Plain", colourHex:"#967BB6,#FFFFFF", desc:"Pregnancy confirmation combo: HCG (serum/urine), CBC & routine urine analysis." },
-    { sno:52, name:"DENGUE COMPLETE (NS1 + IgG/IgM + CBC)", price:900, volume:"3 ml EDTA + Serum", vial:"Lavender + Gold SST", vialColour:"Lavender + Gold", colourHex:"#967BB6,#D4AF37", desc:"Full dengue panel: NS1 antigen, antibodies (IgG/IgM) & platelet monitoring via CBC." },
-    { sno:53, name:"HS-CRP (High Sensitivity CRP)", price:600, volume:"2 ml Serum", vial:"Gold SST", vialColour:"Gold", colourHex:"#D4AF37", desc:"Cardiac risk assessment – low-grade inflammation marker for heart disease." },
-    { sno:54, name:"VITAMIN B12", price:450, volume:"2 ml Serum", vial:"Gold SST", vialColour:"Gold", colourHex:"#D4AF37", desc:"Evaluates B12 deficiency – anemia, neuropathy, fatigue." },
-    { sno:55, name:"VITAMIN D3 (25-Hydroxy)", price:800, volume:"2 ml Serum", vial:"Gold SST (protect from light)", vialColour:"Gold / Amber wrap", colourHex:"#D4AF37", desc:"Bone health, immunity – deficiency screening." },
-    { sno:56, name:"TSH (Thyroid Stimulating Hormone)", price:200, volume:"2 ml Serum", vial:"Gold SST", vialColour:"Gold", colourHex:"#D4AF37", desc:"First-line thyroid screening – hyper/hypothyroidism." },
-    { sno:57, name:"T3 (Triiodothyronine)", price:250, volume:"2 ml Serum", vial:"Gold SST", vialColour:"Gold", colourHex:"#D4AF37", desc:"Thyroid hormone (T3) – metabolic assessment." },
-    { sno:58, name:"T4 (Thyroxine)", price:200, volume:"2 ml Serum", vial:"Gold SST", vialColour:"Gold", colourHex:"#D4AF37", desc:"Thyroxine level – thyroid function core marker." },
-    { sno:59, name:"FREE T3", price:350, volume:"2 ml Serum", vial:"Gold SST", vialColour:"Gold", colourHex:"#D4AF37", desc:"Free T3 – active thyroid hormone, more precise." },
-    { sno:60, name:"FREE T4", price:350, volume:"2 ml Serum", vial:"Gold SST", vialColour:"Gold", colourHex:"#D4AF37", desc:"Free T4 – accurate thyroid status." },
-    { sno:61, name:"PROLACTIN", price:600, volume:"2 ml Serum", vial:"Gold SST", vialColour:"Gold", colourHex:"#D4AF37", desc:"Pituitary hormone – lactation disorders, infertility workup." },
-    { sno:62, name:"LH (Luteinizing Hormone)", price:570, volume:"2 ml Serum", vial:"Gold SST", vialColour:"Gold", colourHex:"#D4AF37", desc:"Reproductive health – ovulation, gonadal function." },
-    { sno:63, name:"FSH (Follicle Stimulating Hormone)", price:580, volume:"2 ml Serum", vial:"Gold SST", vialColour:"Gold", colourHex:"#D4AF37", desc:"Ovarian/testicular reserve & menopause evaluation." },
-    { sno:64, name:"TESTOSTERONE (Total)", price:700, volume:"2 ml Serum", vial:"Gold SST", vialColour:"Gold", colourHex:"#D4AF37", desc:"Male hormone & hypogonadism, PCOS workup." },
-    { sno:65, name:"IRON STUDIES (Iron/TIBC/Ferritin)", price:850, volume:"3 ml Fasting serum", vial:"Gold SST", vialColour:"Gold", colourHex:"#D4AF37", desc:"Iron deficiency anemia panel: serum iron, TIBC, ferritin, transferrin saturation." }
+  {sno:1,name:"LIVER FUNCTION TEST",price:600,volume:"3-4 ml Fasting serum (8-10 hrs)",vial:"Gold SST",vialColour:"Gold",colourHex:"#D4AF37",desc:"Evaluates liver enzymes, proteins, bilirubin."},
+  {sno:2,name:"KIDNEY FUNCTION TEST (Fasting)",price:600,volume:"2-3 ml Fasting serum",vial:"Red top / Gold SST",vialColour:"Gold / Red",colourHex:"#D4AF37,#E34234",desc:"Urea, Creatinine, Uric acid – renal health."},
+  {sno:3,name:"LIPID PROFILE (Fasting)",price:600,volume:"3 ml Fasting (12hrs)",vial:"Red top / SST",vialColour:"Red / Gold",colourHex:"#E34234,#D4AF37",desc:"Total Cholesterol, HDL, LDL, Triglycerides."},
+  {sno:4,name:"THYROID PROFILE",price:550,volume:"2 ml Serum (non-fasting)",vial:"Gold SST",vialColour:"Gold",colourHex:"#D4AF37",desc:"T3, T4, TSH – regulates metabolism."},
+  {sno:5,name:"BETA HCG",price:1000,volume:"3 ml Serum",vial:"Gold / Plain red",vialColour:"Gold / Red",colourHex:"#D4AF37,#E34234",desc:"Quantitative pregnancy & tumor marker."},
+  {sno:6,name:"HBA1C (3 Month Sugar)",price:600,volume:"2 ml Whole blood",vial:"Lavender top (EDTA)",vialColour:"Lavender",colourHex:"#967BB6",desc:"Avg glucose over 3 months – diabetes monitoring."},
+  {sno:7,name:"C-REACTIVE PROTEIN (CRP)",price:400,volume:"2 ml Serum",vial:"Gold SST",vialColour:"Gold",colourHex:"#D4AF37",desc:"Inflammation marker – infection, autoimmune."},
+  {sno:8,name:"ANTISTREPTOLYSIN O (ASO)",price:400,volume:"2 ml Serum",vial:"Gold SST",vialColour:"Gold",colourHex:"#D4AF37",desc:"Detects past strep infection; rheumatic fever."},
+  {sno:9,name:"R A FACTOR",price:400,volume:"2 ml Serum",vial:"Gold SST",vialColour:"Gold",colourHex:"#D4AF37",desc:"Rheumatoid arthritis marker."},
+  {sno:10,name:"HCG PREGNANCY TEST",price:100,volume:"Urine (mid-stream)",vial:"Sterile container",vialColour:"Plain container",colourHex:"#FFFFFF",desc:"Rapid qualitative pregnancy detection."},
+  {sno:11,name:"URINE ROUTINE",price:100,volume:"10-15 ml Urine",vial:"Sterile universal container",vialColour:"Transparent",colourHex:"#F0F4F5",desc:"Microscopic & chemical analysis for UTI, diabetes."},
+  {sno:12,name:"URINE CULTURE",price:400,volume:"Mid-stream urine",vial:"Sterile container",vialColour:"Sterile cup",colourHex:"#D9E0E5",desc:"Identifies bacterial infection & sensitivity."},
+  {sno:13,name:"SEMEN ANALYSIS",price:250,volume:"Whole ejaculate",vial:"Sterile wide-mouth",vialColour:"Sterile cup",colourHex:"#D9E0E5",desc:"Fertility assessment: count, motility, morphology."},
+  {sno:14,name:"MANTOUX TEST",price:200,volume:"Intradermal (0.1ml)",vial:"Tuberculin syringe",vialColour:"Syringe",colourHex:"#AAAAAA",desc:"TB screening (PPD skin test)."},
+  {sno:15,name:"HBSAG",price:150,volume:"2 ml Serum",vial:"Gold SST",vialColour:"Gold",colourHex:"#D4AF37",desc:"Hepatitis B surface antigen screening."},
+  {sno:16,name:"VDRL",price:100,volume:"1 ml Serum",vial:"Plain red / Gold",vialColour:"Red / Gold",colourHex:"#E34234,#D4AF37",desc:"Syphilis screening test."},
+  {sno:17,name:"HIV",price:300,volume:"2 ml Serum/Plasma",vial:"Gold or EDTA",vialColour:"Gold / Lavender",colourHex:"#D4AF37,#967BB6",desc:"HIV I & II antibody detection."},
+  {sno:18,name:"HCV",price:200,volume:"2 ml Serum",vial:"Gold SST",vialColour:"Gold",colourHex:"#D4AF37",desc:"Hepatitis C antibody test."},
+  {sno:19,name:"BLOOD UREA",price:150,volume:"2 ml Serum/Plasma",vial:"Red / Green top",vialColour:"Red / Green",colourHex:"#E34234,#3A9B5E",desc:"Kidney function nitrogen waste marker."},
+  {sno:20,name:"SERUM CREATININE",price:150,volume:"2 ml Serum",vial:"Gold SST",vialColour:"Gold",colourHex:"#D4AF37",desc:"Kidney filtration marker."},
+  {sno:21,name:"URIC ACID (Fasting)",price:150,volume:"2 ml Fasting Serum",vial:"Gold SST",vialColour:"Gold",colourHex:"#D4AF37",desc:"Gout & renal assessment."},
+  {sno:22,name:"BLOOD SUGAR",price:50,volume:"1 ml Fluoride",vial:"Grey top (Sodium Fluoride)",vialColour:"Grey",colourHex:"#A9B7C0",desc:"Glucose level – diabetes screening."},
+  {sno:23,name:"COMPLETE BLOOD COUNT (CBC)",price:350,volume:"2 ml Whole blood",vial:"Lavender top (EDTA)",vialColour:"Lavender",colourHex:"#967BB6",desc:"Hb, TLC, RBC indices, platelets – general health."},
+  {sno:24,name:"PLATELETS TEST",price:150,volume:"1 ml EDTA blood",vial:"Lavender top",vialColour:"Lavender",colourHex:"#967BB6",desc:"Platelet count – dengue, bleeding disorders."},
+  {sno:25,name:"DENGUE NS1 IGG IGM",price:650,volume:"3 ml Serum",vial:"Gold SST",vialColour:"Gold",colourHex:"#D4AF37",desc:"Early dengue antigen & antibodies."},
+  {sno:26,name:"TYPHIDOT IGG IGM",price:250,volume:"2 ml Serum",vial:"Gold SST",vialColour:"Gold",colourHex:"#D4AF37",desc:"Typhoid fever antibodies detection."},
+  {sno:27,name:"WIDAL",price:100,volume:"2 ml Serum",vial:"Plain red / Gold",vialColour:"Red / Gold",colourHex:"#E34234,#D4AF37",desc:"Salmonella typhi antibody test."},
+  {sno:28,name:"OPTIMAL",price:200,volume:"2 ml Serum",vial:"Gold SST",vialColour:"Gold",colourHex:"#D4AF37",desc:"Thyroid/wellness marker panel (custom)."},
+  {sno:29,name:"TC DC",price:120,volume:"1 ml EDTA blood",vial:"Lavender top",vialColour:"Lavender",colourHex:"#967BB6",desc:"Total & differential leukocyte count."},
+  {sno:30,name:"BT CT",price:120,volume:"Capillary blood",vial:"Capillary tube",vialColour:"Capillary tube",colourHex:"#D3D3D3",desc:"Bleeding time & Clotting time – hemostasis."},
+  {sno:31,name:"ESR",price:120,volume:"2 ml Sodium citrate",vial:"Black top (Citrate)",vialColour:"Black",colourHex:"#2C2C2C",desc:"Inflammation marker (Westergren method)."},
+  {sno:32,name:"SMEAR OF MP",price:100,volume:"Thick/thin smear",vial:"EDTA blood / slide",vialColour:"Lavender / slide",colourHex:"#967BB6",desc:"Malarial parasite detection."},
+  {sno:33,name:"HB",price:50,volume:"Capillary / 1ml EDTA",vial:"Lavender top",vialColour:"Lavender",colourHex:"#967BB6",desc:"Hemoglobin level – anemia screen."},
+  {sno:34,name:"BLOOD GROUP",price:50,volume:"1 ml EDTA blood",vial:"Lavender top",vialColour:"Lavender",colourHex:"#967BB6",desc:"ABO & Rh typing."},
+  {sno:35,name:"TOTAL PARASITE",price:250,volume:"2 ml EDTA blood",vial:"Lavender top",vialColour:"Lavender",colourHex:"#967BB6",desc:"Malaria & filaria parasite count."},
+  {sno:36,name:"SMEAR OF MP (Repeat)",price:100,volume:"Blood smear",vial:"Slide / EDTA",vialColour:"Lavender / slide",colourHex:"#967BB6",desc:"Malaria parasite microscopy."},
+  {sno:37,name:"BILIRUBIN TEST",price:200,volume:"2 ml Serum",vial:"Gold SST",vialColour:"Gold",colourHex:"#D4AF37",desc:"Jaundice assessment (total/direct)."},
+  {sno:38,name:"MP WIDAL HB",price:250,volume:"2 ml + smear",vial:"EDTA & gold",vialColour:"Lavender + Gold",colourHex:"#967BB6,#D4AF37",desc:"Malaria + Widal + Hb combo."},
+  {sno:39,name:"OPTIMAL WIDAL HB",price:350,volume:"2 ml Serum",vial:"Gold SST/EDTA",vialColour:"Gold / Lavender",colourHex:"#D4AF37,#967BB6",desc:"Wellness combo: liver/thyroid/widal."},
+  {sno:40,name:"CALCIUM (Serum)",price:250,volume:"2 ml Serum",vial:"Gold SST",vialColour:"Gold",colourHex:"#D4AF37",desc:"Bone, parathyroid & kidney function."},
+  {sno:41,name:"CHOLESTEROL TOTAL",price:150,volume:"2 ml Serum",vial:"Gold SST",vialColour:"Gold",colourHex:"#D4AF37",desc:"Total cholesterol level."},
+  {sno:42,name:"TRIGLYCERIDES",price:150,volume:"2 ml Fasting serum",vial:"Gold SST",vialColour:"Gold",colourHex:"#D4AF37",desc:"Triglyceride level – cardiac risk."},
+  {sno:43,name:"HDL CHOLESTEROL",price:150,volume:"2 ml Serum",vial:"Gold SST",vialColour:"Gold",colourHex:"#D4AF37",desc:"Good cholesterol level."},
+  {sno:44,name:"LDL CHOLESTEROL",price:150,volume:"2 ml Serum",vial:"Gold SST",vialColour:"Gold",colourHex:"#D4AF37",desc:"Bad cholesterol level."},
+  {sno:45,name:"VLDL CHOLESTEROL",price:150,volume:"2 ml Serum",vial:"Gold SST",vialColour:"Gold",colourHex:"#D4AF37",desc:"VLDL cholesterol level."},
+  {sno:46,name:"ALKALINE PHOSPHATASE",price:200,volume:"2 ml Serum",vial:"Gold SST",vialColour:"Gold",colourHex:"#D4AF37",desc:"Liver & bone enzyme."},
+  {sno:47,name:"SGOT (AST)",price:150,volume:"2 ml Serum",vial:"Gold SST",vialColour:"Gold",colourHex:"#D4AF37",desc:"Liver enzyme – liver injury marker."},
+  {sno:48,name:"SGPT (ALT)",price:150,volume:"2 ml Serum",vial:"Gold SST",vialColour:"Gold",colourHex:"#D4AF37",desc:"Liver enzyme – liver injury marker."},
+  {sno:49,name:"GAMMA GT",price:250,volume:"2 ml Serum",vial:"Gold SST",vialColour:"Gold",colourHex:"#D4AF37",desc:"Liver enzyme – alcohol, bile duct marker."},
+  {sno:50,name:"TOTAL PROTEIN",price:150,volume:"2 ml Serum",vial:"Gold SST",vialColour:"Gold",colourHex:"#D4AF37",desc:"Total protein – nutrition, liver."},
+  {sno:51,name:"ALBUMIN",price:150,volume:"2 ml Serum",vial:"Gold SST",vialColour:"Gold",colourHex:"#D4AF37",desc:"Albumin – liver, nutrition marker."},
+  {sno:52,name:"GLOBULIN",price:150,volume:"2 ml Serum",vial:"Gold SST",vialColour:"Gold",colourHex:"#D4AF37",desc:"Globulin – immunity marker."},
+  {sno:53,name:"SERUM IRON",price:250,volume:"2 ml Serum",vial:"Gold SST",vialColour:"Gold",colourHex:"#D4AF37",desc:"Iron level – anemia assessment."},
+  {sno:54,name:"TIBC",price:300,volume:"2 ml Serum",vial:"Gold SST",vialColour:"Gold",colourHex:"#D4AF37",desc:"Total iron binding capacity."},
+  {sno:55,name:"FERRITIN",price:600,volume:"2 ml Serum",vial:"Gold SST",vialColour:"Gold",colourHex:"#D4AF37",desc:"Iron storage protein."},
+  {sno:56,name:"VITAMIN B12",price:800,volume:"2 ml Serum",vial:"Gold SST",vialColour:"Gold",colourHex:"#D4AF37",desc:"B12 – nerve & blood health."},
+  {sno:57,name:"VITAMIN D3",price:1200,volume:"2 ml Serum",vial:"Gold SST",vialColour:"Gold",colourHex:"#D4AF37",desc:"Bone health & immunity."},
+  {sno:58,name:"FOLIC ACID",price:500,volume:"2 ml Serum",vial:"Gold SST",vialColour:"Gold",colourHex:"#D4AF37",desc:"Folate – pregnancy & anemia."},
+  {sno:59,name:"PHOSPHORUS",price:200,volume:"2 ml Serum",vial:"Gold SST",vialColour:"Gold",colourHex:"#D4AF37",desc:"Bone & kidney health."},
+  {sno:60,name:"MAGNESIUM",price:300,volume:"2 ml Serum",vial:"Gold SST",vialColour:"Gold",colourHex:"#D4AF37",desc:"Muscle & nerve function."},
+  {sno:61,name:"SODIUM",price:200,volume:"2 ml Serum",vial:"Gold SST",vialColour:"Gold",colourHex:"#D4AF37",desc:"Electrolyte – hydration balance."},
+  {sno:62,name:"POTASSIUM",price:200,volume:"2 ml Serum",vial:"Gold SST",vialColour:"Gold",colourHex:"#D4AF37",desc:"Electrolyte – heart & muscle."},
+  {sno:63,name:"CHLORIDE",price:200,volume:"2 ml Serum",vial:"Gold SST",vialColour:"Gold",colourHex:"#D4AF37",desc:"Electrolyte – acid-base balance."},
+  {sno:64,name:"AMYLASE",price:400,volume:"2 ml Serum",vial:"Gold SST",vialColour:"Gold",colourHex:"#D4AF37",desc:"Pancreatic enzyme."},
+  {sno:65,name:"LIPASE",price:400,volume:"2 ml Serum",vial:"Gold SST",vialColour:"Gold",colourHex:"#D4AF37",desc:"Pancreatic enzyme."}
 ];
 
-// ==================== DOCTOR MASTER LIST ====================
-const doctorMasterList = [
-    "PRAWESH MEHTA", "PARSHNATH MEHTA", "DHARMENDRA MEHTA", "JITENDRA KR MEHTA", "CHHOTU GUPTA", "SUNIL KUMAR",
-    "KIRAN VERMA", "SUNIL ANAND", "PANKAJ KUMAR (B.H.M.S)", "ARUN KUMAR (B.A.M.S)", "RAJESH KUMAR (B.A.M.S)",
-    "SELF", "ALOK MEHTA", "BITTU KUMAR", "BALWANT PANDEY", "RAMESHWAR PRASAD", "R.L. RAM", "RAJU VISHWAKARMA",
-    "SUDAMA PRAJAPATI", "AJIJ ANSARI", "MERAJ ALAM", "VIJAY MEHTA", "RANDHIR KUMAR", "S. SHARMA",
-    "MAJHAR HUSSAIN", "GUDAN PRASAD", "RAJ VISHWAKARMA"
-];
-const sortedDoctors = [...doctorMasterList].sort();
+// ==================== STATE ====================
+let selectedTests = []; // [{name, price}]
+const COLLECTION_FEE = 50;
+const WHATSAPP_NUMBER = "918709946177";
+const SITE_URL = "https://rajanpathlab.github.io/";
 
-const refbySelect = document.getElementById('refbySelect');
-sortedDoctors.forEach(doc => {
-    let opt = document.createElement('option');
-    opt.value = doc;
-    opt.textContent = doc;
-    refbySelect.appendChild(opt);
-});
-refbySelect.innerHTML += `<option value="other">Other (Type below)</option>`;
+// ==================== AUTOCMPLETE ====================
+const testAutocomplete = document.getElementById('testAutocomplete');
+const suggestionsList = document.getElementById('suggestionsList');
 
-let selectedTests = [];
-
-// ==================== AUTO SAMPLE-TYPE ENGINE ====================
-const SAMPLE_EMOJI = {
-    "Blood": "🩸",
-    "Capillary Blood": "🩸",
-    "Blood Smear": "🔬",
-    "Urine": "🧪",
-    "Semen": "🧫",
-    "Intradermal": "💉",
-    "Other": "🧪"
-};
-
-function getSampleType(test) {
-    const vial = (test.vial || "").toLowerCase();
-    const name = (test.name || "").toLowerCase();
-    if (name.includes("semen")) return "Semen";
-    if (name.includes("mantoux")) return "Intradermal";
-    if (name.includes("smear")) return "Blood Smear";
-    if (name.includes("urine") || vial.includes("sterile container") ||
-        vial.includes("sterile cup") || vial.includes("universal container")) return "Urine";
-    if (vial.includes("capillary")) return "Capillary Blood";
-    return "Blood";
-}
-
-// ==================== CART / PRICING ====================
-function updateCartUI() {
-    const listDiv = document.getElementById('selectedTestsList');
-    const totalSpan = document.getElementById('totalPriceSpan');
-    const totalDisplayField = document.getElementById('totalDisplay');
-    listDiv.innerHTML = '';
-    let total = 0;
-
-    selectedTests.forEach((test, idx) => {
-        total += test.price;
-        const badge = document.createElement('div');
-        badge.className = 'test-badge';
-        badge.innerHTML = `<span>🔬 ${test.name}</span> <strong>₹${test.price}</strong> <button class="remove-test" data-index="${idx}">✕</button>`;
-        listDiv.appendChild(badge);
-    });
-
-    totalSpan.innerHTML = `💰 Total Test Value: ₹${total}`;
-    if (totalDisplayField) totalDisplayField.value = `₹ ${total}`;
-
-    document.querySelectorAll('.remove-test').forEach(btn => {
-        btn.addEventListener('click', () => {
-            const idx = parseInt(btn.getAttribute('data-index'));
-            if (!isNaN(idx)) {
-                selectedTests.splice(idx, 1);
-                updateCartUI();
-                autoCalculateDue();
-            }
-        });
-    });
-
-    generateSmallQR(total);   // 🔄 QR auto-updates with the payable amount
-    autoCalculateDue();
-    refreshPreview();
-}
-
-function autoCalculateDue() {
-    const total = selectedTests.reduce((sum, t) => sum + t.price, 0);
-    const paidField = document.getElementById('paid');
-    const dueField = document.getElementById('due');
-    let paidValue = parseFloat(paidField.value) || 0;
-    if (paidValue > total) {
-        paidValue = total;
-        paidField.value = total;
-    }
-    const dueAmount = total - paidValue;
-    dueField.value = dueAmount >= 0 ? dueAmount : 0;
-    refreshPreview();
-}
-
-document.getElementById('paid').addEventListener('input', function() {
-    const total = selectedTests.reduce((sum, t) => sum + t.price, 0);
-    let paidVal = parseFloat(this.value) || 0;
-    if (paidVal < 0) paidVal = 0;
-    if (paidVal > total && total > 0) {
-        paidVal = total;
-        this.value = total;
-    }
-    autoCalculateDue();
+testAutocomplete.addEventListener('input', function(){
+  const q = this.value.trim().toLowerCase();
+  if(q.length < 1){ suggestionsList.style.display='none'; return; }
+  const matches = testsData.filter(t => t.name.toLowerCase().includes(q)).slice(0,8);
+  if(matches.length === 0){ suggestionsList.style.display='none'; return; }
+  suggestionsList.innerHTML = matches.map(t =>
+    `<div class="suggestion-item" data-name="${t.name}" data-price="${t.price}">
+      <span><b>${t.name}</b><br><small style="color:#6c8db0;">${t.volume}</small></span>
+      <span style="color:#0F5B8C;font-weight:700;">₹${t.price}</span>
+    </div>`
+  ).join('');
+  suggestionsList.style.display='block';
 });
 
-// ==================== AUTOCOMPLETE ====================
-const testInput = document.getElementById('testAutocomplete');
-const suggestionsDiv = document.getElementById('suggestionsList');
-let currentSelectedSuggestion = null;
-
-function filterTests(query) {
-    if (!query.trim()) return [];
-    return testsData.filter(t => t.name.toLowerCase().includes(query.toLowerCase())).slice(0, 8);
-}
-
-function renderSuggestions(suggestions) {
-    suggestionsDiv.innerHTML = '';
-    if (suggestions.length === 0) {
-        suggestionsDiv.style.display = 'none';
-        return;
-    }
-    suggestions.forEach(test => {
-        const div = document.createElement('div');
-        div.className = 'suggestion-item';
-        div.innerHTML = `<span>${test.name}</span><span style="font-weight:600;color:#0f6b44;">₹${test.price}</span>`;
-        div.addEventListener('click', () => {
-            testInput.value = test.name;
-            currentSelectedSuggestion = test;
-            suggestionsDiv.style.display = 'none';
-        });
-        suggestionsDiv.appendChild(div);
-    });
-    suggestionsDiv.style.display = 'block';
-}
-
-testInput.addEventListener('input', (e) => {
-    const matches = filterTests(e.target.value);
-    renderSuggestions(matches);
-    if (e.target.value === "") suggestionsDiv.style.display = 'none';
-    currentSelectedSuggestion = null;
-});
-testInput.addEventListener('blur', () => setTimeout(() => suggestionsDiv.style.display = 'none', 150));
-
-document.getElementById('quickAddBtn').addEventListener('click', () => {
-    let testToAdd = null;
-    if (currentSelectedSuggestion && currentSelectedSuggestion.name === testInput.value.trim()) {
-        testToAdd = currentSelectedSuggestion;
-    } else {
-        testToAdd = testsData.find(t => t.name.toLowerCase() === testInput.value.trim().toLowerCase());
-        if (!testToAdd && testInput.value.trim() !== "") {
-            if (confirm(`Add "${testInput.value.trim()}" as custom test with ₹0?`)) {
-                testToAdd = { name: testInput.value.trim(), price: 0 };
-            }
-        }
-    }
-    if (testToAdd) {
-        selectedTests.push({ name: testToAdd.name, price: testToAdd.price });
-        updateCartUI();
-        testInput.value = '';
-        currentSelectedSuggestion = null;
-        suggestionsDiv.style.display = 'none';
-    } else if (testInput.value.trim() !== "") {
-        alert("Test not found. Please select from suggestions.");
-    }
+suggestionsList.addEventListener('click', function(e){
+  const item = e.target.closest('.suggestion-item');
+  if(!item) return;
+  addTest(item.dataset.name, parseFloat(item.dataset.price));
+  testAutocomplete.value = '';
+  suggestionsList.style.display='none';
 });
 
-// ==================== HELPERS ====================
-const MONTHS_SHORT = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
-const NUM_EMOJI = ["1️⃣","2️⃣","3️⃣","4️⃣","5️⃣","6️⃣","7️⃣","8️⃣","9️⃣","🔟"];
+document.addEventListener('click', function(e){
+  if(!e.target.closest('.autocomplete-wrapper')) suggestionsList.style.display='none';
+});
 
-function numEmoji(i) { return i <= 10 ? NUM_EMOJI[i - 1] : `${i}.`; }
+document.getElementById('quickAddBtn').addEventListener('click', function(){
+  const q = testAutocomplete.value.trim().toLowerCase();
+  if(!q){ alert('Test ka naam likhein ya dropdown se select karein.'); return; }
+  const exact = testsData.find(t => t.name.toLowerCase() === q);
+  if(exact){ addTest(exact.name, exact.price); testAutocomplete.value=''; suggestionsList.style.display='none'; return; }
+  const partial = testsData.find(t => t.name.toLowerCase().includes(q));
+  if(partial){ addTest(partial.name, partial.price); testAutocomplete.value=''; suggestionsList.style.display='none'; return; }
+  alert('Ye test list me nahi mila. "Any other test" field me naam likh sakte hain.');
+});
 
-function getReferredBy() {
-    const sel = refbySelect.value;
-    const other = document.getElementById('refbyOther').value.trim();
-    if (sel === "other") return other || "Other";
-    return sel || other || "Self";
+// ==================== ADD / REMOVE TESTS ====================
+function addTest(name, price){
+  if(selectedTests.find(t => t.name === name)){ alert('Ye test already add hai.'); return; }
+  selectedTests.push({ name, price });
+  renderSelectedTests();
+  calculateTotals();
 }
 
-function formatReferredBy() {
-    const v = getReferredBy();
-    if (!v) return "Self";
-    if (v.toUpperCase() === "SELF") return "Self";
-    if (/^dr\.?\s/i.test(v)) return v;
-    return "Dr. " + v.toUpperCase();
+function removeTest(name){
+  selectedTests = selectedTests.filter(t => t.name !== name);
+  renderSelectedTests();
+  calculateTotals();
 }
 
-function getTotalAmount() {
-    return selectedTests.reduce((sum, t) => sum + t.price, 0);
+function renderSelectedTests(){
+  const list = document.getElementById('selectedTestsList');
+  if(selectedTests.length === 0){
+    list.innerHTML = '<small style="color:#8ba9c9;">Abhi koi test select nahi kiya.</small>';
+    return;
+  }
+  list.innerHTML = selectedTests.map(t =>
+    `<span class="test-badge">
+      <b>${t.name}</b> — ₹${t.price}
+      <button type="button" class="remove-test" onclick="removeTest('${t.name.replace(/'/g,"\\'")}')">×</button>
+    </span>`
+  ).join('');
 }
 
-function getDateParts() {
-    const now = new Date();
-    const d = String(now.getDate()).padStart(2, '0');
-    const m = MONTHS_SHORT[now.getMonth()];
-    const y = now.getFullYear();
-    let h = now.getHours();
-    const ampm = h >= 12 ? 'PM' : 'AM';
-    h = h % 12;
-    h = h ? h : 12;
-    const hh = String(h).padStart(2, '0');
-    const mm = String(now.getMinutes()).padStart(2, '0');
-    return { date: `${d} ${m} ${y}`, time: `${hh}:${mm} ${ampm}` };
+// ==================== COLLECTION TYPE ====================
+const collectionGroup = document.getElementById('collectionGroup');
+collectionGroup.addEventListener('change', function(){
+  collectionGroup.querySelectorAll('.radio-opt').forEach(opt => {
+    opt.classList.toggle('selected', opt.querySelector('input').checked);
+  });
+  calculateTotals();
+});
+
+function getCollectionType(){
+  const el = document.querySelector('input[name="collection"]:checked');
+  return el ? el.value : 'lab';
 }
 
-function getSampleLines() {
-    const counts = {};
-    selectedTests.forEach(t => {
-        const meta = testsData.find(x => x.name === t.name);
-        const type = meta ? getSampleType(meta) : "Blood";
-        counts[type] = (counts[type] || 0) + 1;
+// ==================== PAYMENT MODE ====================
+const paymentGroup = document.getElementById('paymentGroup');
+paymentGroup.addEventListener('change', function(){
+  paymentGroup.querySelectorAll('.radio-opt').forEach(opt => {
+    opt.classList.toggle('selected', opt.querySelector('input').checked);
+  });
+});
+
+function getPaymentMode(){
+  const el = document.querySelector('input[name="payment"]:checked');
+  return el ? el.value : 'Cash';
+}
+
+// ==================== CALCULATE TOTALS ====================
+function calculateTotals(){
+  const testTotal = selectedTests.reduce((s,t) => s + t.price, 0);
+  const collectionType = getCollectionType();
+  const collectionFee = collectionType === 'home' ? COLLECTION_FEE : 0;
+  const grandTotal = testTotal + collectionFee;
+  const paid = parseFloat(document.getElementById('paid').value) || 0;
+  const due = grandTotal - paid;
+
+  document.getElementById('totalDisplay').value = '₹' + testTotal;
+  document.getElementById('totalPriceSpan').textContent = '💰 Total Test Value: ₹' + testTotal;
+  document.getElementById('collectionChargeDisplay').value = collectionType === 'home' ? '₹' + COLLECTION_FEE : '₹0 (Free)';
+  document.getElementById('grandTotalDisplay').value = '₹' + grandTotal;
+  document.getElementById('due').value = due > 0 ? due : 0;
+}
+
+document.getElementById('paid').addEventListener('input', calculateTotals);
+
+// ==================== LIVE TIME ====================
+function updateLiveTime(){
+  const now = new Date();
+  const options = {
+    weekday:'short', day:'2-digit', month:'short', year:'numeric',
+    hour:'2-digit', minute:'2-digit', second:'2-digit', hour12:true
+  };
+  const formatted = now.toLocaleString('en-IN', options);
+  document.getElementById('datetimeDisplay').value = formatted;
+  document.getElementById('liveTimeLabel').textContent = 'Live: ' + formatted;
+}
+setInterval(updateLiveTime, 1000);
+updateLiveTime();
+
+// ==================== QR CODE ====================
+window.addEventListener('load', function(){
+  const qrEl = document.getElementById('qrcode');
+  if(qrEl && typeof QRCode !== 'undefined'){
+    qrEl.innerHTML = '';
+    new QRCode(qrEl, {
+      text: 'upi://pay?pa=8709946177@okbizaxis&pn=Rajan%20Path%20Lab&cu=INR',
+      width: 85, height: 85,
+      colorDark: '#0a3f66', colorLight: '#ffffff',
+      correctLevel: QRCode.CorrectLevel.M
     });
-    const extra = document.getElementById('customTestName').value.trim();
-    if (extra) counts["Other"] = (counts["Other"] || 0) + 1;
+  }
+});
 
-    const out = [];
-    Object.keys(counts).forEach(k => {
-        const emoji = SAMPLE_EMOJI[k] || "🧪";
-        const n = counts[k];
-        out.push(`${emoji} Sample: ${k} (${n} Test${n > 1 ? "s" : ""})`);
-    });
-    return out;
+// ==================== WHATSAPP MESSAGE ====================
+function sendFormattedWhatsApp(){
+  // Validation
+  const name = document.getElementById('name').value.trim();
+  if(!name){ alert('❌ Patient ka naam zaroori hai.'); return; }
+  if(selectedTests.length === 0 && !document.getElementById('customTestName').value.trim()){
+    alert('❌ Kam se kam ek test select karein ya "Any other test" me naam likhein.'); return;
+  }
+
+  const age = document.getElementById('age').value.trim() || 'N/A';
+  const mobile = document.getElementById('mobile').value.trim() || 'N/A';
+  const address = document.getElementById('address').value.trim() || 'N/A';
+  const refby = document.getElementById('refbySelect').value || document.getElementById('refbyOther').value.trim() || 'Self';
+  const customTest = document.getElementById('customTestName').value.trim();
+  const collectionType = getCollectionType();
+  const paymentMode = getPaymentMode();
+  const testTotal = selectedTests.reduce((s,t) => s + t.price, 0);
+  const collectionFee = collectionType === 'home' ? COLLECTION_FEE : 0;
+  const grandTotal = testTotal + collectionFee;
+  const paid = parseFloat(document.getElementById('paid').value) || 0;
+  const due = grandTotal - paid;
+  const reportRequest = document.getElementById('reportRequest').checked;
+  const bookingId = 'RPL-' + new Date().getFullYear() + String(new Date().getMonth()+1).padStart(2,'0') + String(new Date().getDate()).padStart(2,'0') + '-' + Math.floor(1000 + Math.random()*9000);
+  const dt = document.getElementById('datetimeDisplay').value;
+
+  // Build message
+  let m = '🏥 *RAJAN PATH LAB*\n';
+  m += 'Accurate Diagnostics • Trusted Care\n';
+  m += '━━━━━━━━━━━━━━━━━━━━━━\n';
+  m += '🧾 *BOOKING DETAILS*\n';
+  m += `Booking ID: ${bookingId}\n`;
+  m += `Patient: ${name}\n`;
+  m += `Age: ${age}\n`;
+  m += `Mobile: ${mobile}\n`;
+  m += `Address: ${address}\n`;
+  m += `Date & Time: ${dt}\n`;
+  m += `Referred By: ${refby}\n`;
+  m += '━━━━━━━━━━━━━━━━━━━━━━\n';
+  m += '🧪 *SELECTED TESTS*\n';
+  if(selectedTests.length){
+    selectedTests.forEach(t => { m += `• ${t.name} — ₹${t.price}\n`; });
+  }
+  if(customTest){
+    m += `• ${customTest} — (price on confirmation)\n`;
+  }
+  m += '━━━━━━━━━━━━━━━━━━━━━━\n';
+  m += '💰 *PAYMENT DETAILS*\n';
+  m += `Test Total: ₹${testTotal}\n`;
+  m += `Collection: ${collectionType === 'home' ? 'Home Collection (+₹50)' : 'Lab Collection (FREE)'}\n`;
+  m += `Collection Charge: ₹${collectionFee}\n`;
+  m += `*Grand Total: ₹${grandTotal}*\n`;
+  m += `Payment Mode: ${paymentMode}\n`;
+  m += `Amount Paid: ₹${paid}\n`;
+  m += `Outstanding Due: ₹${due > 0 ? due : 0}\n`;
+  if(paymentMode === 'UPI'){
+    m += `UPI ID: 8709946177@okbizaxis\n`;
+  }
+  m += '━━━━━━━━━━━━━━━━━━━━━━\n';
+  m += '🧫 *SAMPLE INFORMATION*\n';
+  m += `Sample Type: Blood Collection\n`;
+  m += `Sample Status: Pending\n`;
+  m += `Sample Received: Auto at collection\n`;
+  m += '━━━━━━━━━━━━━━━━━━━━━━\n';
+  m += '📄 *REPORT TRACKING*\n';
+  m += `Booking Status: Confirmed\n`;
+  m += `Testing Status: Pending\n`;
+  m += `Verification Status: Pending\n`;
+  m += `Report Status: Pending\n`;
+  m += `Report Delivery: ${reportRequest ? 'Digital Copy (WhatsApp)' : 'Physical Copy'}\n`;
+  m += `🔗 Report Download: ${SITE_URL} (Patient ID: ${bookingId})\n`;
+  m += '━━━━━━━━━━━━━━━━━━━━━━\n';
+  m += '📞 *PATIENT SUPPORT*\n';
+  m += '+91 87099 46177\n';
+  m += '+91 99310 02450\n';
+  m += `🌐 Website: ${SITE_URL}\n`;
+  m += 'Phir se booking karne ke liye website par jayein.\n';
+  m += '━━━━━━━━━━━━━━━━━━━━━━\n';
+  m += '🏥 *RAJAN PATH LAB*\n';
+  m += 'Accurate Diagnostics • Trusted Care\n';
+  m += '🙏 Thank You for Choosing RAJAN PATH LAB (RPL)\n';
+  m += '*SOLUTION OF YOUR HEALTHY LIFE*';
+
+  const url = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(m)}`;
+  window.open(url, '_blank');
 }
 
-// ==================== LIVE TIME (Seconds + AM/PM) ====================
-let currentDateTime = "";
-function updateLiveDateTime() {
-    const now = new Date();
-    const year = now.getFullYear();
-    const month = String(now.getMonth() + 1).padStart(2, '0');
-    const day = String(now.getDate()).padStart(2, '0');
-    let hours = now.getHours();
-    const minutes = String(now.getMinutes()).padStart(2, '0');
-    const seconds = String(now.getSeconds()).padStart(2, '0');
-    const ampm = hours >= 12 ? 'PM' : 'AM';
-    hours = hours % 12;
-    hours = hours ? hours : 12;
-    const hours12 = String(hours).padStart(2, '0');
+// ==================== RESET / NEW BOOKING ====================
+function resetBooking(){
+  if(!confirm('Nayi booking shuru karein? Current form clear ho jayega.')) return;
 
-    const formattedTime = `${day}/${month}/${year} • ${hours12}:${minutes}:${seconds} ${ampm}`;
-    currentDateTime = `${year}-${month}-${day} at ${hours12}:${minutes}:${seconds} ${ampm}`;
+  document.getElementById('bookingForm').reset();
+  selectedTests = [];
 
-    const displayField = document.getElementById('datetimeDisplay');
-    const liveLabel = document.getElementById('liveTimeLabel');
-    if (displayField) displayField.value = formattedTime;
-    if    if (liveLabel) liveLabel.innerHTML = `<i class="fas fa-hourglass-half"></i> Live: ${hours12}:${minutes}:${seconds} ${ampm}`;
-}
-setInterval(updateLiveDateTime, 1000);
-updateLiveDateTime();
+  // Reset radio visuals
+  collectionGroup.querySelectorAll('.radio-opt').forEach((opt, i) => {
+    opt.classList.toggle('selected', i === 0);
+    opt.querySelector('input').checked = i === 0;
+  });
+  paymentGroup.querySelectorAll('.radio-opt').forEach((opt, i) => {
+    opt.classList.toggle('selected', i === 0);
+    opt.querySelector('input').checked = i === 0;
+  });
 
-// ==================== MESSAGE BUILDER (AUTO-GENERATED) ====================
-function buildMessage() {
-    const name = document.getElementById('name').value.trim() || "—";
-    const age = document.getElementById('age').value.trim();
-    const mobile = document.getElementById('mobile').value.trim();
-    const address = document.getElementById('address').value.trim();
-    const referred = formatReferredBy();
-    const { date, time } = getDateParts();
-    const reportRequest = document.getElementById('reportRequest').checked;
+  document.getElementById('selectedTestsList').innerHTML = '<small style="color:#8ba9c9;">Abhi koi test select nahi kiya.</small>';
+  document.getElementById('paid').value = 0;
+  document.getElementById('reportRequest').checked = true;
 
-    const total = getTotalAmount();
-    const paid = parseFloat(document.getElementById('paid').value) || 0;
-    const due = Math.max(total - paid, 0);
-
-    const L = [];
-    L.push("🏥 RAJAN PATH LAB (RPL)");
-    L.push("🧬 Accurate Diagnostics | Trusted Care");
-    L.push("📍 Manahar Bhusra, Pandwa–Patan Road, Palamu");
-    L.push("━━━━━━━━━━━━━━");
-
-    // PATIENT DETAILS
-    L.push("👤 PATIENT DETAILS");
-    const ageStr = age ? ` (${age} Yrs)` : "";
-    L.push(`🧑 Patient: ${name.toUpperCase()}${ageStr}`);
-    L.push(`👨‍⚕️ Ref: ${referred}`);
-    const mobStr = mobile ? mobile : "Not provided";
-    const addrStr = address ? address : "—";
-    L.push(`📱 Mobile: ${mobStr} | 📍 ${addrStr}`);
-    L.push(`📅 ${date} | 🕒 ${time}`);
-    L.push("━━━━━━━━━━━━━━");
-
-    // TESTS BOOKED
-    L.push("🧪 TESTS BOOKED");
-    if (selectedTests.length === 0) {
-        L.push("⚠️ No tests selected yet");
-    } else {
-        selectedTests.forEach((t, i) => {
-            L.push(`${numEmoji(i + 1)} ${t.name} – ₹${t.price}`);
-        });
-    }
-    const extra = document.getElementById('customTestName').value.trim();
-    if (extra) {
-        L.push(`➕ Extra: ${extra}`);
-    }
-
-    // SAMPLE LINES
-    const sampleLines = getSampleLines();
-    sampleLines.forEach(s => L.push(s));
-
-    L.push(`💰 Total: ₹${total}`);
-    L.push("━━━━━━━━━━━━━━");
-
-    // PAYMENT SUMMARY
-    L.push("💳 PAYMENT SUMMARY");
-    L.push(`💵 Total: ₹${total} | ✅ Paid: ₹${paid}`);
-    L.push(`⏳ Balance Due: ₹${due}`);
-    if (total === 0) {
-        L.push("ℹ️ Amount to be confirmed at collection");
-    } else if (due === 0 && paid > 0) {
-        L.push("✅ Payment Complete");
-    } else if (paid > 0 && due > 0) {
-        L.push("⚠️ Partial Payment — Balance at Collection");
-    } else {
-        L.push("⚠️ Payment at Collection");
-    }
-    L.push("━━━━━━━━━━━━━━");
-
-    // TEST STATUS
-    L.push("📋 TEST STATUS");
-    L.push("🩸 Sample: Received");
-    L.push("🔬 Testing: Pending");
-    L.push("🔍 Verification: Pending");
-    L.push("━━━━━━━━━━━━━━");
-
-    // DIGITAL REPORT
-    L.push("📄 DIGITAL REPORT");
-    if (reportRequest) {
-        L.push("📁 PDF: After Verification");
-        L.push("🌐 https://rajanpathlab.github.io/");
-    } else {
-        L.push("📁 Physical Report: Collect from Lab");
-    }
-    L.push("━━━━━━━━━━━━━━");
-
-    // HELPLINE
-    L.push("☎️ HELPLINE");
-    L.push("📞 8709946177 | 9931002450");
-    L.push("☎️ 8102788145");
-    L.push("💬 https://wa.me/918709946177");
-    L.push("🙏 Thank you for choosing RAJAN PATH LAB (RPL).");
-
-    return L.join("\n");
-}
-
-// ==================== LIVE PREVIEW ====================
-function refreshPreview() {
-    const box = document.getElementById('messagePreview');
-    if (box) box.textContent = buildMessage();
-}
-
-let previewOpen = false;
-function togglePreview() {
-    previewOpen = !previewOpen;
-    const box = document.getElementById('previewBox');
-    const txt = document.getElementById('previewToggleText');
-    box.style.display = previewOpen ? 'block' : 'none';
-    txt.textContent = previewOpen ? 'Hide Live Message Preview' : 'Show Live Message Preview';
-    if (previewOpen) refreshPreview();
-}
-
-// Auto-refresh preview when any field changes
-['name','age','mobile','address','refbyOther','customTestName','paid','refbySelect','reportRequest']
-    .forEach(id => {
-        const el = document.getElementById(id);
-        if (!el) return;
-        const evt = (el.tagName === 'SELECT' || el.type === 'checkbox') ? 'change' : 'input';
-        el.addEventListener(evt, refreshPreview);
-    });
-
-// ==================== VALIDATION & SEND ====================
-function validateMandatoryFields() {
-    const name = document.getElementById('name').value.trim();
-    if (!name) {
-        alert("👤 Patient Name is required.");
-        document.getElementById('name').focus();
-        return false;
-    }
-    if (selectedTests.length === 0 && !document.getElementById('customTestName').value.trim()) {
-        const proceed = confirm("⚠️ No tests selected. Send booking anyway?");
-        if (!proceed) return false;
-    }
-    return true;
-}
-
-function sendFormattedWhatsApp() {
-    if (!validateMandatoryFields()) return;
-    const message = buildMessage();
-    const encodedMsg = encodeURIComponent(message);
-    const waNumber = "918709946177";
-    window.open(`https://wa.me/${waNumber}?text=${encodedMsg}`, '_blank');
-}
-
-// ==================== QR CODE (AUTO AMOUNT) ====================
-function generateSmallQR(amount) {
-    const amt = (typeof amount === 'number' && amount > 0) ? amount : 0;
-    const upiString = `upi://pay?pa=8709946177@okbizaxis&pn=Rajan%20Path%20Lab&am=${amt}&cu=INR`;
-    const qrDiv = document.getElementById('qrcode');
-    const qrAmt = document.getElementById('qrAmount');
-    if (qrDiv) {
-        qrDiv.innerHTML = "";
-        try {
-            new QRCode(qrDiv, {
-                text: upiString,
-                width: 85,
-                height: 85,
-                colorDark: "#000000",
-                colorLight: "#ffffff",
-                correctLevel: QRCode.CorrectLevel.M
-            });
-        } catch (e) {
-            qrDiv.innerHTML = '<div style="font-size:0.55rem;color:#c0392b;">QR unavailable</div>';
-        }
-    }
-    if (qrAmt) qrAmt.textContent = amt > 0 ? `Pay ₹${amt}` : "Pay Any Amount";
-}
-
-// ==================== RESET ====================
-function resetFormToEmpty() {
-    document.getElementById('name').value = '';
-    document.getElementById('age').value = '';
-    document.getElementById('mobile').value = '';
-    document.getElementById('address').value = '';
-    document.getElementById('customTestName').value = '';
-    document.getElementById('refbyOther').value = '';
-    document.getElementById('paid').value = '0';
-    if (refbySelect) refbySelect.value = "";
-    selectedTests = [];
-    updateCartUI();
-    testInput.value = '';
-    currentSelectedSuggestion = null;
-    suggestionsDiv.style.display = 'none';
-    document.getElementById('reportRequest').checked = true;
-    const dueField = document.getElementById('due');
-    if (dueField) dueField.value = '0';
-    updateLiveDateTime();
-    refreshPreview();
+  calculateTotals();
+  updateLiveTime();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
 }
 
 // ==================== INIT ====================
-window.addEventListener('DOMContentLoaded', () => {
-    resetFormToEmpty();
-    generateSmallQR(0);
-    autoCalculateDue();
-    updateLiveDateTime();
-    refreshPreview();
+document.addEventListener('DOMContentLoaded', function(){
+  document.getElementById('selectedTestsList').innerHTML = '<small style="color:#8ba9c9;">Abhi koi test select nahi kiya.</small>';
+  calculateTotals();
 });
-</script></
-body>
+</script>
+</body>
 </html>
