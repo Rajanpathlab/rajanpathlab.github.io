@@ -3,1412 +3,422 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Book Your Test · Rajan Path Lab</title>
-<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<title>Rajan Path Lab - Universal Booking</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;800&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
 <script src="https://cdn.jsdelivr.net/npm/qrcodejs@1.0.0/qrcode.min.js"></script>
 <style>
-:root{
-  --bg:#F8FAFC;
-  --card:#FFFFFF;
-  --text:#0F172A;
-  --text-2:#475569;
-  --text-3:#94A3B8;
-  --border:#E2E8F0;
-  --border-2:#F1F5F9;
-  --primary:#0F766E;
-  --primary-600:#115E59;
-  --primary-50:#F0FDFA;
-  --primary-100:#CCFBF1;
-  --success:#059669;
-  --success-50:#ECFDF5;
-  --danger:#DC2626;
-  --warning:#D97706;
-  --shadow-sm:0 1px 2px rgba(15,23,42,.04);
-  --shadow-md:0 4px 16px rgba(15,23,42,.06);
-  --shadow-lg:0 12px 40px rgba(15,23,42,.08);
-  --shadow-focus:0 0 0 4px rgba(15,118,110,.12);
-}
 *{margin:0;padding:0;box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{
-  font-family:'Plus Jakarta Sans',system-ui,-apple-system,sans-serif;
-  background:var(--bg);
-  color:var(--text);
-  font-size:14px;
-  line-height:1.55;
-  -webkit-font-smoothing:antialiased;
-  min-height:100vh;
-}
-input,select,textarea,button{font-family:inherit}
-a{color:inherit;text-decoration:none}
-
-/* ============ HEADER ============ */
-.header{
-  background:rgba(255,255,255,.85);
-  backdrop-filter:blur(12px);
-  -webkit-backdrop-filter:blur(12px);
-  border-bottom:1px solid var(--border);
-  padding:16px 24px;
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  gap:16px;
-  flex-wrap:wrap;
-  position:sticky;
-  top:0;
-  z-index:900;
-}
-.brand{display:flex;align-items:center;gap:12px}
-.brand-mark{
-  width:40px;height:40px;
-  border-radius:10px;
-  background:linear-gradient(135deg,var(--primary),var(--primary-600));
-  display:flex;align-items:center;justify-content:center;
-  color:#fff;
-  font-size:17px;
-  box-shadow:0 4px 12px rgba(15,118,110,.25);
-}
-.brand-text{line-height:1.15}
-.brand-name{font-size:16px;font-weight:800;color:var(--text);letter-spacing:-.3px}
-.brand-name span{color:var(--primary)}
-.brand-tag{font-size:10.5px;font-weight:500;color:var(--text-3);letter-spacing:.2px;margin-top:2px}
-.header-nav{display:flex;align-items:center;gap:4px}
-.header-nav a{
-  font-size:13px;font-weight:600;color:var(--text-2);
-  padding:8px 14px;border-radius:8px;transition:.2s;
-}
-.header-nav a:hover{background:var(--border-2);color:var(--text)}
-.header-nav a.cta{
-  background:var(--primary);color:#fff;
-  padding:9px 16px;border-radius:9px;
-  box-shadow:0 2px 8px rgba(15,118,110,.2);
-}
-.header-nav a.cta:hover{background:var(--primary-600);color:#fff}
-
-/* ============ HERO ============ */
-.hero{
-  background:linear-gradient(180deg, #FFFFFF 0%, var(--bg) 100%);
-  padding:56px 24px 32px;
-  position:relative;
-  overflow:hidden;
-}
-.hero::before{
-  content:'';
-  position:absolute;
-  top:-200px;left:50%;
-  transform:translateX(-50%);
-  width:800px;height:400px;
-  background:radial-gradient(circle, rgba(15,118,110,.06), transparent 70%);
-  pointer-events:none;
-}
-.hero-inner{max-width:1180px;margin:0 auto;position:relative;text-align:center}
-.hero-badge{
-  display:inline-flex;align-items:center;gap:8px;
-  background:var(--primary-50);
-  color:var(--primary-600);
-  padding:6px 14px;
-  border-radius:20px;
-  font-size:12px;font-weight:600;
-  margin-bottom:20px;
-  border:1px solid var(--primary-100);
-}
-.hero-badge-dot{
-  width:7px;height:7px;
-  border-radius:50%;
-  background:var(--success);
-  box-shadow:0 0 0 3px rgba(5,150,105,.2);
-  animation:pulse 2s infinite;
-}
-@keyframes pulse{0%,100%{opacity:1}50%{opacity:.6}}
-.hero h1{
-  font-size:44px;
-  font-weight:800;
-  letter-spacing:-1.4px;
-  line-height:1.1;
-  margin-bottom:16px;
-  color:var(--text);
-}
-.hero h1 em{
-  color:var(--primary);
-  font-style:normal;
-  position:relative;
-}
-.hero h1 em::after{
-  content:'';
-  position:absolute;
-  bottom:4px;left:0;right:0;
-  height:8px;
-  background:var(--primary-100);
-  z-index:-1;
-  border-radius:4px;
-}
-.hero p{
-  font-size:16px;
-  color:var(--text-2);
-  max-width:560px;
-  margin:0 auto 32px;
-  line-height:1.6;
-}
-.hero-stats{
-  display:inline-flex;
-  gap:8px;
-  background:var(--card);
-  border:1px solid var(--border);
-  padding:8px;
-  border-radius:14px;
-  box-shadow:var(--shadow-md);
-}
-.hero-stat{
-  padding:12px 20px;
-  text-align:center;
-  border-radius:10px;
-  min-width:110px;
-}
-.hero-stat:not(:last-child){
-  border-right:1px solid var(--border-2);
-}
-.hero-stat-value{
-  font-size:18px;
-  font-weight:800;
-  color:var(--primary);
-  line-height:1.1;
-  letter-spacing:-.3px;
-}
-.hero-stat-label{
-  font-size:11px;
-  color:var(--text-3);
-  font-weight:500;
-  margin-top:3px;
-  letter-spacing:.2px;
-}
-
-/* ============ MAIN ============ */
-.main{
-  max-width:1180px;
-  margin:0 auto;
-  padding:32px 24px 64px;
-  display:grid;
-  grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);
-  gap:28px;
-  align-items:start;
-}
-
-/* ============ CARD ============ */
-.card{
-  background:var(--card);
-  border:1px solid var(--border);
-  border-radius:16px;
-  box-shadow:var(--shadow-md);
-}
-.card + .card{margin-top:20px}
-.card-head{
-  padding:22px 28px 18px;
-  border-bottom:1px solid var(--border-2);
-  display:flex;
-  align-items:center;
-  gap:12px;
-}
-.card-head-icon{
-  width:36px;height:36px;
-  border-radius:10px;
-  background:var(--primary-50);
-  color:var(--primary);
-  display:flex;align-items:center;justify-content:center;
-  font-size:14px;
-}
-.card-head h2{
-  font-size:16px;
-  font-weight:700;
-  color:var(--text);
-  letter-spacing:-.2px;
-}
-.card-head p{
-  font-size:12px;
-  color:var(--text-3);
-  margin-top:2px;
-}
-.card-body{padding:24px 28px 28px}
-
-/* ============ SECTION ============ */
-.section{margin-bottom:28px}
-.section:last-of-type{margin-bottom:0}
-.section-label{
-  font-size:11px;
-  font-weight:700;
-  text-transform:uppercase;
-  letter-spacing:.8px;
-  color:var(--text-3);
-  margin-bottom:14px;
-  display:flex;
-  align-items:center;
-  gap:8px;
-}
-.section-label .num{
-  display:inline-flex;
-  align-items:center;
-  justify-content:center;
-  width:20px;height:20px;
-  background:var(--primary-50);
-  color:var(--primary);
-  border-radius:6px;
-  font-size:10px;
-  font-weight:800;
-}
-
-/* ============ FORM ============ */
-.row{display:grid;grid-template-columns:1fr 1fr;gap:16px}
-.field{margin-bottom:16px}
-.field:last-child{margin-bottom:0}
-.field label{
-  display:block;
-  font-size:12.5px;
-  font-weight:600;
-  color:var(--text);
-  margin-bottom:7px;
-  letter-spacing:.1px;
-}
-.req{color:var(--danger);margin-left:2px}
-.optional-tag{
-  display:inline-block;
-  font-size:10px;
-  font-weight:600;
-  color:var(--text-3);
-  margin-left:6px;
-}
-.field input,.field select,.field textarea{
-  width:100%;
-  padding:11px 14px;
-  border:1.5px solid var(--border);
-  border-radius:10px;
-  font-size:13.5px;
-  background:var(--card);
-  color:var(--text);
-  transition:.2s;
-  outline:none;
-  font-family:inherit;
-}
-.field input::placeholder,.field textarea::placeholder{color:var(--text-3)}
-.field input:focus,.field select:focus,.field textarea:focus{
-  border-color:var(--primary);
-  box-shadow:var(--shadow-focus);
-}
-.field input[readonly],.field input:disabled{
-  background:var(--bg);
-  color:var(--text-2);
-  cursor:not-allowed;
-}
-.field textarea{resize:vertical;min-height:70px}
-.hint{
-  font-size:11.5px;
-  color:var(--text-3);
-  margin-top:8px;
-  line-height:1.5;
-}
-.hint i{color:var(--primary);margin-right:5px;font-size:11px}
-
-/* ============ SEARCH ============ */
-.search-wrap{position:relative}
-.search-wrap input{padding-left:38px}
-.search-wrap::before{
-  content:'\f002';
-  font-family:'Font Awesome 6 Free';
-  font-weight:900;
-  position:absolute;
-  left:14px;top:50%;
-  transform:translateY(-50%);
-  color:var(--text-3);
-  font-size:13px;
-  pointer-events:none;
-  z-index:1;
-}
-.suggestions{
-  position:absolute;
-  top:calc(100% + 6px);
-  left:0;right:0;
-  background:var(--card);
-  border:1px solid var(--border);
-  border-radius:12px;
-  box-shadow:var(--shadow-lg);
-  max-height:280px;
-  overflow-y:auto;
-  z-index:200;
-  display:none;
-  padding:6px;
-}
-.suggestions.show{display:block;animation:slideDown .18s ease}
-@keyframes slideDown{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:translateY(0)}}
-.suggestion{
-  padding:10px 12px;
-  cursor:pointer;
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  gap:12px;
-  border-radius:8px;
-  transition:.15s;
-}
-.suggestion:hover{background:var(--primary-50)}
-.suggestion .sn{
-  font-size:13px;
-  font-weight:600;
-  color:var(--text);
-  line-height:1.3;
-}
-.suggestion .ss{
-  font-size:11px;
-  color:var(--text-3);
-  margin-top:2px;
-}
-.suggestion .sp{
-  font-size:13px;
-  font-weight:700;
-  color:var(--primary);
-  white-space:nowrap;
-}
-.suggestion.custom{
-  background:var(--primary-50);
-}
-.suggestion.custom .sn{color:var(--primary-600)}
-
-/* ============ CHIPS ============ */
-.chips{
-  display:flex;
-  flex-wrap:wrap;
-  gap:6px;
-  margin-top:10px;
-  min-height:28px;
-}
-.chip{
-  display:inline-flex;
-  align-items:center;
-  gap:6px;
-  padding:6px 10px 6px 12px;
-  background:var(--primary-50);
-  color:var(--primary-600);
-  border-radius:8px;
-  font-size:12px;
-  font-weight:600;
-  letter-spacing:.1px;
-  transition:.15s;
-}
-.chip:hover{background:var(--primary-100)}
-.chip b{font-weight:700}
-.chip .chip-price{
-  color:var(--primary);
-  font-weight:700;
-  margin-left:2px;
-}
-.chip .rm{
-  background:transparent;
-  border:none;
-  color:var(--primary);
-  cursor:pointer;
-  font-size:13px;
-  line-height:1;
-  padding:2px;
-  margin-left:2px;
-  opacity:.7;
-  transition:.15s;
-  border-radius:4px;
-}
-.chip .rm:hover{opacity:1;color:var(--danger);background:rgba(220,38,38,.1)}
-.empty{
-  font-size:12px;
-  color:var(--text-3);
-  font-style:italic;
-  padding:4px 0;
-}
-
-/* ============ DOCTOR BADGE ============ */
-.doc-badge{
-  display:inline-flex;
-  align-items:center;
-  gap:8px;
-  margin-top:10px;
-  padding:8px 12px;
-  background:var(--primary-50);
-  color:var(--primary-600);
-  border-radius:10px;
-  font-size:12.5px;
-  font-weight:600;
-  border:1px solid var(--primary-100);
-}
-.doc-badge i{color:var(--primary);font-size:12px}
-.doc-badge strong{font-weight:700;color:var(--primary-600)}
-.doc-badge .rm{
-  background:transparent;
-  border:none;
-  color:var(--primary);
-  cursor:pointer;
-  font-size:14px;
-  line-height:1;
-  padding:0 0 0 4px;
-  opacity:.7;
-}
-.doc-badge .rm:hover{opacity:1;color:var(--danger)}
-
-/* ============ RADIO CARDS ============ */
-.radio-row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.radio-item{
-  position:relative;
-  display:flex;
-  align-items:center;
-  gap:12px;
-  padding:14px;
-  border:1.5px solid var(--border);
-  border-radius:12px;
-  background:var(--card);
-  cursor:pointer;
-  transition:.2s;
-}
-.radio-item input{position:absolute;opacity:0;pointer-events:none}
-.radio-item:hover{border-color:var(--text-3)}
-.radio-item.selected{
-  border-color:var(--primary);
-  background:var(--primary-50);
-  box-shadow:0 0 0 3px rgba(15,118,110,.08);
-}
-.radio-item .ri-icon{
-  width:36px;height:36px;
-  border-radius:10px;
-  display:flex;align-items:center;justify-content:center;
-  font-size:14px;
-  flex-shrink:0;
-}
-.radio-item .ri-text strong{
-  display:block;
-  font-size:13px;
-  font-weight:700;
-  color:var(--text);
-  line-height:1.3;
-}
-.radio-item .ri-text span{
-  font-size:11.5px;
-  color:var(--text-3);
-  font-weight:500;
-}
-.radio-item .ri-badge{
-  margin-left:auto;
-  font-size:10.5px;
-  font-weight:700;
-  padding:3px 8px;
-  border-radius:6px;
-  white-space:nowrap;
-  letter-spacing:.2px;
-}
-.badge-free{background:var(--success-50);color:var(--success)}
-.badge-paid{background:#FEF3C7;color:var(--warning)}
-
-/* ============ SUMMARY ============ */
-.summary{position:sticky;top:88px}
-.summary .card-head{background:var(--text);border-bottom:none;border-radius:16px 16px 0 0}
-.summary .card-head-icon{background:rgba(255,255,255,.1);color:#fff}
-.summary .card-head h2{color:#fff}
-.summary .card-head p{color:rgba(255,255,255,.5)}
-.summary-body{padding:22px 24px 24px}
-.sum-line{
-  display:flex;
-  justify-content:space-between;
-  align-items:flex-start;
-  gap:12px;
-  padding:10px 0;
-  font-size:13px;
-}
-.sum-line .l{
-  color:var(--text-2);
-  font-weight:500;
-  flex-shrink:0;
-}
-.sum-line .v{
-  font-weight:600;
-  color:var(--text);
-  text-align:right;
-  word-break:break-word;
-  max-width:65%;
-}
-.sum-line .v.free{color:var(--success)}
-.sum-divider{
-  height:1px;
-  background:var(--border-2);
-  margin:6px 0;
-}
-.sum-sub{
-  display:flex;
-  justify-content:space-between;
-  padding:6px 0;
-  font-size:13px;
-}
-.sum-sub .l{color:var(--text-2)}
-.sum-sub .v{font-weight:600;color:var(--text)}
-.sum-total{
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  padding:14px 16px;
-  background:var(--primary-50);
-  border:1px solid var(--primary-100);
-  border-radius:10px;
-  margin-top:10px;
-}
-.sum-total .l{
-  font-size:12.5px;
-  font-weight:700;
-  color:var(--primary-600);
-  letter-spacing:.2px;
-}
-.sum-total .v{
-  font-size:22px;
-  font-weight:800;
-  color:var(--primary);
-  letter-spacing:-.4px;
-}
-.sum-note{
-  margin-top:14px;
-  padding:12px 14px;
-  background:var(--bg);
-  border-radius:10px;
-  font-size:12px;
-  color:var(--text-2);
-  line-height:1.55;
-}
-.sum-note b{color:var(--text);font-weight:700}
-
-/* ============ QR CARD ============ */
-.qr-card{
-  background:var(--card);
-  border:1px solid var(--border);
-  border-radius:16px;
-  padding:20px;
-  text-align:center;
-  margin-top:20px;
-  box-shadow:var(--shadow-md);
-}
-.qr-title{
-  font-size:12px;
-  font-weight:700;
-  color:var(--text);
-  letter-spacing:.2px;
-  margin-bottom:14px;
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  gap:7px;
-}
-.qr-title i{color:var(--primary)}
-#qrcode{display:flex;justify-content:center;margin-bottom:12px;padding:12px;background:var(--bg);border-radius:12px}
-#qrcode img,#qrcode canvas{border-radius:6px}
-.upi-id{
-  display:inline-block;
-  font-size:12px;
-  font-weight:600;
-  color:var(--text);
-  background:var(--bg);
-  padding:6px 12px;
-  border-radius:8px;
-  letter-spacing:.2px;
-  font-family:'SF Mono','Monaco','Courier New',monospace;
-}
-.qr-sub{
-  font-size:11px;
-  color:var(--text-3);
-  margin-top:8px;
-}
-
-/* ============ BUTTONS ============ */
-.btn{
-  display:inline-flex;
-  align-items:center;
-  justify-content:center;
-  gap:8px;
-  padding:12px 18px;
-  font-size:13px;
-  font-weight:600;
-  border:1.5px solid var(--border);
-  border-radius:10px;
-  background:var(--card);
-  color:var(--text);
-  cursor:pointer;
-  transition:.2s;
-  width:100%;
-  font-family:inherit;
-}
-.btn:hover{background:var(--bg)}
-.btn-submit{
-  background:linear-gradient(180deg, var(--primary), var(--primary-600));
-  color:#fff;
-  border-color:var(--primary);
-  padding:14px;
-  font-size:14px;
-  font-weight:700;
-  letter-spacing:.2px;
-  box-shadow:0 4px 14px rgba(15,118,110,.28);
-}
-.btn-submit:hover{
-  background:linear-gradient(180deg, var(--primary-600), #0D4F4A);
-  border-color:var(--primary-600);
-  transform:translateY(-1px);
-  box-shadow:0 6px 18px rgba(15,118,110,.35);
-}
-.btn-reset{
-  background:transparent;
-  color:var(--text-2);
-  border-color:transparent;
-  font-size:12.5px;
-  padding:10px;
-  margin-top:8px;
-}
-.btn-reset:hover{background:var(--bg);color:var(--text)}
-
-/* ============ FOOTER ============ */
-.footer{
-  background:var(--card);
-  border-top:1px solid var(--border);
-  padding:28px 24px;
-  text-align:center;
-  font-size:12px;
-  color:var(--text-3);
-  margin-top:40px;
-}
-.footer-brand{
-  font-size:14px;
-  font-weight:700;
-  color:var(--text);
-  margin-bottom:6px;
-}
-.footer-brand span{color:var(--primary)}
-.footer-tag{font-size:11.5px;color:var(--text-3);margin-bottom:10px}
-.footer-line{margin:4px 0}
-.footer-line a{color:var(--primary);font-weight:600}
-.footer-line a:hover{text-decoration:underline}
-
-/* ============ TOAST ============ */
-.toast{
-  position:fixed;
-  bottom:24px;
-  right:24px;
-  background:var(--text);
-  color:#fff;
-  padding:12px 18px;
-  border-radius:10px;
-  font-size:13px;
-  font-weight:500;
-  box-shadow:var(--shadow-lg);
-  transform:translateY(100px);
-  opacity:0;
-  transition:all .35s cubic-bezier(.34,1.56,.64,1);
-  z-index:9999;
-  max-width:340px;
-  display:flex;
-  align-items:center;
-  gap:9px;
-}
-.toast.show{transform:translateY(0);opacity:1}
-.toast.success{background:var(--success)}
-.toast.error{background:var(--danger)}
-
-/* ============ RESPONSIVE ============ */
-@media (max-width:980px){
-  .main{grid-template-columns:1fr;gap:22px;padding:20px 20px 48px}
-  .summary{position:static}
-  .hero h1{font-size:36px}
-}
-@media (max-width:640px){
-  .header{padding:14px 16px}
-  .header-nav a:not(.cta){display:none}
-  .hero{padding:40px 16px 24px}
-  .hero h1{font-size:28px;letter-spacing:-.8px}
-  .hero p{font-size:14.5px;margin-bottom:24px}
-  .hero-stats{display:grid;grid-template-columns:1fr 1fr 1fr;width:100%}
-  .hero-stat{padding:10px 6px;min-width:0}
-  .hero-stat:not(:last-child){border-right:none}
-  .hero-stat-value{font-size:15px}
-  .hero-stat-label{font-size:10px}
-  .main{padding:16px 14px 40px}
-  .card-body{padding:20px 18px 24px}
-  .card-head{padding:18px 18px 14px}
-  .row{grid-template-columns:1fr;gap:0}
-  .field{margin-bottom:14px}
-  .radio-row{grid-template-columns:1fr}
-  .toast{left:14px;right:14px;bottom:14px;max-width:none}
-}
+body{font-family:'Poppins',sans-serif;background:linear-gradient(145deg,#f0f4fa 0%,#e9f0f5 100%);color:#1a2c3e;min-height:100vh}
+.hero{background:linear-gradient(135deg,#0a3f66,#0F5B8C);padding:35px 20px;text-align:center;color:white;box-shadow:0 8px 20px rgba(0,0,0,0.1)}
+.hero h1{font-family:'Playfair Display',serif;font-size:2.5rem;letter-spacing:-0.5px;margin-bottom:6px}
+.hero h2{font-weight:400;font-size:1rem;opacity:0.95;margin-bottom:10px}
+.hero p{max-width:750px;margin:0 auto;line-height:1.5;font-size:0.85rem}
+.container{max-width:1300px;margin:-35px auto 40px;padding:20px}
+.landscape-card{background:#fff;border-radius:28px;padding:28px 32px;box-shadow:0 20px 40px -12px rgba(0,0,0,0.2)}
+.qr-float{float:right;width:130px;margin-left:20px;margin-bottom:15px;background:#fafdff;border-radius:20px;padding:12px 10px;text-align:center;box-shadow:0 5px 15px rgba(0,0,0,0.05);border:1px solid #e2edf7}
+.qr-float .qr-title{font-weight:700;color:#0F5B8C;font-size:0.75rem;margin-bottom:8px;display:flex;align-items:center;justify-content:center;gap:5px}
+#qrcode{display:flex;justify-content:center}
+#qrcode img,#qrcode canvas{width:85px!important;height:85px!important;border-radius:10px}
+.upi-mini-text{font-size:0.6rem;margin-top:6px;background:#f0f9ff;padding:4px;border-radius:10px;font-weight:600;color:#0a5c2e;word-break:break-all}
+.scan-small-note{font-size:0.55rem;color:#6c8db0;margin-top:5px}
+.clearfix::after{content:"";clear:both;display:table}
+.section-title{font-size:1.2rem;font-weight:700;color:#0F5B8C;margin:20px 0 12px 0;padding-bottom:6px;border-bottom:3px solid #e2edf7;display:flex;align-items:center;gap:8px}
+.section-title:first-of-type{margin-top:0}
+.form-grid-2cols{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.form-group{margin-bottom:16px}
+label{font-weight:600;margin-bottom:5px;display:block;font-size:0.8rem;color:#1e4a76}
+input,select,textarea{width:100%;padding:10px 12px;border:1.5px solid #e2eaf2;border-radius:12px;font-size:0.85rem;font-family:'Poppins',sans-serif;transition:0.2s;outline:none;background:#fff}
+input:focus,select:focus,textarea:focus{border-color:#0F5B8C;box-shadow:0 0 0 3px rgba(15,91,140,0.1)}
+.test-area{background:#fafdff;border-radius:18px;padding:15px;margin:10px 0;border:1px solid #dce8f2}
+.autocomplete-wrapper{position:relative;flex:1}
+.autocomplete-suggestions{position:absolute;top:100%;left:0;right:0;background:white;border-radius:12px;box-shadow:0 10px 25px rgba(0,0,0,0.15);max-height:220px;overflow-y:auto;z-index:1000;margin-top:4px;border:1px solid #dce8f2}
+.suggestion-item{padding:8px 12px;cursor:pointer;display:flex;justify-content:space-between;font-size:0.8rem;border-bottom:1px solid #f0f4f8}
+.suggestion-item:hover{background:#eef5fc}
+.suggestion-item:last-child{border-bottom:none}
+.test-row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.test-row .autocomplete-wrapper{flex:3}
+.test-row .add-btn{flex:0.5;background:#0F5B8C;color:white;border:none;padding:10px 12px;border-radius:40px;font-weight:500;cursor:pointer;font-size:0.75rem;white-space:nowrap;transition:0.2s}
+.test-row .add-btn:hover{background:#0a486e;transform:translateY(-1px)}
+.selected-tests{margin-top:12px}
+.test-badge{background:#eef2fa;padding:4px 10px;border-radius:40px;font-size:0.7rem;display:inline-flex;align-items:center;gap:6px;margin:3px 5px 3px 0}
+.remove-test{background:#ffe0e0;border:none;border-radius:50%;width:18px;height:18px;cursor:pointer;font-size:0.7rem;font-weight:bold;transition:0.1s}
+.remove-test:hover{background:#e74c3c;color:white}
+.price-summary{margin-top:10px;font-weight:700;font-size:0.85rem;background:#eef7f0;padding:6px 12px;border-radius:12px}
+.whatsapp-btn{width:100%;border:none;padding:14px;border-radius:50px;background:#25D366;color:white;font-size:0.95rem;font-weight:700;cursor:pointer;margin-top:20px;display:flex;align-items:center;justify-content:center;gap:10px;transition:0.2s}
+.whatsapp-btn:hover{transform:translateY(-2px);background:#1da859}
+.payment-row{display:grid;grid-template-columns:1fr 1fr;gap:15px}
+.payment-hint{font-size:0.7rem;color:#0f6b44;margin-top:5px;background:#eef7f0;padding:4px 8px;border-radius:10px;display:inline-block}
+.reset-note{text-align:right;font-size:0.7rem;color:#8ba9c9;margin-top:8px;border-top:1px solid #eef2f7;padding-top:10px}
+.optional-badge{font-size:0.6rem;background:#e2edf7;padding:2px 8px;border-radius:20px;margin-left:8px;font-weight:normal;color:#0F5B8C}
+.live-time-badge{background:#e8f5e9;border-left:3px solid #2e7d32;padding:6px 12px;border-radius:12px;font-size:0.7rem;margin-top:5px;display:inline-flex;align-items:center;gap:8px}
+.datetime-readonly{background:#f5f9ff;font-family:monospace;font-size:0.9rem;font-weight:600;color:#0a3f66}
+.radio-group{display:flex;gap:10px;flex-wrap:wrap}
+.radio-opt{flex:1;min-width:130px;display:flex;align-items:center;gap:8px;padding:8px 12px;border:1.5px solid #e2eaf2;border-radius:10px;cursor:pointer;font-size:0.8rem;font-weight:500;background:#fafdff;transition:.2s}
+.radio-opt:hover{border-color:#0F5B8C}
+.radio-opt input{width:auto;margin:0}
+.radio-opt.selected{border-color:#0F5B8C;background:#eaf4fc}
+.new-booking-btn{width:100%;border:none;padding:14px;border-radius:50px;background:#e2edf7;color:#0F5B8C;font-size:0.95rem;font-weight:700;cursor:pointer;margin-top:10px;display:flex;align-items:center;justify-content:center;gap:10px;transition:0.2s}
+.new-booking-btn:hover{background:#c9e0f2}
+@media (max-width:900px){
+  .form-grid-2cols{grid-template-columns:1fr;gap:12px}
+  .qr-float{float:none;width:100%;margin:0 0 15px 0;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap}
+  .qr-float>div{flex:1;text-align:center}
+  .landscape-card{padding:20px}
+  .test-row{flex-direction:column}
+  .test-row .add-btn{width:100%}
+  .payment-row{grid-template-columns:1fr}
+}
+@media (min-width:901px){.qr-float{width:140px}}
 </style>
 </head>
 <body>
 
-<!-- HEADER -->
-<header class="header">
-  <div class="brand">
-    <div class="brand-mark"><i class="fas fa-microscope"></i></div>
-    <div class="brand-text">
-      <div class="brand-name">RAJAN <span>PATH LAB</span></div>
-      <div class="brand-tag">Solution of Your Healthy Life</div>
-    </div>
-  </div>
-  <nav class="header-nav">
-    <a href="index.html">Home</a>
-    <a href="index.html#tests">Tests</a>
-    <a href="index.html#packages">Packages</a>
-    <a href="https://wa.me/918709946177" target="_blank" class="cta">
-      <i class="fab fa-whatsapp"></i> WhatsApp
-    </a>
-  </nav>
-</header>
-
-<!-- HERO -->
 <section class="hero">
-  <div class="hero-inner">
-    <div class="hero-badge">
-      <span class="hero-badge-dot"></span>
-      Now accepting bookings
-    </div>
-    <h1>Book your <em>diagnostic test</em><br>in under 2 minutes</h1>
-    <p>Sample at lab (free) or home collection (₹50). Digital reports on WhatsApp within 24 hours.</p>
-    <div class="hero-stats">
-      <div class="hero-stat">
-        <div class="hero-stat-value">24h</div>
-        <div class="hero-stat-label">Report time</div>
-      </div>
-      <div class="hero-stat">
-        <div class="hero-stat-value">15K+</div>
-        <div class="hero-stat-label">Patients</div>
-      </div>
-      <div class="hero-stat">
-        <div class="hero-stat-value">₹50</div>
-        <div class="hero-stat-label">Home pickup</div>
-      </div>
-    </div>
-  </div>
+  <h1>🔬 RAJAN PATH LAB</h1>
+  <h2>Trusted Diagnostics • Accurate Results • Digital Reports</h2>
+  <p>⏰ Live Auto Time (Seconds & AM/PM) | Mobile Optional | Instant Booking</p>
 </section>
 
-<!-- MAIN -->
-<main class="main">
+<div class="container">
+  <div class="landscape-card clearfix">
 
-  <!-- ============ LEFT : FORM ============ -->
-  <div>
-    <div class="card">
-      <div class="card-head">
-        <div class="card-head-icon"><i class="fas fa-calendar-check"></i></div>
-        <div>
-          <h2>Book your test</h2>
-          <p>Fill the details below to confirm your booking</p>
-        </div>
-      </div>
-      <div class="card-body">
-        <form id="bookingForm" autocomplete="off" novalidate>
-
-          <!-- PATIENT -->
-          <div class="section">
-            <div class="section-label"><span class="num">1</span> Patient details</div>
-            <div class="row">
-              <div class="field">
-                <label>Patient name<span class="req">*</span></label>
-                <input type="text" id="name" placeholder="e.g. Rajesh Sharma">
-              </div>
-              <div class="field">
-                <label>Age<span class="req">*</span></label>
-                <input type="number" id="age" placeholder="e.g. 35" min="1" max="120">
-              </div>
-            </div>
-            <div class="row">
-              <div class="field">
-                <label>Mobile<span class="optional-tag">Optional</span></label>
-                <input type="tel" id="mobile" placeholder="10 digit number" maxlength="10" inputmode="numeric">
-              </div>
-              <div class="field">
-                <label>Gender</label>
-                <select id="gender">
-                  <option value="">Select</option>
-                  <option value="Male">Male</option>
-                  <option value="Female">Female</option>
-                  <option value="Other">Other</option>
-                </select>
-              </div>
-            </div>
-            <div class="field">
-              <label>Address<span class="req">*</span></label>
-              <input type="text" id="address" placeholder="Village / Mohalla, Landmark, District, PIN">
-            </div>
-          </div>
-
-          <!-- SAMPLE TYPE -->
-          <div class="section">
-            <div class="section-label"><span class="num">2</span> Sample type</div>
-            <div class="field">
-              <div class="search-wrap">
-                <input type="text" id="sampleSearch" placeholder="Search sample — Blood, Urine, Stool..." autocomplete="off">
-                <div id="sampleSuggestions" class="suggestions"></div>
-              </div>
-              <div id="sampleSelectedWrap" class="chips"></div>
-              <div class="hint"><i class="fas fa-info-circle"></i> Multiple samples select kar sakte hain. Remove karne ke liye × dabayein.</div>
-            </div>
-          </div>
-
-          <!-- TESTS -->
-          <div class="section">
-            <div class="section-label"><span class="num">3</span> Select tests</div>
-            <div class="field">
-              <div class="search-wrap">
-                <input type="text" id="testSearch" placeholder="Search test — CBC, Thyroid, Vitamin B12..." autocomplete="off">
-                <div id="testSuggestions" class="suggestions"></div>
-              </div>
-              <div id="selectedTests" class="chips">
-                <div class="empty">Abhi koi test select nahi kiya.</div>
-              </div>
-              <div class="hint"><i class="fas fa-info-circle"></i> Type karo, click karo. Custom test bhi add kar sakte hain.</div>
-            </div>
-            <div class="field">
-              <label>Any other test<span class="optional-tag">Optional</span></label>
-              <input type="text" id="customTest" placeholder="e.g. Allergy panel, special test">
-            </div>
-          </div>
-
-          <!-- DOCTOR -->
-          <div class="section">
-            <div class="section-label"><span class="num">4</span> Referred by</div>
-            <div class="field">
-              <div class="search-wrap">
-                <input type="text" id="doctorSearch" placeholder="Search doctor — MAZHAR, MEHTA, SELF..." autocomplete="off">
-                <div id="doctorSuggestions" class="suggestions"></div>
-              </div>
-              <div id="doctorSelectedWrap"></div>
-              <div class="hint"><i class="fas fa-info-circle"></i> Doctor list me na ho to naam likhkar Enter dabayein — custom add ho jayega.</div>
-            </div>
-          </div>
-
-          <!-- SCHEDULE -->
-          <div class="section">
-            <div class="section-label"><span class="num">5</span> Schedule</div>
-            <div class="row">
-              <div class="field">
-                <label>Preferred date<span class="req">*</span></label>
-                <input type="date" id="date">
-              </div>
-              <div class="field">
-                <label>Time slot<span class="req">*</span></label>
-                <select id="slot">
-                  <option value="7:00 AM - 8:00 AM" selected>7:00 AM – 8:00 AM</option>
-                  <option value="8:00 AM - 9:00 AM">8:00 AM – 9:00 AM</option>
-                  <option value="9:00 AM - 10:00 AM">9:00 AM – 10:00 AM</option>
-                  <option value="10:00 AM - 11:00 AM">10:00 AM – 11:00 AM</option>
-                  <option value="11:00 AM - 12:00 PM">11:00 AM – 12:00 PM</option>
-                  <option value="12:00 PM - 1:00 PM">12:00 PM – 1:00 PM</option>
-                  <option value="4:00 PM - 5:00 PM">4:00 PM – 5:00 PM</option>
-                  <option value="5:00 PM - 6:00 PM">5:00 PM – 6:00 PM</option>
-                  <option value="6:00 PM - 7:00 PM">6:00 PM – 7:00 PM</option>
-                  <option value="7:00 PM - 8:00 PM">7:00 PM – 8:00 PM</option>
-                </select>
-              </div>
-            </div>
-          </div>
-
-          <!-- COLLECTION -->
-          <div class="section">
-            <div class="section-label"><span class="num">6</span> Collection type</div>
-            <div class="radio-row" id="collectionGroup">
-              <label class="radio-item selected">
-                <input type="radio" name="collection" value="lab" checked>
-                <div class="ri-icon" style="background:var(--success-50);color:var(--success);"><i class="fas fa-flask"></i></div>
-                <div class="ri-text"><strong>Lab collection</strong><span>Sample lab par</span></div>
-                <div class="ri-badge badge-free">Free</div>
-              </label>
-              <label class="radio-item">
-                <input type="radio" name="collection" value="home">
-                <div class="ri-icon" style="background:#EFF6FF;color:#2563EB;"><i class="fas fa-house-chimney-medical"></i></div>
-                <div class="ri-text"><strong>Home collection</strong><span>Ghar par pickup</span></div>
-                <div class="ri-badge badge-paid">+₹50</div>
-              </label>
-            </div>
-          </div>
-
-          <!-- PAYMENT -->
-          <div class="section">
-            <div class="section-label"><span class="num">7</span> Payment</div>
-            <div class="radio-row" id="paymentGroup">
-              <label class="radio-item selected">
-                <input type="radio" name="payment" value="Cash" checked>
-                <div class="ri-icon" style="background:#FEF3C7;color:var(--warning);"><i class="fas fa-money-bill-wave"></i></div>
-                <div class="ri-text"><strong>Cash</strong><span>Lab / collection par</span></div>
-              </label>
-              <label class="radio-item">
-                <input type="radio" name="payment" value="UPI">
-                <div class="ri-icon" style="background:#EDE9FE;color:#7C3AED;"><i class="fas fa-mobile-screen-button"></i></div>
-                <div class="ri-text"><strong>UPI</strong><span>GPay · PhonePe · Paytm</span></div>
-              </label>
-            </div>
-            <div class="row" style="margin-top:16px">
-              <div class="field">
-                <label>Amount paid (₹)</label>
-                <input type="number" id="paid" value="0" min="0" step="1">
-              </div>
-              <div class="field">
-                <label>Outstanding due</label>
-                <input type="text" id="due" readonly>
-              </div>
-            </div>
-          </div>
-
-          <!-- REPORT -->
-          <div class="section">
-            <div class="section-label"><span class="num">8</span> Report delivery</div>
-            <div class="field" style="margin-bottom:0">
-              <label style="display:flex;align-items:center;gap:10px;cursor:pointer;font-weight:500;color:var(--text);font-size:13.5px;">
-                <input type="checkbox" id="reportRequest" checked style="width:16px;height:16px;accent-color:var(--primary);cursor:pointer;">
-                <span>Send PDF report on WhatsApp (recommended)</span>
-              </label>
-            </div>
-          </div>
-
-          <!-- SUBMIT -->
-          <button type="submit" class="btn btn-submit" style="margin-top:24px">
-            <i class="fas fa-check-circle"></i> Confirm booking &amp; send WhatsApp
-          </button>
-          <button type="button" class="btn btn-reset" id="resetBtn">
-            <i class="fas fa-rotate-left"></i> New booking / reset
-          </button>
-        </form>
-      </div>
-    </div>
-  </div>
-
-  <!-- ============ RIGHT : SUMMARY ============ -->
-  <aside>
-    <div class="card summary">
-      <div class="card-head">
-        <div class="card-head-icon"><i class="fas fa-receipt"></i></div>
-        <div>
-          <h2>Order summary</h2>
-          <p>Live price update</p>
-        </div>
-      </div>
-      <div class="summary-body">
-        <div class="sum-line">
-          <span class="l">Samples</span>
-          <span class="v" id="sumSample">—</span>
-        </div>
-        <div class="sum-line">
-          <span class="l">Tests</span>
-          <span class="v" id="sumTestsCount">0 selected</span>
-        </div>
-        <div class="sum-divider"></div>
-        <div class="sum-sub">
-          <span class="l">Test total</span>
-          <span class="v" id="sumTestTotal">₹0</span>
-        </div>
-        <div class="sum-sub">
-          <span class="l">Collection (<span id="sumCollection">Lab</span>)</span>
-          <span class="v free" id="sumCharge">₹0</span>
-        </div>
-        <div class="sum-total">
-          <span class="l">Total payable</span>
-          <span class="v" id="sumGrandTotal">₹0</span>
-        </div>
-        <div class="sum-note" id="sumNote">
-          <b>Lab collection:</b> Free — sample lab par dein.<br>
-          <b>Home collection:</b> ₹50 extra charge.
-        </div>
-      </div>
-    </div>
-
-    <div class="qr-card">
-      <div class="qr-title"><i class="fas fa-qrcode"></i> Scan &amp; Pay via UPI</div>
+    <div class="qr-float">
+      <div class="qr-title"><i class="fas fa-qrcode"></i> SCAN & PAY</div>
       <div id="qrcode"></div>
-      <div class="upi-id">8709946177@okbizaxis</div>
-      <div class="qr-sub">GPay · PhonePe · Paytm · BHIM</div>
+      <div class="upi-mini-text">8709946177@okbizaxis</div>
+      <div class="scan-small-note"><i class="fas fa-mobile-alt"></i> GPay | PhonePe</div>
     </div>
-  </aside>
-</main>
 
-<footer class="footer">
-  <div class="footer-brand">RAJAN <span>PATH LAB</span></div>
-  <div class="footer-tag">Accurate Diagnostics · Trusted Care</div>
-  <div class="footer-line">📞 8709946177 · 8102788145 · 9931002450</div>
-  <div class="footer-line"><a href="https://rajanpathlab.github.io/">rajanpathlab.github.io</a></div>
-</footer>
+    <form id="bookingForm" autocomplete="off">
 
-<div class="toast" id="toast"></div>
+      <div class="section-title"><i class="fas fa-user-circle"></i> Patient Information</div>
+      <div class="form-grid-2cols">
+        <div class="form-group">
+          <label>Patient Name <span style="color:#e74c3c;">*</span></label>
+          <input type="text" id="name" placeholder="Full name">
+        </div>
+        <div class="form-group">
+          <label>Age (Years)</label>
+          <input type="number" id="age" placeholder="Age">
+        </div>
+        <div class="form-group">
+          <label>Mobile Number <span class="optional-badge">Optional</span></label>
+          <input type="tel" id="mobile" placeholder="9876543210 (can be left empty)">
+        </div>
+        <div class="form-group">
+          <label>Address</label>
+          <input type="text" id="address" placeholder="Complete address">
+        </div>
+      </div>
+
+      <div class="section-title"><i class="fas fa-microscope"></i> Select Tests (Type to search)</div>
+      <div class="test-area">
+        <div class="test-row">
+          <div class="autocomplete-wrapper">
+            <input type="text" id="testAutocomplete" placeholder="e.g., CBC, Thyroid, Urine Culture, Vitamin B12..." autocomplete="off">
+            <div id="suggestionsList" class="autocomplete-suggestions" style="display:none;"></div>
+          </div>
+          <button type="button" id="quickAddBtn" class="add-btn"><i class="fas fa-plus"></i> Add Test</button>
+        </div>
+
+        <div class="selected-tests" id="selectedTestsContainer">
+          <div id="selectedTestsList"></div>
+          <div id="totalPriceSpan" class="price-summary">💰 Total Test Value: ₹0</div>
+        </div>
+
+        <div class="form-group" style="margin-top:10px;">
+          <label>📝 Any other test (not in list)</label>
+          <input type="text" id="customTestName" placeholder="e.g., Vitamin D, Allergy Panel">
+        </div>
+      </div>
+
+      <div class="section-title"><i class="fas fa-user-md"></i> Referral & Schedule</div>
+      <div class="form-grid-2cols">
+        <div class="form-group">
+          <label>Referred By (Doctor/Self)</label>
+          <select id="refbySelect">
+            <option value="">-- Select Doctor --</option>
+          </select>
+          <input type="text" id="refbyOther" placeholder="Or type other doctor name" style="margin-top:6px;">
+        </div>
+        <div class="form-group">
+          <label>Test / Sample Date & Time <span style="color:#e74c3c;">*</span></label>
+          <input type="text" id="datetimeDisplay" readonly class="datetime-readonly" style="background:#f0f7ff;font-weight:600;">
+          <div class="live-time-badge">
+            <i class="fas fa-clock" style="color:#2e7d32;"></i>
+            <span id="liveTimeLabel">Updating live time...</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="section-title"><i class="fas fa-truck"></i> Collection Type</div>
+      <div class="form-group">
+        <div class="radio-group" id="collectionGroup">
+          <label class="radio-opt selected">
+            <input type="radio" name="collection" value="lab" checked>
+            <i class="fas fa-flask" style="color:#2e7d32;"></i> Lab Collection <b style="color:#2e7d32;">FREE</b>
+          </label>
+          <label class="radio-opt">
+            <input type="radio" name="collection" value="home">
+            <i class="fas fa-house-chimney-medical" style="color:#0F5B8C;"></i> Home Collection <b style="color:#c0392b;">+₹50</b>
+          </label>
+        </div>
+      </div>
+
+      <div class="section-title"><i class="fas fa-rupee-sign"></i> Payment Summary</div>
+      <div class="payment-row">
+        <div class="form-group">
+          <label>💰 Total Test Value</label>
+          <input type="text" id="totalDisplay" readonly style="background:#eef2fa;font-weight:700;color:#0a4b6e;">
+        </div>
+        <div class="form-group">
+          <label>🚚 Collection Charge</label>
+          <input type="text" id="collectionChargeDisplay" readonly style="background:#eef7f0;font-weight:700;color:#0f6b44;" value="₹0">
+        </div>
+        <div class="form-group">
+          <label>🧾 Grand Total</label>
+          <input type="text" id="grandTotalDisplay" readonly style="background:#fff5e8;font-weight:800;color:#c0392b;font-size:1rem;">
+        </div>
+        <div class="form-group">
+          <label>✅ Amount Paid (₹)</label>
+          <input type="number" id="paid" placeholder="Enter paid amount" value="0" step="1">
+          <div class="payment-hint"><i class="fas fa-magic"></i> Auto-calculates due</div>
+        </div>
+        <div class="form-group">
+          <label>⏳ Outstanding Due (₹)</label>
+          <input type="number" id="due" placeholder="Auto updates" readonly style="background:#fff5e8;font-weight:600;color:#c0392b;">
+        </div>
+        <div class="form-group">
+          <label>Payment Mode <span style="color:#e74c3c;">*</span></label>
+          <div class="radio-group" id="paymentGroup">
+            <label class="radio-opt selected">
+              <input type="radio" name="payment" value="Cash" checked>
+              <i class="fas fa-money-bill-wave" style="color:#d97706;"></i> Cash
+            </label>
+            <label class="radio-opt">
+              <input type="radio" name="payment" value="UPI">
+              <i class="fas fa-mobile-screen-button" style="color:#7c3aed;"></i> UPI
+            </label>
+          </div>
+        </div>
+      </div>
+
+      <div class="section-title"><i class="fas fa-file-pdf"></i> Report Request</div>
+      <div class="form-group">
+        <label style="display:flex;align-items:center;gap:10px;cursor:pointer;">
+          <input type="checkbox" id="reportRequest" checked style="width:18px;height:18px;">
+          <span>✅ Request Digital Copy of Lab Report (WhatsApp delivery)</span>
+        </label>
+      </div>
+
+      <button type="button" class="whatsapp-btn" onclick="sendFormattedWhatsApp()">
+        <i class="fab fa-whatsapp fa-lg"></i> 📄 Send Booking & Report Request
+      </button>
+
+      <button type="button" class="new-booking-btn" onclick="resetBooking()">
+        <i class="fas fa-plus-circle"></i> New Booking / Naya Patient
+      </button>
+
+      <div class="reset-note">
+        <i class="fas fa-sync-alt"></i> Live time auto-updates with Seconds & AM/PM | Mobile optional | 65+ Tests Available
+      </div>
+    </form>
+  </div>
+</div>
 
 <script>
-/* =====================================================
-   CONFIG
-   ===================================================== */
+// ==================== DOCTOR MASTER LIST (27 DOCTORS) ====================
+const doctorMasterList = [
+  "PRAWESH MEHTA",
+  "PARSHNATH MEHTA",
+  "DHARMENDRA MEHTA",
+  "JITENDRA KR MEHTA",
+  "CHHOTU GUPTA",
+  "SUNIL KUMAR",
+  "KIRAN VERMA",
+  "SUNIL ANAND",
+  "PANKAJ KUMAR (B.H.M.S)",
+  "ARUN KUMAR (B.A.M.S)",
+  "RAJESH KUMAR (B.A.M.S)",
+  "SELF",
+  "ALOK MEHTA",
+  "BITTU KUMAR",
+  "BALWANT PANDEY",
+  "RAMESHWAR PRASAD",
+  "R.L. RAM",
+  "RAJU VISHWAKARMA",
+  "SUDAMA PRAJAPATI",
+  "AJIJ ANSARI",
+  "MERAJ ALAM",
+  "S. SHARMA",
+  "MD MAZHAR HUSSAIN",
+  "VIKASH KR MEHTA",
+  "SAKENDRA KUMAR",
+  "SAPHIK ANSARI",
+  "DILIP KR RAM"
+];
+
+// ==================== TEST DATABASE (65 TESTS) ====================
+const testsData = [
+  {sno:1,name:"LIVER FUNCTION TEST",price:600,volume:"3-4 ml Fasting serum (8-10 hrs)",vial:"Gold SST",vialColour:"Gold",colourHex:"#D4AF37",desc:"Evaluates liver enzymes, proteins, bilirubin."},
+  {sno:2,name:"KIDNEY FUNCTION TEST (Fasting)",price:600,volume:"2-3 ml Fasting serum",vial:"Red top / Gold SST",vialColour:"Gold / Red",colourHex:"#D4AF37,#E34234",desc:"Urea, Creatinine, Uric acid – renal health."},
+  {sno:3,name:"LIPID PROFILE (Fasting)",price:600,volume:"3 ml Fasting (12hrs)",vial:"Red top / SST",vialColour:"Red / Gold",colourHex:"#E34234,#D4AF37",desc:"Total Cholesterol, HDL, LDL, Triglycerides."},
+  {sno:4,name:"THYROID PROFILE",price:550,volume:"2 ml Serum (non-fasting)",vial:"Gold SST",vialColour:"Gold",colourHex:"#D4AF37",desc:"T3, T4, TSH – regulates metabolism."},
+  {sno:5,name:"BETA HCG",price:1000,volume:"3 ml Serum",vial:"Gold / Plain red",vialColour:"Gold / Red",colourHex:"#D4AF37,#E34234",desc:"Quantitative pregnancy & tumor marker."},
+  {sno:6,name:"HBA1C (3 Month Sugar)",price:600,volume:"2 ml Whole blood",vial:"Lavender top (EDTA)",vialColour:"Lavender",colourHex:"#967BB6",desc:"Avg glucose over 3 months – diabetes monitoring."},
+  {sno:7,name:"C-REACTIVE PROTEIN (CRP)",price:400,volume:"2 ml Serum",vial:"Gold SST",vialColour:"Gold",colourHex:"#D4AF37",desc:"Inflammation marker – infection, autoimmune."},
+  {sno:8,name:"ANTISTREPTOLYSIN O (ASO)",price:400,volume:"2 ml Serum",vial:"Gold SST",vialColour:"Gold",colourHex:"#D4AF37",desc:"Detects past strep infection; rheumatic fever."},
+  {sno:9,name:"R A FACTOR",price:400,volume:"2 ml Serum",vial:"Gold SST",vialColour:"Gold",colourHex:"#D4AF37",desc:"Rheumatoid arthritis marker."},
+  {sno:10,name:"HCG PREGNANCY TEST",price:100,volume:"Urine (mid-stream)",vial:"Sterile container",vialColour:"Plain container",colourHex:"#FFFFFF",desc:"Rapid qualitative pregnancy detection."},
+  {sno:11,name:"URINE ROUTINE",price:100,volume:"10-15 ml Urine",vial:"Sterile universal container",vialColour:"Transparent",colourHex:"#F0F4F5",desc:"Microscopic & chemical analysis for UTI, diabetes."},
+  {sno:12,name:"URINE CULTURE",price:400,volume:"Mid-stream urine",vial:"Sterile container",vialColour:"Sterile cup",colourHex:"#D9E0E5",desc:"Identifies bacterial infection & sensitivity."},
+  {sno:13,name:"SEMEN ANALYSIS",price:250,volume:"Whole ejaculate",vial:"Sterile wide-mouth",vialColour:"Sterile cup",colourHex:"#D9E0E5",desc:"Fertility assessment: count, motility, morphology."},
+  {sno:14,name:"MANTOUX TEST",price:200,volume:"Intradermal (0.1ml)",vial:"Tuberculin syringe",vialColour:"Syringe",colourHex:"#AAAAAA",desc:"TB screening (PPD skin test)."},
+  {sno:15,name:"HBSAG",price:150,volume:"2 ml Serum",vial:"Gold SST",vialColour:"Gold",colourHex:"#D4AF37",desc:"Hepatitis B surface antigen screening."},
+  {sno:16,name:"VDRL",price:100,volume:"1 ml Serum",vial:"Plain red / Gold",vialColour:"Red / Gold",colourHex:"#E34234,#D4AF37",desc:"Syphilis screening test."},
+  {sno:17,name:"HIV",price:300,volume:"2 ml Serum/Plasma",vial:"Gold or EDTA",vialColour:"Gold / Lavender",colourHex:"#D4AF37,#967BB6",desc:"HIV I & II antibody detection."},
+  {sno:18,name:"HCV",price:200,volume:"2 ml Serum",vial:"Gold SST",vialColour:"Gold",colourHex:"#D4AF37",desc:"Hepatitis C antibody test."},
+  {sno:19,name:"BLOOD UREA",price:150,volume:"2 ml Serum/Plasma",vial:"Red / Green top",vialColour:"Red / Green",colourHex:"#E34234,#3A9B5E",desc:"Kidney function nitrogen waste marker."},
+  {sno:20,name:"SERUM CREATININE",price:150,volume:"2 ml Serum",vial:"Gold SST",vialColour:"Gold",colourHex:"#D4AF37",desc:"Kidney filtration marker."},
+  {sno:21,name:"URIC ACID (Fasting)",price:150,volume:"2 ml Fasting Serum",vial:"Gold SST",vialColour:"Gold",colourHex:"#D4AF37",desc:"Gout & renal assessment."},
+  {sno:22,name:"BLOOD SUGAR",price:50,volume:"1 ml Fluoride",vial:"Grey top (Sodium Fluoride)",vialColour:"Grey",colourHex:"#A9B7C0",desc:"Glucose level – diabetes screening."},
+  {sno:23,name:"COMPLETE BLOOD COUNT (CBC)",price:350,volume:"2 ml Whole blood",vial:"Lavender top (EDTA)",vialColour:"Lavender",colourHex:"#967BB6",desc:"Hb, TLC, RBC indices, platelets – general health."},
+  {sno:24,name:"PLATELETS TEST",price:150,volume:"1 ml EDTA blood",vial:"Lavender top",vialColour:"Lavender",colourHex:"#967BB6",desc:"Platelet count – dengue, bleeding disorders."},
+  {sno:25,name:"DENGUE NS1 IGG IGM",price:650,volume:"3 ml Serum",vial:"Gold SST",vialColour:"Gold",colourHex:"#D4AF37",desc:"Early dengue antigen & antibodies."},
+  {sno:26,name:"TYPHIDOT IGG IGM",price:250,volume:"2 ml Serum",vial:"Gold SST",vialColour:"Gold",colourHex:"#D4AF37",desc:"Typhoid fever antibodies detection."},
+  {sno:27,name:"WIDAL",price:100,volume:"2 ml Serum",vial:"Plain red / Gold",vialColour:"Red / Gold",colourHex:"#E34234,#D4AF37",desc:"Salmonella typhi antibody test."},
+  {sno:28,name:"OPTIMAL",price:200,volume:"2 ml Serum",vial:"Gold SST",vialColour:"Gold",colourHex:"#D4AF37",desc:"Thyroid/wellness marker panel (custom)."},
+  {sno:29,name:"TC DC",price:120,volume:"1 ml EDTA blood",vial:"Lavender top",vialColour:"Lavender",colourHex:"#967BB6",desc:"Total & differential leukocyte count."},
+  {sno:30,name:"BT CT",price:120,volume:"Capillary blood",vial:"Capillary tube",vialColour:"Capillary tube",colourHex:"#D3D3D3",desc:"Bleeding time & Clotting time – hemostasis."},
+  {sno:31,name:"ESR",price:120,volume:"2 ml Sodium citrate",vial:"Black top (Citrate)",vialColour:"Black",colourHex:"#2C2C2C",desc:"Inflammation marker (Westergren method)."},
+  {sno:32,name:"SMEAR OF MP",price:100,volume:"Thick/thin smear",vial:"EDTA blood / slide",vialColour:"Lavender / slide",colourHex:"#967BB6",desc:"Malarial parasite detection."},
+  {sno:33,name:"HB",price:50,volume:"Capillary / 1ml EDTA",vial:"Lavender top",vialColour:"Lavender",colourHex:"#967BB6",desc:"Hemoglobin level – anemia screen."},
+  {sno:34,name:"BLOOD GROUP",price:50,volume:"1 ml EDTA blood",vial:"Lavender top",vialColour:"Lavender",colourHex:"#967BB6",desc:"ABO & Rh typing."},
+  {sno:35,name:"TOTAL PARASITE",price:250,volume:"2 ml EDTA blood",vial:"Lavender top",vialColour:"Lavender",colourHex:"#967BB6",desc:"Malaria & filaria parasite count."},
+  {sno:36,name:"SMEAR OF MP (Repeat)",price:100,volume:"Blood smear",vial:"Slide / EDTA",vialColour:"Lavender / slide",colourHex:"#967BB6",desc:"Malaria parasite microscopy."},
+  {sno:37,name:"BILIRUBIN TEST",price:200,volume:"2 ml Serum",vial:"Gold SST",vialColour:"Gold",colourHex:"#D4AF37",desc:"Jaundice assessment (total/direct)."},
+  {sno:38,name:"MP WIDAL HB",price:250,volume:"2 ml + smear",vial:"EDTA & gold",vialColour:"Lavender + Gold",colourHex:"#967BB6,#D4AF37",desc:"Malaria + Widal + Hb combo."},
+  {sno:39,name:"OPTIMAL WIDAL HB",price:350,volume:"2 ml Serum",vial:"Gold SST/EDTA",vialColour:"Gold / Lavender",colourHex:"#D4AF37,#967BB6",desc:"Wellness combo: liver/thyroid/widal."},
+  {sno:40,name:"CALCIUM (Serum)",price:250,volume:"2 ml Serum",vial:"Gold SST",vialColour:"Gold",colourHex:"#D4AF37",desc:"Bone, parathyroid & kidney function."},
+  {sno:41,name:"CHOLESTEROL TOTAL",price:150,volume:"2 ml Serum",vial:"Gold SST",vialColour:"Gold",colourHex:"#D4AF37",desc:"Total cholesterol level."},
+  {sno:42,name:"TRIGLYCERIDES",price:150,volume:"2 ml Fasting serum",vial:"Gold SST",vialColour:"Gold",colourHex:"#D4AF37",desc:"Triglyceride level – cardiac risk."},
+  {sno:43,name:"HDL CHOLESTEROL",price:150,volume:"2 ml Serum",vial:"Gold SST",vialColour:"Gold",colourHex:"#D4AF37",desc:"Good cholesterol level."},
+  {sno:44,name:"LDL CHOLESTEROL",price:150,volume:"2 ml Serum",vial:"Gold SST",vialColour:"Gold",colourHex:"#D4AF37",desc:"Bad cholesterol level."},
+  {sno:45,name:"VLDL CHOLESTEROL",price:150,volume:"2 ml Serum",vial:"Gold SST",vialColour:"Gold",colourHex:"#D4AF37",desc:"VLDL cholesterol level."},
+  {sno:46,name:"ALKALINE PHOSPHATASE",price:200,volume:"2 ml Serum",vial:"Gold SST",vialColour:"Gold",colourHex:"#D4AF37",desc:"Liver & bone enzyme."},
+  {sno:47,name:"SGOT (AST)",price:150,volume:"2 ml Serum",vial:"Gold SST",vialColour:"Gold",colourHex:"#D4AF37",desc:"Liver enzyme – liver injury marker."},
+  {sno:48,name:"SGPT (ALT)",price:150,volume:"2 ml Serum",vial:"Gold SST",vialColour:"Gold",colourHex:"#D4AF37",desc:"Liver enzyme – liver injury marker."},
+  {sno:49,name:"GAMMA GT",price:250,volume:"2 ml Serum",vial:"Gold SST",vialColour:"Gold",colourHex:"#D4AF37",desc:"Liver enzyme – alcohol, bile duct marker."},
+  {sno:50,name:"TOTAL PROTEIN",price:150,volume:"2 ml Serum",vial:"Gold SST",vialColour:"Gold",colourHex:"#D4AF37",desc:"Total protein – nutrition, liver."},
+  {sno:51,name:"ALBUMIN",price:150,volume:"2 ml Serum",vial:"Gold SST",vialColour:"Gold",colourHex:"#D4AF37",desc:"Albumin – liver, nutrition marker."},
+  {sno:52,name:"GLOBULIN",price:150,volume:"2 ml Serum",vial:"Gold SST",vialColour:"Gold",colourHex:"#D4AF37",desc:"Globulin – immunity marker."},
+  {sno:53,name:"SERUM IRON",price:250,volume:"2 ml Serum",vial:"Gold SST",vialColour:"Gold",colourHex:"#D4AF37",desc:"Iron level – anemia assessment."},
+  {sno:54,name:"TIBC",price:300,volume:"2 ml Serum",vial:"Gold SST",vialColour:"Gold",colourHex:"#D4AF37",desc:"Total iron binding capacity."},
+  {sno:55,name:"FERRITIN",price:600,volume:"2 ml Serum",vial:"Gold SST",vialColour:"Gold",colourHex:"#D4AF37",desc:"Iron storage protein."},
+  {sno:56,name:"VITAMIN B12",price:800,volume:"2 ml Serum",vial:"Gold SST",vialColour:"Gold",colourHex:"#D4AF37",desc:"B12 – nerve & blood health."},
+  {sno:57,name:"VITAMIN D3",price:1200,volume:"2 ml Serum",vial:"Gold SST",vialColour:"Gold",colourHex:"#D4AF37",desc:"Bone health & immunity."},
+  {sno:58,name:"FOLIC ACID",price:500,volume:"2 ml Serum",vial:"Gold SST",vialColour:"Gold",colourHex:"#D4AF37",desc:"Folate – pregnancy & anemia."},
+  {sno:59,name:"PHOSPHORUS",price:200,volume:"2 ml Serum",vial:"Gold SST",vialColour:"Gold",colourHex:"#D4AF37",desc:"Bone & kidney health."},
+  {sno:60,name:"MAGNESIUM",price:300,volume:"2 ml Serum",vial:"Gold SST",vialColour:"Gold",colourHex:"#D4AF37",desc:"Muscle & nerve function."},
+  {sno:61,name:"SODIUM",price:200,volume:"2 ml Serum",vial:"Gold SST",vialColour:"Gold",colourHex:"#D4AF37",desc:"Electrolyte – hydration balance."},
+  {sno:62,name:"POTASSIUM",price:200,volume:"2 ml Serum",vial:"Gold SST",vialColour:"Gold",colourHex:"#D4AF37",desc:"Electrolyte – heart & muscle."},
+  {sno:63,name:"CHLORIDE",price:200,volume:"2 ml Serum",vial:"Gold SST",vialColour:"Gold",colourHex:"#D4AF37",desc:"Electrolyte – acid-base balance."},
+  {sno:64,name:"AMYLASE",price:400,volume:"2 ml Serum",vial:"Gold SST",vialColour:"Gold",colourHex:"#D4AF37",desc:"Pancreatic enzyme."},
+  {sno:65,name:"LIPASE",price:400,volume:"2 ml Serum",vial:"Gold SST",vialColour:"Gold",colourHex:"#D4AF37",desc:"Pancreatic enzyme."}
+];
+
+// ==================== STATE ====================
+let selectedTests = [];
 const COLLECTION_FEE = 50;
 const WHATSAPP_NUMBER = "918709946177";
 const SITE_URL = "https://rajanpathlab.github.io/";
 const SUPPORT_NUMBERS = "8709946177 | 8102788145";
 
-/* =====================================================
-   SAMPLE MASTER LIST
-   ===================================================== */
-const sampleMasterList = [
-  "Blood Collection",
-  "Urine Sample",
-  "Stool Sample",
-  "Swab Collection",
-  "Semen Sample",
-  "Saliva Sample",
-  "Sputum Sample",
-  "Fluid Sample"
-];
-
-/* =====================================================
-   DOCTOR MASTER LIST
-   ===================================================== */
-const doctorMasterList = [
-  "PRAWESH MEHTA","PARSHNATH MEHTA","DHARMENDRA MEHTA","JITENDRA KR MEHTA",
-  "CHHOTU GUPTA","SUNIL KUMAR","KIRAN VERMA","SUNIL ANAND",
-  "PANKAJ KUMAR (B.H.M.S)","ARUN KUMAR (B.A.M.S)","RAJESH KUMAR (B.A.M.S)",
-  "SELF","ALOK MEHTA","BITTU KUMAR","BALWANT PANDEY","RAMESHWAR PRASAD",
-  "R.L. RAM","RAJU VISHWAKARMA","SUDAMA PRAJAPATI","AJIJ ANSARI",
-  "MERAJ ALAM","S. SHARMA","MD MAZHAR HUSSAIN","VIKASH KR MEHTA",
-  "SAKENDRA KUMAR","SAPHIK ANSARI","DILIP KR RAM"
-];
-
-/* =====================================================
-   TEST DATABASE
-   ===================================================== */
-const testsData = [
-  {name:"LIVER FUNCTION TEST",price:600,volume:"3-4 ml Fasting serum"},
-  {name:"KIDNEY FUNCTION TEST (Fasting)",price:600,volume:"2-3 ml Fasting serum"},
-  {name:"LIPID PROFILE (Fasting)",price:600,volume:"3 ml Fasting (12hrs)"},
-  {name:"THYROID PROFILE",price:550,volume:"2 ml Serum"},
-  {name:"BETA HCG",price:1000,volume:"3 ml Serum"},
-  {name:"HBA1C (3 Month Sugar)",price:600,volume:"2 ml Whole blood"},
-  {name:"C-REACTIVE PROTEIN (CRP)",price:400,volume:"2 ml Serum"},
-  {name:"ANTISTREPTOLYSIN O (ASO)",price:400,volume:"2 ml Serum"},
-  {name:"R A FACTOR",price:400,volume:"2 ml Serum"},
-  {name:"HCG PREGNANCY TEST",price:100,volume:"Urine (mid-stream)"},
-  {name:"URINE ROUTINE",price:100,volume:"10-15 ml Urine"},
-  {name:"URINE CULTURE",price:400,volume:"Mid-stream urine"},
-  {name:"SEMEN ANALYSIS",price:250,volume:"Whole ejaculate"},
-  {name:"MANTOUX TEST",price:200,volume:"Intradermal (0.1ml)"},
-  {name:"HBSAG",price:150,volume:"2 ml Serum"},
-  {name:"VDRL",price:100,volume:"1 ml Serum"},
-  {name:"HIV",price:300,volume:"2 ml Serum/Plasma"},
-  {name:"HCV",price:200,volume:"2 ml Serum"},
-  {name:"BLOOD UREA",price:150,volume:"2 ml Serum/Plasma"},
-  {name:"SERUM CREATININE",price:150,volume:"2 ml Serum"},
-  {name:"URIC ACID (Fasting)",price:150,volume:"2 ml Fasting Serum"},
-  {name:"BLOOD SUGAR",price:50,volume:"1 ml Fluoride"},
-  {name:"COMPLETE BLOOD COUNT (CBC)",price:350,volume:"2 ml Whole blood"},
-  {name:"PLATELETS TEST",price:150,volume:"1 ml EDTA blood"},
-  {name:"DENGUE NS1 IGG IGM",price:650,volume:"3 ml Serum"},
-  {name:"TYPHIDOT IGG IGM",price:250,volume:"2 ml Serum"},
-  {name:"WIDAL",price:100,volume:"2 ml Serum"},
-  {name:"OPTIMAL",price:200,volume:"2 ml Serum"},
-  {name:"TC DC",price:120,volume:"1 ml EDTA blood"},
-  {name:"BT CT",price:120,volume:"Capillary blood"},
-  {name:"ESR",price:120,volume:"2 ml Sodium citrate"},
-  {name:"SMEAR OF MP",price:100,volume:"Thick/thin smear"},
-  {name:"HB",price:50,volume:"Capillary / 1ml EDTA"},
-  {name:"BLOOD GROUP",price:50,volume:"1 ml EDTA blood"},
-  {name:"TOTAL PARASITE",price:250,volume:"2 ml EDTA blood"},
-  {name:"SMEAR OF MP (Repeat)",price:100,volume:"Blood smear"},
-  {name:"BILIRUBIN TEST",price:200,volume:"2 ml Serum"},
-  {name:"MP WIDAL HB",price:250,volume:"2 ml + smear"},
-  {name:"OPTIMAL WIDAL HB",price:350,volume:"2 ml Serum"},
-  {name:"CALCIUM (Serum)",price:250,volume:"2 ml Serum"},
-  {name:"CHOLESTEROL TOTAL",price:150,volume:"2 ml Serum"},
-  {name:"TRIGLYCERIDES",price:150,volume:"2 ml Fasting serum"},
-  {name:"HDL CHOLESTEROL",price:150,volume:"2 ml Serum"},
-  {name:"LDL CHOLESTEROL",price:150,volume:"2 ml Serum"},
-  {name:"VLDL CHOLESTEROL",price:150,volume:"2 ml Serum"},
-  {name:"ALKALINE PHOSPHATASE",price:200,volume:"2 ml Serum"},
-  {name:"SGOT (AST)",price:150,volume:"2 ml Serum"},
-  {name:"SGPT (ALT)",price:150,volume:"2 ml Serum"},
-  {name:"GAMMA GT",price:250,volume:"2 ml Serum"},
-  {name:"TOTAL PROTEIN",price:150,volume:"2 ml Serum"},
-  {name:"ALBUMIN",price:150,volume:"2 ml Serum"},
-  {name:"GLOBULIN",price:150,volume:"2 ml Serum"},
-  {name:"SERUM IRON",price:250,volume:"2 ml Serum"},
-  {name:"TIBC",price:300,volume:"2 ml Serum"},
-  {name:"FERRITIN",price:600,volume:"2 ml Serum"},
-  {name:"VITAMIN B12",price:800,volume:"2 ml Serum"},
-  {name:"VITAMIN D3",price:1200,volume:"2 ml Serum"},
-  {name:"FOLIC ACID",price:500,volume:"2 ml Serum"},
-  {name:"PHOSPHORUS",price:200,volume:"2 ml Serum"},
-  {name:"MAGNESIUM",price:300,volume:"2 ml Serum"},
-  {name:"SODIUM",price:200,volume:"2 ml Serum"},
-  {name:"POTASSIUM",price:200,volume:"2 ml Serum"},
-  {name:"CHLORIDE",price:200,volume:"2 ml Serum"},
-  {name:"AMYLASE",price:400,volume:"2 ml Serum"},
-  {name:"LIPASE",price:400,volume:"2 ml Serum"}
-];
-
-/* =====================================================
-   STATE
-   ===================================================== */
-let selectedTests = [];
-let selectedDoctor = "";
-let selectedSamples = [];
-
-const $ = id => document.getElementById(id);
-const inr = n => '₹' + Number(n||0).toLocaleString('en-IN');
-const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-
-function toast(msg, type=''){
-  const el = $('toast');
-  el.innerHTML = (type === 'success' ? '<i class="fas fa-check-circle"></i>' : type === 'error' ? '<i class="fas fa-exclamation-circle"></i>' : '') + msg;
-  el.className = 'toast show ' + type;
-  clearTimeout(el._t);
-  el._t = setTimeout(() => el.classList.remove('show'), 3000);
+// ==================== FILL DOCTOR DROPDOWN ====================
+function fillDoctorDropdown(){
+  const sel = document.getElementById('refbySelect');
+  doctorMasterList.forEach(doc => {
+    const opt = document.createElement('option');
+    opt.value = doc;
+    opt.textContent = doc;
+    sel.appendChild(opt);
+  });
 }
 
-function todayISO(){
-  const d = new Date();
-  const off = d.getTimezoneOffset();
-  return new Date(d.getTime() - off*60000).toISOString().slice(0,10);
-}
+// ==================== AUTOCOMPLETE ====================
+const testAutocomplete = document.getElementById('testAutocomplete');
+const suggestionsList = document.getElementById('suggestionsList');
 
-/* =====================================================
-   SAMPLE SEARCH
-   ===================================================== */
-const sampleSearch = $('sampleSearch');
-const sampleSug = $('sampleSuggestions');
-const sampleSelectedWrap = $('sampleSelectedWrap');
-
-sampleSearch.addEventListener('input', function(){
+testAutocomplete.addEventListener('input', function(){
   const q = this.value.trim().toLowerCase();
-  if(!q){ sampleSug.classList.remove('show'); return; }
-  const matches = sampleMasterList.filter(s => s.toLowerCase().includes(q)).slice(0, 10);
-  if(!matches.length){
-    sampleSug.innerHTML = `<div class="suggestion custom"><div><div class="sn">＋ Add custom sample</div><div class="ss">"${esc(this.value.trim())}" — Enter dabayein</div></div></div>`;
-    sampleSug.classList.add('show');
-    return;
-  }
-  sampleSug.innerHTML = matches.map(s => `
-    <div class="suggestion" data-sample="${esc(s)}">
-      <div><div class="sn">${esc(s)}</div><div class="ss">Sample type</div></div>
-      <div class="sp" style="color:var(--success);"><i class="fas fa-check"></i></div>
-    </div>
-  `).join('');
-  sampleSug.classList.add('show');
+  if(q.length < 1){ suggestionsList.style.display='none'; return; }
+  const matches = testsData.filter(t => t.name.toLowerCase().includes(q)).slice(0,8);
+  if(matches.length === 0){ suggestionsList.style.display='none'; return; }
+  suggestionsList.innerHTML = matches.map(t =>
+    `<div class="suggestion-item" data-name="${t.name}" data-price="${t.price}">
+      <span><b>${t.name}</b><br><small style="color:#6c8db0;">${t.volume}</small></span>
+      <span style="color:#0F5B8C;font-weight:700;">₹${t.price}</span>
+    </div>`
+  ).join('');
+  suggestionsList.style.display='block';
 });
 
-sampleSug.addEventListener('click', e => {
-  const item = e.target.closest('.suggestion');
+suggestionsList.addEventListener('click', function(e){
+  const item = e.target.closest('.suggestion-item');
   if(!item) return;
-  if(item.dataset.sample){ addSample(item.dataset.sample); }
-  else { const c = sampleSearch.value.trim(); if(c) addSample(c); }
-  sampleSearch.value = '';
-  sampleSug.classList.remove('show');
+  addTest(item.dataset.name, parseFloat(item.dataset.price));
+  testAutocomplete.value = '';
+  suggestionsList.style.display='none';
 });
 
-sampleSearch.addEventListener('keydown', e => {
-  if(e.key === 'Enter'){
-    e.preventDefault();
-    const q = sampleSearch.value.trim();
-    if(!q) return;
-    const exact = sampleMasterList.find(s => s.toLowerCase() === q.toLowerCase());
-    if(exact) addSample(exact);
-    else {
-      const partial = sampleMasterList.find(s => s.toLowerCase().includes(q.toLowerCase()));
-      if(partial) addSample(partial);
-      else addSample(q);
-    }
-    sampleSearch.value = '';
-    sampleSug.classList.remove('show');
-  }
+document.addEventListener('click', function(e){
+  if(!e.target.closest('.autocomplete-wrapper')) suggestionsList.style.display='none';
 });
 
-function addSample(name){
-  if(!name) return;
-  if(selectedSamples.find(s => s.toLowerCase() === name.toLowerCase())){
-    toast('Ye sample already add hai.', 'error');
-    return;
-  }
-  selectedSamples.push(name);
-  renderSampleChips();
-  calculateTotals();
-  toast('Sample: ' + name, 'success');
-}
-
-window.removeSample = function(name){
-  selectedSamples = selectedSamples.filter(s => s !== name);
-  renderSampleChips();
-  calculateTotals();
-};
-
-function renderSampleChips(){
-  if(!selectedSamples.length){
-    sampleSelectedWrap.innerHTML = '<div class="empty">Abhi koi sample select nahi kiya.</div>';
-    return;
-  }
-  sampleSelectedWrap.innerHTML = selectedSamples.map(s => `
-    <span class="chip">
-      <b>${esc(s)}</b>
-      <button type="button" class="rm" onclick="removeSample('${esc(s).replace(/'/g,"\\'")}')" title="Remove">×</button>
-    </span>
-  `).join('');
-}
-
-/* =====================================================
-   TEST SEARCH
-   ===================================================== */
-const testSearch = $('testSearch');
-const testSug = $('testSuggestions');
-
-testSearch.addEventListener('input', function(){
-  const q = this.value.trim().toLowerCase();
-  if(!q){ testSug.classList.remove('show'); return; }
-  const matches = testsData.filter(t => t.name.toLowerCase().includes(q)).slice(0, 10);
-  if(!matches.length){
-    testSug.innerHTML = `<div class="suggestion custom"><div><div class="sn">＋ Add custom test</div><div class="ss">"${esc(this.value.trim())}" — Enter dabayein</div></div></div>`;
-    testSug.classList.add('show');
-    return;
-  }
-  testSug.innerHTML = matches.map(t => `
-    <div class="suggestion" data-name="${esc(t.name)}" data-price="${t.price}">
-      <div><div class="sn">${esc(t.name)}</div><div class="ss">${esc(t.volume)}</div></div>
-      <div class="sp">${inr(t.price)}</div>
-    </div>
-  `).join('');
-  testSug.classList.add('show');
+document.getElementById('quickAddBtn').addEventListener('click', function(){
+  const q = testAutocomplete.value.trim().toLowerCase();
+  if(!q){ alert('Test ka naam likhein ya dropdown se select karein.'); return; }
+  const exact = testsData.find(t => t.name.toLowerCase() === q);
+  if(exact){ addTest(exact.name, exact.price); testAutocomplete.value=''; suggestionsList.style.display='none'; return; }
+  const partial = testsData.find(t => t.name.toLowerCase().includes(q));
+  if(partial){ addTest(partial.name, partial.price); testAutocomplete.value=''; suggestionsList.style.display='none'; return; }
+  alert('Ye test list me nahi mila. "Any other test" field me naam likh sakte hain.');
 });
 
-testSug.addEventListener('click', e => {
-  const item = e.target.closest('.suggestion');
-  if(!item) return;
-  if(item.dataset.name){ addTest(item.dataset.name, parseFloat(item.dataset.price)); }
-  else { const name = testSearch.value.trim(); if(name) addTest(name, 0, true); }
-  testSearch.value = '';
-  testSug.classList.remove('show');
-});
-
-testSearch.addEventListener('keydown', e => {
-  if(e.key === 'Enter'){
-    e.preventDefault();
-    const q = testSearch.value.trim().toLowerCase();
-    if(!q) return;
-    const exact = testsData.find(t => t.name.toLowerCase() === q);
-    if(exact){ addTest(exact.name, exact.price); testSearch.value=''; testSug.classList.remove('show'); return; }
-    const partial = testsData.find(t => t.name.toLowerCase().includes(q));
-    if(partial){ addTest(partial.name, partial.price); testSearch.value=''; testSug.classList.remove('show'); return; }
-    addTest(testSearch.value.trim(), 0, true);
-    testSearch.value = '';
-    testSug.classList.remove('show');
-  }
-});
-
-/* =====================================================
-   DOCTOR SEARCH
-   ===================================================== */
-const doctorSearch = $('doctorSearch');
-const doctorSug = $('doctorSuggestions');
-const doctorSelectedWrap = $('doctorSelectedWrap');
-
-doctorSearch.addEventListener('input', function(){
-  const q = this.value.trim().toLowerCase();
-  if(!q){ doctorSug.classList.remove('show'); return; }
-  const matches = doctorMasterList.filter(d => d.toLowerCase().includes(q)).slice(0, 12);
-  if(!matches.length){
-    doctorSug.innerHTML = `<div class="suggestion custom"><div><div class="sn">＋ Add custom doctor</div><div class="ss">"${esc(this.value.trim())}" — Enter dabayein</div></div></div>`;
-    doctorSug.classList.add('show');
-    return;
-  }
-  doctorSug.innerHTML = matches.map(d => `
-    <div class="suggestion" data-doc="${esc(d)}">
-      <div><div class="sn">${esc(d)}</div><div class="ss">Doctor</div></div>
-      <div class="sp" style="color:var(--success);"><i class="fas fa-check"></i></div>
-    </div>
-  `).join('');
-  doctorSug.classList.add('show');
-});
-
-doctorSug.addEventListener('click', e => {
-  const item = e.target.closest('.suggestion');
-  if(!item) return;
-  if(item.dataset.doc){ selectDoctor(item.dataset.doc); }
-  else { const c = doctorSearch.value.trim(); if(c) selectDoctor(c); }
-  doctorSearch.value = '';
-  doctorSug.classList.remove('show');
-});
-
-doctorSearch.addEventListener('keydown', e => {
-  if(e.key === 'Enter'){
-    e.preventDefault();
-    const q = doctorSearch.value.trim();
-    if(!q) return;
-    const exact = doctorMasterList.find(d => d.toLowerCase() === q.toLowerCase());
-    if(exact) selectDoctor(exact);
-    else {
-      const partial = doctorMasterList.find(d => d.toLowerCase().includes(q.toLowerCase()));
-      if(partial) selectDoctor(partial);
-      else selectDoctor(q);
-    }
-    doctorSearch.value = '';
-    doctorSug.classList.remove('show');
-  }
-});
-
-function selectDoctor(name){
-  selectedDoctor = name;
-  renderDoctorBadge();
-}
-function renderDoctorBadge(){
-  if(!selectedDoctor){ doctorSelectedWrap.innerHTML = ''; return; }
-  doctorSelectedWrap.innerHTML = `
-    <div class="doc-badge">
-      <i class="fas fa-user-md"></i>
-      Referred by <strong>${esc(selectedDoctor)}</strong>
-      <button type="button" class="rm" onclick="clearDoctor()" title="Remove">×</button>
-    </div>`;
-}
-window.clearDoctor = function(){
-  selectedDoctor = '';
-  renderDoctorBadge();
-};
-
-/* =====================================================
-   TESTS
-   ===================================================== */
-function addTest(name, price, isCustom=false){
-  if(selectedTests.find(t => t.name === name)){
-    toast('Ye test already add hai.', 'error');
-    return;
-  }
-  selectedTests.push({ name, price, custom: isCustom });
+// ==================== ADD / REMOVE TESTS ====================
+function addTest(name, price){
+  if(selectedTests.find(t => t.name === name)){ alert('Ye test already add hai.'); return; }
+  selectedTests.push({ name, price });
   renderSelectedTests();
   calculateTotals();
-  toast('Test: ' + name, 'success');
 }
 
-window.removeTest = function(name){
+function removeTest(name){
   selectedTests = selectedTests.filter(t => t.name !== name);
   renderSelectedTests();
   calculateTotals();
-};
-
-function renderSelectedTests(){
-  const wrap = $('selectedTests');
-  if(!selectedTests.length){
-    wrap.innerHTML = '<div class="empty">Abhi koi test select nahi kiya.</div>';
-    return;
-  }
-  wrap.innerHTML = selectedTests.map(t => `
-    <span class="chip">
-      <b>${esc(t.name)}</b>
-      ${t.price ? `<span class="chip-price">${inr(t.price)}</span>` : '<span class="chip-price">TBD</span>'}
-      <button type="button" class="rm" onclick="removeTest('${esc(t.name).replace(/'/g,"\\'")}')" title="Remove">×</button>
-    </span>
-  `).join('');
 }
 
-/* =====================================================
-   COLLECTION / PAYMENT / TOTALS
-   ===================================================== */
-const collectionGroup = $('collectionGroup');
-const paymentGroup = $('paymentGroup');
+function renderSelectedTests(){
+  const list = document.getElementById('selectedTestsList');
+  if(selectedTests.length === 0){
+    list.innerHTML = '<small style="color:#8ba9c9;">Abhi koi test select nahi kiya.</small>';
+    return;
+  }
+  list.innerHTML = selectedTests.map(t =>
+    `<span class="test-badge">
+      <b>${t.name}</b> — ₹${t.price}
+      <button type="button" class="remove-test" onclick="removeTest('${t.name.replace(/'/g,"\\'")}')">×</button>
+    </span>`
+  ).join('');
+}
 
-collectionGroup.addEventListener('change', () => {
-  collectionGroup.querySelectorAll('.radio-item').forEach(c => {
-    c.classList.toggle('selected', c.querySelector('input').checked);
-  });
-  calculateTotals();
-});
-paymentGroup.addEventListener('change', () => {
-  paymentGroup.querySelectorAll('.radio-item').forEach(c => {
-    c.classList.toggle('selected', c.querySelector('input').checked);
+// ==================== COLLECTION TYPE ====================
+const collectionGroup = document.getElementById('collectionGroup');
+collectionGroup.addEventListener('change', function(){
+  collectionGroup.querySelectorAll('.radio-opt').forEach(opt => {
+    opt.classList.toggle('selected', opt.querySelector('input').checked);
   });
   calculateTotals();
 });
@@ -1417,235 +427,199 @@ function getCollectionType(){
   const el = document.querySelector('input[name="collection"]:checked');
   return el ? el.value : 'lab';
 }
+
+// ==================== PAYMENT MODE ====================
+const paymentGroup = document.getElementById('paymentGroup');
+paymentGroup.addEventListener('change', function(){
+  paymentGroup.querySelectorAll('.radio-opt').forEach(opt => {
+    opt.classList.toggle('selected', opt.querySelector('input').checked);
+  });
+});
+
 function getPaymentMode(){
   const el = document.querySelector('input[name="payment"]:checked');
   return el ? el.value : 'Cash';
 }
 
+// ==================== CALCULATE TOTALS ====================
 function calculateTotals(){
   const testTotal = selectedTests.reduce((s,t) => s + t.price, 0);
-  const collection = getCollectionType();
-  const charge = collection === 'home' ? COLLECTION_FEE : 0;
-  const grand = testTotal + charge;
-  const paid = parseFloat($('paid').value) || 0;
-  const due = grand - paid;
+  const collectionType = getCollectionType();
+  const collectionFee = collectionType === 'home' ? COLLECTION_FEE : 0;
+  const grandTotal = testTotal + collectionFee;
+  const paid = parseFloat(document.getElementById('paid').value) || 0;
+  const due = grandTotal - paid;
 
-  $('sumSample').textContent = selectedSamples.length ? selectedSamples.join(', ') : '—';
-  $('sumTestsCount').textContent = selectedTests.length ? selectedTests.length + ' selected' : '0 selected';
-  $('sumTestTotal').textContent = inr(testTotal);
-  $('sumCollection').textContent = collection === 'home' ? 'Home' : 'Lab';
-  $('sumCharge').textContent = charge ? inr(charge) : '₹0';
-  $('sumCharge').classList.toggle('free', charge === 0);
-  $('sumGrandTotal').textContent = inr(grand);
-  $('due').value = inr(due > 0 ? due : 0);
-
-  $('sumNote').innerHTML = collection === 'home'
-    ? `<b>Home collection:</b> ₹${COLLECTION_FEE} automatically add ho gaya.`
-    : `<b>Lab collection:</b> Free — sample lab par dein.`;
+  document.getElementById('totalDisplay').value = '₹' + testTotal;
+  document.getElementById('totalPriceSpan').textContent = '💰 Total Test Value: ₹' + testTotal;
+  document.getElementById('collectionChargeDisplay').value = collectionType === 'home' ? '₹' + COLLECTION_FEE : '₹0 (Free)';
+  document.getElementById('grandTotalDisplay').value = '₹' + grandTotal;
+  document.getElementById('due').value = due > 0 ? due : 0;
 }
 
-$('paid').addEventListener('input', calculateTotals);
+document.getElementById('paid').addEventListener('input', calculateTotals);
 
-/* =====================================================
-   QR
-   ===================================================== */
-window.addEventListener('load', () => {
-  const qrEl = $('qrcode');
+// ==================== LIVE TIME ====================
+function updateLiveTime(){
+  const now = new Date();
+  const options = {
+    day:'2-digit', month:'short', year:'numeric',
+    hour:'2-digit', minute:'2-digit', second:'2-digit', hour12:true
+  };
+  const formatted = now.toLocaleString('en-IN', options);
+  document.getElementById('datetimeDisplay').value = formatted;
+  document.getElementById('liveTimeLabel').textContent = 'Live: ' + formatted;
+}
+setInterval(updateLiveTime, 1000);
+updateLiveTime();
+
+// ==================== QR CODE ====================
+window.addEventListener('load', function(){
+  const qrEl = document.getElementById('qrcode');
   if(qrEl && typeof QRCode !== 'undefined'){
     qrEl.innerHTML = '';
     new QRCode(qrEl, {
       text: 'upi://pay?pa=8709946177@okbizaxis&pn=Rajan%20Path%20Lab&cu=INR',
-      width: 140, height: 140,
-      colorDark: '#0F172A', colorLight: '#ffffff',
+      width: 85, height: 85,
+      colorDark: '#0a3f66', colorLight: '#ffffff',
       correctLevel: QRCode.CorrectLevel.M
     });
   }
 });
 
-/* =====================================================
-   DATE
-   ===================================================== */
+// ==================== GET REFERRAL (Doctor / Self / Custom) ====================
+function getReferredBy(){
+  const custom = document.getElementById('refbyOther').value.trim();
+  if(custom) return custom;
+  const selected = document.getElementById('refbySelect').value;
+  return selected || 'Self';
+}
+
+// ==================== FORMAT DATE (26 Dec 2026 | 04:13 PM) ====================
 function formatBookingDate(){
-  const dateVal = $('date').value || todayISO();
-  const slot = $('slot').value;
-  const [y, m, d] = dateVal.split('-').map(Number);
+  const now = new Date();
+  const day = String(now.getDate()).padStart(2,'0');
   const months = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
-  const tm = slot.match(/(\d{1,2}):(\d{2})\s*(AM|PM)/i);
-  let hh = '07', mm = '00', ap = 'AM';
-  if(tm){
-    let h = parseInt(tm[1],10);
-    const m2 = tm[2];
-    ap = tm[3].toUpperCase();
-    if(ap === 'PM' && h !== 12) h += 12;
-    if(ap === 'AM' && h === 12) h = 0;
-    let h12 = h % 12 || 12;
-    hh = String(h12).padStart(2,'0');
-    mm = m2;
-    ap = h >= 12 ? 'PM' : 'AM';
-  }
-  const dd = String(d).padStart(2,'0');
-  return `${dd} ${months[m-1]} ${y} | ${hh}:${mm} ${ap}`;
+  const month = months[now.getMonth()];
+  const year = now.getFullYear();
+  let h = now.getHours();
+  const m = String(now.getMinutes()).padStart(2,'0');
+  const ap = h >= 12 ? 'PM' : 'AM';
+  h = h % 12 || 12;
+  const hh = String(h).padStart(2,'0');
+  return `${day} ${month} ${year} | ${hh}:${m} ${ap}`;
 }
 
-/* =====================================================
-   VALIDATION
-   ===================================================== */
-function validate(){
-  const name = $('name').value.trim();
-  const age = $('age').value.trim();
-  const address = $('address').value.trim();
-
-  if(name.length < 3){ toast('Patient ka poora naam likhein.', 'error'); $('name').focus(); return false; }
-  if(!age || age < 1 || age > 120){ toast('Sahi age daalein (1–120).', 'error'); $('age').focus(); return false; }
-  if(address.length < 5){ toast('Address likhein.', 'error'); $('address').focus(); return false; }
-  if(!selectedSamples.length){ toast('Sample type select karein.', 'error'); sampleSearch.focus(); return false; }
-  if(!selectedTests.length && !$('customTest').value.trim()){
-    toast('Kam se kam ek test select karein.', 'error'); return false;
+// ==================== WHATSAPP MESSAGE ====================
+function sendFormattedWhatsApp(){
+  const name = document.getElementById('name').value.trim();
+  if(!name){ alert('❌ Patient ka naam zaroori hai.'); return; }
+  if(selectedTests.length === 0 && !document.getElementById('customTestName').value.trim()){
+    alert('❌ Kam se kam ek test select karein ya "Any other test" me naam likhein.'); return;
   }
-  if(!$('date').value){ toast('Preferred date select karein.', 'error'); return false; }
-  return true;
-}
 
-/* =====================================================
-   WHATSAPP MESSAGE
-   ===================================================== */
-function buildMessage(){
-  const name = $('name').value.trim();
-  const age = $('age').value.trim() || 'N/A';
-  const mobile = $('mobile').value.trim() || 'N/A';
-  const address = $('address').value.trim() || 'N/A';
-  const samples = selectedSamples.length ? selectedSamples.join(', ') : 'Blood Collection';
-  const customTest = $('customTest').value.trim();
-  const collection = getCollectionType();
-  const payment = getPaymentMode();
+  const age = document.getElementById('age').value.trim() || 'N/A';
+  const mobile = document.getElementById('mobile').value.trim() || 'N/A';
+  const address = document.getElementById('address').value.trim() || 'N/A';
+  const referredBy = getReferredBy();
+  const customTest = document.getElementById('customTestName').value.trim();
+  const collectionType = getCollectionType();
+  const paymentMode = getPaymentMode();
   const testTotal = selectedTests.reduce((s,t) => s + t.price, 0);
-  const charge = collection === 'home' ? COLLECTION_FEE : 0;
-  const grand = testTotal + charge;
-  const paid = parseFloat($('paid').value) || 0;
-  const due = grand - paid;
-  const report = $('reportRequest').checked;
-  const referredBy = selectedDoctor || 'SELF';
-  const bookingId = 'RPL-' + new Date().getFullYear()
-    + String(new Date().getMonth()+1).padStart(2,'0')
-    + String(new Date().getDate()).padStart(2,'0')
-    + '-' + Math.floor(1000 + Math.random()*9000);
-  const dt = formatBookingDate();
-  const emojis = ['1️⃣','2️⃣','3️⃣','4️⃣','5️⃣','6️⃣','7️⃣','8️⃣','9️⃣','🔟'];
+  const collectionFee = collectionType === 'home' ? COLLECTION_FEE : 0;
+  const grandTotal = testTotal + collectionFee;
+  const paid = parseFloat(document.getElementById('paid').value) || 0;
+  const due = grandTotal - paid;
+  const reportRequest = document.getElementById('reportRequest').checked;
+  const bookingId = 'RPL-' + new Date().getFullYear() + String(new Date().getMonth()+1).padStart(2,'0') + String(new Date().getDate()).padStart(2,'0') + '-' + Math.floor(1000 + Math.random()*9000);
+  const dtFormatted = formatBookingDate();
 
-  const L = [];
-  L.push('🏥 RAJAN PATH LAB (RPL)');
-  L.push('🧬 Accurate Diagnostics • Trusted Care');
-  L.push('━━━━━━━━━━━━━━━━━━━━━━━━━━━');
-  L.push('🧾 BOOKING DETAILS');
-  L.push(`🆔 ID: ${bookingId}`);
-  L.push(`👤 Patient: ${name} (${age} Yrs)`);
-  L.push(`📱 Mobile: ${mobile}`);
-  L.push(`📍 Address: ${address}`);
-  L.push(`📅 ${dt}`);
-  L.push(`👨‍⚕️ Referred By: ${referredBy}`);
-  L.push(`🧫 Sample Type: ${samples}`);
-  L.push('━━━━━━━━━━━━━━━━━━━━━━━━━━━');
-  L.push('🧪 SELECTED TESTS');
+  const numEmojis = ['1️⃣','2️⃣','3️⃣','4️⃣','5️⃣','6️⃣','7️⃣','8️⃣','9️⃣','🔟'];
+
+  let m = '🏥 RAJAN PATH LAB (RPL)\n';
+  m += '🧬 Accurate Diagnostics • Trusted Care\n';
+  m += '━━━━━━━━━━━━━━━━━━━━━━━━━━━\n';
+  m += '🧾 BOOKING DETAILS\n';
+  m += `🆔 ID: ${bookingId}\n`;
+  m += `👤 Patient: ${name} (${age} Yrs)\n`;
+  m += `📱 Mobile: ${mobile}\n`;
+  m += `📍 Address: ${address}\n`;
+  m += `📅 ${dtFormatted}\n`;
+  m += `👨‍⚕️ Referred By: ${referredBy}\n`;
+  m += '━━━━━━━━━━━━━━━━━━━━━━━━━━━\n';
+  m += '🧪 SELECTED TESTS\n';
   if(selectedTests.length){
-    selectedTests.forEach((t,i)=>{
-      L.push(`${emojis[i]||'•'} ${t.name} — ${t.price ? '₹' + t.price : '(TBD)'}`);
+    selectedTests.forEach((t, i) => {
+      const emoji = numEmojis[i] || '•';
+      m += `${emoji} ${t.name} — ₹${t.price}\n`;
     });
   }
   if(customTest){
-    L.push(`${emojis[selectedTests.length]||'•'} ${customTest} — (price on confirmation)`);
+    const idx = selectedTests.length;
+    const emoji = numEmojis[idx] || '•';
+    m += `${emoji} ${customTest} — (price on confirmation)\n`;
   }
-  L.push('━━━━━━━━━━━━━━━━━━━━━━━━━━━');
-  L.push('💰 PAYMENT DETAILS');
-  L.push(`🧾 Test Total: ₹${testTotal}`);
-  L.push(`🏠 Home Collection: ₹${charge}`);
-  L.push(`💵 Grand Total: ₹${grand}`);
-  L.push(`💳 ${payment} Paid: ₹${paid}`);
-  L.push(`⏳ Outstanding Due: ₹${due > 0 ? due : 0}`);
-  L.push('━━━━━━━━━━━━━━━━━━━━━━━━━━━');
-  L.push('🩸 SAMPLE STATUS');
-  L.push(`🧫 Sample Type: ${samples}`);
-  L.push('⏳ Sample Status: Pending');
-  L.push('━━━━━━━━━━━━━━━━━━━━━━━━━━━');
-  L.push('📄 REPORT TRACKING');
-  L.push('✅ Booking: Confirmed');
-  L.push('🔬 Testing: Pending');
-  L.push(`📲 Delivery: ${report ? 'WhatsApp (PDF)' : 'Physical Copy'}`);
-  L.push('━━━━━━━━━━━━━━━━━━━━━━━━━━━');
-  L.push('☎️ PATIENT SUPPORT');
-  L.push(`📞 ${SUPPORT_NUMBERS}`);
-  L.push('📱 9931002450');
-  L.push('💬 https://wa.me/918709946177');
-  L.push(`🌐 ${SITE_URL}`);
-  L.push('━━━━━━━━━━━━━━━━━━━━━━━━━━━');
-  L.push('🏥 RAJAN PATH LAB (RPL)');
-  L.push('🧬 Accurate Diagnostics • Trusted Care');
-  L.push('🙏 Thank You for Choosing RPL');
-  L.push('SOLUTION OF YOUR HEALTHY LIFE');
-  return L.join('\n');
+  m += '━━━━━━━━━━━━━━━━━━━━━━━━━━━\n';
+  m += '💰 PAYMENT DETAILS\n';
+  m += `🧾 Test Total: ₹${testTotal}\n`;
+  m += `🏠 Home Collection: ₹${collectionFee}\n`;
+  m += `💵 Grand Total: ₹${grandTotal}\n`;
+  m += `💳 ${paymentMode} Paid: ₹${paid}\n`;
+  m += `⏳ Outstanding Due: ₹${due > 0 ? due : 0}\n`;
+  m += '━━━━━━━━━━━━━━━━━━━━━━━━━━━\n';
+  m += '🩸 SAMPLE STATUS\n';
+  m += `🧫 Sample Type: Blood Collection\n`;
+  m += `⏳ Sample Status: Pending\n`;
+  m += '━━━━━━━━━━━━━━━━━━━━━━━━━━━\n';
+  m += '📄 REPORT TRACKING\n';
+  m += `✅ Booking: Confirmed\n`;
+  m += `🔬 Testing: Pending\n`;
+  m += `📲 Delivery: ${reportRequest ? 'WhatsApp (PDF)' : 'Physical Copy'}\n`;
+  m += '━━━━━━━━━━━━━━━━━━━━━━━━━━━\n';
+  m += '☎️ PATIENT SUPPORT\n';
+  m += `📞 ${SUPPORT_NUMBERS}\n`;
+  m += `📱 9931002450\n`;
+  m += `💬 https://wa.me/918709946177\n`;
+  m += `🌐 ${SITE_URL}\n`;
+  m += '━━━━━━━━━━━━━━━━━━━━━━━━━━━\n';
+  m += '🏥 RAJAN PATH LAB (RPL)\n';
+  m += '🧬 Accurate Diagnostics • Trusted Care\n';
+  m += '🙏 Thank You for Choosing RPL\n';
+  m += 'SOLUTION OF YOUR HEALTHY LIFE';
+
+  const url = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(m)}`;
+  window.open(url, '_blank');
 }
 
-/* =====================================================
-   SUBMIT
-   ===================================================== */
-$('bookingForm').addEventListener('submit', e => {
-  e.preventDefault();
-  if(!validate()) return;
-  const msg = buildMessage();
-  const url = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`;
-  window.open(url, '_blank');
-  toast('Booking WhatsApp par bheji ja rahi hai...', 'success');
-});
+// ==================== RESET / NEW BOOKING ====================
+function resetBooking(){
+  if(!confirm('Nayi booking shuru karein? Current form clear ho jayega.')) return;
 
-/* =====================================================
-   RESET
-   ===================================================== */
-$('resetBtn').addEventListener('click', () => {
-  if(!confirm('Nayi booking shuru karein? Form clear ho jayega.')) return;
-  $('bookingForm').reset();
+  document.getElementById('bookingForm').reset();
   selectedTests = [];
-  selectedDoctor = '';
-  selectedSamples = [];
-  renderSelectedTests();
-  renderDoctorBadge();
-  renderSampleChips();
-  doctorSearch.value = '';
-  sampleSearch.value = '';
-  testSearch.value = '';
-  $('date').value = todayISO();
-  $('paid').value = 0;
-  collectionGroup.querySelectorAll('.radio-item').forEach((c,i)=>{
-    c.classList.toggle('selected', i===0);
-    c.querySelector('input').checked = i===0;
+
+  collectionGroup.querySelectorAll('.radio-opt').forEach((opt, i) => {
+    opt.classList.toggle('selected', i === 0);
+    opt.querySelector('input').checked = i === 0;
   });
-  paymentGroup.querySelectorAll('.radio-item').forEach((c,i)=>{
-    c.classList.toggle('selected', i===0);
-    c.querySelector('input').checked = i===0;
+  paymentGroup.querySelectorAll('.radio-opt').forEach((opt, i) => {
+    opt.classList.toggle('selected', i === 0);
+    opt.querySelector('input').checked = i === 0;
   });
+
+  document.getElementById('selectedTestsList').innerHTML = '<small style="color:#8ba9c9;">Abhi koi test select nahi kiya.</small>';
+  document.getElementById('paid').value = 0;
+  document.getElementById('reportRequest').checked = true;
+
   calculateTotals();
+  updateLiveTime();
   window.scrollTo({ top: 0, behavior: 'smooth' });
-  toast('Nayi booking form ready.');
-});
+}
 
-/* =====================================================
-   MISC
-   ===================================================== */
-document.addEventListener('click', e => {
-  if(!e.target.closest('.search-wrap')){
-    sampleSug.classList.remove('show');
-    testSug.classList.remove('show');
-    doctorSug.classList.remove('show');
-  }
-});
-$('mobile').addEventListener('input', e => {
-  e.target.value = e.target.value.replace(/\D/g,'').slice(0,10);
-});
-
-document.addEventListener('DOMContentLoaded', () => {
-  $('date').value = todayISO();
-  $('date').min = todayISO();
-  renderSelectedTests();
-  renderDoctorBadge();
-  renderSampleChips();
+// ==================== INIT ====================
+document.addEventListener('DOMContentLoaded', function(){
+  fillDoctorDropdown();
+  document.getElementById('selectedTestsList').innerHTML = '<small style="color:#8ba9c9;">Abhi koi test select nahi kiya.</small>';
   calculateTotals();
 });
 </script>
