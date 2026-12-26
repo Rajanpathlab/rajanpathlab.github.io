@@ -4,420 +4,673 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Book Your Test | Rajan Path Lab</title>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700;800&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
 <script src="https://cdn.jsdelivr.net/npm/qrcodejs@1.0.0/qrcode.min.js"></script>
 <style>
+:root{
+  --navy:#0a1f3d;
+  --navy-2:#122e52;
+  --gold:#c9a961;
+  --gold-2:#b08d3f;
+  --ivory:#faf8f4;
+  --ivory-2:#f3eee5;
+  --white:#ffffff;
+  --ink:#1a1a1a;
+  --ink-2:#3d3d3d;
+  --muted:#6b7280;
+  --line:#e5ddd0;
+  --line-2:#efe9dd;
+  --green:#16a34a;
+  --red:#b91c1c;
+  --shadow-sm:0 1px 3px rgba(10,31,61,.06);
+  --shadow-md:0 4px 16px rgba(10,31,61,.08);
+  --shadow-lg:0 12px 36px rgba(10,31,61,.12);
+}
 *{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
 body{
   font-family:'Inter',system-ui,sans-serif;
-  background:#f4f6f9;
-  color:#1e293b;
+  background:var(--ivory);
+  color:var(--ink);
   font-size:14px;
-  line-height:1.5;
+  line-height:1.6;
+  -webkit-font-smoothing:antialiased;
+  min-height:100vh;
 }
+input,select,textarea,button{font-family:inherit}
 
-/* TOPBAR */
+/* ============ TOPBAR ============ */
 .topbar{
-  background:#0a2540;
-  color:#cbd5e1;
-  font-size:12px;
-  padding:7px 16px;
-  display:flex;
-  justify-content:space-between;
-  flex-wrap:wrap;
-  gap:6px 16px;
-}
-.topbar a{color:#cbd5e1}
-.topbar a:hover{color:#fff}
-.topbar i{color:#d4af37;margin-right:4px}
-
-/* HEADER */
-.header{
-  background:#fff;
-  border-bottom:1px solid #e2e8f0;
-  padding:12px 16px;
+  background:var(--navy);
+  color:#b8c5d6;
+  font-size:11.5px;
+  padding:9px 24px;
   display:flex;
   justify-content:space-between;
   align-items:center;
-  gap:12px;
   flex-wrap:wrap;
+  gap:6px 20px;
+  letter-spacing:.3px;
 }
-.brand{display:flex;align-items:center;gap:10px}
-.brand-icon{
-  width:38px;height:38px;
-  background:#0a2540;color:#fff;
-  border-radius:8px;
-  display:flex;align-items:center;justify-content:center;
-  font-size:17px;
-}
-.brand-name{font-size:16px;font-weight:700;color:#0a2540;line-height:1.2}
-.brand-name span{color:#0d7a7a}
-.brand-sub{font-size:10px;color:#64748b;letter-spacing:.5px;text-transform:uppercase}
+.topbar i{color:var(--gold);margin-right:5px;font-size:10px}
+.topbar a{color:#b8c5d6;transition:.2s}
+.topbar a:hover{color:var(--gold)}
 
-/* PAGE TITLE */
-.page-title{
-  background:#0a2540;
-  color:#fff;
-  padding:20px 16px;
-}
-.page-title h1{font-size:19px;font-weight:700;margin-bottom:4px}
-.page-title p{font-size:12.5px;color:#b6c7d8}
-
-/* MAIN */
-.main{
-  max-width:1100px;
-  margin:0 auto;
-  padding:16px;
-  display:grid;
-  grid-template-columns:1.5fr 1fr;
+/* ============ HEADER ============ */
+.header{
+  background:var(--white);
+  border-bottom:1px solid var(--line);
+  padding:18px 24px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
   gap:16px;
+  flex-wrap:wrap;
+  position:sticky;
+  top:0;
+  z-index:900;
+  box-shadow:0 1px 0 rgba(10,31,61,.04);
+}
+.brand{display:flex;align-items:center;gap:14px}
+.brand-mark{
+  width:48px;height:48px;
+  border:1.5px solid var(--gold);
+  border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  color:var(--navy);
+  font-size:20px;
+  background:var(--ivory);
+}
+.brand-text{line-height:1.15}
+.brand-name{
+  font-family:'Playfair Display',serif;
+  font-size:22px;
+  font-weight:800;
+  color:var(--navy);
+  letter-spacing:-.3px;
+}
+.brand-name span{color:var(--gold-2)}
+.brand-tag{
+  font-size:9.5px;
+  font-weight:500;
+  letter-spacing:2px;
+  text-transform:uppercase;
+  color:var(--muted);
+  margin-top:3px;
+}
+.header-nav{display:flex;align-items:center;gap:4px}
+.header-nav a{
+  font-size:12.5px;
+  font-weight:500;
+  color:var(--ink-2);
+  padding:8px 14px;
+  letter-spacing:.3px;
+  transition:.2s;
+  border:1px solid transparent;
+  border-radius:2px;
+}
+.header-nav a:hover{color:var(--navy);border-bottom-color:var(--gold)}
+
+/* ============ PAGE HEAD ============ */
+.page-head{
+  background:linear-gradient(135deg,var(--navy) 0%,var(--navy-2) 100%);
+  color:#fff;
+  padding:48px 24px;
+  position:relative;
+  overflow:hidden;
+  border-bottom:3px solid var(--gold);
+}
+.page-head::before{
+  content:'';
+  position:absolute;
+  top:0;right:0;bottom:0;
+  width:50%;
+  background:radial-gradient(circle at 80% 50%,rgba(201,169,97,.12),transparent 60%);
+  pointer-events:none;
+}
+.page-head::after{
+  content:'';
+  position:absolute;
+  left:0;bottom:0;
+  width:120px;height:3px;
+  background:var(--gold);
+}
+.page-head-inner{
+  max-width:1160px;
+  margin:0 auto;
+  position:relative;
+  z-index:1;
+}
+.page-head .eyebrow{
+  display:inline-block;
+  font-size:10.5px;
+  font-weight:600;
+  letter-spacing:2.5px;
+  text-transform:uppercase;
+  color:var(--gold);
+  margin-bottom:12px;
+}
+.page-head h1{
+  font-family:'Playfair Display',serif;
+  font-size:32px;
+  font-weight:800;
+  letter-spacing:-.5px;
+  margin-bottom:10px;
+  line-height:1.15;
+}
+.page-head p{
+  font-size:14px;
+  color:#c9d4e0;
+  max-width:600px;
+  line-height:1.7;
+}
+
+/* ============ MAIN ============ */
+.main{
+  max-width:1160px;
+  margin:0 auto;
+  padding:36px 24px 60px;
+  display:grid;
+  grid-template-columns:1.55fr 1fr;
+  gap:32px;
   align-items:start;
 }
 
-/* CARD */
+/* ============ CARD ============ */
 .card{
-  background:#fff;
-  border:1px solid #e2e8f0;
-  border-radius:10px;
-  overflow:hidden;
+  background:var(--white);
+  border:1px solid var(--line);
+  box-shadow:var(--shadow-sm);
 }
-.card + .card{margin-top:14px}
+.card + .card{margin-top:24px}
 .card-head{
-  padding:12px 16px;
-  background:#f8fafc;
-  border-bottom:1px solid #e2e8f0;
-  font-size:13px;
-  font-weight:700;
-  color:#0a2540;
+  padding:18px 26px;
+  border-bottom:1px solid var(--line-2);
   display:flex;
   align-items:center;
-  gap:8px;
+  gap:12px;
+  background:var(--ivory);
 }
-.card-head i{color:#0d7a7a}
-.card-body{padding:16px}
+.card-head .ch-num{
+  width:28px;height:28px;
+  border-radius:50%;
+  background:var(--navy);
+  color:var(--gold);
+  display:flex;align-items:center;justify-content:center;
+  font-family:'Playfair Display',serif;
+  font-size:13px;
+  font-weight:700;
+}
+.card-head h3{
+  font-family:'Playfair Display',serif;
+  font-size:17px;
+  font-weight:700;
+  color:var(--navy);
+  letter-spacing:-.2px;
+}
+.card-body{padding:26px}
 
-/* FORM */
-.row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.row-3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px}
-.field{margin-bottom:12px}
+/* ============ SECTION TITLE ============ */
+.section-title{
+  font-family:'Playfair Display',serif;
+  font-size:15px;
+  font-weight:700;
+  color:var(--navy);
+  letter-spacing:.2px;
+  padding-bottom:10px;
+  margin:22px 0 14px;
+  border-bottom:1px solid var(--line-2);
+  display:flex;
+  align-items:center;
+  gap:10px;
+}
+.section-title:first-child{margin-top:0}
+.section-title i{color:var(--gold-2);font-size:13px}
+
+/* ============ FORM ============ */
+.row{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.field{margin-bottom:16px}
 .field label{
   display:block;
-  font-size:12px;
+  font-size:11px;
   font-weight:600;
-  color:#334155;
-  margin-bottom:5px;
+  letter-spacing:1.4px;
+  text-transform:uppercase;
+  color:var(--ink-2);
+  margin-bottom:8px;
 }
-.req{color:#dc2626;margin-left:2px}
+.req{color:var(--red);margin-left:3px}
 .field input,.field select,.field textarea{
   width:100%;
-  padding:9px 11px;
-  border:1px solid #cbd5e1;
-  border-radius:7px;
+  padding:11px 14px;
+  border:1px solid var(--line);
+  border-radius:2px;
   font-size:13.5px;
-  background:#fff;
-  color:#1e293b;
-  font-family:inherit;
+  background:var(--white);
+  color:var(--ink);
+  transition:.2s;
   outline:none;
-  transition:.15s;
+  font-family:inherit;
 }
 .field input:focus,.field select:focus,.field textarea:focus{
-  border-color:#0d7a7a;
-  box-shadow:0 0 0 3px rgba(13,122,122,.12);
+  border-color:var(--gold);
+  box-shadow:0 0 0 3px rgba(201,169,97,.14);
 }
 .field input[readonly],.field input:disabled{
-  background:#f1f5f9;
-  color:#64748b;
+  background:var(--ivory);
+  color:var(--muted);
+  cursor:not-allowed;
 }
 .field textarea{resize:vertical;min-height:70px}
-.hint{font-size:11.5px;color:#64748b;margin-top:5px}
-.hint i{color:#0d7a7a;margin-right:3px}
+.hint{
+  font-size:11px;
+  color:var(--muted);
+  margin-top:6px;
+  letter-spacing:.2px;
+  line-height:1.5;
+}
+.hint i{color:var(--gold-2);margin-right:4px}
+.optional-tag{
+  display:inline-block;
+  font-size:9px;
+  font-weight:600;
+  letter-spacing:1px;
+  text-transform:uppercase;
+  color:var(--gold-2);
+  margin-left:6px;
+  padding:1px 6px;
+  border:1px solid var(--gold);
+  border-radius:2px;
+}
 
-/* SEARCH SUGGESTIONS */
+/* ============ SEARCH SUGGESTIONS ============ */
 .search-wrap{position:relative}
 .suggestions{
   position:absolute;
-  top:calc(100% + 3px);
+  top:calc(100% + 4px);
   left:0;right:0;
-  background:#fff;
-  border:1px solid #cbd5e1;
-  border-radius:8px;
-  box-shadow:0 6px 20px rgba(15,23,42,.12);
-  max-height:240px;
+  background:var(--white);
+  border:1px solid var(--line);
+  box-shadow:var(--shadow-lg);
+  max-height:280px;
   overflow-y:auto;
-  z-index:100;
+  z-index:200;
   display:none;
 }
 .suggestions.show{display:block}
 .suggestion{
-  padding:8px 12px;
+  padding:11px 16px;
   cursor:pointer;
   display:flex;
   justify-content:space-between;
   align-items:center;
-  gap:10px;
-  border-bottom:1px solid #f1f5f9;
-  font-size:13px;
+  gap:12px;
+  border-bottom:1px solid var(--line-2);
+  transition:.15s;
 }
 .suggestion:last-child{border-bottom:none}
-.suggestion:hover{background:#f0f9f9}
-.suggestion .sn{font-weight:600;color:#1e293b}
-.suggestion .ss{font-size:11px;color:#64748b;margin-top:1px}
-.suggestion .sp{font-weight:700;color:#0d7a7a;font-size:12.5px;white-space:nowrap}
-.suggestion.custom{background:#fffbeb}
-.suggestion.custom .sn{color:#b45309}
+.suggestion:hover{background:var(--ivory)}
+.suggestion .sn{
+  font-size:13px;
+  font-weight:600;
+  color:var(--navy);
+  letter-spacing:.2px;
+}
+.suggestion .ss{
+  font-size:10.5px;
+  color:var(--muted);
+  margin-top:2px;
+  letter-spacing:.2px;
+}
+.suggestion .sp{
+  font-size:13px;
+  font-weight:700;
+  color:var(--gold-2);
+  white-space:nowrap;
+  font-family:'Playfair Display',serif;
+}
+.suggestion.custom{
+  background:#fdf9ef;
+  border-left:3px solid var(--gold);
+}
+.suggestion.custom .sn{color:var(--gold-2)}
 
-/* SELECTED TESTS */
-.tests-selected{
+/* ============ SELECTED CHIPS ============ */
+.chips{
   display:flex;
   flex-wrap:wrap;
-  gap:6px;
+  gap:8px;
   margin-top:10px;
   min-height:28px;
 }
-.test-chip{
-  background:#f0f9f9;
-  border:1px solid #0d7a7a;
-  color:#0d7a7a;
-  padding:4px 9px;
-  border-radius:16px;
-  font-size:12px;
-  font-weight:600;
+.chip{
   display:inline-flex;
   align-items:center;
-  gap:6px;
+  gap:8px;
+  padding:6px 12px;
+  background:var(--ivory);
+  border:1px solid var(--gold);
+  border-radius:2px;
+  font-size:12px;
+  font-weight:600;
+  color:var(--navy);
+  letter-spacing:.2px;
 }
-.test-chip b{color:#0a2540}
-.test-chip .rm{
-  background:#dc2626;
-  color:#fff;
-  border:none;
-  width:16px;height:16px;
-  border-radius:50%;
-  font-size:10px;
-  cursor:pointer;
-  display:flex;align-items:center;justify-content:center;
+.chip b{font-weight:700;color:var(--navy)}
+.chip .chip-price{
+  color:var(--gold-2);
+  font-family:'Playfair Display',serif;
   font-weight:700;
+  font-size:12.5px;
 }
-.empty{font-size:12px;color:#94a3b8;font-style:italic}
+.chip .rm{
+  background:transparent;
+  border:none;
+  color:var(--muted);
+  cursor:pointer;
+  font-size:14px;
+  line-height:1;
+  padding:0 0 0 4px;
+  transition:.15s;
+}
+.chip .rm:hover{color:var(--red)}
+.empty{
+  font-size:12px;
+  color:var(--muted);
+  font-style:italic;
+  letter-spacing:.2px;
+}
 
-/* RADIO CARDS */
-.radio-row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+/* ============ RADIO CARDS ============ */
+.radio-row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
 .radio-item{
   position:relative;
   display:flex;
   align-items:center;
-  gap:8px;
-  padding:10px 12px;
-  border:1.5px solid #cbd5e1;
-  border-radius:8px;
-  background:#fff;
+  gap:12px;
+  padding:14px 16px;
+  border:1px solid var(--line);
+  background:var(--white);
   cursor:pointer;
-  transition:.15s;
-  font-size:13px;
+  transition:.2s;
 }
 .radio-item input{position:absolute;opacity:0;pointer-events:none}
-.radio-item:hover{border-color:#94a3b8}
+.radio-item:hover{border-color:var(--gold)}
 .radio-item.selected{
-  border-color:#0d7a7a;
-  background:#f0f9f9;
+  border-color:var(--gold);
+  background:var(--ivory);
+  box-shadow:inset 3px 0 0 var(--gold);
 }
 .radio-item .ri-icon{
-  width:28px;height:28px;
-  border-radius:6px;
+  width:36px;height:36px;
+  border:1px solid var(--line);
+  border-radius:50%;
   display:flex;align-items:center;justify-content:center;
-  font-size:13px;
+  font-size:14px;
+  color:var(--gold-2);
+  background:var(--ivory);
   flex-shrink:0;
 }
-.radio-item .ri-text strong{display:block;font-weight:700;color:#0a2540;line-height:1.2;font-size:12.5px}
-.radio-item .ri-text span{font-size:11px;color:#64748b}
+.radio-item.selected .ri-icon{
+  background:var(--navy);
+  color:var(--gold);
+  border-color:var(--navy);
+}
+.radio-item .ri-text strong{
+  display:block;
+  font-size:12.5px;
+  font-weight:700;
+  color:var(--navy);
+  letter-spacing:.2px;
+  line-height:1.3;
+}
+.radio-item .ri-text span{
+  font-size:10.5px;
+  color:var(--muted);
+  letter-spacing:.2px;
+}
 .radio-item .ri-badge{
   margin-left:auto;
-  font-size:10.5px;
+  font-size:10px;
   font-weight:700;
-  padding:2px 8px;
-  border-radius:12px;
+  letter-spacing:1px;
+  text-transform:uppercase;
+  padding:3px 8px;
+  border-radius:2px;
   white-space:nowrap;
+  font-family:'Playfair Display',serif;
 }
-.badge-free{background:#dcfce7;color:#166534}
-.badge-paid{background:#fef3c7;color:#92400e}
+.badge-free{background:rgba(22,163,74,.1);color:var(--green);border:1px solid rgba(22,163,74,.3)}
+.badge-paid{background:rgba(201,169,97,.15);color:var(--gold-2);border:1px solid var(--gold)}
 
-/* SUMMARY */
-.summary{position:sticky;top:12px}
+/* ============ DOCTOR BADGE ============ */
+.doc-badge{
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  margin-top:10px;
+  padding:7px 12px;
+  background:var(--ivory);
+  border:1px solid var(--gold);
+  border-radius:2px;
+  font-size:12px;
+  font-weight:600;
+  color:var(--navy);
+  letter-spacing:.2px;
+}
+.doc-badge i{color:var(--gold-2)}
+.doc-badge strong{color:var(--navy);font-weight:700}
+.doc-badge .rm{
+  background:transparent;
+  border:none;
+  color:var(--muted);
+  cursor:pointer;
+  font-size:14px;
+  line-height:1;
+  padding:0 0 0 4px;
+}
+.doc-badge .rm:hover{color:var(--red)}
+
+/* ============ SUMMARY ============ */
+.summary{position:sticky;top:96px}
+.summary .card-head{background:var(--navy);border-bottom:none}
+.summary .card-head .ch-num{background:var(--gold);color:var(--navy)}
+.summary .card-head h3{color:var(--white)}
+.summary-body{padding:22px 26px}
 .sum-line{
   display:flex;
   justify-content:space-between;
-  padding:8px 0;
-  border-bottom:1px solid #f1f5f9;
-  font-size:13px;
+  align-items:center;
+  padding:10px 0;
+  border-bottom:1px dashed var(--line);
+  font-size:12.5px;
 }
-.sum-line .l{color:#64748b}
-.sum-line .v{font-weight:700;color:#0a2540}
-.sum-line .v.free{color:#16a34a}
+.sum-line .l{color:var(--muted);letter-spacing:.3px}
+.sum-line .v{font-weight:700;color:var(--navy);font-family:'Playfair Display',serif;font-size:14px}
+.sum-line .v.free{color:var(--green)}
 .sum-grand{
   display:flex;
   justify-content:space-between;
   align-items:center;
-  padding:12px 14px;
-  background:#0a2540;
+  padding:16px 20px;
+  background:var(--navy);
   color:#fff;
-  border-radius:8px;
-  margin-top:10px;
+  margin-top:16px;
+  border-left:3px solid var(--gold);
 }
-.sum-grand .l{font-size:12px;font-weight:600;text-transform:uppercase;letter-spacing:.5px;opacity:.85}
-.sum-grand .v{font-size:20px;font-weight:700}
+.sum-grand .l{
+  font-size:10.5px;
+  font-weight:600;
+  letter-spacing:1.6px;
+  text-transform:uppercase;
+  color:var(--gold);
+}
+.sum-grand .v{
+  font-size:24px;
+  font-weight:700;
+  font-family:'Playfair Display',serif;
+  letter-spacing:-.5px;
+  color:#fff;
+}
 .sum-note{
-  margin-top:10px;
-  padding:9px 11px;
-  background:#f8fafc;
-  border-left:3px solid #0d7a7a;
-  border-radius:0 6px 6px 0;
-  font-size:11.5px;
-  color:#334155;
-  line-height:1.5;
-}
-
-/* QR */
-.qr-box{
-  background:#fff;
-  border:1px solid #e2e8f0;
-  border-radius:10px;
-  padding:14px;
-  text-align:center;
   margin-top:14px;
+  padding:11px 14px;
+  background:var(--ivory);
+  border-left:2px solid var(--gold);
+  font-size:11.5px;
+  color:var(--ink-2);
+  line-height:1.6;
+  letter-spacing:.2px;
+}
+.sum-note b{color:var(--navy)}
+
+/* ============ QR ============ */
+.qr-box{
+  background:var(--white);
+  border:1px solid var(--line);
+  padding:20px;
+  text-align:center;
+  margin-top:24px;
+  box-shadow:var(--shadow-sm);
 }
 .qr-box .qr-title{
-  font-size:11px;
+  font-family:'Playfair Display',serif;
+  font-size:12px;
   font-weight:700;
-  color:#0a2540;
+  color:var(--navy);
+  letter-spacing:1.4px;
   text-transform:uppercase;
-  letter-spacing:.5px;
-  margin-bottom:10px;
+  margin-bottom:14px;
 }
-#qrcode{display:flex;justify-content:center;margin-bottom:8px}
-#qrcode img,#qrcode canvas{border-radius:6px}
+.qr-box .qr-title i{color:var(--gold-2);margin-right:6px}
+#qrcode{display:flex;justify-content:center;margin-bottom:12px}
+#qrcode img,#qrcode canvas{border:4px solid var(--ivory)}
 .upi-id{
-  font-size:11.5px;
-  font-weight:700;
-  color:#166534;
-  background:#dcfce7;
-  padding:3px 9px;
-  border-radius:14px;
   display:inline-block;
+  font-size:11.5px;
+  font-weight:600;
+  color:var(--navy);
+  background:var(--ivory);
+  padding:5px 12px;
+  border:1px solid var(--gold);
+  border-radius:2px;
+  letter-spacing:.3px;
 }
 
-/* BUTTONS */
+/* ============ BUTTONS ============ */
 .btn{
   display:inline-flex;
   align-items:center;
   justify-content:center;
-  gap:8px;
-  padding:10px 16px;
-  border-radius:8px;
-  font-size:13.5px;
-  font-weight:700;
-  border:1px solid #cbd5e1;
-  background:#fff;
-  color:#1e293b;
-  cursor:pointer;
-  transition:.15s;
-  font-family:inherit;
-  width:100%;
-}
-.btn:hover{background:#f1f5f9}
-.btn-submit{
-  background:#0d7a7a;
-  color:#fff;
-  border-color:#0d7a7a;
-  padding:13px;
-  font-size:14.5px;
-}
-.btn-submit:hover{background:#0a6262;border-color:#0a6262}
-.btn-wa{
-  background:#25D366;
-  color:#fff;
-  border-color:#25D366;
-}
-.btn-wa:hover{background:#1da859;border-color:#1da859}
-.btn-reset{
-  background:#f1f5f9;
-  color:#334155;
-  margin-top:8px;
-}
-
-/* FOOTER */
-.footer{
-  background:#0a2540;
-  color:#94a3b8;
-  padding:18px 16px;
-  text-align:center;
+  gap:9px;
+  padding:12px 20px;
   font-size:12px;
-  margin-top:20px;
-}
-.footer strong{color:#fff}
-.footer a{color:#4dd0c4}
-
-/* DOCTOR BADGE */
-.doc-badge{
-  display:inline-flex;
-  align-items:center;
-  gap:7px;
-  margin-top:8px;
-  padding:5px 11px;
-  background:#f0f9f9;
-  border:1px solid #0d7a7a;
-  border-radius:16px;
-  font-size:12.5px;
   font-weight:600;
-  color:#0d7a7a;
-}
-.doc-badge strong{color:#0a2540}
-.doc-badge .rm{
-  background:#dc2626;
-  color:#fff;
-  border:none;
-  width:18px;height:18px;
-  border-radius:50%;
+  letter-spacing:1.4px;
+  text-transform:uppercase;
+  border:1px solid var(--line);
+  background:var(--white);
+  color:var(--ink);
   cursor:pointer;
-  font-size:11px;
+  transition:.2s;
+  font-family:'Inter',sans-serif;
+  width:100%;
+  border-radius:2px;
+}
+.btn:hover{background:var(--ivory)}
+.btn-submit{
+  background:var(--navy);
+  color:#fff;
+  border-color:var(--navy);
+  padding:16px;
+  font-size:12.5px;
+  box-shadow:var(--shadow-md);
+}
+.btn-submit:hover{
+  background:var(--navy-2);
+  border-color:var(--gold);
+  color:var(--gold);
+  transform:translateY(-1px);
+  box-shadow:var(--shadow-lg);
+}
+.btn-reset{
+  background:var(--ivory);
+  color:var(--ink-2);
+  margin-top:10px;
+  border-color:var(--line-2);
+}
+.btn-reset:hover{background:var(--white);border-color:var(--gold)}
+
+/* ============ FOOTER ============ */
+.footer{
+  background:var(--navy);
+  color:#8fa4be;
+  padding:30px 24px 22px;
+  text-align:center;
+  font-size:11.5px;
+  letter-spacing:.4px;
+  border-top:3px solid var(--gold);
+}
+.footer .footer-brand{
+  font-family:'Playfair Display',serif;
+  font-size:15px;
   font-weight:700;
-  display:flex;align-items:center;justify-content:center;
+  color:#fff;
+  letter-spacing:.2px;
+  margin-bottom:8px;
+}
+.footer a{color:var(--gold)}
+.footer .footer-line{margin:4px 0}
+.footer .footer-divider{
+  width:40px;
+  height:1px;
+  background:var(--gold);
+  margin:12px auto;
 }
 
-/* TOAST */
+/* ============ TOAST ============ */
 .toast{
   position:fixed;
-  top:16px;
-  right:16px;
-  background:#1e293b;
+  top:20px;
+  right:20px;
+  background:var(--navy);
   color:#fff;
-  padding:10px 16px;
-  border-radius:8px;
-  font-size:13px;
-  font-weight:600;
-  box-shadow:0 8px 24px rgba(0,0,0,.25);
-  border-left:4px solid #0d7a7a;
+  padding:12px 20px;
+  border-left:3px solid var(--gold);
+  font-size:12.5px;
+  font-weight:500;
+  letter-spacing:.3px;
+  box-shadow:var(--shadow-lg);
   transform:translateX(130%);
-  transition:transform .35s;
+  transition:transform .4s cubic-bezier(.34,1.56,.64,1);
   z-index:9999;
   max-width:340px;
+  border-radius:2px;
 }
 .toast.show{transform:translateX(0)}
-.toast.success{border-left-color:#16a34a}
-.toast.error{border-left-color:#dc2626}
+.toast.success{border-left-color:var(--green)}
+.toast.error{border-left-color:var(--red)}
 
-/* RESPONSIVE */
-@media (max-width:900px){
-  .main{grid-template-columns:1fr}
+/* ============ RESPONSIVE ============ */
+@media (max-width:960px){
+  .main{grid-template-columns:1fr;padding:24px 16px 40px;gap:24px}
   .summary{position:static}
 }
-@media (max-width:600px){
-  .row,.row-3{grid-template-columns:1fr}
+@media (max-width:640px){
+  .topbar{font-size:10.5px;padding:8px 16px;gap:5px 12px}
+  .header{padding:14px 16px}
+  .brand-mark{width:42px;height:42px;font-size:18px}
+  .brand-name{font-size:18px}
+  .brand-tag{font-size:8.5px}
+  .page-head{padding:32px 16px}
+  .page-head h1{font-size:24px}
+  .page-head p{font-size:13px}
+  .card-body{padding:20px 18px}
+  .card-head{padding:14px 18px}
+  .row{grid-template-columns:1fr;gap:0}
   .radio-row{grid-template-columns:1fr}
-  .page-title h1{font-size:16px}
-  .card-body{padding:14px}
-  .topbar{font-size:11px}
-  .toast{top:10px;right:10px;left:10px;max-width:none}
+  .toast{top:12px;right:12px;left:12px;max-width:none}
 }
 </style>
 </head>
@@ -428,7 +681,7 @@ body{
   <div><i class="fas fa-map-marker-alt"></i> Manahar Bhushra, Pandwa Patan Road</div>
   <div>
     <a href="tel:+918709946177"><i class="fas fa-phone"></i> 8709946177</a>
-    &nbsp;|&nbsp;
+    &nbsp;·&nbsp;
     <a href="tel:+919931002450"><i class="fas fa-phone"></i> 9931002450</a>
   </div>
 </div>
@@ -436,21 +689,27 @@ body{
 <!-- HEADER -->
 <header class="header">
   <div class="brand">
-    <div class="brand-icon"><i class="fas fa-microscope"></i></div>
-    <div>
+    <div class="brand-mark"><i class="fas fa-microscope"></i></div>
+    <div class="brand-text">
       <div class="brand-name">RAJAN <span>PATH LAB</span></div>
-      <div class="brand-sub">Solution of Your Healthy Life</div>
+      <div class="brand-tag">Solution of Your Healthy Life</div>
     </div>
   </div>
-  <a class="btn btn-wa" style="width:auto;padding:8px 14px;font-size:12.5px" href="https://wa.me/918709946177" target="_blank">
-    <i class="fab fa-whatsapp"></i> WhatsApp
-  </a>
+  <nav class="header-nav">
+    <a href="index.html">Home</a>
+    <a href="index.html#tests">Tests</a>
+    <a href="index.html#packages">Packages</a>
+    <a href="https://wa.me/918709946177" target="_blank">Contact</a>
+  </nav>
 </header>
 
-<!-- PAGE TITLE -->
-<section class="page-title">
-  <h1>Book Your Test</h1>
-  <p>Lab par sample dein (FREE) ya ghar se pickup karayein (₹50). Report 24 ghante me WhatsApp par.</p>
+<!-- PAGE HEAD -->
+<section class="page-head">
+  <div class="page-head-inner">
+    <span class="eyebrow">Reserve Your Slot</span>
+    <h1>Book Your Diagnostic Test</h1>
+    <p>Lab par sample dein (FREE) ya ghar se pickup karayein (₹50). Digital report 24 ghante me WhatsApp par.</p>
+  </div>
 </section>
 
 <!-- MAIN -->
@@ -459,25 +718,28 @@ body{
   <!-- ============ LEFT : FORM ============ -->
   <div>
     <div class="card">
-      <div class="card-head"><i class="fas fa-user"></i> Patient Details</div>
+      <div class="card-head">
+        <div class="ch-num">01</div>
+        <h3>Patient Details</h3>
+      </div>
       <div class="card-body">
-
         <form id="bookingForm" autocomplete="off" novalidate>
 
           <!-- PATIENT -->
+          <div class="section-title"><i class="fas fa-user"></i> Personal Information</div>
           <div class="row">
             <div class="field">
-              <label>Patient Name <span class="req">*</span></label>
+              <label>Patient Name<span class="req">*</span></label>
               <input type="text" id="name" placeholder="Full name">
             </div>
             <div class="field">
-              <label>Age <span class="req">*</span></label>
+              <label>Age<span class="req">*</span></label>
               <input type="number" id="age" placeholder="Years" min="1" max="120">
             </div>
           </div>
           <div class="row">
             <div class="field">
-              <label>Mobile <span class="hint" style="display:inline;font-size:10px;background:#f0f9f9;color:#0d7a7a;padding:1px 6px;border-radius:10px;margin-left:4px;">Optional</span></label>
+              <label>Mobile<span class="optional-tag">Optional</span></label>
               <input type="tel" id="mobile" placeholder="10 digit mobile" maxlength="10" inputmode="numeric">
             </div>
             <div class="field">
@@ -491,51 +753,42 @@ body{
             </div>
           </div>
           <div class="field">
-            <label>Address <span class="req">*</span></label>
+            <label>Address<span class="req">*</span></label>
             <input type="text" id="address" placeholder="Village / Mohalla, Landmark, District, PIN">
           </div>
 
-          <!-- SAMPLE TYPE (NEW) -->
-          <div class="row">
-            <div class="field">
-              <label>Sample Type <span class="req">*</span></label>
-              <select id="sampleType">
-                <option value="Blood Collection" selected>Blood Collection</option>
-                <option value="Urine Sample">Urine Sample</option>
-                <option value="Stool Sample">Stool Sample</option>
-                <option value="Swab Collection">Swab Collection</option>
-                <option value="Semen Sample">Semen Sample</option>
-                <option value="Saliva Sample">Saliva Sample</option>
-                <option value="__ADD_CUSTOM__">➕ Add Custom Sample...</option>
-              </select>
+          <!-- SAMPLE TYPE — Search based -->
+          <div class="section-title"><i class="fas fa-vial"></i> Sample Type</div>
+          <div class="field">
+            <div class="search-wrap">
+              <input type="text" id="sampleSearch" placeholder="Type sample — e.g. Blood, Urine, Stool, Swab..." autocomplete="off">
+              <div id="sampleSuggestions" class="suggestions"></div>
             </div>
-            <div class="field" id="customSampleField" style="display:none;">
-              <label>Custom Sample Name <span class="req">*</span></label>
-              <input type="text" id="customSample" placeholder="e.g. Sputum, Fluid, Biopsy...">
-            </div>
+            <div id="sampleSelectedWrap" class="chips"></div>
+            <div class="hint"><i class="fas fa-info-circle"></i> List me na ho to type karke Enter dabayein — custom sample add ho jayega.</div>
           </div>
 
-          <!-- TESTS -->
+          <!-- TESTS — Search based -->
+          <div class="section-title"><i class="fas fa-microscope"></i> Select Tests</div>
           <div class="field">
-            <label>Select Tests <span class="req">*</span></label>
             <div class="search-wrap">
-              <input type="text" id="testSearch" placeholder="Type test name — e.g. CBC, Thyroid, Vitamin B12..." autocomplete="off">
+              <input type="text" id="testSearch" placeholder="Type test — e.g. CBC, Thyroid, Vitamin B12..." autocomplete="off">
               <div id="testSuggestions" class="suggestions"></div>
             </div>
-            <div id="selectedTests" class="tests-selected">
+            <div id="selectedTests" class="chips">
               <div class="empty">Abhi koi test select nahi kiya.</div>
             </div>
-            <div class="hint"><i class="fas fa-info-circle"></i> Test name likhein, suggestion me click karein.</div>
+            <div class="hint"><i class="fas fa-info-circle"></i> Test name likhein, suggestion me click karein. Custom test bhi add kar sakte hain.</div>
           </div>
 
           <div class="field">
-            <label>Any Other Test (not in list)</label>
+            <label>Any Other Test<span class="optional-tag">Optional</span></label>
             <input type="text" id="customTest" placeholder="e.g. Allergy Panel, Special Test">
           </div>
 
           <!-- DOCTOR SEARCH -->
+          <div class="section-title"><i class="fas fa-user-md"></i> Referred By</div>
           <div class="field">
-            <label>Referred By Doctor</label>
             <div class="search-wrap">
               <input type="text" id="doctorSearch" placeholder="Type doctor name — e.g. MAZHAR, MEHTA, SELF..." autocomplete="off">
               <div id="doctorSuggestions" class="suggestions"></div>
@@ -545,13 +798,14 @@ body{
           </div>
 
           <!-- SCHEDULE -->
+          <div class="section-title"><i class="fas fa-calendar-alt"></i> Schedule</div>
           <div class="row">
             <div class="field">
-              <label>Preferred Date <span class="req">*</span></label>
+              <label>Preferred Date<span class="req">*</span></label>
               <input type="date" id="date">
             </div>
             <div class="field">
-              <label>Time Slot <span class="req">*</span></label>
+              <label>Time Slot<span class="req">*</span></label>
               <select id="slot">
                 <option value="7:00 AM - 8:00 AM" selected>7:00 AM – 8:00 AM</option>
                 <option value="8:00 AM - 9:00 AM">8:00 AM – 9:00 AM</option>
@@ -568,43 +822,38 @@ body{
           </div>
 
           <!-- COLLECTION -->
-          <div class="field">
-            <label>Collection Type <span class="req">*</span></label>
-            <div class="radio-row" id="collectionGroup">
-              <label class="radio-item selected">
-                <input type="radio" name="collection" value="lab" checked>
-                <div class="ri-icon" style="background:#dcfce7;color:#16a34a;"><i class="fas fa-flask"></i></div>
-                <div class="ri-text"><strong>Lab Collection</strong><span>Sample lab par</span></div>
-                <div class="ri-badge badge-free">FREE</div>
-              </label>
-              <label class="radio-item">
-                <input type="radio" name="collection" value="home">
-                <div class="ri-icon" style="background:#dbeafe;color:#2563eb;"><i class="fas fa-house-chimney-medical"></i></div>
-                <div class="ri-text"><strong>Home Collection</strong><span>Ghar par pickup</span></div>
-                <div class="ri-badge badge-paid">+₹50</div>
-              </label>
-            </div>
+          <div class="section-title"><i class="fas fa-truck"></i> Collection Type</div>
+          <div class="radio-row" id="collectionGroup">
+            <label class="radio-item selected">
+              <input type="radio" name="collection" value="lab" checked>
+              <div class="ri-icon"><i class="fas fa-flask"></i></div>
+              <div class="ri-text"><strong>Lab Collection</strong><span>Sample lab par</span></div>
+              <div class="ri-badge badge-free">Free</div>
+            </label>
+            <label class="radio-item">
+              <input type="radio" name="collection" value="home">
+              <div class="ri-icon"><i class="fas fa-house-chimney-medical"></i></div>
+              <div class="ri-text"><strong>Home Collection</strong><span>Ghar par pickup</span></div>
+              <div class="ri-badge badge-paid">+₹50</div>
+            </label>
           </div>
 
           <!-- PAYMENT -->
-          <div class="field">
-            <label>Payment Mode <span class="req">*</span></label>
-            <div class="radio-row" id="paymentGroup">
-              <label class="radio-item selected">
-                <input type="radio" name="payment" value="Cash" checked>
-                <div class="ri-icon" style="background:#fef3c7;color:#d97706;"><i class="fas fa-money-bill-wave"></i></div>
-                <div class="ri-text"><strong>Cash</strong><span>Lab / collection par</span></div>
-              </label>
-              <label class="radio-item">
-                <input type="radio" name="payment" value="UPI">
-                <div class="ri-icon" style="background:#ede9fe;color:#7c3aed;"><i class="fas fa-mobile-screen-button"></i></div>
-                <div class="ri-text"><strong>UPI</strong><span>GPay · PhonePe · Paytm</span></div>
-              </label>
-            </div>
+          <div class="section-title"><i class="fas fa-wallet"></i> Payment Mode</div>
+          <div class="radio-row" id="paymentGroup">
+            <label class="radio-item selected">
+              <input type="radio" name="payment" value="Cash" checked>
+              <div class="ri-icon"><i class="fas fa-money-bill-wave"></i></div>
+              <div class="ri-text"><strong>Cash</strong><span>Lab / collection par</span></div>
+            </label>
+            <label class="radio-item">
+              <input type="radio" name="payment" value="UPI">
+              <div class="ri-icon"><i class="fas fa-mobile-screen-button"></i></div>
+              <div class="ri-text"><strong>UPI</strong><span>GPay · PhonePe · Paytm</span></div>
+            </label>
           </div>
 
-          <!-- PAID -->
-          <div class="row">
+          <div class="row" style="margin-top:16px">
             <div class="field">
               <label>Amount Paid (₹)</label>
               <input type="number" id="paid" value="0" min="0" step="1">
@@ -616,9 +865,10 @@ body{
           </div>
 
           <!-- REPORT -->
+          <div class="section-title"><i class="fas fa-file-pdf"></i> Report Delivery</div>
           <div class="field">
-            <label style="display:flex;align-items:center;gap:8px;cursor:pointer;font-weight:600;color:#1e293b;">
-              <input type="checkbox" id="reportRequest" checked style="width:16px;height:16px;accent-color:#0d7a7a;">
+            <label style="display:flex;align-items:center;gap:10px;cursor:pointer;font-weight:500;color:var(--ink);text-transform:none;letter-spacing:0;font-size:13px;">
+              <input type="checkbox" id="reportRequest" checked style="width:16px;height:16px;accent-color:var(--gold-2);">
               <span>WhatsApp par PDF report bhejein (recommended)</span>
             </label>
           </div>
@@ -638,8 +888,12 @@ body{
   <!-- ============ RIGHT : SUMMARY ============ -->
   <aside>
     <div class="card summary">
-      <div class="card-head"><i class="fas fa-receipt"></i> Booking Summary</div>
-      <div class="card-body">
+      <div class="card-head">
+        <div class="ch-num">02</div>
+        <h3>Booking Summary</h3>
+      </div>
+      <div class="summary-body">
+        <div class="sum-line"><span class="l">Sample Type</span><span class="v" id="sumSample">—</span></div>
         <div class="sum-line"><span class="l">Tests Selected</span><span class="v" id="sumTestsCount">0</span></div>
         <div class="sum-line"><span class="l">Test Total</span><span class="v" id="sumTestTotal">₹0</span></div>
         <div class="sum-line"><span class="l">Collection</span><span class="v" id="sumCollection">Lab</span></div>
@@ -650,8 +904,8 @@ body{
           <span class="v" id="sumGrandTotal">₹0</span>
         </div>
         <div class="sum-note" id="sumNote">
-          <b>Lab Collection:</b> FREE — sample lab par dein.<br>
-          <b>Home Collection:</b> ₹50 extra.
+          <b>Lab Collection:</b> Free — sample lab par dein.<br>
+          <b>Home Collection:</b> ₹50 extra charge.
         </div>
       </div>
     </div>
@@ -665,9 +919,11 @@ body{
 </main>
 
 <footer class="footer">
-  <p><strong>RAJAN PATH LAB</strong> · Accurate Diagnostics · Trusted Care</p>
-  <p style="margin-top:4px">📞 8709946177 | 8102788145 · 9931002450</p>
-  <p style="margin-top:4px"><a href="https://rajanpathlab.github.io/">rajanpathlab.github.io</a></p>
+  <div class="footer-brand">RAJAN PATH LAB</div>
+  <div class="footer-line">Accurate Diagnostics · Trusted Care</div>
+  <div class="footer-divider"></div>
+  <div class="footer-line">📞 8709946177 · 8102788145 · 9931002450</div>
+  <div class="footer-line"><a href="https://rajanpathlab.github.io/">rajanpathlab.github.io</a></div>
 </footer>
 
 <div class="toast" id="toast"></div>
@@ -680,6 +936,20 @@ const COLLECTION_FEE = 50;
 const WHATSAPP_NUMBER = "918709946177";
 const SITE_URL = "https://rajanpathlab.github.io/";
 const SUPPORT_NUMBERS = "8709946177 | 8102788145";
+
+/* =====================================================
+   SAMPLE MASTER LIST
+   ===================================================== */
+const sampleMasterList = [
+  "Blood Collection",
+  "Urine Sample",
+  "Stool Sample",
+  "Swab Collection",
+  "Semen Sample",
+  "Saliva Sample",
+  "Sputum Sample",
+  "Fluid Sample"
+];
 
 /* =====================================================
    DOCTOR MASTER LIST
@@ -770,6 +1040,7 @@ const testsData = [
    ===================================================== */
 let selectedTests = [];
 let selectedDoctor = "";
+let selectedSample = "";
 
 /* =====================================================
    HELPERS
@@ -793,6 +1064,94 @@ function todayISO(){
 }
 
 /* =====================================================
+   SAMPLE SEARCH
+   ===================================================== */
+const sampleSearch = $('sampleSearch');
+const sampleSug = $('sampleSuggestions');
+const sampleSelectedWrap = $('sampleSelectedWrap');
+
+sampleSearch.addEventListener('input', function(){
+  const q = this.value.trim().toLowerCase();
+  if(!q){ sampleSug.classList.remove('show'); return; }
+  const matches = sampleMasterList.filter(s => s.toLowerCase().includes(q)).slice(0, 10);
+  if(!matches.length){
+    sampleSug.innerHTML = `
+      <div class="suggestion custom">
+        <div>
+          <div class="sn">＋ Custom Sample</div>
+          <div class="ss">"${esc(this.value.trim())}" — Enter dabayein add karne ke liye</div>
+        </div>
+      </div>`;
+    sampleSug.classList.add('show');
+    return;
+  }
+  sampleSug.innerHTML = matches.map(s => `
+    <div class="suggestion" data-sample="${esc(s)}">
+      <div>
+        <div class="sn">${esc(s)}</div>
+        <div class="ss">Sample Type</div>
+      </div>
+      <div class="sp" style="color:#16a34a;"><i class="fas fa-check"></i></div>
+    </div>
+  `).join('');
+  sampleSug.classList.add('show');
+});
+
+sampleSug.addEventListener('click', e => {
+  const item = e.target.closest('.suggestion');
+  if(!item) return;
+  if(item.dataset.sample){
+    selectSample(item.dataset.sample);
+  } else {
+    const custom = sampleSearch.value.trim();
+    if(custom) selectSample(custom);
+  }
+  sampleSearch.value = '';
+  sampleSug.classList.remove('show');
+});
+
+sampleSearch.addEventListener('keydown', e => {
+  if(e.key === 'Enter'){
+    e.preventDefault();
+    const q = sampleSearch.value.trim();
+    if(!q) return;
+    const exact = sampleMasterList.find(s => s.toLowerCase() === q.toLowerCase());
+    if(exact) selectSample(exact);
+    else {
+      const partial = sampleMasterList.find(s => s.toLowerCase().includes(q.toLowerCase()));
+      if(partial) selectSample(partial);
+      else selectSample(q); // custom
+    }
+    sampleSearch.value = '';
+    sampleSug.classList.remove('show');
+  }
+});
+
+function selectSample(name){
+  selectedSample = name;
+  renderSampleBadge();
+  calculateTotals();
+  toast('✅ Sample: ' + name);
+}
+
+function renderSampleBadge(){
+  if(!selectedSample){
+    sampleSelectedWrap.innerHTML = '';
+    return;
+  }
+  sampleSelectedWrap.innerHTML = `
+    <span class="chip">
+      <b>${esc(selectedSample)}</b>
+      <button type="button" class="rm" onclick="clearSample()" title="Remove">×</button>
+    </span>`;
+}
+window.clearSample = function(){
+  selectedSample = '';
+  renderSampleBadge();
+  calculateTotals();
+};
+
+/* =====================================================
    TEST SEARCH
    ===================================================== */
 const testSearch = $('testSearch');
@@ -806,8 +1165,8 @@ testSearch.addEventListener('input', function(){
     testSug.innerHTML = `
       <div class="suggestion custom">
         <div>
-          <div class="sn">➕ Custom Test</div>
-          <div class="ss">"${esc(this.value.trim())}" add karne ke liye Enter dabayein</div>
+          <div class="sn">＋ Custom Test</div>
+          <div class="ss">"${esc(this.value.trim())}" — Enter dabayein add karne ke liye</div>
         </div>
       </div>`;
     testSug.classList.add('show');
@@ -831,7 +1190,6 @@ testSug.addEventListener('click', e => {
   if(item.dataset.name){
     addTest(item.dataset.name, parseFloat(item.dataset.price));
   } else {
-    // custom test
     const name = testSearch.value.trim();
     if(name) addTest(name, 0, true);
   }
@@ -848,7 +1206,6 @@ testSearch.addEventListener('keydown', e => {
     if(exact){ addTest(exact.name, exact.price); testSearch.value=''; testSug.classList.remove('show'); return; }
     const partial = testsData.find(t => t.name.toLowerCase().includes(q));
     if(partial){ addTest(partial.name, partial.price); testSearch.value=''; testSug.classList.remove('show'); return; }
-    // custom
     addTest(testSearch.value.trim(), 0, true);
     testSearch.value = '';
     testSug.classList.remove('show');
@@ -870,7 +1227,7 @@ doctorSearch.addEventListener('input', function(){
     doctorSug.innerHTML = `
       <div class="suggestion custom">
         <div>
-          <div class="sn">➕ Custom Doctor</div>
+          <div class="sn">＋ Custom Doctor</div>
           <div class="ss">"${esc(this.value.trim())}" — Enter dabayein add karne ke liye</div>
         </div>
       </div>`;
@@ -883,7 +1240,7 @@ doctorSearch.addEventListener('input', function(){
         <div class="sn">${esc(d)}</div>
         <div class="ss">Doctor</div>
       </div>
-      <div class="sp" style="color:#0d7a7a;"><i class="fas fa-check"></i></div>
+      <div class="sp" style="color:#16a34a;"><i class="fas fa-check"></i></div>
     </div>
   `).join('');
   doctorSug.classList.add('show');
@@ -912,7 +1269,7 @@ doctorSearch.addEventListener('keydown', e => {
     else {
       const partial = doctorMasterList.find(d => d.toLowerCase().includes(q.toLowerCase()));
       if(partial) selectDoctor(partial);
-      else selectDoctor(q); // custom
+      else selectDoctor(q);
     }
     doctorSearch.value = '';
     doctorSug.classList.remove('show');
@@ -965,36 +1322,12 @@ function renderSelectedTests(){
     return;
   }
   wrap.innerHTML = selectedTests.map(t => `
-    <span class="test-chip">
-      <b>${esc(t.name)}</b>${t.price ? ' — ' + inr(t.price) : ' — (TBD)'}
+    <span class="chip">
+      <b>${esc(t.name)}</b>
+      ${t.price ? `<span class="chip-price">${inr(t.price)}</span>` : '<span class="chip-price">TBD</span>'}
       <button type="button" class="rm" onclick="removeTest('${esc(t.name).replace(/'/g,"\\'")}')">×</button>
     </span>
   `).join('');
-}
-
-/* =====================================================
-   SAMPLE TYPE (NEW)
-   ===================================================== */
-const sampleType = $('sampleType');
-const customSampleField = $('customSampleField');
-const customSample = $('customSample');
-
-sampleType.addEventListener('change', () => {
-  if(sampleType.value === '__ADD_CUSTOM__'){
-    customSampleField.style.display = 'block';
-    customSample.focus();
-  } else {
-    customSampleField.style.display = 'none';
-    customSample.value = '';
-  }
-});
-
-function getSampleType(){
-  if(sampleType.value === '__ADD_CUSTOM__'){
-    const custom = customSample.value.trim();
-    return custom || 'Blood Collection';
-  }
-  return sampleType.value;
 }
 
 /* =====================================================
@@ -1034,6 +1367,7 @@ function calculateTotals(){
   const paid = parseFloat($('paid').value) || 0;
   const due = grand - paid;
 
+  $('sumSample').textContent = selectedSample || '—';
   $('sumTestsCount').textContent = selectedTests.length;
   $('sumTestTotal').textContent = inr(testTotal);
   $('sumCollection').textContent = collection === 'home' ? 'Home' : 'Lab';
@@ -1045,7 +1379,7 @@ function calculateTotals(){
 
   $('sumNote').innerHTML = collection === 'home'
     ? `<b>Home Collection:</b> ₹${COLLECTION_FEE} charge automatically add ho gaya hai.`
-    : `<b>Lab Collection:</b> FREE — sample lab par dein.`;
+    : `<b>Lab Collection:</b> Free — sample lab par dein.`;
 }
 
 $('paid').addEventListener('input', calculateTotals);
@@ -1059,8 +1393,8 @@ window.addEventListener('load', () => {
     qrEl.innerHTML = '';
     new QRCode(qrEl, {
       text: 'upi://pay?pa=8709946177@okbizaxis&pn=Rajan%20Path%20Lab&cu=INR',
-      width: 100, height: 100,
-      colorDark: '#0a2540', colorLight: '#ffffff',
+      width: 110, height: 110,
+      colorDark: '#0a1f3d', colorLight: '#ffffff',
       correctLevel: QRCode.CorrectLevel.M
     });
   }
@@ -1102,9 +1436,7 @@ function validate(){
   if(name.length < 3){ toast('❌ Patient ka poora naam likhein.', 'error'); $('name').focus(); return false; }
   if(!age || age < 1 || age > 120){ toast('❌ Sahi age daalein (1–120).', 'error'); $('age').focus(); return false; }
   if(address.length < 5){ toast('❌ Address likhein.', 'error'); $('address').focus(); return false; }
-  if(sampleType.value === '__ADD_CUSTOM__' && !customSample.value.trim()){
-    toast('❌ Custom sample ka naam likhein.', 'error'); customSample.focus(); return false;
-  }
+  if(!selectedSample){ toast('❌ Sample type select karein.', 'error'); sampleSearch.focus(); return false; }
   if(!selectedTests.length && !$('customTest').value.trim()){
     toast('❌ Kam se kam ek test select karein.', 'error'); return false;
   }
@@ -1121,7 +1453,7 @@ function buildMessage(){
   const mobile = $('mobile').value.trim() || 'N/A';
   const address = $('address').value.trim() || 'N/A';
   const gender = $('gender').value || 'N/A';
-  const sample = getSampleType();
+  const sample = selectedSample || 'Blood Collection';
   const customTest = $('customTest').value.trim();
   const collection = getCollectionType();
   const payment = getPaymentMode();
@@ -1213,12 +1545,13 @@ $('resetBtn').addEventListener('click', () => {
   $('bookingForm').reset();
   selectedTests = [];
   selectedDoctor = '';
+  selectedSample = '';
   renderSelectedTests();
   renderDoctorBadge();
+  renderSampleBadge();
   doctorSearch.value = '';
-  customSampleField.style.display = 'none';
-  customSample.value = '';
-  sampleType.value = 'Blood Collection';
+  sampleSearch.value = '';
+  testSearch.value = '';
   $('date').value = todayISO();
   $('paid').value = 0;
   collectionGroup.querySelectorAll('.radio-item').forEach((c,i)=>{
@@ -1239,6 +1572,7 @@ $('resetBtn').addEventListener('click', () => {
    ===================================================== */
 document.addEventListener('click', e => {
   if(!e.target.closest('.search-wrap')){
+    sampleSug.classList.remove('show');
     testSug.classList.remove('show');
     doctorSug.classList.remove('show');
   }
@@ -1259,6 +1593,7 @@ document.addEventListener('DOMContentLoaded', () => {
   $('date').min = todayISO();
   renderSelectedTests();
   renderDoctorBadge();
+  renderSampleBadge();
   calculateTotals();
 });
 </script>
