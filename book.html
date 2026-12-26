@@ -9,13 +9,33 @@
 <script src="https://cdn.jsdelivr.net/npm/qrcodejs@1.0.0/qrcode.min.js"></script>
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
-body{font-family:'Poppins',sans-serif;background:linear-gradient(145deg,#f0f4fa 0%,#e9f0f5 100%);color:#1a2c3e;min-height:100vh}
-.hero{background:linear-gradient(135deg,#0a3f66,#0F5B8C);padding:35px 20px;text-align:center;color:white;box-shadow:0 8px 20px rgba(0,0,0,0.1)}
+
+/* ============ FULL BACKGROUND COLOUR ============ */
+html,body{min-height:100%;}
+body{
+  font-family:'Poppins',sans-serif;
+  background:linear-gradient(160deg,#062b47 0%,#0a3f66 22%,#0F5B8C 48%,#1a7ab8 72%,#3fa0d8 100%);
+  background-attachment:fixed;
+  background-size:cover;
+  background-repeat:no-repeat;
+  color:#1a2c3e;
+  min-height:100vh;
+}
+body::before{
+  content:"";
+  position:fixed;
+  inset:0;
+  background:radial-gradient(circle at 20% 10%,rgba(255,255,255,0.12),transparent 55%),
+             radial-gradient(circle at 85% 80%,rgba(255,255,255,0.10),transparent 50%);
+  pointer-events:none;
+  z-index:0;
+}
+.hero{position:relative;z-index:1;background:linear-gradient(135deg,#062b47,#0F5B8C 70%,#1a7ab8);padding:35px 20px;text-align:center;color:white;box-shadow:0 8px 20px rgba(0,0,0,0.25)}
 .hero h1{font-family:'Playfair Display',serif;font-size:2.5rem;letter-spacing:-0.5px;margin-bottom:6px}
 .hero h2{font-weight:400;font-size:1rem;opacity:0.95;margin-bottom:10px}
 .hero p{max-width:750px;margin:0 auto;line-height:1.5;font-size:0.85rem}
-.container{max-width:1300px;margin:-35px auto 40px;padding:20px}
-.landscape-card{background:#fff;border-radius:28px;padding:28px 32px;box-shadow:0 20px 40px -12px rgba(0,0,0,0.2)}
+.container{position:relative;z-index:1;max-width:1300px;margin:-35px auto 40px;padding:20px}
+.landscape-card{background:#fff;border-radius:28px;padding:28px 32px;box-shadow:0 25px 50px -12px rgba(0,0,0,0.45),0 0 0 1px rgba(255,255,255,0.6)}
 .qr-float{float:right;width:130px;margin-left:20px;margin-bottom:15px;background:#fafdff;border-radius:20px;padding:12px 10px;text-align:center;box-shadow:0 5px 15px rgba(0,0,0,0.05);border:1px solid #e2edf7}
 .qr-float .qr-title{font-weight:700;color:#0F5B8C;font-size:0.75rem;margin-bottom:8px;display:flex;align-items:center;justify-content:center;gap:5px}
 #qrcode{display:flex;justify-content:center}
@@ -45,8 +65,11 @@ input:focus,select:focus,textarea:focus{border-color:#0F5B8C;box-shadow:0 0 0 3p
 .remove-test{background:#ffe0e0;border:none;border-radius:50%;width:18px;height:18px;cursor:pointer;font-size:0.7rem;font-weight:bold;transition:0.1s}
 .remove-test:hover{background:#e74c3c;color:white}
 .price-summary{margin-top:10px;font-weight:700;font-size:0.85rem;background:#eef7f0;padding:6px 12px;border-radius:12px}
-.whatsapp-btn{width:100%;border:none;padding:14px;border-radius:50px;background:#25D366;color:white;font-size:0.95rem;font-weight:700;cursor:pointer;margin-top:20px;display:flex;align-items:center;justify-content:center;gap:10px;transition:0.2s}
+.whatsapp-btn{width:100%;border:none;padding:14px;border-radius:50px;background:#25D366;color:white;font-size:0.95rem;font-weight:700;cursor:pointer;margin-top:18px;display:flex;align-items:center;justify-content:center;gap:10px;transition:0.2s;box-shadow:0 6px 18px rgba(37,211,102,0.35)}
 .whatsapp-btn:hover{transform:translateY(-2px);background:#1da859}
+.sms-btn{width:100%;border:none;padding:14px;border-radius:50px;background:linear-gradient(135deg,#2563eb,#1d4ed8);color:white;font-size:0.95rem;font-weight:700;cursor:pointer;margin-top:12px;display:flex;align-items:center;justify-content:center;gap:10px;transition:0.2s;box-shadow:0 6px 18px rgba(37,99,235,0.35)}
+.sms-btn:hover{transform:translateY(-2px);background:linear-gradient(135deg,#1d4ed8,#1e40af)}
+.sms-note{text-align:center;font-size:0.62rem;color:#6c8db0;margin-top:6px}
 .payment-row{display:grid;grid-template-columns:1fr 1fr;gap:15px}
 .payment-hint{font-size:0.7rem;color:#0f6b44;margin-top:5px;background:#eef7f0;padding:4px 8px;border-radius:10px;display:inline-block}
 .reset-note{text-align:right;font-size:0.7rem;color:#8ba9c9;margin-top:8px;border-top:1px solid #eef2f7;padding-top:10px}
@@ -58,7 +81,7 @@ input:focus,select:focus,textarea:focus{border-color:#0F5B8C;box-shadow:0 0 0 3p
 .radio-opt:hover{border-color:#0F5B8C}
 .radio-opt input{width:auto;margin:0}
 .radio-opt.selected{border-color:#0F5B8C;background:#eaf4fc}
-.new-booking-btn{width:100%;border:none;padding:14px;border-radius:50px;background:#e2edf7;color:#0F5B8C;font-size:0.95rem;font-weight:700;cursor:pointer;margin-top:10px;display:flex;align-items:center;justify-content:center;gap:10px;transition:0.2s}
+.new-booking-btn{width:100%;border:none;padding:14px;border-radius:50px;background:#e2edf7;color:#0F5B8C;font-size:0.95rem;font-weight:700;cursor:pointer;margin-top:12px;display:flex;align-items:center;justify-content:center;gap:10px;transition:0.2s}
 .new-booking-btn:hover{background:#c9e0f2}
 @media (max-width:900px){
   .form-grid-2cols{grid-template-columns:1fr;gap:12px}
@@ -77,7 +100,7 @@ input:focus,select:focus,textarea:focus{border-color:#0F5B8C;box-shadow:0 0 0 3p
 <section class="hero">
   <h1>🔬 RAJAN PATH LAB</h1>
   <h2>Trusted Diagnostics • Accurate Results • Digital Reports</h2>
-  <p>⏰ Live Auto Time (Seconds & AM/PM) | Mobile Optional | Instant Booking</p>
+  <p>⏰ Live Auto Time (Seconds & AM/PM) | Mobile Optional | Instant Booking | WhatsApp + Direct SMS</p>
 </section>
 
 <div class="container">
@@ -212,9 +235,16 @@ input:focus,select:focus,textarea:focus{border-color:#0F5B8C;box-shadow:0 0 0 3p
         </label>
       </div>
 
-      <button type="button" class="whatsapp-btn" onclick="sendFormattedWhatsApp()">
+      <!-- ============ WHATSAPP BUTTON ============ -->
+      <button type="button" class="whatsapp-btn" onclick="sendWhatsApp()">
         <i class="fab fa-whatsapp fa-lg"></i> 📄 Send Booking & Report Request
       </button>
+
+      <!-- ============ DIRECT SMS BUTTON ============ -->
+      <button type="button" class="sms-btn" onclick="sendSMS()">
+        <i class="fas fa-comment-sms fa-lg"></i> 📩 Send Direct SMS Booking
+      </button>
+      <div class="sms-note"><i class="fas fa-info-circle"></i> SMS app khulega — message pehle se ready hoga (Lab number: 8709946177)</div>
 
       <button type="button" class="new-booking-btn" onclick="resetBooking()">
         <i class="fas fa-plus-circle"></i> New Booking / Naya Patient
@@ -332,8 +362,12 @@ const testsData = [
 let selectedTests = [];
 const COLLECTION_FEE = 50;
 const WHATSAPP_NUMBER = "918709946177";
+const SMS_NUMBER = "918709946177";          // Direct SMS target (Lab)
 const SITE_URL = "https://rajanpathlab.github.io/";
 const SUPPORT_NUMBERS = "8709946177 | 8102788145";
+
+// ==================== HELPERS ====================
+function fmt(n){ return '₹' + Number(n || 0).toLocaleString('en-IN'); }
 
 // ==================== FILL DOCTOR DROPDOWN ====================
 function fillDoctorDropdown(){
@@ -450,10 +484,10 @@ function calculateTotals(){
   const paid = parseFloat(document.getElementById('paid').value) || 0;
   const due = grandTotal - paid;
 
-  document.getElementById('totalDisplay').value = '₹' + testTotal;
-  document.getElementById('totalPriceSpan').textContent = '💰 Total Test Value: ₹' + testTotal;
-  document.getElementById('collectionChargeDisplay').value = collectionType === 'home' ? '₹' + COLLECTION_FEE : '₹0 (Free)';
-  document.getElementById('grandTotalDisplay').value = '₹' + grandTotal;
+  document.getElementById('totalDisplay').value = fmt(testTotal);
+  document.getElementById('totalPriceSpan').textContent = '💰 Total Test Value: ' + fmt(testTotal);
+  document.getElementById('collectionChargeDisplay').value = collectionType === 'home' ? fmt(COLLECTION_FEE) : '₹0 (Free)';
+  document.getElementById('grandTotalDisplay').value = fmt(grandTotal);
   document.getElementById('due').value = due > 0 ? due : 0;
 }
 
@@ -495,7 +529,7 @@ function getReferredBy(){
   return selected || 'Self';
 }
 
-// ==================== FORMAT DATE (26 Dec 2026 | 04:13 PM) ====================
+// ==================== FORMAT DATE (26 Dec 2026 | 05:25 PM) ====================
 function formatBookingDate(){
   const now = new Date();
   const day = String(now.getDate()).padStart(2,'0');
@@ -510,14 +544,18 @@ function formatBookingDate(){
   return `${day} ${month} ${year} | ${hh}:${m} ${ap}`;
 }
 
-// ==================== WHATSAPP MESSAGE ====================
-function sendFormattedWhatsApp(){
-  const name = document.getElementById('name').value.trim();
-  if(!name){ alert('❌ Patient ka naam zaroori hai.'); return; }
-  if(selectedTests.length === 0 && !document.getElementById('customTestName').value.trim()){
-    alert('❌ Kam se kam ek test select karein ya "Any other test" me naam likhein.'); return;
-  }
+// ==================== BOOKING ID ====================
+function makeBookingId(){
+  const d = new Date();
+  return 'RPL-' + d.getFullYear()
+       + String(d.getMonth()+1).padStart(2,'0')
+       + String(d.getDate()).padStart(2,'0')
+       + '-' + String(Math.floor(1000 + Math.random()*9000));
+}
 
+// ==================== SHARED MESSAGE BUILDER ====================
+function buildMessage(){
+  const name = document.getElementById('name').value.trim();
   const age = document.getElementById('age').value.trim() || 'N/A';
   const mobile = document.getElementById('mobile').value.trim() || 'N/A';
   const address = document.getElementById('address').value.trim() || 'N/A';
@@ -531,64 +569,105 @@ function sendFormattedWhatsApp(){
   const paid = parseFloat(document.getElementById('paid').value) || 0;
   const due = grandTotal - paid;
   const reportRequest = document.getElementById('reportRequest').checked;
-  const bookingId = 'RPL-' + new Date().getFullYear() + String(new Date().getMonth()+1).padStart(2,'0') + String(new Date().getDate()).padStart(2,'0') + '-' + Math.floor(1000 + Math.random()*9000);
+  const bookingId = makeBookingId();
   const dtFormatted = formatBookingDate();
+  const line = '━━━━━━━━━━━━━━━━━━━━━━━━━━━';
 
-  const numEmojis = ['1️⃣','2️⃣','3️⃣','4️⃣','5️⃣','6️⃣','7️⃣','8️⃣','9️⃣','🔟'];
-
-  let m = '🏥 RAJAN PATH LAB (RPL)\n';
+  let m = '';
+  m += '🏥 RAJAN PATH LAB (RPL)\n';
   m += '🧬 Accurate Diagnostics • Trusted Care\n';
-  m += '━━━━━━━━━━━━━━━━━━━━━━━━━━━\n';
+  m += line + '\n';
+  m += '📋 DIAGNOSTIC BOOKING CONFIRMATION\n';
+  m += '📥 Digital Report Request Received\n';
+  m += line + '\n';
   m += '🧾 BOOKING DETAILS\n';
   m += `🆔 ID: ${bookingId}\n`;
   m += `👤 Patient: ${name} (${age} Yrs)\n`;
   m += `📱 Mobile: ${mobile}\n`;
   m += `📍 Address: ${address}\n`;
-  m += `📅 ${dtFormatted}\n`;
+  m += `📅 Date: ${dtFormatted}\n`;
   m += `👨‍⚕️ Referred By: ${referredBy}\n`;
-  m += '━━━━━━━━━━━━━━━━━━━━━━━━━━━\n';
+  m += line + '\n';
   m += '🧪 SELECTED TESTS\n';
   if(selectedTests.length){
     selectedTests.forEach((t, i) => {
-      const emoji = numEmojis[i] || '•';
-      m += `${emoji} ${t.name} — ₹${t.price}\n`;
+      m += `${i+1}. ${t.name}: ${fmt(t.price)}\n`;
     });
   }
   if(customTest){
-    const idx = selectedTests.length;
-    const emoji = numEmojis[idx] || '•';
-    m += `${emoji} ${customTest} — (price on confirmation)\n`;
+    m += `${selectedTests.length + 1}. ${customTest}: (price on confirmation)\n`;
   }
-  m += '━━━━━━━━━━━━━━━━━━━━━━━━━━━\n';
-  m += '💰 PAYMENT DETAILS\n';
-  m += `🧾 Test Total: ₹${testTotal}\n`;
-  m += `🏠 Home Collection: ₹${collectionFee}\n`;
-  m += `💵 Grand Total: ₹${grandTotal}\n`;
-  m += `💳 ${paymentMode} Paid: ₹${paid}\n`;
-  m += `⏳ Outstanding Due: ₹${due > 0 ? due : 0}\n`;
-  m += '━━━━━━━━━━━━━━━━━━━━━━━━━━━\n';
-  m += '🩸 SAMPLE STATUS\n';
-  m += `🧫 Sample Type: Blood Collection\n`;
-  m += `⏳ Sample Status: Pending\n`;
-  m += '━━━━━━━━━━━━━━━━━━━━━━━━━━━\n';
-  m += '📄 REPORT TRACKING\n';
-  m += `✅ Booking: Confirmed\n`;
-  m += `🔬 Testing: Pending\n`;
-  m += `📲 Delivery: ${reportRequest ? 'WhatsApp (PDF)' : 'Physical Copy'}\n`;
-  m += '━━━━━━━━━━━━━━━━━━━━━━━━━━━\n';
-  m += '☎️ PATIENT SUPPORT\n';
-  m += `📞 ${SUPPORT_NUMBERS}\n`;
-  m += `📱 9931002450\n`;
-  m += `💬 https://wa.me/918709946177\n`;
-  m += `🌐 ${SITE_URL}\n`;
-  m += '━━━━━━━━━━━━━━━━━━━━━━━━━━━\n';
-  m += '🏥 RAJAN PATH LAB (RPL)\n';
-  m += '🧬 Accurate Diagnostics • Trusted Care\n';
-  m += '🙏 Thank You for Choosing RPL\n';
-  m += 'SOLUTION OF YOUR HEALTHY LIFE';
+  if(!selectedTests.length && !customTest){
+    m += 'No test selected\n';
+  }
+  m += line + '\n';
+  m += '   💰 PAYMENT DETAILS\n';
+  m += `   🧾 Test Total: ${fmt(testTotal)}\n`;
+  m += `   🏠 Collection Fee: ${fmt(collectionFee)}\n`;
+  m += `   💵 Grand Total: ${fmt(grandTotal)}\n`;
+  m += `   💳 ${paymentMode} Paid: ${fmt(paid)}\n`;
+  m += `   ⏳ Due Amount: ${fmt(due > 0 ? due : 0)}\n`;
+  m += line + '\n';
+  m += '   🩸 SAMPLE STATUS\n';
+  m += '   🧫 Sample Type: Blood\n';
+  m += '   ⏳ Sample Status: Pending\n';
+  m += line + '\n';
+  m += '   📄 REPORT TRACKING\n';
+  m += '   ✅ Booking: Confirmed\n';
+  m += '   🔬 Testing: Pending\n';
+  m += `   📲 Delivery: ${reportRequest ? 'WhatsApp (PDF)' : 'Physical Copy'}\n`;
+  m += `   📥 Report Request: ${reportRequest ? 'Received' : 'Not Requested'}\n`;
+  m += line + '\n';
+  m += '   ☎️ CONTACT & SUPPORT\n';
+  m += `   📞 ${SUPPORT_NUMBERS}\n`;
+  m += '   📱 9931002450\n';
+  m += '   💬 https://wa.me/918709946177\n';
+  m += `   🌐 ${SITE_URL}\n`;
+  m += line + '\n';
+  m += '   🏥 RAJAN PATH LAB (RPL)\n';
+  m += '   🙏 Thank You for Choosing RPL\n';
+  m += '   SOLUTIONS FOR A HEALTHIER LIFE';
 
+  return m;
+}
+
+// ==================== COMMON VALIDATION ====================
+function validateBooking(){
+  const name = document.getElementById('name').value.trim();
+  if(!name){ alert('❌ Patient ka naam zaroori hai.'); return false; }
+  if(selectedTests.length === 0 && !document.getElementById('customTestName').value.trim()){
+    alert('❌ Kam se kam ek test select karein ya "Any other test" me naam likhein.'); return false;
+  }
+  return true;
+}
+
+// ==================== WHATSAPP ====================
+function sendWhatsApp(){
+  if(!validateBooking()) return;
+  const m = buildMessage();
   const url = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(m)}`;
   window.open(url, '_blank');
+}
+
+// ==================== DIRECT SMS ====================
+function sendSMS(){
+  if(!validateBooking()) return;
+  const m = buildMessage();
+
+  const isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent) ||
+                (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+
+  const url = isIOS
+    ? `sms:${SMS_NUMBER}&body=${encodeURIComponent(m)}`
+    : `sms:${SMS_NUMBER}?body=${encodeURIComponent(m)}`;
+
+  // Try direct navigation (opens native SMS app with pre-filled body)
+  window.location.href = url;
+
+  // Fallback info
+  setTimeout(function(){
+    console.log('SMS app open hone par message pehle se filled milega.');
+  }, 800);
 }
 
 // ==================== RESET / NEW BOOKING ====================
