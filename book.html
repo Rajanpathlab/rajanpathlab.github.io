@@ -5,7 +5,6 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Rajan Path Lab - Universal Booking</title>
 
-<!-- ============ LAB PHOTO PREVIEW (WHATSAPP / FACEBOOK / OG) ============ -->
 <meta property="og:title" content="Rajan Path Lab - Booking & Digital Report">
 <meta property="og:description" content="Trusted Diagnostics • Accurate Results • Digital Reports">
 <meta property="og:image" content="https://rajanpathlab.github.io/lab-photo.jpg">
@@ -20,26 +19,9 @@
 <script src="https://cdn.jsdelivr.net/npm/jsbarcode@3.11.6/dist/JsBarcode.all.min.js"></script>
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
-
 html,body{min-height:100%;}
-body{
-  font-family:'Poppins',sans-serif;
-  background:linear-gradient(160deg,#062b47 0%,#0a3f66 22%,#0F5B8C 48%,#1a7ab8 72%,#3fa0d8 100%);
-  background-attachment:fixed;
-  background-size:cover;
-  background-repeat:no-repeat;
-  color:#1a2c3e;
-  min-height:100vh;
-}
-body::before{
-  content:"";
-  position:fixed;
-  inset:0;
-  background:radial-gradient(circle at 20% 10%,rgba(255,255,255,0.12),transparent 55%),
-             radial-gradient(circle at 85% 80%,rgba(255,255,255,0.10),transparent 50%);
-  pointer-events:none;
-  z-index:0;
-}
+body{font-family:'Poppins',sans-serif;background:linear-gradient(160deg,#062b47 0%,#0a3f66 22%,#0F5B8C 48%,#1a7ab8 72%,#3fa0d8 100%);background-attachment:fixed;background-size:cover;background-repeat:no-repeat;color:#1a2c3e;min-height:100vh;}
+body::before{content:"";position:fixed;inset:0;background:radial-gradient(circle at 20% 10%,rgba(255,255,255,0.12),transparent 55%),radial-gradient(circle at 85% 80%,rgba(255,255,255,0.10),transparent 50%);pointer-events:none;z-index:0;}
 .hero{position:relative;z-index:1;background:linear-gradient(135deg,#062b47,#0F5B8C 70%,#1a7ab8);padding:35px 20px;text-align:center;color:white;box-shadow:0 8px 20px rgba(0,0,0,0.25)}
 .hero h1{font-family:'Playfair Display',serif;font-size:2.5rem;letter-spacing:-0.5px;margin-bottom:6px}
 .hero h2{font-weight:400;font-size:1rem;opacity:0.95;margin-bottom:10px}
@@ -72,6 +54,7 @@ input:focus,select:focus,textarea:focus{border-color:#0F5B8C;box-shadow:0 0 0 3p
 .test-row .add-btn:hover{background:#0a486e;transform:translateY(-1px)}
 .selected-tests{margin-top:12px}
 .test-badge{background:#eef2fa;padding:4px 10px;border-radius:40px;font-size:0.7rem;display:inline-flex;align-items:center;gap:6px;margin:3px 5px 3px 0}
+.test-badge.fasting-badge{background:#fff2e0}
 .remove-test{background:#ffe0e0;border:none;border-radius:50%;width:18px;height:18px;cursor:pointer;font-size:0.7rem;font-weight:bold;transition:0.1s}
 .remove-test:hover{background:#e74c3c;color:white}
 .price-summary{margin-top:10px;font-weight:700;font-size:0.85rem;background:#eef7f0;padding:6px 12px;border-radius:12px}
@@ -95,74 +78,113 @@ input:focus,select:focus,textarea:focus{border-color:#0F5B8C;box-shadow:0 0 0 3p
 .new-booking-btn:hover{background:#c9e0f2}
 .target-hint{font-size:0.7rem;margin-top:6px;padding:5px 10px;border-radius:10px;background:#fff5e8;color:#c0392b;font-weight:600;display:inline-block;}
 
+/* ============ FASTING WARNING ============ */
+.fasting-warning{background:#fff3cd;border:1.5px solid #f0ad4e;color:#856404;border-radius:12px;padding:10px 14px;margin:10px 0;font-size:0.78rem;font-weight:600;display:none;align-items:center;gap:10px;}
+.fasting-warning.show{display:flex;}
+
+/* ============ PRESCRIPTION UPLOAD ============ */
+.prescription-preview{margin-top:8px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.prescription-preview img{max-width:120px;max-height:120px;border-radius:10px;border:1.5px solid #dce8f2;box-shadow:0 3px 8px rgba(0,0,0,0.1)}
+.prescription-preview .file-name{font-size:0.72rem;color:#0F5B8C;font-weight:600;}
+
+/* ============ PRIMARY CONFIRM BUTTON ============ */
+.confirm-bill-btn{width:100%;border:none;padding:16px;border-radius:50px;background:linear-gradient(135deg,#16a34a,#15803d);color:white;font-size:1.05rem;font-weight:800;cursor:pointer;margin-top:18px;display:flex;align-items:center;justify-content:center;gap:10px;transition:0.2s;box-shadow:0 8px 22px rgba(22,163,74,0.4);letter-spacing:0.3px;}
+.confirm-bill-btn:hover{transform:translateY(-2px);background:linear-gradient(135deg,#15803d,#14532d);}
+
+/* ============ HISTORY BUTTON ============ */
+.history-btn{width:100%;border:none;padding:12px;border-radius:50px;background:#fff5e8;color:#c0392b;font-size:0.85rem;font-weight:700;cursor:pointer;margin-top:10px;display:flex;align-items:center;justify-content:center;gap:8px;transition:0.2s;border:1.5px dashed #c0392b;}
+.history-btn:hover{background:#ffe8d1;}
+
 /* ============ AUTO PAYMENT BARCODE / LOCKED QR ============ */
-.payment-lock-card{
-  background:linear-gradient(135deg,#eaf4fc,#f7fbff);
-  border:2px dashed #0F5B8C;
-  border-radius:18px;
-  padding:20px 16px 16px;
-  margin:10px 0 18px;
-  display:flex;
-  gap:16px;
-  flex-wrap:wrap;
-  align-items:center;
-  justify-content:center;
-  position:relative;
-}
-.payment-lock-card .lock-badge{
-  position:absolute;
-  top:-11px; left:14px;
-  background:#0F5B8C;
-  color:#fff;
-  font-size:0.62rem;
-  font-weight:700;
-  padding:4px 12px;
-  border-radius:20px;
-  letter-spacing:0.6px;
-  display:inline-flex;
-  align-items:center;
-  gap:6px;
-  box-shadow:0 3px 8px rgba(15,91,140,0.35);
-}
-.payment-lock-card .qr-box{
-  background:#fff;
-  border-radius:14px;
-  padding:12px;
-  box-shadow:0 4px 12px rgba(15,91,140,0.15);
-  text-align:center;
-}
+.payment-lock-card{background:linear-gradient(135deg,#eaf4fc,#f7fbff);border:2px dashed #0F5B8C;border-radius:18px;padding:20px 16px 16px;margin:10px 0 18px;display:flex;gap:16px;flex-wrap:wrap;align-items:center;justify-content:center;position:relative;}
+.payment-lock-card .lock-badge{position:absolute;top:-11px;left:14px;background:#0F5B8C;color:#fff;font-size:0.62rem;font-weight:700;padding:4px 12px;border-radius:20px;letter-spacing:0.6px;display:inline-flex;align-items:center;gap:6px;box-shadow:0 3px 8px rgba(15,91,140,0.35);}
+.payment-lock-card .qr-box{background:#fff;border-radius:14px;padding:12px;box-shadow:0 4px 12px rgba(15,91,140,0.15);text-align:center;}
 #paymentQR{display:flex;justify-content:center;align-items:center;min-width:180px;min-height:180px;}
-.payment-lock-card .qr-amount-label{
-  font-size:0.68rem;color:#0F5B8C;font-weight:700;margin-top:6px;
-}
-.payment-lock-card .barcode-box{
-  background:#fff;
-  border-radius:14px;
-  padding:12px;
-  box-shadow:0 4px 12px rgba(15,91,140,0.15);
-  text-align:center;
-  min-width:280px;
-  flex:1;
-  max-width:340px;
-}
+.payment-lock-card .qr-amount-label{font-size:0.68rem;color:#0F5B8C;font-weight:700;margin-top:6px;}
+.payment-lock-card .barcode-box{background:#fff;border-radius:14px;padding:12px;box-shadow:0 4px 12px rgba(15,91,140,0.15);text-align:center;min-width:280px;flex:1;max-width:340px;}
 #amountBarcode{display:block;margin:0 auto;max-width:100%;height:70px;}
-.payment-lock-card .barcode-title{
-  font-size:0.7rem;font-weight:700;color:#0F5B8C;margin-bottom:8px;
-  display:flex;align-items:center;justify-content:center;gap:6px;
-}
-.lock-amount-pill{
-  display:inline-block;
-  background:#e8f5e9;
-  color:#2e7d32;
-  font-weight:700;
-  font-size:0.75rem;
-  padding:4px 12px;
-  border-radius:20px;
-  margin-top:6px;
-  border:1px solid #a5d6a7;
-}
-.payment-lock-card .barcode-note{
-  font-size:0.6rem;color:#6c8db0;margin-top:6px;line-height:1.4;
+.payment-lock-card .barcode-title{font-size:0.7rem;font-weight:700;color:#0F5B8C;margin-bottom:8px;display:flex;align-items:center;justify-content:center;gap:6px;}
+.lock-amount-pill{display:inline-block;background:#e8f5e9;color:#2e7d32;font-weight:700;font-size:0.75rem;padding:4px 12px;border-radius:20px;margin-top:6px;border:1px solid #a5d6a7;}
+.payment-lock-card .barcode-note{font-size:0.6rem;color:#6c8db0;margin-top:6px;line-height:1.4;}
+
+/* ============ BILL MODAL ============ */
+.modal-overlay{position:fixed;inset:0;background:rgba(6,43,71,0.85);backdrop-filter:blur(4px);display:none;align-items:flex-start;justify-content:center;z-index:9999;padding:20px;overflow-y:auto;}
+.modal-overlay.active{display:flex;}
+.modal-content{background:#fff;border-radius:20px;max-width:820px;width:100%;padding:24px;box-shadow:0 25px 60px rgba(0,0,0,0.5);position:relative;margin:20px auto;}
+.modal-close{position:absolute;top:12px;right:12px;background:#ffe0e0;border:none;border-radius:50%;width:36px;height:36px;cursor:pointer;font-size:1rem;font-weight:bold;color:#c0392b;transition:0.15s;}
+.modal-close:hover{background:#e74c3c;color:#fff;}
+.modal-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px;}
+.modal-actions button{flex:1;min-width:130px;padding:12px 14px;border:none;border-radius:40px;font-size:0.85rem;font-weight:700;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px;transition:0.2s;}
+.modal-actions .btn-print{background:#0F5B8C;color:#fff;}
+.modal-actions .btn-print:hover{background:#0a486e;}
+.modal-actions .btn-wa{background:#25D366;color:#fff;}
+.modal-actions .btn-wa:hover{background:#1da859;}
+.modal-actions .btn-sms{background:#2563eb;color:#fff;}
+.modal-actions .btn-sms:hover{background:#1d4ed8;}
+.modal-actions .btn-close{background:#e2edf7;color:#0F5B8C;}
+.modal-actions .btn-close:hover{background:#c9e0f2;}
+
+/* Bill Print Area */
+.bill-print{background:#fff;padding:20px 24px;color:#111;font-family:'Poppins',sans-serif;}
+.bill-header{display:flex;justify-content:space-between;align-items:flex-start;border-bottom:3px solid #0F5B8C;padding-bottom:12px;margin-bottom:14px;flex-wrap:wrap;gap:10px;}
+.bill-header .lab-name{font-family:'Playfair Display',serif;font-size:1.8rem;color:#0F5B8C;font-weight:800;letter-spacing:-0.5px;}
+.bill-header .lab-tagline{font-size:0.7rem;color:#5c7fa3;font-weight:500;margin-top:2px;}
+.bill-header .lab-contact{font-size:0.72rem;color:#333;line-height:1.6;text-align:right;}
+.bill-header .lab-contact b{color:#0F5B8C;}
+.bill-title-bar{background:linear-gradient(90deg,#0F5B8C,#1a7ab8);color:#fff;padding:8px 14px;border-radius:10px;display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;font-size:0.82rem;font-weight:700;}
+.bill-info-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:14px;}
+.bill-info-box{background:#f7fbff;border:1px solid #dce8f2;border-radius:10px;padding:10px 12px;}
+.bill-info-box .box-title{font-size:0.68rem;text-transform:uppercase;letter-spacing:0.7px;color:#5c7fa3;font-weight:700;margin-bottom:6px;border-bottom:1px dashed #c9dcf0;padding-bottom:4px;}
+.bill-info-box .info-line{font-size:0.78rem;color:#1a2c3e;line-height:1.7;}
+.bill-info-box .info-line b{color:#0F5B8C;}
+.bill-table{width:100%;border-collapse:collapse;margin:10px 0 14px;font-size:0.78rem;}
+.bill-table thead{background:#0F5B8C;color:#fff;}
+.bill-table th{padding:8px 10px;text-align:left;font-weight:700;font-size:0.72rem;letter-spacing:0.5px;}
+.bill-table th:nth-child(1){width:44px;text-align:center;}
+.bill-table th:nth-child(3){text-align:right;}
+.bill-table td{padding:8px 10px;border-bottom:1px solid #eef2f7;color:#1a2c3e;}
+.bill-table td:nth-child(1){text-align:center;color:#8ba9c9;font-weight:600;}
+.bill-table td:nth-child(3){text-align:right;font-weight:700;color:#0a4b6e;}
+.bill-table tbody tr:nth-child(even){background:#f9fcff;}
+.bill-totals{margin-left:auto;width:min(320px,100%);font-size:0.82rem;}
+.bill-totals .t-row{display:flex;justify-content:space-between;padding:5px 0;border-bottom:1px dashed #e2edf7;}
+.bill-totals .t-row.grand{border-top:2.5px solid #0F5B8C;border-bottom:2.5px solid #0F5B8C;font-size:1rem;font-weight:800;color:#c0392b;padding:9px 0;margin-top:5px;}
+.bill-totals .t-row.due{background:#fff5e8;padding:7px 10px;border-radius:8px;margin-top:6px;font-weight:800;color:#c0392b;border:none;}
+.bill-totals .t-row.paid{color:#0f6b44;font-weight:700;}
+.bill-codes{display:flex;gap:20px;align-items:center;justify-content:space-between;margin-top:16px;padding-top:14px;border-top:2px dashed #c9dcf0;flex-wrap:wrap;}
+.bill-codes .qr-wrap{text-align:center;padding:8px;background:#f7fbff;border-radius:12px;border:1px solid #dce8f2;}
+.bill-codes .qr-wrap #billQR{display:flex;justify-content:center;align-items:center;min-width:130px;min-height:130px;}
+.bill-codes .qr-wrap .qr-cap{font-size:0.65rem;color:#0F5B8C;font-weight:700;margin-top:4px;}
+.bill-codes .barcode-wrap{flex:1;text-align:center;padding:8px;background:#f7fbff;border-radius:12px;border:1px solid #dce8f2;min-width:240px;}
+.bill-codes #billBarcode{display:block;margin:0 auto;max-width:100%;height:56px;}
+.bill-codes .bc-cap{font-size:0.65rem;color:#0F5B8C;font-weight:700;margin-top:4px;}
+.bill-footer{margin-top:16px;padding-top:12px;border-top:1px solid #e2edf7;text-align:center;font-size:0.72rem;color:#5c7fa3;line-height:1.7;}
+.bill-footer .thanks{font-family:'Playfair Display',serif;font-size:1rem;color:#0F5B8C;font-weight:700;margin-bottom:2px;}
+.bill-footer .fasting-note{display:inline-block;background:#fff3cd;color:#856404;padding:4px 10px;border-radius:20px;font-size:0.68rem;font-weight:700;margin:6px 0;}
+
+/* ============ HISTORY MODAL ============ */
+.history-list{max-height:60vh;overflow-y:auto;padding:4px;}
+.history-item{background:#f7fbff;border:1px solid #dce8f2;border-radius:12px;padding:12px 14px;margin-bottom:10px;cursor:pointer;transition:0.15s;}
+.history-item:hover{background:#eaf4fc;border-color:#0F5B8C;transform:translateX(2px);}
+.history-item .h-top{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px;margin-bottom:4px;}
+.history-item .h-id{font-weight:800;color:#0F5B8C;font-size:0.82rem;}
+.history-item .h-amount{font-weight:800;color:#c0392b;font-size:0.95rem;}
+.history-item .h-name{font-weight:600;font-size:0.82rem;color:#1a2c3e;}
+.history-item .h-meta{font-size:0.68rem;color:#6c8db0;margin-top:3px;}
+.history-item .h-badge{display:inline-block;background:#e8f5e9;color:#2e7d32;font-size:0.6rem;padding:2px 8px;border-radius:20px;font-weight:700;margin-left:6px;}
+.history-item .h-badge.due{background:#fff5e8;color:#c0392b;}
+.history-empty{text-align:center;color:#8ba9c9;padding:30px;font-size:0.85rem;}
+
+/* ============ PRINT STYLES ============ */
+@media print{
+  body * { visibility: hidden !important; }
+  body.printing-bill #billModal, body.printing-bill #billModal * { visibility: visible !important; }
+  body.printing-bill #billModal { position: fixed; inset: 0; background: #fff !important; padding: 0 !important; overflow: visible !important; }
+  body.printing-bill #billModal .modal-content { box-shadow: none !important; padding: 0 !important; max-width: 100% !important; border-radius: 0 !important; }
+  body.printing-bill .modal-actions, body.printing-bill .modal-close { display: none !important; }
+  body.printing-bill .bill-print { padding: 0 !important; }
+  @page { size: A4; margin: 10mm; }
+  body { background: #fff !important; }
 }
 
 @media (max-width:900px){
@@ -173,12 +195,17 @@ input:focus,select:focus,textarea:focus{border-color:#0F5B8C;box-shadow:0 0 0 3p
   .test-row{flex-direction:column}
   .test-row .add-btn{width:100%}
   .payment-row{grid-template-columns:1fr}
+  .bill-info-grid{grid-template-columns:1fr}
 }
 @media (max-width:600px){
   .payment-lock-card{flex-direction:column;padding-top:22px;}
   .payment-lock-card .barcode-box{min-width:100%;max-width:100%;}
   #paymentQR{min-width:150px;min-height:150px;}
   #amountBarcode{width:100%;}
+  .modal-content{padding:16px;}
+  .bill-print{padding:12px;}
+  .bill-header .lab-name{font-size:1.4rem;}
+  .bill-codes{flex-direction:column;}
 }
 @media (min-width:901px){.qr-float{width:140px}}
 </style>
@@ -188,7 +215,7 @@ input:focus,select:focus,textarea:focus{border-color:#0F5B8C;box-shadow:0 0 0 3p
 <section class="hero">
   <h1>🔬 RAJAN PATH LAB</h1>
   <h2>Trusted Diagnostics • Accurate Results • Digital Reports</h2>
-  <p>⏰ Live Auto Time | Mobile Optional | Instant Booking | WhatsApp + Direct SMS | 🔒 Auto Amount Barcode</p>
+  <p>⏰ Live Auto Time | Mobile Optional | Instant Booking | 🔒 Auto Amount Barcode | 📄 Bill Generation | 💾 History</p>
 </section>
 
 <div class="container">
@@ -214,9 +241,22 @@ input:focus,select:focus,textarea:focus{border-color:#0F5B8C;box-shadow:0 0 0 3p
           <input type="number" id="age" placeholder="Age">
         </div>
         <div class="form-group">
+          <label>Gender</label>
+          <select id="gender">
+            <option value="">-- Select --</option>
+            <option value="Male">Male</option>
+            <option value="Female">Female</option>
+            <option value="Other">Other</option>
+          </select>
+        </div>
+        <div class="form-group">
           <label>Mobile Number <span class="optional-badge">Optional</span></label>
           <input type="tel" id="mobile" placeholder="9876543210 (can be left empty)">
           <div id="messageTargetHint" class="target-hint">📤 Message lab number <b>8709946177</b> par jayega</div>
+        </div>
+        <div class="form-group">
+          <label>Email <span class="optional-badge">Optional</span></label>
+          <input type="email" id="email" placeholder="patient@example.com">
         </div>
         <div class="form-group">
           <label>Address</label>
@@ -242,6 +282,11 @@ input:focus,select:focus,textarea:focus{border-color:#0F5B8C;box-shadow:0 0 0 3p
         <div class="form-group" style="margin-top:10px;">
           <label>📝 Any other test (not in list)</label>
           <input type="text" id="customTestName" placeholder="e.g., Vitamin D, Allergy Panel">
+        </div>
+
+        <div id="fastingWarning" class="fasting-warning">
+          <i class="fas fa-exclamation-triangle fa-lg"></i>
+          <span>⚠️ <b>Fasting Required:</b> Selected tests me se kuch tests ke liye 8-10 hours fasting zaroori hai. Patient ko pehle se bata dein.</span>
         </div>
       </div>
 
@@ -278,6 +323,12 @@ input:focus,select:focus,textarea:focus{border-color:#0F5B8C;box-shadow:0 0 0 3p
         </div>
       </div>
 
+      <div class="section-title"><i class="fas fa-file-medical"></i> Doctor Prescription <span class="optional-badge">Optional</span></div>
+      <div class="form-group">
+        <input type="file" id="prescriptionFile" accept="image/*" style="padding:8px;">
+        <div id="prescriptionPreview" class="prescription-preview"></div>
+      </div>
+
       <div class="section-title"><i class="fas fa-rupee-sign"></i> Payment Summary</div>
       <div class="payment-row">
         <div class="form-group">
@@ -289,7 +340,12 @@ input:focus,select:focus,textarea:focus{border-color:#0F5B8C;box-shadow:0 0 0 3p
           <input type="text" id="collectionChargeDisplay" readonly style="background:#eef7f0;font-weight:700;color:#0f6b44;" value="₹0">
         </div>
         <div class="form-group">
-          <label>🧾 Grand Total</label>
+          <label>🎁 Discount (₹) <span class="optional-badge">Optional</span></label>
+          <input type="number" id="discount" placeholder="0" value="0" step="1" min="0">
+          <div class="payment-hint"><i class="fas fa-magic"></i> Doctor referral / offer discount</div>
+        </div>
+        <div class="form-group">
+          <label>🧾 Grand Total (After Discount)</label>
           <input type="text" id="grandTotalDisplay" readonly style="background:#fff5e8;font-weight:800;color:#c0392b;font-size:1rem;">
         </div>
         <div class="form-group">
@@ -316,7 +372,6 @@ input:focus,select:focus,textarea:focus{border-color:#0F5B8C;box-shadow:0 0 0 3p
         </div>
       </div>
 
-      <!-- ============ AUTO PAYMENT BARCODE / LOCKED QR ============ -->
       <div class="section-title"><i class="fas fa-lock"></i> Auto Payment Barcode (Amount Locked)</div>
       <div class="payment-lock-card">
         <div class="lock-badge"><i class="fas fa-lock"></i> AUTO GENERATED</div>
@@ -343,30 +398,60 @@ input:focus,select:focus,textarea:focus{border-color:#0F5B8C;box-shadow:0 0 0 3p
         </label>
       </div>
 
-      <!-- ============ WHATSAPP BUTTON ============ -->
-      <button type="button" class="whatsapp-btn" onclick="sendWhatsApp()">
-        <i class="fab fa-whatsapp fa-lg"></i> 📄 Send Booking & Lab Photo
+      <!-- ============ PRIMARY: CONFIRM & GENERATE BILL ============ -->
+      <button type="button" class="confirm-bill-btn" onclick="confirmAndGenerateBill()">
+        <i class="fas fa-check-circle fa-lg"></i> ✅ Confirm Booking & Generate Bill
       </button>
 
-      <!-- ============ DIRECT SMS BUTTON ============ -->
+      <!-- ============ WHATSAPP / SMS QUICK SEND ============ -->
+      <button type="button" class="whatsapp-btn" onclick="sendWhatsApp()">
+        <i class="fab fa-whatsapp fa-lg"></i> 📄 Send Booking & Lab Photo (WhatsApp)
+      </button>
       <button type="button" class="sms-btn" onclick="sendSMS()">
         <i class="fas fa-comment-sms fa-lg"></i> 📩 Send Direct SMS Booking
       </button>
-      <div class="sms-note"><i class="fas fa-info-circle"></i> Agar mobile number diya hai to message patient ke number par jayega; warna lab (8709946177) par</div>
+
+      <!-- ============ HISTORY ============ -->
+      <button type="button" class="history-btn" onclick="openHistory()">
+        <i class="fas fa-history"></i> 📜 Booking History (View / Reprint Old Bills)
+      </button>
 
       <button type="button" class="new-booking-btn" onclick="resetBooking()">
         <i class="fas fa-plus-circle"></i> New Booking / Naya Patient
       </button>
 
       <div class="reset-note">
-        <i class="fas fa-sync-alt"></i> Live time auto-updates with Seconds & AM/PM | Mobile optional | 65+ Tests Available
+        <i class="fas fa-sync-alt"></i> Live time auto-updates | Mobile optional | 65+ Tests | Bill generation + History enabled
       </div>
     </form>
   </div>
 </div>
 
+<!-- ============ BILL MODAL ============ -->
+<div class="modal-overlay" id="billModal">
+  <div class="modal-content">
+    <button class="modal-close" onclick="closeBillModal()">✕</button>
+    <div id="billContent" class="bill-print"></div>
+    <div class="modal-actions">
+      <button class="btn-print" onclick="printBill()"><i class="fas fa-print"></i> Print Bill</button>
+      <button class="btn-wa" onclick="sendBillWhatsApp()"><i class="fab fa-whatsapp"></i> WhatsApp</button>
+      <button class="btn-sms" onclick="sendBillSMS()"><i class="fas fa-comment-sms"></i> SMS</button>
+      <button class="btn-close" onclick="closeBillModal()"><i class="fas fa-times"></i> Close</button>
+    </div>
+  </div>
+</div>
+
+<!-- ============ HISTORY MODAL ============ -->
+<div class="modal-overlay" id="historyModal">
+  <div class="modal-content">
+    <button class="modal-close" onclick="closeHistory()">✕</button>
+    <div class="section-title" style="margin-top:0;"><i class="fas fa-history"></i> Booking History</div>
+    <div class="history-list" id="historyList"></div>
+  </div>
+</div>
+
 <script>
-// ==================== DOCTOR MASTER LIST (27 DOCTORS) ====================
+// ==================== DOCTOR MASTER LIST ====================
 const doctorMasterList = [
   "PRAWESH MEHTA","PARSHNATH MEHTA","DHARMENDRA MEHTA","JITENDRA KR MEHTA",
   "CHHOTU GUPTA","SUNIL KUMAR","KIRAN VERMA","SUNIL ANAND",
@@ -377,7 +462,7 @@ const doctorMasterList = [
   "SAPHIK ANSARI","DILIP KR RAM"
 ];
 
-// ==================== TEST DATABASE (65 TESTS) ====================
+// ==================== TEST DATABASE ====================
 const testsData = [
   {sno:1,name:"LIVER FUNCTION TEST",price:600,volume:"3-4 ml Fasting serum (8-10 hrs)",vial:"Gold SST",vialColour:"Gold",colourHex:"#D4AF37",desc:"Evaluates liver enzymes, proteins, bilirubin."},
   {sno:2,name:"KIDNEY FUNCTION TEST (Fasting)",price:600,volume:"2-3 ml Fasting serum",vial:"Red top / Gold SST",vialColour:"Gold / Red",colourHex:"#D4AF37,#E34234",desc:"Urea, Creatinine, Uric acid – renal health."},
@@ -448,6 +533,9 @@ const testsData = [
 
 // ==================== STATE & CONFIG ====================
 let selectedTests = [];
+let prescriptionFile = null;
+let currentBillData = null;
+let currentBookingId = makeBookingId();
 const COLLECTION_FEE = 50;
 const LAB_NUMBER = "918709946177";
 const SITE_URL = "https://rajanpathlab.github.io/";
@@ -456,11 +544,16 @@ const LAB_PHOTO_LOCAL = "lab-photo.jpg";
 const SUPPORT_NUMBERS = "8709946177 | 8102788145";
 const UPI_ID = "8709946177@okbizaxis";
 const UPI_NAME = "Rajan Path Lab";
-
-let currentBookingId = makeBookingId();
+const HISTORY_KEY = 'rpl_bookings_history';
 
 // ==================== HELPERS ====================
 function fmt(n){ return '₹' + Number(n || 0).toLocaleString('en-IN'); }
+
+function isFastingTest(name){
+  const n = name.toUpperCase();
+  const keywords = ['FASTING','LIPID','LIVER FUNCTION','KIDNEY FUNCTION','SUGAR','GLUCOSE','TRIGLYCER','URIC ACID','IRON','TIBC','FERRITIN','VITAMIN D','VITAMIN B12','CHOLESTEROL','HDL','LDL','VLDL','BILIRUBIN','GAMMA GT','SGOT','SGPT'];
+  return keywords.some(k => n.includes(k));
+}
 
 function fillDoctorDropdown(){
   const sel = document.getElementById('refbySelect');
@@ -532,12 +625,20 @@ function renderSelectedTests(){
     list.innerHTML = '<small style="color:#8ba9c9;">Abhi koi test select nahi kiya.</small>';
     return;
   }
-  list.innerHTML = selectedTests.map(t =>
-    `<span class="test-badge">
-      <b>${t.name}</b> — ₹${t.price}
+  list.innerHTML = selectedTests.map(t => {
+    const fast = isFastingTest(t.name);
+    return `<span class="test-badge ${fast ? 'fasting-badge' : ''}">
+      <b>${t.name}</b> — ₹${t.price}${fast ? ' <i class="fas fa-clock" title="Fasting Required" style="color:#d97706;"></i>' : ''}
       <button type="button" class="remove-test" onclick="removeTest('${t.name.replace(/'/g,"\\'")}')">×</button>
-    </span>`
-  ).join('');
+    </span>`;
+  }).join('');
+}
+
+// ==================== FASTING WARNING ====================
+function updateFastingWarning(){
+  const has = selectedTests.some(t => isFastingTest(t.name));
+  const warn = document.getElementById('fastingWarning');
+  if(warn) warn.classList.toggle('show', has);
 }
 
 // ==================== COLLECTION & PAYMENT ====================
@@ -569,20 +670,22 @@ function calculateTotals(){
   const testTotal = selectedTests.reduce((s,t) => s + t.price, 0);
   const collectionType = getCollectionType();
   const collectionFee = collectionType === 'home' ? COLLECTION_FEE : 0;
-  const grandTotal = testTotal + collectionFee;
+  const discount = Math.max(0, parseFloat(document.getElementById('discount').value) || 0);
+  const grandTotal = Math.max(0, testTotal + collectionFee - discount);
   const paid = parseFloat(document.getElementById('paid').value) || 0;
-  const due = grandTotal - paid;
+  const due = Math.max(0, grandTotal - paid);
 
   document.getElementById('totalDisplay').value = fmt(testTotal);
   document.getElementById('totalPriceSpan').textContent = '💰 Total Test Value: ' + fmt(testTotal);
   document.getElementById('collectionChargeDisplay').value = collectionType === 'home' ? fmt(COLLECTION_FEE) : '₹0 (Free)';
   document.getElementById('grandTotalDisplay').value = fmt(grandTotal);
-  document.getElementById('due').value = due > 0 ? due : 0;
+  document.getElementById('due').value = due;
 
-  // Auto-generate locked QR + barcode for the grand total
-  refreshPaymentCodes(grandTotal);
+  updateFastingWarning();
+  refreshPaymentCodes(grandTotal, due, paid);
 }
 document.getElementById('paid').addEventListener('input', calculateTotals);
+document.getElementById('discount').addEventListener('input', calculateTotals);
 
 // ==================== LIVE TIME ====================
 function updateLiveTime(){
@@ -594,6 +697,20 @@ function updateLiveTime(){
 }
 setInterval(updateLiveTime, 1000);
 updateLiveTime();
+
+// ==================== PRESCRIPTION UPLOAD ====================
+document.getElementById('prescriptionFile').addEventListener('change', function(e){
+  const file = e.target.files[0];
+  const preview = document.getElementById('prescriptionPreview');
+  if(!file){ prescriptionFile = null; preview.innerHTML = ''; return; }
+  prescriptionFile = file;
+  const reader = new FileReader();
+  reader.onload = function(ev){
+    preview.innerHTML = `<img src="${ev.target.result}" alt="Prescription">
+      <div class="file-name">📎 ${file.name}<br><small>${(file.size/1024).toFixed(1)} KB</small></div>`;
+  };
+  reader.readAsDataURL(file);
+});
 
 // ==================== REFERRAL & DATE & ID ====================
 function getReferredBy(){
@@ -622,7 +739,7 @@ function makeBookingId(){
   return 'RPL-' + d.getFullYear() + String(d.getMonth()+1).padStart(2,'0') + String(d.getDate()).padStart(2,'0') + '-' + String(Math.floor(1000 + Math.random()*9000));
 }
 
-// ==================== UPI URI BUILDER ====================
+// ==================== UPI URI ====================
 function buildUpiUri(amount){
   let uri = `upi://pay?pa=${encodeURIComponent(UPI_ID)}&pn=${encodeURIComponent(UPI_NAME)}&cu=INR`;
   if(amount > 0){
@@ -649,59 +766,55 @@ function renderQR(containerId, amount, size){
   });
 }
 
-// ==================== AUTO PAYMENT BARCODE ====================
-function renderAmountBarcode(amount){
-  const bcEl = document.getElementById('amountBarcode');
-  if(!bcEl) return;
-  if(amount <= 0 || typeof JsBarcode === 'undefined'){
-    bcEl.style.display = 'none';
-    return;
-  }
-  bcEl.style.display = 'block';
-  const amountInt = Math.round(amount);
-  const shortId = currentBookingId.split('-').pop();
-  const codeVal = 'RPL-' + amountInt + '-' + shortId;
+// ==================== BARCODE RENDERER ====================
+function renderBarcodeToSVG(svgId, codeVal, height){
+  const el = document.getElementById(svgId);
+  if(!el || typeof JsBarcode === 'undefined' || !codeVal) return;
   try {
-    JsBarcode(bcEl, codeVal, {
+    el.style.display = 'block';
+    JsBarcode(el, codeVal, {
       format: 'CODE128',
-      width: 2.2,
-      height: 60,
+      width: 2,
+      height: height || 60,
       displayValue: true,
-      fontSize: 13,
-      textMargin: 5,
-      margin: 8,
+      fontSize: 12,
+      textMargin: 4,
+      margin: 6,
       background: '#ffffff',
       lineColor: '#0a3f66'
     });
-  } catch(e){
-    console.warn('Barcode error:', e);
-    bcEl.style.display = 'none';
-  }
+  } catch(e){ console.warn('Barcode error:', e); el.style.display = 'none'; }
 }
 
-// ==================== MASTER REFRESH (QR + BARCODE + LABELS) ====================
-function refreshPaymentCodes(grandTotal){
-  const amount = Number(grandTotal) || 0;
+// ==================== MASTER REFRESH (form QR + barcode) ====================
+function refreshPaymentCodes(grandTotal, due, paid){
+  const qrAmount = (due > 0) ? due : grandTotal;
 
-  // Small QR in the top-right float card (with locked amount)
-  renderQR('qrcode', amount, 85);
+  renderQR('qrcode', qrAmount, 85);
+  renderQR('paymentQR', qrAmount, 180);
 
-  // Big QR in the payment lock card
-  renderQR('paymentQR', amount, 180);
+  const shortId = currentBookingId.split('-').pop();
+  const bcVal = 'RPL-' + Math.round(grandTotal) + '-' + shortId;
+  renderBarcodeToSVG('amountBarcode', bcVal, 60);
 
-  // Code128 amount barcode
-  renderAmountBarcode(amount);
-
-  // Labels
   const lockLabel = document.getElementById('lockAmountLabel');
   if(lockLabel){
-    lockLabel.textContent = amount > 0 ? ('🔒 ₹' + amount + ' — Locked') : 'Waiting for tests...';
+    if(grandTotal <= 0){
+      lockLabel.textContent = 'Waiting for tests...';
+    } else if(due > 0 && paid > 0){
+      lockLabel.textContent = '🔒 Due ₹' + due + ' (Bill: ₹' + grandTotal + ')';
+    } else if(due > 0){
+      lockLabel.textContent = '🔒 ₹' + grandTotal + ' — Locked';
+    } else {
+      lockLabel.textContent = '✅ Fully Paid — ₹' + grandTotal;
+    }
   }
-  const qrAmountNote = document.getElementById('qrAmountNote');
-  if(qrAmountNote){
-    qrAmountNote.textContent = amount > 0
-      ? ('Amount ₹' + amount + ' auto-filled in UPI app')
-      : 'No amount yet';
+  const qrNote = document.getElementById('qrAmountNote');
+  if(qrNote){
+    if(qrAmount <= 0) qrNote.textContent = 'No amount yet';
+    else if(due > 0 && paid > 0) qrNote.textContent = 'Pay remaining ₹' + due;
+    else if(due > 0) qrNote.textContent = 'Amount ₹' + grandTotal + ' auto-filled in UPI app';
+    else qrNote.textContent = 'Paid ✓ — Reference QR';
   }
 }
 
@@ -727,39 +840,262 @@ function updateTargetHint(){
   if(!hint) return;
   if(!raw){
     hint.innerHTML = '📤 Message lab number <b>8709946177</b> par jayega';
-    hint.style.background = '#fff5e8';
-    hint.style.color = '#c0392b';
+    hint.style.background = '#fff5e8'; hint.style.color = '#c0392b';
   } else if(digits.length < 10){
     hint.innerHTML = '⚠️ Mobile adhura hai (10 digits chahiye) — message lab number par jayega';
-    hint.style.background = '#fff5e8';
-    hint.style.color = '#c0392b';
+    hint.style.background = '#fff5e8'; hint.style.color = '#c0392b';
   } else {
     const t = getMessageTarget();
     hint.innerHTML = '✅ Message patient ke number <b>+' + t.number + '</b> par jayega';
-    hint.style.background = '#e8f5e9';
-    hint.style.color = '#2e7d32';
+    hint.style.background = '#e8f5e9'; hint.style.color = '#2e7d32';
   }
 }
 
-// ==================== MESSAGE BUILDER ====================
-function buildMessage(targetType){
-  const target = targetType || getMessageTarget().type;
-  const name = document.getElementById('name').value.trim();
-  const age = document.getElementById('age').value.trim() || 'N/A';
-  const mobile = document.getElementById('mobile').value.trim() || 'N/A';
-  const address = document.getElementById('address').value.trim() || 'N/A';
-  const referredBy = getReferredBy();
-  const customTest = document.getElementById('customTestName').value.trim();
-  const collectionType = getCollectionType();
-  const paymentMode = getPaymentMode();
+// ==================== COLLECT BILL DATA ====================
+function collectBillData(){
   const testTotal = selectedTests.reduce((s,t) => s + t.price, 0);
+  const collectionType = getCollectionType();
   const collectionFee = collectionType === 'home' ? COLLECTION_FEE : 0;
-  const grandTotal = testTotal + collectionFee;
+  const discount = Math.max(0, parseFloat(document.getElementById('discount').value) || 0);
+  const grandTotal = Math.max(0, testTotal + collectionFee - discount);
   const paid = parseFloat(document.getElementById('paid').value) || 0;
-  const due = grandTotal - paid;
-  const reportRequest = document.getElementById('reportRequest').checked;
-  const bookingId = currentBookingId;
-  const dtFormatted = formatBookingDate();
+  const due = Math.max(0, grandTotal - paid);
+  const fasting = selectedTests.some(t => isFastingTest(t.name));
+
+  return {
+    id: currentBookingId,
+    timestamp: Date.now(),
+    dateFormatted: formatBookingDate(),
+    name: document.getElementById('name').value.trim(),
+    age: document.getElementById('age').value.trim() || 'N/A',
+    gender: document.getElementById('gender').value || 'N/A',
+    mobile: document.getElementById('mobile').value.trim() || 'N/A',
+    email: document.getElementById('email').value.trim() || 'N/A',
+    address: document.getElementById('address').value.trim() || 'N/A',
+    referredBy: getReferredBy(),
+    customTest: document.getElementById('customTestName').value.trim(),
+    tests: selectedTests.map(t => ({name: t.name, price: t.price})),
+    collectionType: collectionType,
+    collectionFee: collectionFee,
+    testTotal: testTotal,
+    discount: discount,
+    grandTotal: grandTotal,
+    paymentMode: getPaymentMode(),
+    paid: paid,
+    due: due,
+    reportRequest: document.getElementById('reportRequest').checked,
+    fasting: fasting,
+    hasPrescription: !!prescriptionFile
+  };
+}
+
+// ==================== HISTORY STORAGE ====================
+function saveToHistory(bill){
+  try {
+    const hist = JSON.parse(localStorage.getItem(HISTORY_KEY) || '[]');
+    const idx = hist.findIndex(b => b.id === bill.id);
+    if(idx >= 0) hist[idx] = bill;
+    else hist.unshift(bill);
+    if(hist.length > 200) hist.length = 200;
+    localStorage.setItem(HISTORY_KEY, JSON.stringify(hist));
+  } catch(e){ console.warn('History save error:', e); }
+}
+
+function getHistory(){
+  try { return JSON.parse(localStorage.getItem(HISTORY_KEY) || '[]'); }
+  catch(e){ return []; }
+}
+
+// ==================== CONFIRM & GENERATE BILL ====================
+function confirmAndGenerateBill(){
+  if(!validateBooking()) return;
+
+  const bill = collectBillData();
+  if(bill.grandTotal <= 0){
+    if(!confirm('Grand Total ₹0 hai. Kya aap phir bhi bill generate karna chahte hain?')) return;
+  }
+  if(bill.paid > bill.grandTotal){
+    if(!confirm('Paid amount (' + fmt(bill.paid) + ') bill total (' + fmt(bill.grandTotal) + ') se zyada hai. Continue?')) return;
+  }
+
+  currentBillData = bill;
+  saveToHistory(bill);
+  showBillModal(bill);
+}
+
+// ==================== BILL MODAL ====================
+function showBillModal(bill){
+  const testsRows = bill.tests.map((t, i) =>
+    `<tr><td>${i+1}</td><td>${t.name}${isFastingTest(t.name) ? ' <span style="color:#d97706;font-size:0.68rem;">(Fasting)</span>' : ''}</td><td>${fmt(t.price)}</td></tr>`
+  ).join('');
+
+  const customRow = bill.customTest
+    ? `<tr><td>${bill.tests.length + 1}</td><td>${bill.customTest} <span style="color:#8ba9c9;font-size:0.68rem;">(price on confirmation)</span></td><td>—</td></tr>`
+    : '';
+
+  const discountRow = bill.discount > 0
+    ? `<div class="t-row"><span>🎁 Discount</span><span style="color:#0f6b44;">− ${fmt(bill.discount)}</span></div>`
+    : '';
+
+  const collectionRow = bill.collectionFee > 0
+    ? `<div class="t-row"><span>🏠 Home Collection</span><span>+ ${fmt(bill.collectionFee)}</span></div>`
+    : '';
+
+  const dueRow = bill.due > 0
+    ? `<div class="t-row due"><span>⏳ Outstanding Due</span><span>${fmt(bill.due)}</span></div>`
+    : `<div class="t-row paid"><span>✅ Fully Paid</span><span>${fmt(bill.paid)}</span></div>`;
+
+  const fastingNote = bill.fasting
+    ? `<div class="fasting-note">⚠️ Fasting Required for some tests</div>`
+    : '';
+
+  const addrLine = bill.address !== 'N/A' ? `📍 ${bill.address}<br>` : '';
+  const emailLine = bill.email !== 'N/A' ? `✉️ ${bill.email}<br>` : '';
+  const mobileLine = bill.mobile !== 'N/A' ? `📱 ${bill.mobile}` : '📱 —';
+
+  const html = `
+    <div class="bill-header">
+      <div>
+        <div class="lab-name">Rajan Path Lab</div>
+        <div class="lab-tagline">Solutions for a Healthier Life</div>
+        <div class="lab-tagline" style="margin-top:4px;">🧬 Accurate Diagnostics • Trusted Care</div>
+      </div>
+      <div class="lab-contact">
+        <b>📞 ${SUPPORT_NUMBERS}</b><br>
+        📱 9931002450<br>
+        🌐 ${SITE_URL.replace('https://','')}
+      </div>
+    </div>
+
+    <div class="bill-title-bar">
+      <span>🧾 INVOICE / RECEIPT</span>
+      <span>Booking ID: ${bill.id}</span>
+    </div>
+
+    <div class="bill-info-grid">
+      <div class="bill-info-box">
+        <div class="box-title">👤 Patient Details</div>
+        <div class="info-line">
+          <b>${bill.name}</b><br>
+          Age: ${bill.age} ${bill.gender !== 'N/A' ? '| Gender: ' + bill.gender : ''}<br>
+          ${mobileLine}<br>
+          ${emailLine}
+          ${addrLine}
+        </div>
+      </div>
+      <div class="bill-info-box">
+        <div class="box-title">📋 Booking Details</div>
+        <div class="info-line">
+          <b>📅 ${bill.dateFormatted}</b><br>
+          👨‍⚕️ Referred By: ${bill.referredBy}<br>
+          🚚 Collection: ${bill.collectionType === 'home' ? 'Home Collection (+₹50)' : 'Lab Collection (Free)'}<br>
+          ${bill.fasting ? '⏰ <b style="color:#d97706;">Fasting Required</b><br>' : ''}
+          ${bill.hasPrescription ? '📎 Prescription Attached<br>' : ''}
+        </div>
+      </div>
+    </div>
+
+    <table class="bill-table">
+      <thead>
+        <tr><th>#</th><th>Test Name</th><th>Price</th></tr>
+      </thead>
+      <tbody>
+        ${testsRows || '<tr><td colspan="3" style="text-align:center;color:#8ba9c9;">No tests</td></tr>'}
+        ${customRow}
+      </tbody>
+    </table>
+
+    <div class="bill-totals">
+      <div class="t-row"><span>Sub Total (Tests)</span><span>${fmt(bill.testTotal)}</span></div>
+      ${collectionRow}
+      ${discountRow}
+      <div class="t-row grand"><span>GRAND TOTAL</span><span>${fmt(bill.grandTotal)}</span></div>
+      <div class="t-row paid"><span>💳 ${bill.paymentMode} Paid</span><span>${fmt(bill.paid)}</span></div>
+      ${dueRow}
+    </div>
+
+    <div class="bill-codes">
+      <div class="qr-wrap">
+        <div id="billQR"></div>
+        <div class="qr-cap">${bill.due > 0 ? 'Pay Due: ' + fmt(bill.due) : 'Paid ✓'}</div>
+      </div>
+      <div class="barcode-wrap">
+        <svg id="billBarcode"></svg>
+        <div class="bc-cap">Barcode: RPL-${Math.round(bill.grandTotal)}-${bill.id.split('-').pop()}</div>
+      </div>
+    </div>
+
+    ${fastingNote}
+
+    <div class="bill-footer">
+      <div class="thanks">🙏 Thank You for Choosing RPL</div>
+      📲 Report Delivery: ${bill.reportRequest ? 'WhatsApp (Digital PDF)' : 'Physical Copy'}<br>
+      📞 For queries: ${SUPPORT_NUMBERS}<br>
+      <small style="color:#8ba9c9;">This is a computer-generated invoice. Valid without signature.</small>
+    </div>
+  `;
+
+  document.getElementById('billContent').innerHTML = html;
+  document.getElementById('billModal').classList.add('active');
+  document.body.style.overflow = 'hidden';
+
+  setTimeout(function(){
+    const qrAmount = bill.due > 0 ? bill.due : bill.grandTotal;
+    renderQR('billQR', qrAmount, 130);
+    const bcVal = 'RPL-' + Math.round(bill.grandTotal) + '-' + bill.id.split('-').pop();
+    renderBarcodeToSVG('billBarcode', bcVal, 52);
+  }, 60);
+}
+
+function closeBillModal(){
+  document.getElementById('billModal').classList.remove('active');
+  document.body.style.overflow = '';
+}
+
+function printBill(){
+  document.body.classList.add('printing-bill');
+  setTimeout(function(){
+    window.print();
+    setTimeout(function(){
+      document.body.classList.remove('printing-bill');
+    }, 500);
+  }, 100);
+}
+
+// ==================== BILL SHARE ====================
+function sendBillWhatsApp(){
+  if(!currentBillData) return;
+  const target = getMessageTarget();
+  const m = buildMessage(target.type, currentBillData);
+  (async () => {
+    try {
+      if (navigator.canShare && window.File) {
+        let blob = null;
+        try { const res = await fetch(LAB_PHOTO_LOCAL, {cache:'no-store'}); if(res.ok) blob = await res.blob(); } catch(e){}
+        if(blob){
+          const file = new File([blob], 'rajan-path-lab.jpg', {type: blob.type || 'image/jpeg'});
+          const shareData = { files: [file], text: m, title: 'Rajan Path Lab Bill' };
+          if (navigator.canShare(shareData)) { await navigator.share(shareData); return; }
+        }
+      }
+    } catch(err){ if(err && err.name === 'AbortError') return; }
+    window.open(`https://wa.me/${target.number}?text=${encodeURIComponent(m)}`, '_blank');
+  })();
+}
+
+function sendBillSMS(){
+  if(!currentBillData) return;
+  const target = getMessageTarget();
+  const m = buildMessage(target.type, currentBillData);
+  const isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  const url = isIOS ? `sms:${target.number}&body=${encodeURIComponent(m)}` : `sms:${target.number}?body=${encodeURIComponent(m)}`;
+  window.location.href = url;
+}
+
+// ==================== MESSAGE BUILDER ====================
+function buildMessage(targetType, billOverride){
+  const target = targetType || getMessageTarget().type;
+  const bill = billOverride || collectBillData();
   const line = '━━━━━━━━━━━━━━━━━━━━━━━━━━━';
 
   let m = '';
@@ -771,27 +1107,31 @@ function buildMessage(targetType){
   m += `📤 Sending To: ${target === 'patient' ? 'Patient (Self)' : 'Lab (RPL)'}\n`;
   m += line + '\n';
   m += '🧾 BOOKING DETAILS\n';
-  m += `🆔 ID: ${bookingId}\n`;
-  m += `👤 Patient: ${name} (${age} Yrs)\n`;
-  m += `📱 Mobile: ${mobile}\n`;
-  m += `📍 Address: ${address}\n`;
-  m += `📅 Date: ${dtFormatted}\n`;
-  m += `👨‍⚕️ Referred By: ${referredBy}\n`;
+  m += `🆔 ID: ${bill.id}\n`;
+  m += `👤 Patient: ${bill.name} (${bill.age} Yrs${bill.gender !== 'N/A' ? ', ' + bill.gender : ''})\n`;
+  m += `📱 Mobile: ${bill.mobile}\n`;
+  m += `📧 Email: ${bill.email}\n`;
+  m += `📍 Address: ${bill.address}\n`;
+  m += `📅 Date: ${bill.dateFormatted}\n`;
+  m += `👨‍⚕️ Referred By: ${bill.referredBy}\n`;
+  if(bill.fasting) m += `⏰ Fasting: YES (8-10 hrs required)\n`;
+  if(bill.hasPrescription) m += `📎 Prescription: Attached\n`;
   m += line + '\n';
   m += '🧪 SELECTED TESTS\n';
-  if(selectedTests.length){
-    selectedTests.forEach((t, i) => { m += `${i+1}. ${t.name}: ${fmt(t.price)}\n`; });
+  if(bill.tests.length){
+    bill.tests.forEach((t, i) => { m += `${i+1}. ${t.name}: ${fmt(t.price)}\n`; });
   }
-  if(customTest){ m += `${selectedTests.length + 1}. ${customTest}: (price on confirmation)\n`; }
-  if(!selectedTests.length && !customTest){ m += 'No test selected\n'; }
+  if(bill.customTest){ m += `${bill.tests.length + 1}. ${bill.customTest}: (price on confirmation)\n`; }
+  if(!bill.tests.length && !bill.customTest){ m += 'No test selected\n'; }
   m += line + '\n';
   m += '   💰 PAYMENT DETAILS\n';
-  m += `   🧾 Test Total: ${fmt(testTotal)}\n`;
-  m += `   🏠 Collection Fee: ${fmt(collectionFee)}\n`;
-  m += `   💵 Grand Total: ${fmt(grandTotal)}\n`;
-  m += `   💳 ${paymentMode} Paid: ${fmt(paid)}\n`;
-  m += `   ⏳ Due Amount: ${fmt(due > 0 ? due : 0)}\n`;
-  m += `   🔒 Locked Barcode: RPL-${Math.round(grandTotal)}-${bookingId.split('-').pop()}\n`;
+  m += `   🧾 Test Total: ${fmt(bill.testTotal)}\n`;
+  m += `   🏠 Collection Fee: ${fmt(bill.collectionFee)}\n`;
+  if(bill.discount > 0) m += `   🎁 Discount: − ${fmt(bill.discount)}\n`;
+  m += `   💵 Grand Total: ${fmt(bill.grandTotal)}\n`;
+  m += `   💳 ${bill.paymentMode} Paid: ${fmt(bill.paid)}\n`;
+  m += `   ⏳ Due Amount: ${fmt(bill.due)}\n`;
+  m += `   🔒 Locked Barcode: RPL-${Math.round(bill.grandTotal)}-${bill.id.split('-').pop()}\n`;
   m += line + '\n';
   m += '   🩸 SAMPLE STATUS\n';
   m += '   🧫 Sample Type: Blood\n';
@@ -800,8 +1140,8 @@ function buildMessage(targetType){
   m += '   📄 REPORT TRACKING\n';
   m += '   ✅ Booking: Confirmed\n';
   m += '   🔬 Testing: Pending\n';
-  m += `   📲 Delivery: ${reportRequest ? 'WhatsApp (PDF)' : 'Physical Copy'}\n`;
-  m += `   📥 Report Request: ${reportRequest ? 'Received' : 'Not Requested'}\n`;
+  m += `   📲 Delivery: ${bill.reportRequest ? 'WhatsApp (PDF)' : 'Physical Copy'}\n`;
+  m += `   📥 Report Request: ${bill.reportRequest ? 'Received' : 'Not Requested'}\n`;
   m += line + '\n';
   m += '   ☎️ CONTACT & SUPPORT\n';
   m += `   📞 ${SUPPORT_NUMBERS}\n`;
@@ -827,7 +1167,7 @@ function validateBooking(){
   return true;
 }
 
-// ==================== WHATSAPP (PHOTO + MESSAGE) ====================
+// ==================== QUICK WHATSAPP / SMS (from form) ====================
 async function sendWhatsApp(){
   if(!validateBooking()) return;
   const target = getMessageTarget();
@@ -836,47 +1176,61 @@ async function sendWhatsApp(){
   try {
     if (navigator.canShare && window.File) {
       let blob = null;
-      try {
-        const res = await fetch(LAB_PHOTO_LOCAL, { cache: 'no-store' });
-        if (res.ok) blob = await res.blob();
-      } catch(e) {
-        try {
-          const res2 = await fetch(LAB_PHOTO_URL, { mode: 'cors' });
-          if (res2.ok) blob = await res2.blob();
-        } catch(e2) {}
-      }
-
-      if (blob) {
-        const file = new File([blob], 'rajan-path-lab.jpg', { type: blob.type || 'image/jpeg' });
+      try { const res = await fetch(LAB_PHOTO_LOCAL, {cache:'no-store'}); if(res.ok) blob = await res.blob(); } catch(e){}
+      if(blob){
+        const file = new File([blob], 'rajan-path-lab.jpg', {type: blob.type || 'image/jpeg'});
         const shareData = { files: [file], text: message, title: 'Rajan Path Lab Booking' };
-        if (navigator.canShare(shareData)) {
-          await navigator.share(shareData);
-          return;
-        }
+        if (navigator.canShare(shareData)) { await navigator.share(shareData); return; }
       }
     }
-  } catch(err) {
-    if (err && err.name === 'AbortError') return;
-  }
-
-  const url = `https://wa.me/${target.number}?text=${encodeURIComponent(message)}`;
-  window.open(url, '_blank');
+  } catch(err){ if(err && err.name === 'AbortError') return; }
+  window.open(`https://wa.me/${target.number}?text=${encodeURIComponent(message)}`, '_blank');
 }
 
-// ==================== DIRECT SMS ====================
 function sendSMS(){
   if(!validateBooking()) return;
   const target = getMessageTarget();
   const m = buildMessage(target.type);
-
-  const isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent) ||
-                (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
-
-  const url = isIOS
-    ? `sms:${target.number}&body=${encodeURIComponent(m)}`
-    : `sms:${target.number}?body=${encodeURIComponent(m)}`;
-
+  const isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  const url = isIOS ? `sms:${target.number}&body=${encodeURIComponent(m)}` : `sms:${target.number}?body=${encodeURIComponent(m)}`;
   window.location.href = url;
+}
+
+// ==================== HISTORY PANEL ====================
+function openHistory(){
+  const list = document.getElementById('historyList');
+  const hist = getHistory();
+  if(!hist.length){
+    list.innerHTML = '<div class="history-empty"><i class="fas fa-inbox fa-3x" style="color:#c9dcf0;"></i><br><br>Abhi tak koi booking save nahi hui.<br>Pehli booking confirm karke bill generate karein.</div>';
+  } else {
+    list.innerHTML = hist.map(b => {
+      const dueBadge = b.due > 0 ? `<span class="h-badge due">Due ₹${b.due}</span>` : `<span class="h-badge">Paid</span>`;
+      return `<div class="history-item" onclick="viewHistoryItem('${b.id}')">
+        <div class="h-top">
+          <span class="h-id">${b.id}</span>
+          <span class="h-amount">₹${b.grandTotal}</span>
+        </div>
+        <div class="h-name">${b.name} ${b.age !== 'N/A' ? '(' + b.age + ')' : ''} ${dueBadge}</div>
+        <div class="h-meta">📅 ${b.dateFormatted} • ${b.tests.length} test(s) • ${b.paymentMode}</div>
+      </div>`;
+    }).join('');
+  }
+  document.getElementById('historyModal').classList.add('active');
+  document.body.style.overflow = 'hidden';
+}
+
+function closeHistory(){
+  document.getElementById('historyModal').classList.remove('active');
+  document.body.style.overflow = '';
+}
+
+function viewHistoryItem(id){
+  const hist = getHistory();
+  const bill = hist.find(b => b.id === id);
+  if(!bill) return;
+  closeHistory();
+  currentBillData = bill;
+  showBillModal(bill);
 }
 
 // ==================== RESET ====================
@@ -885,7 +1239,9 @@ function resetBooking(){
 
   document.getElementById('bookingForm').reset();
   selectedTests = [];
-  currentBookingId = makeBookingId();   // fresh booking ID
+  prescriptionFile = null;
+  currentBillData = null;
+  currentBookingId = makeBookingId();
 
   collectionGroup.querySelectorAll('.radio-opt').forEach((opt, i) => {
     opt.classList.toggle('selected', i === 0);
@@ -898,7 +1254,10 @@ function resetBooking(){
 
   document.getElementById('selectedTestsList').innerHTML = '<small style="color:#8ba9c9;">Abhi koi test select nahi kiya.</small>';
   document.getElementById('paid').value = 0;
+  document.getElementById('discount').value = 0;
   document.getElementById('reportRequest').checked = true;
+  document.getElementById('prescriptionPreview').innerHTML = '';
+  document.getElementById('fastingWarning').classList.remove('show');
 
   calculateTotals();
   updateLiveTime();
