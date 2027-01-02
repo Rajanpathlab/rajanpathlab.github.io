@@ -233,6 +233,21 @@ input:focus,select:focus,textarea:focus{border-color:#0F5B8C;box-shadow:0 0 0 3p
       <div class="section-title"><i class="fas fa-user-circle"></i> Patient Information</div>
       <div class="form-grid-2cols">
         <div class="form-group">
+          <label>Title / Prefix</label>
+          <select id="patientPrefix">
+            <option value="">-- Select Title --</option>
+            <option value="MR">1 = MR</option>
+            <option value="MRS">2 = MRS</option>
+            <option value="MISS">3 = MISS</option>
+            <option value="MS">4 = MS</option>
+            <option value="SHREE">5 = SHREE</option>
+            <option value="SMT">6 = SMT</option>
+            <option value="BABY">7 = BABY</option>
+            <option value="MD">8 = MD</option>
+          </select>
+          <div style="font-size:0.62rem;color:#6c8db0;margin-top:4px;">1=MR 2=MRS 3=MISS 4=MS 5=SHREE 6=SMT 7=BABY 8=MD</div>
+        </div>
+        <div class="form-group">
           <label>Patient Name <span style="color:#e74c3c;">*</span></label>
           <input type="text" id="name" placeholder="Full name">
         </div>
@@ -253,10 +268,6 @@ input:focus,select:focus,textarea:focus{border-color:#0F5B8C;box-shadow:0 0 0 3p
           <label>Mobile Number <span class="optional-badge">Optional</span></label>
           <input type="tel" id="mobile" placeholder="9876543210 (can be left empty)">
           <div id="messageTargetHint" class="target-hint">📤 Message lab number <b>8709946177</b> par jayega</div>
-        </div>
-        <div class="form-group">
-          <label>Email <span class="optional-badge">Optional</span></label>
-          <input type="email" id="email" placeholder="patient@example.com">
         </div>
         <div class="form-group">
           <label>Address</label>
@@ -405,10 +416,10 @@ input:focus,select:focus,textarea:focus{border-color:#0F5B8C;box-shadow:0 0 0 3p
 
       <!-- ============ WHATSAPP / SMS QUICK SEND ============ -->
       <button type="button" class="whatsapp-btn" onclick="sendWhatsApp()">
-        <i class="fab fa-whatsapp fa-lg"></i> 📄 Send Booking & Lab Photo (WhatsApp)
+        <i class="fab fa-whatsapp fa-lg"></i> 📄 Send Bill & Lab Photo (WhatsApp)
       </button>
       <button type="button" class="sms-btn" onclick="sendSMS()">
-        <i class="fas fa-comment-sms fa-lg"></i> 📩 Send Direct SMS Booking
+        <i class="fas fa-comment-sms fa-lg"></i> 📩 Send Direct SMS Bill
       </button>
 
       <!-- ============ HISTORY ============ -->
@@ -548,6 +559,13 @@ const HISTORY_KEY = 'rpl_bookings_history';
 
 // ==================== HELPERS ====================
 function fmt(n){ return '₹' + Number(n || 0).toLocaleString('en-IN'); }
+
+function getPatientFullName(){
+  const prefix = document.getElementById('patientPrefix').value;
+  const name = document.getElementById('name').value.trim();
+  if(!name) return '';
+  return (prefix ? prefix + ' ' : '') + name;
+}
 
 function isFastingTest(name){
   const n = name.toUpperCase();
@@ -786,10 +804,9 @@ function renderBarcodeToSVG(svgId, codeVal, height){
   } catch(e){ console.warn('Barcode error:', e); el.style.display = 'none'; }
 }
 
-// ==================== MASTER REFRESH (form QR + barcode) ====================
+// ==================== MASTER REFRESH ====================
 function refreshPaymentCodes(grandTotal, due, paid){
   const qrAmount = (due > 0) ? due : grandTotal;
-
   renderQR('qrcode', qrAmount, 85);
   renderQR('paymentQR', qrAmount, 180);
 
@@ -866,11 +883,10 @@ function collectBillData(){
     id: currentBookingId,
     timestamp: Date.now(),
     dateFormatted: formatBookingDate(),
-    name: document.getElementById('name').value.trim(),
+    fullName: getPatientFullName(),
     age: document.getElementById('age').value.trim() || 'N/A',
     gender: document.getElementById('gender').value || 'N/A',
     mobile: document.getElementById('mobile').value.trim() || 'N/A',
-    email: document.getElementById('email').value.trim() || 'N/A',
     address: document.getElementById('address').value.trim() || 'N/A',
     referredBy: getReferredBy(),
     customTest: document.getElementById('customTestName').value.trim(),
@@ -950,7 +966,6 @@ function showBillModal(bill){
     : '';
 
   const addrLine = bill.address !== 'N/A' ? `📍 ${bill.address}<br>` : '';
-  const emailLine = bill.email !== 'N/A' ? `✉️ ${bill.email}<br>` : '';
   const mobileLine = bill.mobile !== 'N/A' ? `📱 ${bill.mobile}` : '📱 —';
 
   const html = `
@@ -969,17 +984,16 @@ function showBillModal(bill){
 
     <div class="bill-title-bar">
       <span>🧾 INVOICE / RECEIPT</span>
-      <span>Booking ID: ${bill.id}</span>
+      <span>Bill No: ${bill.id}</span>
     </div>
 
     <div class="bill-info-grid">
       <div class="bill-info-box">
         <div class="box-title">👤 Patient Details</div>
         <div class="info-line">
-          <b>${bill.name}</b><br>
+          <b>${bill.fullName}</b><br>
           Age: ${bill.age} ${bill.gender !== 'N/A' ? '| Gender: ' + bill.gender : ''}<br>
           ${mobileLine}<br>
-          ${emailLine}
           ${addrLine}
         </div>
       </div>
@@ -1062,11 +1076,53 @@ function printBill(){
   }, 100);
 }
 
+// ==================== CLEAN BILL-ONLY MESSAGE (NO PATIENT ID, NO EMAIL, NO EXTRA JUNK) ====================
+function buildBillOnlyMessage(bill){
+  const line = '━━━━━━━━━━━━━━━━━━━━━━━━━━━';
+  let m = '';
+  m += '🏥 RAJAN PATH LAB (RPL)\n';
+  m += '🧬 Accurate Diagnostics • Trusted Care\n';
+  m += line + '\n';
+  m += '🧾 PATIENT BILL / RECEIPT\n';
+  m += `👤 Patient: ${bill.fullName} (${bill.age} Yrs${bill.gender !== 'N/A' ? ', ' + bill.gender : ''})\n`;
+  m += `📱 Mobile: ${bill.mobile}\n`;
+  m += `📍 Address: ${bill.address}\n`;
+  m += `📅 Date: ${bill.dateFormatted}\n`;
+  m += `👨‍⚕️ Referred By: ${bill.referredBy}\n`;
+  if(bill.fasting) m += `⏰ Fasting Required: YES\n`;
+  m += line + '\n';
+  m += '🧪 TESTS\n';
+  if(bill.tests.length){
+    bill.tests.forEach((t, i) => { m += `${i+1}. ${t.name}: ${fmt(t.price)}\n`; });
+  }
+  if(bill.customTest){ m += `${bill.tests.length + 1}. ${bill.customTest}: (price on confirmation)\n`; }
+  if(!bill.tests.length && !bill.customTest){ m += 'No test selected\n'; }
+  m += line + '\n';
+  m += '   💰 PAYMENT DETAILS\n';
+  m += `   🧾 Test Total: ${fmt(bill.testTotal)}\n`;
+  m += `   🏠 Collection Fee: ${fmt(bill.collectionFee)}\n`;
+  if(bill.discount > 0) m += `   🎁 Discount: - ${fmt(bill.discount)}\n`;
+  m += `   💵 Grand Total: ${fmt(bill.grandTotal)}\n`;
+  m += `   💳 ${bill.paymentMode} Paid: ${fmt(bill.paid)}\n`;
+  m += `   ⏳ Due Amount: ${fmt(bill.due)}\n`;
+  m += line + '\n';
+  m += '   ☎️ CONTACT & SUPPORT\n';
+  m += `   📞 ${SUPPORT_NUMBERS}\n`;
+  m += '   📱 9931002450\n';
+  m += `   🌐 ${SITE_URL}\n`;
+  m += line + '\n';
+  m += '   🏥 RAJAN PATH LAB (RPL)\n';
+  m += '   🙏 Thank You for Choosing RPL\n';
+  m += '   SOLUTIONS FOR A HEALTHIER LIFE';
+  return m;
+}
+
 // ==================== BILL SHARE ====================
 function sendBillWhatsApp(){
   if(!currentBillData) return;
   const target = getMessageTarget();
-  const m = buildMessage(target.type, currentBillData);
+  const m = buildBillOnlyMessage(currentBillData);
+
   (async () => {
     try {
       if (navigator.canShare && window.File) {
@@ -1086,75 +1142,10 @@ function sendBillWhatsApp(){
 function sendBillSMS(){
   if(!currentBillData) return;
   const target = getMessageTarget();
-  const m = buildMessage(target.type, currentBillData);
+  const m = buildBillOnlyMessage(currentBillData);
   const isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
   const url = isIOS ? `sms:${target.number}&body=${encodeURIComponent(m)}` : `sms:${target.number}?body=${encodeURIComponent(m)}`;
   window.location.href = url;
-}
-
-// ==================== MESSAGE BUILDER ====================
-function buildMessage(targetType, billOverride){
-  const target = targetType || getMessageTarget().type;
-  const bill = billOverride || collectBillData();
-  const line = '━━━━━━━━━━━━━━━━━━━━━━━━━━━';
-
-  let m = '';
-  m += '🏥 RAJAN PATH LAB (RPL)\n';
-  m += '🧬 Accurate Diagnostics • Trusted Care\n';
-  m += line + '\n';
-  m += '📋 DIAGNOSTIC BOOKING CONFIRMATION\n';
-  m += '📥 Digital Report Request Received\n';
-  m += `📤 Sending To: ${target === 'patient' ? 'Patient (Self)' : 'Lab (RPL)'}\n`;
-  m += line + '\n';
-  m += '🧾 BOOKING DETAILS\n';
-  m += `🆔 ID: ${bill.id}\n`;
-  m += `👤 Patient: ${bill.name} (${bill.age} Yrs${bill.gender !== 'N/A' ? ', ' + bill.gender : ''})\n`;
-  m += `📱 Mobile: ${bill.mobile}\n`;
-  m += `📧 Email: ${bill.email}\n`;
-  m += `📍 Address: ${bill.address}\n`;
-  m += `📅 Date: ${bill.dateFormatted}\n`;
-  m += `👨‍⚕️ Referred By: ${bill.referredBy}\n`;
-  if(bill.fasting) m += `⏰ Fasting: YES (8-10 hrs required)\n`;
-  if(bill.hasPrescription) m += `📎 Prescription: Attached\n`;
-  m += line + '\n';
-  m += '🧪 SELECTED TESTS\n';
-  if(bill.tests.length){
-    bill.tests.forEach((t, i) => { m += `${i+1}. ${t.name}: ${fmt(t.price)}\n`; });
-  }
-  if(bill.customTest){ m += `${bill.tests.length + 1}. ${bill.customTest}: (price on confirmation)\n`; }
-  if(!bill.tests.length && !bill.customTest){ m += 'No test selected\n'; }
-  m += line + '\n';
-  m += '   💰 PAYMENT DETAILS\n';
-  m += `   🧾 Test Total: ${fmt(bill.testTotal)}\n`;
-  m += `   🏠 Collection Fee: ${fmt(bill.collectionFee)}\n`;
-  if(bill.discount > 0) m += `   🎁 Discount: − ${fmt(bill.discount)}\n`;
-  m += `   💵 Grand Total: ${fmt(bill.grandTotal)}\n`;
-  m += `   💳 ${bill.paymentMode} Paid: ${fmt(bill.paid)}\n`;
-  m += `   ⏳ Due Amount: ${fmt(bill.due)}\n`;
-  m += `   🔒 Locked Barcode: RPL-${Math.round(bill.grandTotal)}-${bill.id.split('-').pop()}\n`;
-  m += line + '\n';
-  m += '   🩸 SAMPLE STATUS\n';
-  m += '   🧫 Sample Type: Blood\n';
-  m += '   ⏳ Sample Status: Pending\n';
-  m += line + '\n';
-  m += '   📄 REPORT TRACKING\n';
-  m += '   ✅ Booking: Confirmed\n';
-  m += '   🔬 Testing: Pending\n';
-  m += `   📲 Delivery: ${bill.reportRequest ? 'WhatsApp (PDF)' : 'Physical Copy'}\n`;
-  m += `   📥 Report Request: ${bill.reportRequest ? 'Received' : 'Not Requested'}\n`;
-  m += line + '\n';
-  m += '   ☎️ CONTACT & SUPPORT\n';
-  m += `   📞 ${SUPPORT_NUMBERS}\n`;
-  m += '   📱 9931002450\n';
-  m += '   💬 https://wa.me/918709946177\n';
-  m += `   🌐 ${SITE_URL}\n`;
-  m += `   🖼️ Lab Photo: ${LAB_PHOTO_URL}\n`;
-  m += line + '\n';
-  m += '   🏥 RAJAN PATH LAB (RPL)\n';
-  m += '   🙏 Thank You for Choosing RPL\n';
-  m += '   SOLUTIONS FOR A HEALTHIER LIFE';
-
-  return m;
 }
 
 // ==================== VALIDATION ====================
@@ -1167,11 +1158,15 @@ function validateBooking(){
   return true;
 }
 
-// ==================== QUICK WHATSAPP / SMS (from form) ====================
+// ==================== QUICK WHATSAPP / SMS (from form — also clean bill only, no Patient ID) ====================
 async function sendWhatsApp(){
   if(!validateBooking()) return;
+  const bill = collectBillData();
+  currentBillData = bill;
+  saveToHistory(bill);
+
   const target = getMessageTarget();
-  const message = buildMessage(target.type);
+  const message = buildBillOnlyMessage(bill);
 
   try {
     if (navigator.canShare && window.File) {
@@ -1179,7 +1174,7 @@ async function sendWhatsApp(){
       try { const res = await fetch(LAB_PHOTO_LOCAL, {cache:'no-store'}); if(res.ok) blob = await res.blob(); } catch(e){}
       if(blob){
         const file = new File([blob], 'rajan-path-lab.jpg', {type: blob.type || 'image/jpeg'});
-        const shareData = { files: [file], text: message, title: 'Rajan Path Lab Booking' };
+        const shareData = { files: [file], text: message, title: 'Rajan Path Lab Bill' };
         if (navigator.canShare(shareData)) { await navigator.share(shareData); return; }
       }
     }
@@ -1189,8 +1184,12 @@ async function sendWhatsApp(){
 
 function sendSMS(){
   if(!validateBooking()) return;
+  const bill = collectBillData();
+  currentBillData = bill;
+  saveToHistory(bill);
+
   const target = getMessageTarget();
-  const m = buildMessage(target.type);
+  const m = buildBillOnlyMessage(bill);
   const isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
   const url = isIOS ? `sms:${target.number}&body=${encodeURIComponent(m)}` : `sms:${target.number}?body=${encodeURIComponent(m)}`;
   window.location.href = url;
@@ -1210,7 +1209,7 @@ function openHistory(){
           <span class="h-id">${b.id}</span>
           <span class="h-amount">₹${b.grandTotal}</span>
         </div>
-        <div class="h-name">${b.name} ${b.age !== 'N/A' ? '(' + b.age + ')' : ''} ${dueBadge}</div>
+        <div class="h-name">${b.fullName || b.name} ${b.age !== 'N/A' ? '(' + b.age + ')' : ''} ${dueBadge}</div>
         <div class="h-meta">📅 ${b.dateFormatted} • ${b.tests.length} test(s) • ${b.paymentMode}</div>
       </div>`;
     }).join('');
