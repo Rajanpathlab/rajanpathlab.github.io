@@ -17,6 +17,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;800&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
 <script src="https://cdn.jsdelivr.net/npm/qrcodejs@1.0.0/qrcode.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/jsbarcode@3.11.6/dist/JsBarcode.all.min.js"></script>
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
 
@@ -94,6 +95,76 @@ input:focus,select:focus,textarea:focus{border-color:#0F5B8C;box-shadow:0 0 0 3p
 .new-booking-btn:hover{background:#c9e0f2}
 .target-hint{font-size:0.7rem;margin-top:6px;padding:5px 10px;border-radius:10px;background:#fff5e8;color:#c0392b;font-weight:600;display:inline-block;}
 
+/* ============ AUTO PAYMENT BARCODE / LOCKED QR ============ */
+.payment-lock-card{
+  background:linear-gradient(135deg,#eaf4fc,#f7fbff);
+  border:2px dashed #0F5B8C;
+  border-radius:18px;
+  padding:20px 16px 16px;
+  margin:10px 0 18px;
+  display:flex;
+  gap:16px;
+  flex-wrap:wrap;
+  align-items:center;
+  justify-content:center;
+  position:relative;
+}
+.payment-lock-card .lock-badge{
+  position:absolute;
+  top:-11px; left:14px;
+  background:#0F5B8C;
+  color:#fff;
+  font-size:0.62rem;
+  font-weight:700;
+  padding:4px 12px;
+  border-radius:20px;
+  letter-spacing:0.6px;
+  display:inline-flex;
+  align-items:center;
+  gap:6px;
+  box-shadow:0 3px 8px rgba(15,91,140,0.35);
+}
+.payment-lock-card .qr-box{
+  background:#fff;
+  border-radius:14px;
+  padding:12px;
+  box-shadow:0 4px 12px rgba(15,91,140,0.15);
+  text-align:center;
+}
+#paymentQR{display:flex;justify-content:center;align-items:center;min-width:180px;min-height:180px;}
+.payment-lock-card .qr-amount-label{
+  font-size:0.68rem;color:#0F5B8C;font-weight:700;margin-top:6px;
+}
+.payment-lock-card .barcode-box{
+  background:#fff;
+  border-radius:14px;
+  padding:12px;
+  box-shadow:0 4px 12px rgba(15,91,140,0.15);
+  text-align:center;
+  min-width:280px;
+  flex:1;
+  max-width:340px;
+}
+#amountBarcode{display:block;margin:0 auto;max-width:100%;height:70px;}
+.payment-lock-card .barcode-title{
+  font-size:0.7rem;font-weight:700;color:#0F5B8C;margin-bottom:8px;
+  display:flex;align-items:center;justify-content:center;gap:6px;
+}
+.lock-amount-pill{
+  display:inline-block;
+  background:#e8f5e9;
+  color:#2e7d32;
+  font-weight:700;
+  font-size:0.75rem;
+  padding:4px 12px;
+  border-radius:20px;
+  margin-top:6px;
+  border:1px solid #a5d6a7;
+}
+.payment-lock-card .barcode-note{
+  font-size:0.6rem;color:#6c8db0;margin-top:6px;line-height:1.4;
+}
+
 @media (max-width:900px){
   .form-grid-2cols{grid-template-columns:1fr;gap:12px}
   .qr-float{float:none;width:100%;margin:0 0 15px 0;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap}
@@ -103,6 +174,12 @@ input:focus,select:focus,textarea:focus{border-color:#0F5B8C;box-shadow:0 0 0 3p
   .test-row .add-btn{width:100%}
   .payment-row{grid-template-columns:1fr}
 }
+@media (max-width:600px){
+  .payment-lock-card{flex-direction:column;padding-top:22px;}
+  .payment-lock-card .barcode-box{min-width:100%;max-width:100%;}
+  #paymentQR{min-width:150px;min-height:150px;}
+  #amountBarcode{width:100%;}
+}
 @media (min-width:901px){.qr-float{width:140px}}
 </style>
 </head>
@@ -111,7 +188,7 @@ input:focus,select:focus,textarea:focus{border-color:#0F5B8C;box-shadow:0 0 0 3p
 <section class="hero">
   <h1>🔬 RAJAN PATH LAB</h1>
   <h2>Trusted Diagnostics • Accurate Results • Digital Reports</h2>
-  <p>⏰ Live Auto Time (Seconds & AM/PM) | Mobile Optional | Instant Booking | WhatsApp + Direct SMS</p>
+  <p>⏰ Live Auto Time | Mobile Optional | Instant Booking | WhatsApp + Direct SMS | 🔒 Auto Amount Barcode</p>
 </section>
 
 <div class="container">
@@ -239,6 +316,25 @@ input:focus,select:focus,textarea:focus{border-color:#0F5B8C;box-shadow:0 0 0 3p
         </div>
       </div>
 
+      <!-- ============ AUTO PAYMENT BARCODE / LOCKED QR ============ -->
+      <div class="section-title"><i class="fas fa-lock"></i> Auto Payment Barcode (Amount Locked)</div>
+      <div class="payment-lock-card">
+        <div class="lock-badge"><i class="fas fa-lock"></i> AUTO GENERATED</div>
+
+        <div class="qr-box">
+          <div id="paymentQR"></div>
+          <div class="qr-amount-label" id="qrAmountNote">Amount auto-filled in UPI app</div>
+          <div class="upi-mini-text" style="font-size:0.65rem;">8709946177@okbizaxis</div>
+        </div>
+
+        <div class="barcode-box">
+          <div class="barcode-title"><i class="fas fa-barcode"></i> AMOUNT BARCODE</div>
+          <svg id="amountBarcode"></svg>
+          <div class="lock-amount-pill" id="lockAmountLabel">Waiting for tests...</div>
+          <div class="barcode-note"><i class="fas fa-info-circle"></i> Barcode amount auto-locked — patient cannot change the amount while paying via UPI.</div>
+        </div>
+      </div>
+
       <div class="section-title"><i class="fas fa-file-pdf"></i> Report Request</div>
       <div class="form-group">
         <label style="display:flex;align-items:center;gap:10px;cursor:pointer;">
@@ -358,6 +454,10 @@ const SITE_URL = "https://rajanpathlab.github.io/";
 const LAB_PHOTO_URL = "https://rajanpathlab.github.io/lab-photo.jpg";
 const LAB_PHOTO_LOCAL = "lab-photo.jpg";
 const SUPPORT_NUMBERS = "8709946177 | 8102788145";
+const UPI_ID = "8709946177@okbizaxis";
+const UPI_NAME = "Rajan Path Lab";
+
+let currentBookingId = makeBookingId();
 
 // ==================== HELPERS ====================
 function fmt(n){ return '₹' + Number(n || 0).toLocaleString('en-IN'); }
@@ -478,6 +578,9 @@ function calculateTotals(){
   document.getElementById('collectionChargeDisplay').value = collectionType === 'home' ? fmt(COLLECTION_FEE) : '₹0 (Free)';
   document.getElementById('grandTotalDisplay').value = fmt(grandTotal);
   document.getElementById('due').value = due > 0 ? due : 0;
+
+  // Auto-generate locked QR + barcode for the grand total
+  refreshPaymentCodes(grandTotal);
 }
 document.getElementById('paid').addEventListener('input', calculateTotals);
 
@@ -491,20 +594,6 @@ function updateLiveTime(){
 }
 setInterval(updateLiveTime, 1000);
 updateLiveTime();
-
-// ==================== QR CODE ====================
-window.addEventListener('load', function(){
-  const qrEl = document.getElementById('qrcode');
-  if(qrEl && typeof QRCode !== 'undefined'){
-    qrEl.innerHTML = '';
-    new QRCode(qrEl, {
-      text: 'upi://pay?pa=8709946177@okbizaxis&pn=Rajan%20Path%20Lab&cu=INR',
-      width: 85, height: 85,
-      colorDark: '#0a3f66', colorLight: '#ffffff',
-      correctLevel: QRCode.CorrectLevel.M
-    });
-  }
-});
 
 // ==================== REFERRAL & DATE & ID ====================
 function getReferredBy(){
@@ -531,6 +620,89 @@ function formatBookingDate(){
 function makeBookingId(){
   const d = new Date();
   return 'RPL-' + d.getFullYear() + String(d.getMonth()+1).padStart(2,'0') + String(d.getDate()).padStart(2,'0') + '-' + String(Math.floor(1000 + Math.random()*9000));
+}
+
+// ==================== UPI URI BUILDER ====================
+function buildUpiUri(amount){
+  let uri = `upi://pay?pa=${encodeURIComponent(UPI_ID)}&pn=${encodeURIComponent(UPI_NAME)}&cu=INR`;
+  if(amount > 0){
+    uri += `&am=${Number(amount).toFixed(2)}`;
+    uri += `&tn=${encodeURIComponent(currentBookingId)}`;
+  }
+  return uri;
+}
+
+// ==================== QR RENDERER ====================
+function renderQR(containerId, amount, size){
+  const el = document.getElementById(containerId);
+  if(!el || typeof QRCode === 'undefined') return;
+  el.innerHTML = '';
+  if(amount <= 0){
+    el.innerHTML = '<div style="color:#8ba9c9;font-size:0.8rem;text-align:center;padding:30px 10px;">Add tests to<br>generate QR</div>';
+    return;
+  }
+  new QRCode(el, {
+    text: buildUpiUri(amount),
+    width: size, height: size,
+    colorDark: '#0a3f66', colorLight: '#ffffff',
+    correctLevel: QRCode.CorrectLevel.M
+  });
+}
+
+// ==================== AUTO PAYMENT BARCODE ====================
+function renderAmountBarcode(amount){
+  const bcEl = document.getElementById('amountBarcode');
+  if(!bcEl) return;
+  if(amount <= 0 || typeof JsBarcode === 'undefined'){
+    bcEl.style.display = 'none';
+    return;
+  }
+  bcEl.style.display = 'block';
+  const amountInt = Math.round(amount);
+  const shortId = currentBookingId.split('-').pop();
+  const codeVal = 'RPL-' + amountInt + '-' + shortId;
+  try {
+    JsBarcode(bcEl, codeVal, {
+      format: 'CODE128',
+      width: 2.2,
+      height: 60,
+      displayValue: true,
+      fontSize: 13,
+      textMargin: 5,
+      margin: 8,
+      background: '#ffffff',
+      lineColor: '#0a3f66'
+    });
+  } catch(e){
+    console.warn('Barcode error:', e);
+    bcEl.style.display = 'none';
+  }
+}
+
+// ==================== MASTER REFRESH (QR + BARCODE + LABELS) ====================
+function refreshPaymentCodes(grandTotal){
+  const amount = Number(grandTotal) || 0;
+
+  // Small QR in the top-right float card (with locked amount)
+  renderQR('qrcode', amount, 85);
+
+  // Big QR in the payment lock card
+  renderQR('paymentQR', amount, 180);
+
+  // Code128 amount barcode
+  renderAmountBarcode(amount);
+
+  // Labels
+  const lockLabel = document.getElementById('lockAmountLabel');
+  if(lockLabel){
+    lockLabel.textContent = amount > 0 ? ('🔒 ₹' + amount + ' — Locked') : 'Waiting for tests...';
+  }
+  const qrAmountNote = document.getElementById('qrAmountNote');
+  if(qrAmountNote){
+    qrAmountNote.textContent = amount > 0
+      ? ('Amount ₹' + amount + ' auto-filled in UPI app')
+      : 'No amount yet';
+  }
 }
 
 // ==================== MESSAGE TARGET LOGIC ====================
@@ -586,7 +758,7 @@ function buildMessage(targetType){
   const paid = parseFloat(document.getElementById('paid').value) || 0;
   const due = grandTotal - paid;
   const reportRequest = document.getElementById('reportRequest').checked;
-  const bookingId = makeBookingId();
+  const bookingId = currentBookingId;
   const dtFormatted = formatBookingDate();
   const line = '━━━━━━━━━━━━━━━━━━━━━━━━━━━';
 
@@ -619,6 +791,7 @@ function buildMessage(targetType){
   m += `   💵 Grand Total: ${fmt(grandTotal)}\n`;
   m += `   💳 ${paymentMode} Paid: ${fmt(paid)}\n`;
   m += `   ⏳ Due Amount: ${fmt(due > 0 ? due : 0)}\n`;
+  m += `   🔒 Locked Barcode: RPL-${Math.round(grandTotal)}-${bookingId.split('-').pop()}\n`;
   m += line + '\n';
   m += '   🩸 SAMPLE STATUS\n';
   m += '   🧫 Sample Type: Blood\n';
@@ -660,7 +833,6 @@ async function sendWhatsApp(){
   const target = getMessageTarget();
   const message = buildMessage(target.type);
 
-  // 1) Mobile par: Lab photo + message dono attach karke WhatsApp bhejo
   try {
     if (navigator.canShare && window.File) {
       let blob = null;
@@ -684,11 +856,9 @@ async function sendWhatsApp(){
       }
     }
   } catch(err) {
-    // Agar user ne share cancel kiya to kuch mat karo
     if (err && err.name === 'AbortError') return;
   }
 
-  // 2) Fallback: Direct wa.me link (message ke andar Lab photo link preview aayega)
   const url = `https://wa.me/${target.number}?text=${encodeURIComponent(message)}`;
   window.open(url, '_blank');
 }
@@ -715,6 +885,7 @@ function resetBooking(){
 
   document.getElementById('bookingForm').reset();
   selectedTests = [];
+  currentBookingId = makeBookingId();   // fresh booking ID
 
   collectionGroup.querySelectorAll('.radio-opt').forEach((opt, i) => {
     opt.classList.toggle('selected', i === 0);
