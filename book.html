@@ -7,9 +7,11 @@
 
 <meta property="og:title" content="Rajan Path Lab - Booking & Digital Report">
 <meta property="og:description" content="Trusted Diagnostics • Accurate Results • Digital Reports">
-<meta property="og:image" content="https://rajanpathlab.github.io/lab-banner.png">
+<meta property="og:image" content="https://rajanpathlab.github.io/lab-photo.jpg">
 <meta property="og:url" content="https://rajanpathlab.github.io/">
 <meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://rajanpathlab.github.io/lab-photo.jpg">
 
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;800&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
@@ -43,6 +45,9 @@ body::before{content:"";position:fixed;inset:0;background:radial-gradient(circle
 label{font-weight:600;margin-bottom:5px;display:block;font-size:0.8rem;color:#1e4a76}
 input,select,textarea{width:100%;padding:10px 12px;border:1.5px solid #e2eaf2;border-radius:12px;font-size:0.85rem;font-family:'Poppins',sans-serif;transition:all 0.3s cubic-bezier(.4,0,.2,1);outline:none;background:#fff;position:relative;}
 input:focus,select:focus,textarea:focus{border-color:#0F5B8C;box-shadow:0 0 0 3px rgba(15,91,140,0.1);transform:translateY(-1px);}
+/* ============ UNDER ANIMATION FOR INPUTS ============ */
+input::after, select::after{content:"";}
+
 .test-area{background:#fafdff;border-radius:18px;padding:15px;margin:10px 0;border:1px solid #dce8f2;transition:all 0.3s ease;}
 .test-area:focus-within{box-shadow:0 8px 25px rgba(15,91,140,0.12);}
 .autocomplete-wrapper{position:relative;flex:1}
@@ -55,6 +60,7 @@ input:focus,select:focus,textarea:focus{border-color:#0F5B8C;box-shadow:0 0 0 3p
 .test-row .autocomplete-wrapper{flex:3}
 .test-row .add-btn{flex:0.5;background:#0F5B8C;color:white;border:none;padding:10px 12px;border-radius:40px;font-weight:500;cursor:pointer;font-size:0.75rem;white-space:nowrap;transition:all 0.3s ease;position:relative;overflow:hidden;}
 .test-row .add-btn:hover{background:#0a486e;transform:translateY(-2px);box-shadow:0 6px 15px rgba(15,91,140,0.3);}
+.test-row .add-btn:active{transform:translateY(0) scale(0.97);}
 .selected-tests{margin-top:12px}
 .test-badge{background:#eef2fa;padding:4px 10px;border-radius:40px;font-size:0.7rem;display:inline-flex;align-items:center;gap:6px;margin:3px 5px 3px 0;transition:all 0.3s ease;animation:popIn 0.3s ease;}
 @keyframes popIn{from{opacity:0;transform:scale(0.8)}to{opacity:1;transform:scale(1)}}
@@ -62,220 +68,131 @@ input:focus,select:focus,textarea:focus{border-color:#0F5B8C;box-shadow:0 0 0 3p
 .test-badge.fasting-badge{background:#fff2e0}
 .remove-test{background:#ffe0e0;border:none;border-radius:50%;width:18px;height:18px;cursor:pointer;font-size:0.7rem;font-weight:bold;transition:all 0.2s ease;}
 .remove-test:hover{background:#e74c3c;color:white;transform:rotate(90deg) scale(1.1);}
-.price-summary{margin-top:10px;font-weight:700;font-size:0.85rem;background:#eef7f0;padding:6px 12px;border-radius:12px;}
-.whatsapp-btn{width:100%;border:none;padding:14px;border-radius:50px;background:#25D366;color:white;font-size:0.95rem;font-weight:700;cursor:pointer;margin-top:18px;display:flex;align-items:center;justify-content:center;gap:10px;transition:all 0.3s ease;box-shadow:0 6px 18px rgba(37,211,102,0.35);}
-.whatsapp-btn:hover{transform:translateY(-3px);background:#1da859;}
-.sms-btn{width:100%;border:none;padding:14px;border-radius:50px;background:linear-gradient(135deg,#2563eb,#1d4ed8);color:white;font-size:0.95rem;font-weight:700;cursor:pointer;margin-top:12px;display:flex;align-items:center;justify-content:center;gap:10px;transition:all 0.3s ease;box-shadow:0 6px 18px rgba(37,99,235,0.35);}
+.price-summary{margin-top:10px;font-weight:700;font-size:0.85rem;background:#eef7f0;padding:6px 12px;border-radius:12px;transition:all 0.3s ease;}
+.whatsapp-btn{width:100%;border:none;padding:14px;border-radius:50px;background:#25D366;color:white;font-size:0.95rem;font-weight:700;cursor:pointer;margin-top:18px;display:flex;align-items:center;justify-content:center;gap:10px;transition:all 0.3s cubic-bezier(.4,0,.2,1);box-shadow:0 6px 18px rgba(37,211,102,0.35);position:relative;overflow:hidden;}
+.whatsapp-btn::before{content:"";position:absolute;bottom:0;left:0;width:0;height:3px;background:rgba(255,255,255,0.7);transition:width 0.4s ease;}
+.whatsapp-btn:hover{transform:translateY(-3px);background:#1da859;box-shadow:0 10px 25px rgba(37,211,102,0.5);}
+.whatsapp-btn:hover::before{width:100%;}
+.whatsapp-btn:active{transform:translateY(-1px) scale(0.98);}
+.sms-btn{width:100%;border:none;padding:14px;border-radius:50px;background:linear-gradient(135deg,#2563eb,#1d4ed8);color:white;font-size:0.95rem;font-weight:700;cursor:pointer;margin-top:12px;display:flex;align-items:center;justify-content:center;gap:10px;transition:all 0.3s cubic-bezier(.4,0,.2,1);box-shadow:0 6px 18px rgba(37,99,235,0.35);position:relative;overflow:hidden;}
+.sms-btn::before{content:"";position:absolute;bottom:0;left:0;width:0;height:3px;background:rgba(255,255,255,0.7);transition:width 0.4s ease;}
 .sms-btn:hover{transform:translateY(-3px);background:linear-gradient(135deg,#1d4ed8,#1e40af);}
+.sms-btn:hover::before{width:100%;}
 .sms-note{text-align:center;font-size:0.62rem;color:#6c8db0;margin-top:6px}
 .payment-row{display:grid;grid-template-columns:1fr 1fr;gap:15px}
-.payment-hint{font-size:0.7rem;color:#0f6b44;margin-top:5px;background:#eef7f0;padding:4px 8px;border-radius:10px;display:inline-block;}
+.payment-hint{font-size:0.7rem;color:#0f6b44;margin-top:5px;background:#eef7f0;padding:4px 8px;border-radius:10px;display:inline-block;transition:all 0.3s ease;}
 .reset-note{text-align:right;font-size:0.7rem;color:#8ba9c9;margin-top:8px;border-top:1px solid #eef2f7;padding-top:10px}
-.optional-badge{font-size:0.6rem;background:#e2edf7;padding:2px 8px;border-radius:20px;margin-left:8px;font-weight:normal;color:#0F5B8C;}
+.optional-badge{font-size:0.6rem;background:#e2edf7;padding:2px 8px;border-radius:20px;margin-left:8px;font-weight:normal;color:#0F5B8C;transition:all 0.2s ease;}
 .live-time-badge{background:#e8f5e9;border-left:3px solid #2e7d32;padding:6px 12px;border-radius:12px;font-size:0.7rem;margin-top:5px;display:inline-flex;align-items:center;gap:8px;animation:pulseTime 2s infinite;}
 @keyframes pulseTime{0%,100%{opacity:1}50%{opacity:0.75}}
 .datetime-readonly{background:#f5f9ff;font-family:monospace;font-size:0.9rem;font-weight:600;color:#0a3f66}
 .radio-group{display:flex;gap:10px;flex-wrap:wrap}
-.radio-opt{flex:1;min-width:130px;display:flex;align-items:center;gap:8px;padding:8px 12px;border:1.5px solid #e2eaf2;border-radius:10px;cursor:pointer;font-size:0.8rem;font-weight:500;background:#fafdff;transition:all 0.3s ease;position:relative;overflow:hidden;}
+.radio-opt{flex:1;min-width:130px;display:flex;align-items:center;gap:8px;padding:8px 12px;border:1.5px solid #e2eaf2;border-radius:10px;cursor:pointer;font-size:0.8rem;font-weight:500;background:#fafdff;transition:all 0.3s cubic-bezier(.4,0,.2,1);position:relative;overflow:hidden;}
 .radio-opt::after{content:"";position:absolute;bottom:0;left:0;width:0;height:2px;background:#0F5B8C;transition:width 0.4s ease;}
-.radio-opt:hover{border-color:#0F5B8C;transform:translateY(-2px);}
+.radio-opt:hover{border-color:#0F5B8C;transform:translateY(-2px);box-shadow:0 4px 10px rgba(15,91,140,0.1);}
 .radio-opt:hover::after{width:100%;}
 .radio-opt input{width:auto;margin:0}
-.radio-opt.selected{border-color:#0F5B8C;background:#eaf4fc;}
+.radio-opt.selected{border-color:#0F5B8C;background:#eaf4fc;box-shadow:0 4px 12px rgba(15,91,140,0.15);}
 .radio-opt.selected::after{width:100%;background:linear-gradient(90deg,#0F5B8C,#25D366);}
-.new-booking-btn{width:100%;border:none;padding:14px;border-radius:50px;background:#e2edf7;color:#0F5B8C;font-size:0.95rem;font-weight:700;cursor:pointer;margin-top:12px;display:flex;align-items:center;justify-content:center;gap:10px;transition:all 0.3s ease;}
+.new-booking-btn{width:100%;border:none;padding:14px;border-radius:50px;background:#e2edf7;color:#0F5B8C;font-size:0.95rem;font-weight:700;cursor:pointer;margin-top:12px;display:flex;align-items:center;justify-content:center;gap:10px;transition:all 0.3s cubic-bezier(.4,0,.2,1);position:relative;overflow:hidden;}
 .new-booking-btn:hover{background:#c9e0f2;transform:translateY(-2px);}
-.target-hint{font-size:0.7rem;margin-top:6px;padding:5px 10px;border-radius:10px;background:#fff5e8;color:#c0392b;font-weight:600;display:inline-block;transition:all 0.4s ease;}
+.new-booking-btn:active{transform:translateY(0) scale(0.98);}
+.target-hint{font-size:0.7rem;margin-top:6px;padding:5px 10px;border-radius:10px;background:#fff5e8;color:#c0392b;font-weight:600;display:inline-block;transition:all 0.4s ease;animation:fadeIn 0.4s ease;}
+@keyframes fadeIn{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:translateY(0)}}
+
 .fasting-warning{background:#fff3cd;border:1.5px solid #f0ad4e;color:#856404;border-radius:12px;padding:10px 14px;margin:10px 0;font-size:0.78rem;font-weight:600;display:none;align-items:center;gap:10px;animation:shakeWarn 0.5s ease;}
 .fasting-warning.show{display:flex;}
 @keyframes shakeWarn{0%,100%{transform:translateX(0)}20%,60%{transform:translateX(-4px)}40%,80%{transform:translateX(4px)}}
+
 .prescription-preview{margin-top:8px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
-.prescription-preview img{max-width:120px;max-height:120px;border-radius:10px;border:1.5px solid #dce8f2;animation:popIn 0.4s ease;}
+.prescription-preview img{max-width:120px;max-height:120px;border-radius:10px;border:1.5px solid #dce8f2;box-shadow:0 3px 8px rgba(0,0,0,0.1);animation:popIn 0.4s ease;}
 .prescription-preview .file-name{font-size:0.72rem;color:#0F5B8C;font-weight:600;}
-.confirm-bill-btn{width:100%;border:none;padding:16px;border-radius:50px;background:linear-gradient(135deg,#16a34a,#15803d);color:white;font-size:1.05rem;font-weight:800;cursor:pointer;margin-top:18px;display:flex;align-items:center;justify-content:center;gap:10px;transition:all 0.3s ease;box-shadow:0 8px 22px rgba(22,163,74,0.4);position:relative;overflow:hidden;}
+
+.confirm-bill-btn{width:100%;border:none;padding:16px;border-radius:50px;background:linear-gradient(135deg,#16a34a,#15803d);color:white;font-size:1.05rem;font-weight:800;cursor:pointer;margin-top:18px;display:flex;align-items:center;justify-content:center;gap:10px;transition:all 0.3s cubic-bezier(.4,0,.2,1);box-shadow:0 8px 22px rgba(22,163,74,0.4);letter-spacing:0.3px;position:relative;overflow:hidden;}
 .confirm-bill-btn::before{content:"";position:absolute;bottom:0;left:0;width:0;height:4px;background:linear-gradient(90deg,#fff,#a5f3c4);transition:width 0.5s ease;}
-.confirm-bill-btn:hover{transform:translateY(-3px) scale(1.01);background:linear-gradient(135deg,#15803d,#14532d);}
+.confirm-bill-btn:hover{transform:translateY(-3px) scale(1.01);background:linear-gradient(135deg,#15803d,#14532d);box-shadow:0 12px 30px rgba(22,163,74,0.55);}
 .confirm-bill-btn:hover::before{width:100%;}
-.history-btn{width:100%;border:none;padding:12px;border-radius:50px;background:#fff5e8;color:#c0392b;font-size:0.85rem;font-weight:700;cursor:pointer;margin-top:10px;display:flex;align-items:center;justify-content:center;gap:8px;transition:all 0.3s ease;border:1.5px dashed #c0392b;}
-.history-btn:hover{background:#ffe8d1;transform:translateY(-2px);}
+.confirm-bill-btn:active{transform:translateY(-1px) scale(0.99);}
+
+.history-btn{width:100%;border:none;padding:12px;border-radius:50px;background:#fff5e8;color:#c0392b;font-size:0.85rem;font-weight:700;cursor:pointer;margin-top:10px;display:flex;align-items:center;justify-content:center;gap:8px;transition:all 0.3s ease;border:1.5px dashed #c0392b;position:relative;overflow:hidden;}
+.history-btn:hover{background:#ffe8d1;transform:translateY(-2px);box-shadow:0 6px 15px rgba(192,57,43,0.2);}
+
 .payment-lock-card{background:linear-gradient(135deg,#eaf4fc,#f7fbff);border:2px dashed #0F5B8C;border-radius:18px;padding:20px 16px 16px;margin:10px 0 18px;display:flex;gap:16px;flex-wrap:wrap;align-items:center;justify-content:center;position:relative;animation:fadeIn 0.5s ease;}
+.payment-lock-card::after{content:"";position:absolute;bottom:0;left:0;width:0;height:2px;background:linear-gradient(90deg,#0F5B8C,#25D366);transition:width 0.6s ease;border-radius:0 0 18px 18px;}
+.payment-lock-card:hover::after{width:100%;}
 .payment-lock-card .lock-badge{position:absolute;top:-11px;left:14px;background:#0F5B8C;color:#fff;font-size:0.62rem;font-weight:700;padding:4px 12px;border-radius:20px;letter-spacing:0.6px;display:inline-flex;align-items:center;gap:6px;box-shadow:0 3px 8px rgba(15,91,140,0.35);animation:pulseBadge 2s infinite;}
 @keyframes pulseBadge{0%,100%{transform:scale(1)}50%{transform:scale(1.05)}}
 .payment-lock-card .qr-box{background:#fff;border-radius:14px;padding:12px;box-shadow:0 4px 12px rgba(15,91,140,0.15);text-align:center;transition:all 0.3s ease;}
-.payment-lock-card .qr-box:hover{transform:translateY(-3px);}
+.payment-lock-card .qr-box:hover{transform:translateY(-3px);box-shadow:0 8px 20px rgba(15,91,140,0.25);}
 #paymentQR{display:flex;justify-content:center;align-items:center;min-width:180px;min-height:180px;}
 .payment-lock-card .qr-amount-label{font-size:0.68rem;color:#0F5B8C;font-weight:700;margin-top:6px;}
 .payment-lock-card .barcode-box{background:#fff;border-radius:14px;padding:12px;box-shadow:0 4px 12px rgba(15,91,140,0.15);text-align:center;min-width:280px;flex:1;max-width:340px;transition:all 0.3s ease;}
-.payment-lock-card .barcode-box:hover{transform:translateY(-3px);}
+.payment-lock-card .barcode-box:hover{transform:translateY(-3px);box-shadow:0 8px 20px rgba(15,91,140,0.25);}
 #amountBarcode{display:block;margin:0 auto;max-width:100%;height:70px;}
 .payment-lock-card .barcode-title{font-size:0.7rem;font-weight:700;color:#0F5B8C;margin-bottom:8px;display:flex;align-items:center;justify-content:center;gap:6px;}
-.lock-amount-pill{display:inline-block;background:#e8f5e9;color:#2e7d32;font-weight:700;font-size:0.75rem;padding:4px 12px;border-radius:20px;margin-top:6px;border:1px solid #a5d6a7;}
+.lock-amount-pill{display:inline-block;background:#e8f5e9;color:#2e7d32;font-weight:700;font-size:0.75rem;padding:4px 12px;border-radius:20px;margin-top:6px;border:1px solid #a5d6a7;transition:all 0.3s ease;}
 .payment-lock-card .barcode-note{font-size:0.6rem;color:#6c8db0;margin-top:6px;line-height:1.4;}
-@keyframes fadeIn{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:translateY(0)}}
 
-/* ============ MODAL ============ */
-.modal-overlay{position:fixed;inset:0;background:rgba(6,43,71,0.88);backdrop-filter:blur(5px);display:none;align-items:flex-start;justify-content:center;z-index:9999;padding:20px;overflow-y:auto;}
+.modal-overlay{position:fixed;inset:0;background:rgba(6,43,71,0.85);backdrop-filter:blur(4px);display:none;align-items:flex-start;justify-content:center;z-index:9999;padding:20px;overflow-y:auto;}
 .modal-overlay.active{display:flex;animation:fadeIn 0.3s ease;}
-.modal-content{background:#fff;border-radius:20px;max-width:880px;width:100%;padding:24px;box-shadow:0 25px 60px rgba(0,0,0,0.5);position:relative;margin:20px auto;animation:modalUp 0.4s cubic-bezier(.4,0,.2,1);}
+.modal-content{background:#fff;border-radius:20px;max-width:820px;width:100%;padding:24px;box-shadow:0 25px 60px rgba(0,0,0,0.5);position:relative;margin:20px auto;animation:modalUp 0.4s cubic-bezier(.4,0,.2,1);}
 @keyframes modalUp{from{opacity:0;transform:translateY(30px) scale(0.96)}to{opacity:1;transform:translateY(0) scale(1)}}
-.modal-close{position:absolute;top:12px;right:12px;background:#ffe0e0;border:none;border-radius:50%;width:36px;height:36px;cursor:pointer;font-size:1rem;font-weight:bold;color:#c0392b;transition:all 0.25s ease;z-index:2;}
+.modal-close{position:absolute;top:12px;right:12px;background:#ffe0e0;border:none;border-radius:50%;width:36px;height:36px;cursor:pointer;font-size:1rem;font-weight:bold;color:#c0392b;transition:all 0.25s ease;}
 .modal-close:hover{background:#e74c3c;color:#fff;transform:rotate(90deg) scale(1.1);}
 .modal-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px;}
-.modal-actions button{flex:1;min-width:130px;padding:12px 14px;border:none;border-radius:40px;font-size:0.85rem;font-weight:700;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px;transition:all 0.3s ease;}
+.modal-actions button{flex:1;min-width:130px;padding:12px 14px;border:none;border-radius:40px;font-size:0.85rem;font-weight:700;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px;transition:all 0.3s cubic-bezier(.4,0,.2,1);position:relative;overflow:hidden;}
 .modal-actions button:hover{transform:translateY(-2px);box-shadow:0 8px 20px rgba(0,0,0,0.2);}
+.modal-actions button:active{transform:translateY(0) scale(0.97);}
 .modal-actions .btn-print{background:#0F5B8C;color:#fff;}
+.modal-actions .btn-print:hover{background:#0a486e;}
 .modal-actions .btn-wa{background:#25D366;color:#fff;}
+.modal-actions .btn-wa:hover{background:#1da859;}
 .modal-actions .btn-sms{background:#2563eb;color:#fff;}
+.modal-actions .btn-sms:hover{background:#1d4ed8;}
 .modal-actions .btn-close{background:#e2edf7;color:#0F5B8C;}
+.modal-actions .btn-close:hover{background:#c9e0f2;}
 
-/* ============ PROFESSIONAL RECEIPT DESIGN ============ */
-.bill-print{
-  background:#fff;
-  color:#111;
-  font-family:'Poppins',sans-serif;
-  border:2px solid #0F5B8C;
-  border-radius:14px;
-  overflow:hidden;
-  position:relative;
-}
-.receipt-banner{
-  width:100%;
-  background:#fff;
-  border-bottom:3px solid #0F5B8C;
-  padding:0;
-  line-height:0;
-}
-.receipt-banner img{
-  width:100%;
-  height:auto;
-  display:block;
-}
-.receipt-title-strip{
-  background:linear-gradient(90deg,#0F5B8C 0%,#1a7ab8 50%,#0F5B8C 100%);
-  color:#fff;
-  padding:10px 20px;
-  text-align:center;
-  font-weight:800;
-  font-size:0.92rem;
-  letter-spacing:1.5px;
-  text-transform:uppercase;
-  position:relative;
-}
-.receipt-title-strip::before,
-.receipt-title-strip::after{
-  content:"";
-  position:absolute;
-  top:50%;
-  transform:translateY(-50%);
-  width:35%;
-  height:1px;
-  background:rgba(255,255,255,0.5);
-}
-.receipt-title-strip::before{left:12px;}
-.receipt-title-strip::after{right:12px;}
-.receipt-title-strip span{
-  position:relative;
-  z-index:1;
-  background:linear-gradient(90deg,#0F5B8C,#1a7ab8,#0F5B8C);
-  padding:0 16px;
-}
-
-.receipt-body{padding:18px 22px 16px;}
-
-.bill-info-grid{display:grid;grid-template-columns:1.2fr 1fr;gap:14px;margin-bottom:16px;}
-.bill-info-box{background:#f7fbff;border:1.5px solid #dce8f2;border-left:4px solid #0F5B8C;border-radius:10px;padding:11px 14px;}
-.bill-info-box .box-title{font-size:0.65rem;text-transform:uppercase;letter-spacing:0.9px;color:#0F5B8C;font-weight:800;margin-bottom:7px;padding-bottom:5px;border-bottom:1px dashed #c9dcf0;display:flex;align-items:center;gap:6px;}
-.bill-info-box .info-line{font-size:0.8rem;color:#1a2c3e;line-height:1.75;}
-.bill-info-box .info-line b{color:#062b47;font-weight:700;}
-
-.bill-table{width:100%;border-collapse:collapse;margin:12px 0 0;font-size:0.82rem;border:1.5px solid #dce8f2;border-radius:8px;overflow:hidden;}
-.bill-table thead{background:linear-gradient(90deg,#0F5B8C,#1a7ab8);color:#fff;}
-.bill-table th{padding:10px 12px;text-align:left;font-weight:800;font-size:0.72rem;letter-spacing:0.6px;text-transform:uppercase;}
+.bill-print{background:#fff;padding:20px 24px;color:#111;font-family:'Poppins',sans-serif;}
+.bill-header{display:flex;justify-content:space-between;align-items:flex-start;border-bottom:3px solid #0F5B8C;padding-bottom:12px;margin-bottom:14px;flex-wrap:wrap;gap:10px;}
+.bill-header .lab-name{font-family:'Playfair Display',serif;font-size:1.8rem;color:#0F5B8C;font-weight:800;letter-spacing:-0.5px;}
+.bill-header .lab-tagline{font-size:0.7rem;color:#5c7fa3;font-weight:500;margin-top:2px;}
+.bill-header .lab-contact{font-size:0.72rem;color:#333;line-height:1.6;text-align:right;}
+.bill-header .lab-contact b{color:#0F5B8C;}
+.bill-title-bar{background:linear-gradient(90deg,#0F5B8C,#1a7ab8);color:#fff;padding:8px 14px;border-radius:10px;display:flex;justify-content:center;align-items:center;margin-bottom:14px;font-size:0.82rem;font-weight:700;letter-spacing:0.5px;}
+.bill-info-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:14px;}
+.bill-info-box{background:#f7fbff;border:1px solid #dce8f2;border-radius:10px;padding:10px 12px;}
+.bill-info-box .box-title{font-size:0.68rem;text-transform:uppercase;letter-spacing:0.7px;color:#5c7fa3;font-weight:700;margin-bottom:6px;border-bottom:1px dashed #c9dcf0;padding-bottom:4px;}
+.bill-info-box .info-line{font-size:0.78rem;color:#1a2c3e;line-height:1.7;}
+.bill-info-box .info-line b{color:#0F5B8C;}
+.bill-table{width:100%;border-collapse:collapse;margin:10px 0 14px;font-size:0.78rem;}
+.bill-table thead{background:#0F5B8C;color:#fff;}
+.bill-table th{padding:8px 10px;text-align:left;font-weight:700;font-size:0.72rem;letter-spacing:0.5px;}
 .bill-table th:nth-child(1){width:44px;text-align:center;}
-.bill-table th:nth-child(3){text-align:right;width:110px;}
-.bill-table td{padding:10px 12px;border-bottom:1px solid #eef2f7;color:#1a2c3e;font-weight:500;}
-.bill-table td:nth-child(1){text-align:center;color:#5c7fa3;font-weight:700;}
-.bill-table td:nth-child(3){text-align:right;font-weight:800;color:#0a4b6e;}
+.bill-table th:nth-child(3){text-align:right;}
+.bill-table td{padding:8px 10px;border-bottom:1px solid #eef2f7;color:#1a2c3e;}
+.bill-table td:nth-child(1){text-align:center;color:#8ba9c9;font-weight:600;}
+.bill-table td:nth-child(3){text-align:right;font-weight:700;color:#0a4b6e;}
 .bill-table tbody tr:nth-child(even){background:#f9fcff;}
-.bill-table tbody tr:last-child td{border-bottom:none;}
+.bill-totals{margin-left:auto;width:min(320px,100%);font-size:0.82rem;}
+.bill-totals .t-row{display:flex;justify-content:space-between;padding:5px 0;border-bottom:1px dashed #e2edf7;}
+.bill-totals .t-row.grand{border-top:2.5px solid #0F5B8C;border-bottom:2.5px solid #0F5B8C;font-size:1rem;font-weight:800;color:#c0392b;padding:9px 0;margin-top:5px;}
+.bill-totals .t-row.due{background:#fff5e8;padding:7px 10px;border-radius:8px;margin-top:6px;font-weight:800;color:#c0392b;border:none;}
+.bill-totals .t-row.paid{color:#0f6b44;font-weight:700;}
+.bill-codes{display:flex;gap:20px;align-items:center;justify-content:center;margin-top:16px;padding-top:14px;border-top:2px dashed #c9dcf0;flex-wrap:wrap;}
+.bill-codes .qr-wrap{text-align:center;padding:8px;background:#f7fbff;border-radius:12px;border:1px solid #dce8f2;}
+.bill-codes .qr-wrap #billQR{display:flex;justify-content:center;align-items:center;min-width:130px;min-height:130px;}
+.bill-codes .qr-wrap .qr-cap{font-size:0.65rem;color:#0F5B8C;font-weight:700;margin-top:4px;}
+.bill-footer{margin-top:16px;padding-top:12px;border-top:1px solid #e2edf7;text-align:center;font-size:0.72rem;color:#5c7fa3;line-height:1.7;}
+.bill-footer .thanks{font-family:'Playfair Display',serif;font-size:1rem;color:#0F5B8C;font-weight:700;margin-bottom:2px;}
+.bill-footer .fasting-note{display:inline-block;background:#fff3cd;color:#856404;padding:4px 10px;border-radius:20px;font-size:0.68rem;font-weight:700;margin:6px 0;}
 
-.bill-bottom-grid{
-  display:grid;
-  grid-template-columns:1fr auto;
-  gap:18px;
-  margin-top:14px;
-  align-items:flex-start;
-}
-
-.bill-totals{font-size:0.85rem;min-width:280px;}
-.bill-totals .t-row{display:flex;justify-content:space-between;padding:5px 0;border-bottom:1px dashed #e2edf7;color:#1a2c3e;}
-.bill-totals .t-row.grand{background:linear-gradient(90deg,#0F5B8C,#1a7ab8);color:#fff;font-size:1.02rem;font-weight:900;padding:10px 14px;border-radius:8px;margin:8px 0;border:none;letter-spacing:0.3px;box-shadow:0 4px 12px rgba(15,91,140,0.3);}
-.bill-totals .t-row.grand span:last-child{color:#fff;}
-.bill-totals .t-row.paid{color:#0f6b44;font-weight:800;padding-left:6px;}
-.bill-totals .t-row.due{background:#fff5e8;padding:8px 12px;border-radius:8px;margin-top:6px;font-weight:900;color:#c0392b;border:1.5px solid #f0c49a;}
-
-.qr-block{
-  background:#f7fbff;
-  border:1.5px solid #dce8f2;
-  border-radius:12px;
-  padding:10px;
-  text-align:center;
-  min-width:160px;
-}
-.qr-block #billQR{display:flex;justify-content:center;align-items:center;min-width:130px;min-height:130px;}
-.qr-block .qr-cap{font-size:0.66rem;color:#0F5B8C;font-weight:800;margin-top:6px;text-transform:uppercase;letter-spacing:0.5px;}
-.qr-block .qr-sub{font-size:0.6rem;color:#5c7fa3;margin-top:2px;}
-
-.fasting-note{
-  display:inline-block;
-  background:#fff3cd;
-  color:#856404;
-  padding:5px 12px;
-  border-radius:20px;
-  font-size:0.7rem;
-  font-weight:800;
-  margin-top:12px;
-  border:1px solid #f0ad4e;
-}
-
-.signature-row{
-  display:flex;
-  justify-content:space-between;
-  align-items:flex-end;
-  margin-top:18px;
-  padding-top:10px;
-  gap:20px;
-  flex-wrap:wrap;
-}
-.signature-row .sig-block{flex:1;min-width:160px;text-align:center;}
-.signature-row .sig-line{border-top:1.5px dashed #5c7fa3;margin-top:26px;padding-top:5px;font-size:0.7rem;color:#5c7fa3;font-weight:700;text-transform:uppercase;letter-spacing:0.5px;}
-
-.receipt-footer{
-  margin-top:16px;
-  padding:12px 20px;
-  background:linear-gradient(90deg,#eaf4fc,#f7fbff,#eaf4fc);
-  border-top:2px solid #0F5B8C;
-  text-align:center;
-  font-size:0.7rem;
-  color:#3a5f85;
-  line-height:1.7;
-}
-.receipt-footer .thanks{
-  font-family:'Playfair Display',serif;
-  font-size:1rem;
-  color:#0F5B8C;
-  font-weight:800;
-  margin-bottom:3px;
-  letter-spacing:0.3px;
-}
-.receipt-footer .small-note{font-size:0.62rem;color:#8ba9c9;margin-top:4px;}
-
-/* ============ HISTORY ============ */
 .history-list{max-height:60vh;overflow-y:auto;padding:4px;}
-.history-item{background:#f7fbff;border:1px solid #dce8f2;border-radius:12px;padding:12px 14px;margin-bottom:10px;cursor:pointer;transition:all 0.3s ease;}
+.history-item{background:#f7fbff;border:1px solid #dce8f2;border-radius:12px;padding:12px 14px;margin-bottom:10px;cursor:pointer;transition:all 0.3s cubic-bezier(.4,0,.2,1);position:relative;overflow:hidden;}
+.history-item::after{content:"";position:absolute;bottom:0;left:0;width:0;height:2px;background:linear-gradient(90deg,#0F5B8C,#25D366);transition:width 0.4s ease;}
 .history-item:hover{background:#eaf4fc;border-color:#0F5B8C;transform:translateX(4px);box-shadow:0 6px 15px rgba(15,91,140,0.15);}
+.history-item:hover::after{width:100%;}
 .history-item .h-top{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px;margin-bottom:4px;}
-.history-item .h-id{font-weight:800;color:#0F5B8C;font-size:0.85rem;}
+.history-item .h-id{font-weight:800;color:#0F5B8C;font-size:0.82rem;}
 .history-item .h-amount{font-weight:800;color:#c0392b;font-size:0.95rem;}
 .history-item .h-name{font-weight:600;font-size:0.82rem;color:#1a2c3e;}
 .history-item .h-meta{font-size:0.68rem;color:#6c8db0;margin-top:3px;}
@@ -283,18 +200,19 @@ input:focus,select:focus,textarea:focus{border-color:#0F5B8C;box-shadow:0 0 0 3p
 .history-item .h-badge.due{background:#fff5e8;color:#c0392b;}
 .history-empty{text-align:center;color:#8ba9c9;padding:30px;font-size:0.85rem;}
 
+/* ============ UNDERLINE ANIMATION FOR ALL INPUTS ============ */
 .input-underline{position:relative;}
-.input-underline::after{content:"";position:absolute;bottom:2px;left:12px;right:12px;height:2px;background:linear-gradient(90deg,#0F5B8C,#25D366);transform:scaleX(0);transform-origin:left;transition:transform 0.4s ease;border-radius:2px;pointer-events:none;}
+.input-underline::after{content:"";position:absolute;bottom:2px;left:12px;right:12px;height:2px;background:linear-gradient(90deg,#0F5B8C,#25D366);transform:scaleX(0);transform-origin:left;transition:transform 0.4s cubic-bezier(.4,0,.2,1);border-radius:2px;pointer-events:none;}
 .input-underline:focus-within::after{transform:scaleX(1);}
 
 @media print{
   body * { visibility: hidden !important; }
   body.printing-bill #billModal, body.printing-bill #billModal * { visibility: visible !important; }
   body.printing-bill #billModal { position: fixed; inset: 0; background: #fff !important; padding: 0 !important; overflow: visible !important; }
-  body.printing-bill #billModal .modal-content { box-shadow: none !important; padding: 0 !important; max-width: 100% !important; border-radius: 0 !important; border: none !important; }
+  body.printing-bill #billModal .modal-content { box-shadow: none !important; padding: 0 !important; max-width: 100% !important; border-radius: 0 !important; }
   body.printing-bill .modal-actions, body.printing-bill .modal-close { display: none !important; }
-  body.printing-bill .bill-print { border: none !important; border-radius: 0 !important; }
-  @page { size: A4; margin: 8mm; }
+  body.printing-bill .bill-print { padding: 0 !important; }
+  @page { size: A4; margin: 10mm; }
   body { background: #fff !important; }
 }
 
@@ -307,18 +225,16 @@ input:focus,select:focus,textarea:focus{border-color:#0F5B8C;box-shadow:0 0 0 3p
   .test-row .add-btn{width:100%}
   .payment-row{grid-template-columns:1fr}
   .bill-info-grid{grid-template-columns:1fr}
-  .bill-bottom-grid{grid-template-columns:1fr;}
-  .bill-totals{min-width:100%;}
 }
 @media (max-width:600px){
   .payment-lock-card{flex-direction:column;padding-top:22px;}
   .payment-lock-card .barcode-box{min-width:100%;max-width:100%;}
   #paymentQR{min-width:150px;min-height:150px;}
   #amountBarcode{width:100%;}
-  .modal-content{padding:12px;}
-  .receipt-body{padding:14px 12px;}
-  .receipt-title-strip{font-size:0.72rem;padding:8px 10px;letter-spacing:0.8px;}
-  .receipt-title-strip::before,.receipt-title-strip::after{display:none;}
+  .modal-content{padding:16px;}
+  .bill-print{padding:12px;}
+  .bill-header .lab-name{font-size:1.4rem;}
+  .bill-codes{flex-direction:column;}
 }
 @media (min-width:901px){.qr-float{width:140px}}
 </style>
@@ -571,7 +487,7 @@ input:focus,select:focus,textarea:focus{border-color:#0F5B8C;box-shadow:0 0 0 3p
 </div>
 
 <script>
-// ==================== DOCTOR LIST ====================
+// ==================== DOCTOR MASTER LIST ====================
 const doctorMasterList = [
   "PRAWESH MEHTA","PARSHNATH MEHTA","DHARMENDRA MEHTA","JITENDRA KR MEHTA",
   "CHHOTU GUPTA","SUNIL KUMAR","KIRAN VERMA","SUNIL ANAND",
@@ -584,71 +500,71 @@ const doctorMasterList = [
 
 // ==================== TEST DATABASE ====================
 const testsData = [
-  {sno:1,name:"LIVER FUNCTION TEST",price:600,volume:"3-4 ml Fasting serum (8-10 hrs)"},
-  {sno:2,name:"KIDNEY FUNCTION TEST (Fasting)",price:600,volume:"2-3 ml Fasting serum"},
-  {sno:3,name:"LIPID PROFILE (Fasting)",price:600,volume:"3 ml Fasting (12hrs)"},
-  {sno:4,name:"THYROID PROFILE",price:550,volume:"2 ml Serum (non-fasting)"},
-  {sno:5,name:"BETA HCG",price:1000,volume:"3 ml Serum"},
-  {sno:6,name:"HBA1C (3 Month Sugar)",price:600,volume:"2 ml Whole blood"},
-  {sno:7,name:"C-REACTIVE PROTEIN (CRP)",price:400,volume:"2 ml Serum"},
-  {sno:8,name:"ANTISTREPTOLYSIN O (ASO)",price:400,volume:"2 ml Serum"},
-  {sno:9,name:"R A FACTOR",price:400,volume:"2 ml Serum"},
-  {sno:10,name:"HCG PREGNANCY TEST",price:100,volume:"Urine (mid-stream)"},
-  {sno:11,name:"URINE ROUTINE",price:100,volume:"10-15 ml Urine"},
-  {sno:12,name:"URINE CULTURE",price:400,volume:"Mid-stream urine"},
-  {sno:13,name:"SEMEN ANALYSIS",price:250,volume:"Whole ejaculate"},
-  {sno:14,name:"MANTOUX TEST",price:200,volume:"Intradermal (0.1ml)"},
-  {sno:15,name:"HBSAG",price:150,volume:"2 ml Serum"},
-  {sno:16,name:"VDRL",price:100,volume:"1 ml Serum"},
-  {sno:17,name:"HIV",price:300,volume:"2 ml Serum/Plasma"},
-  {sno:18,name:"HCV",price:200,volume:"2 ml Serum"},
-  {sno:19,name:"BLOOD UREA",price:150,volume:"2 ml Serum/Plasma"},
-  {sno:20,name:"SERUM CREATININE",price:150,volume:"2 ml Serum"},
-  {sno:21,name:"URIC ACID (Fasting)",price:150,volume:"2 ml Fasting Serum"},
-  {sno:22,name:"BLOOD SUGAR",price:50,volume:"1 ml Fluoride"},
-  {sno:23,name:"COMPLETE BLOOD COUNT (CBC)",price:350,volume:"2 ml Whole blood"},
-  {sno:24,name:"PLATELETS TEST",price:150,volume:"1 ml EDTA blood"},
-  {sno:25,name:"DENGUE NS1 IGG IGM",price:650,volume:"3 ml Serum"},
-  {sno:26,name:"TYPHIDOT IGG IGM",price:250,volume:"2 ml Serum"},
-  {sno:27,name:"WIDAL",price:100,volume:"2 ml Serum"},
-  {sno:28,name:"OPTIMAL",price:200,volume:"2 ml Serum"},
-  {sno:29,name:"TC DC",price:120,volume:"1 ml EDTA blood"},
-  {sno:30,name:"BT CT",price:120,volume:"Capillary blood"},
-  {sno:31,name:"ESR",price:120,volume:"2 ml Sodium citrate"},
-  {sno:32,name:"SMEAR OF MP",price:100,volume:"Thick/thin smear"},
-  {sno:33,name:"HB",price:50,volume:"Capillary / 1ml EDTA"},
-  {sno:34,name:"BLOOD GROUP",price:50,volume:"1 ml EDTA blood"},
-  {sno:35,name:"TOTAL PARASITE",price:250,volume:"2 ml EDTA blood"},
-  {sno:36,name:"SMEAR OF MP (Repeat)",price:100,volume:"Blood smear"},
-  {sno:37,name:"BILIRUBIN TEST",price:200,volume:"2 ml Serum"},
-  {sno:38,name:"MP WIDAL HB",price:250,volume:"2 ml + smear"},
-  {sno:39,name:"OPTIMAL WIDAL HB",price:350,volume:"2 ml Serum"},
-  {sno:40,name:"CALCIUM (Serum)",price:250,volume:"2 ml Serum"},
-  {sno:41,name:"CHOLESTEROL TOTAL",price:150,volume:"2 ml Serum"},
-  {sno:42,name:"TRIGLYCERIDES",price:150,volume:"2 ml Fasting serum"},
-  {sno:43,name:"HDL CHOLESTEROL",price:150,volume:"2 ml Serum"},
-  {sno:44,name:"LDL CHOLESTEROL",price:150,volume:"2 ml Serum"},
-  {sno:45,name:"VLDL CHOLESTEROL",price:150,volume:"2 ml Serum"},
-  {sno:46,name:"ALKALINE PHOSPHATASE",price:200,volume:"2 ml Serum"},
-  {sno:47,name:"SGOT (AST)",price:150,volume:"2 ml Serum"},
-  {sno:48,name:"SGPT (ALT)",price:150,volume:"2 ml Serum"},
-  {sno:49,name:"GAMMA GT",price:250,volume:"2 ml Serum"},
-  {sno:50,name:"TOTAL PROTEIN",price:150,volume:"2 ml Serum"},
-  {sno:51,name:"ALBUMIN",price:150,volume:"2 ml Serum"},
-  {sno:52,name:"GLOBULIN",price:150,volume:"2 ml Serum"},
-  {sno:53,name:"SERUM IRON",price:250,volume:"2 ml Serum"},
-  {sno:54,name:"TIBC",price:300,volume:"2 ml Serum"},
-  {sno:55,name:"FERRITIN",price:600,volume:"2 ml Serum"},
-  {sno:56,name:"VITAMIN B12",price:800,volume:"2 ml Serum"},
-  {sno:57,name:"VITAMIN D3",price:1200,volume:"2 ml Serum"},
-  {sno:58,name:"FOLIC ACID",price:500,volume:"2 ml Serum"},
-  {sno:59,name:"PHOSPHORUS",price:200,volume:"2 ml Serum"},
-  {sno:60,name:"MAGNESIUM",price:300,volume:"2 ml Serum"},
-  {sno:61,name:"SODIUM",price:200,volume:"2 ml Serum"},
-  {sno:62,name:"POTASSIUM",price:200,volume:"2 ml Serum"},
-  {sno:63,name:"CHLORIDE",price:200,volume:"2 ml Serum"},
-  {sno:64,name:"AMYLASE",price:400,volume:"2 ml Serum"},
-  {sno:65,name:"LIPASE",price:400,volume:"2 ml Serum"}
+  {sno:1,name:"LIVER FUNCTION TEST",price:600,volume:"3-4 ml Fasting serum (8-10 hrs)",vial:"Gold SST",vialColour:"Gold",colourHex:"#D4AF37",desc:"Evaluates liver enzymes, proteins, bilirubin."},
+  {sno:2,name:"KIDNEY FUNCTION TEST (Fasting)",price:600,volume:"2-3 ml Fasting serum",vial:"Red top / Gold SST",vialColour:"Gold / Red",colourHex:"#D4AF37,#E34234",desc:"Urea, Creatinine, Uric acid – renal health."},
+  {sno:3,name:"LIPID PROFILE (Fasting)",price:600,volume:"3 ml Fasting (12hrs)",vial:"Red top / SST",vialColour:"Red / Gold",colourHex:"#E34234,#D4AF37",desc:"Total Cholesterol, HDL, LDL, Triglycerides."},
+  {sno:4,name:"THYROID PROFILE",price:550,volume:"2 ml Serum (non-fasting)",vial:"Gold SST",vialColour:"Gold",colourHex:"#D4AF37",desc:"T3, T4, TSH – regulates metabolism."},
+  {sno:5,name:"BETA HCG",price:1000,volume:"3 ml Serum",vial:"Gold / Plain red",vialColour:"Gold / Red",colourHex:"#D4AF37,#E34234",desc:"Quantitative pregnancy & tumor marker."},
+  {sno:6,name:"HBA1C (3 Month Sugar)",price:600,volume:"2 ml Whole blood",vial:"Lavender top (EDTA)",vialColour:"Lavender",colourHex:"#967BB6",desc:"Avg glucose over 3 months – diabetes monitoring."},
+  {sno:7,name:"C-REACTIVE PROTEIN (CRP)",price:400,volume:"2 ml Serum",vial:"Gold SST",vialColour:"Gold",colourHex:"#D4AF37",desc:"Inflammation marker – infection, autoimmune."},
+  {sno:8,name:"ANTISTREPTOLYSIN O (ASO)",price:400,volume:"2 ml Serum",vial:"Gold SST",vialColour:"Gold",colourHex:"#D4AF37",desc:"Detects past strep infection; rheumatic fever."},
+  {sno:9,name:"R A FACTOR",price:400,volume:"2 ml Serum",vial:"Gold SST",vialColour:"Gold",colourHex:"#D4AF37",desc:"Rheumatoid arthritis marker."},
+  {sno:10,name:"HCG PREGNANCY TEST",price:100,volume:"Urine (mid-stream)",vial:"Sterile container",vialColour:"Plain container",colourHex:"#FFFFFF",desc:"Rapid qualitative pregnancy detection."},
+  {sno:11,name:"URINE ROUTINE",price:100,volume:"10-15 ml Urine",vial:"Sterile universal container",vialColour:"Transparent",colourHex:"#F0F4F5",desc:"Microscopic & chemical analysis for UTI, diabetes."},
+  {sno:12,name:"URINE CULTURE",price:400,volume:"Mid-stream urine",vial:"Sterile container",vialColour:"Sterile cup",colourHex:"#D9E0E5",desc:"Identifies bacterial infection & sensitivity."},
+  {sno:13,name:"SEMEN ANALYSIS",price:250,volume:"Whole ejaculate",vial:"Sterile wide-mouth",vialColour:"Sterile cup",colourHex:"#D9E0E5",desc:"Fertility assessment: count, motility, morphology."},
+  {sno:14,name:"MANTOUX TEST",price:200,volume:"Intradermal (0.1ml)",vial:"Tuberculin syringe",vialColour:"Syringe",colourHex:"#AAAAAA",desc:"TB screening (PPD skin test)."},
+  {sno:15,name:"HBSAG",price:150,volume:"2 ml Serum",vial:"Gold SST",vialColour:"Gold",colourHex:"#D4AF37",desc:"Hepatitis B surface antigen screening."},
+  {sno:16,name:"VDRL",price:100,volume:"1 ml Serum",vial:"Plain red / Gold",vialColour:"Red / Gold",colourHex:"#E34234,#D4AF37",desc:"Syphilis screening test."},
+  {sno:17,name:"HIV",price:300,volume:"2 ml Serum/Plasma",vial:"Gold or EDTA",vialColour:"Gold / Lavender",colourHex:"#D4AF37,#967BB6",desc:"HIV I & II antibody detection."},
+  {sno:18,name:"HCV",price:200,volume:"2 ml Serum",vial:"Gold SST",vialColour:"Gold",colourHex:"#D4AF37",desc:"Hepatitis C antibody test."},
+  {sno:19,name:"BLOOD UREA",price:150,volume:"2 ml Serum/Plasma",vial:"Red / Green top",vialColour:"Red / Green",colourHex:"#E34234,#3A9B5E",desc:"Kidney function nitrogen waste marker."},
+  {sno:20,name:"SERUM CREATININE",price:150,volume:"2 ml Serum",vial:"Gold SST",vialColour:"Gold",colourHex:"#D4AF37",desc:"Kidney filtration marker."},
+  {sno:21,name:"URIC ACID (Fasting)",price:150,volume:"2 ml Fasting Serum",vial:"Gold SST",vialColour:"Gold",colourHex:"#D4AF37",desc:"Gout & renal assessment."},
+  {sno:22,name:"BLOOD SUGAR",price:50,volume:"1 ml Fluoride",vial:"Grey top (Sodium Fluoride)",vialColour:"Grey",colourHex:"#A9B7C0",desc:"Glucose level – diabetes screening."},
+  {sno:23,name:"COMPLETE BLOOD COUNT (CBC)",price:350,volume:"2 ml Whole blood",vial:"Lavender top (EDTA)",vialColour:"Lavender",colourHex:"#967BB6",desc:"Hb, TLC, RBC indices, platelets – general health."},
+  {sno:24,name:"PLATELETS TEST",price:150,volume:"1 ml EDTA blood",vial:"Lavender top",vialColour:"Lavender",colourHex:"#967BB6",desc:"Platelet count – dengue, bleeding disorders."},
+  {sno:25,name:"DENGUE NS1 IGG IGM",price:650,volume:"3 ml Serum",vial:"Gold SST",vialColour:"Gold",colourHex:"#D4AF37",desc:"Early dengue antigen & antibodies."},
+  {sno:26,name:"TYPHIDOT IGG IGM",price:250,volume:"2 ml Serum",vial:"Gold SST",vialColour:"Gold",colourHex:"#D4AF37",desc:"Typhoid fever antibodies detection."},
+  {sno:27,name:"WIDAL",price:100,volume:"2 ml Serum",vial:"Plain red / Gold",vialColour:"Red / Gold",colourHex:"#E34234,#D4AF37",desc:"Salmonella typhi antibody test."},
+  {sno:28,name:"OPTIMAL",price:200,volume:"2 ml Serum",vial:"Gold SST",vialColour:"Gold",colourHex:"#D4AF37",desc:"Thyroid/wellness marker panel (custom)."},
+  {sno:29,name:"TC DC",price:120,volume:"1 ml EDTA blood",vial:"Lavender top",vialColour:"Lavender",colourHex:"#967BB6",desc:"Total & differential leukocyte count."},
+  {sno:30,name:"BT CT",price:120,volume:"Capillary blood",vial:"Capillary tube",vialColour:"Capillary tube",colourHex:"#D3D3D3",desc:"Bleeding time & Clotting time – hemostasis."},
+  {sno:31,name:"ESR",price:120,volume:"2 ml Sodium citrate",vial:"Black top (Citrate)",vialColour:"Black",colourHex:"#2C2C2C",desc:"Inflammation marker (Westergren method)."},
+  {sno:32,name:"SMEAR OF MP",price:100,volume:"Thick/thin smear",vial:"EDTA blood / slide",vialColour:"Lavender / slide",colourHex:"#967BB6",desc:"Malarial parasite detection."},
+  {sno:33,name:"HB",price:50,volume:"Capillary / 1ml EDTA",vial:"Lavender top",vialColour:"Lavender",colourHex:"#967BB6",desc:"Hemoglobin level – anemia screen."},
+  {sno:34,name:"BLOOD GROUP",price:50,volume:"1 ml EDTA blood",vial:"Lavender top",vialColour:"Lavender",colourHex:"#967BB6",desc:"ABO & Rh typing."},
+  {sno:35,name:"TOTAL PARASITE",price:250,volume:"2 ml EDTA blood",vial:"Lavender top",vialColour:"Lavender",colourHex:"#967BB6",desc:"Malaria & filaria parasite count."},
+  {sno:36,name:"SMEAR OF MP (Repeat)",price:100,volume:"Blood smear",vial:"Slide / EDTA",vialColour:"Lavender / slide",colourHex:"#967BB6",desc:"Malaria parasite microscopy."},
+  {sno:37,name:"BILIRUBIN TEST",price:200,volume:"2 ml Serum",vial:"Gold SST",vialColour:"Gold",colourHex:"#D4AF37",desc:"Jaundice assessment (total/direct)."},
+  {sno:38,name:"MP WIDAL HB",price:250,volume:"2 ml + smear",vial:"EDTA & gold",vialColour:"Lavender + Gold",colourHex:"#967BB6,#D4AF37",desc:"Malaria + Widal + Hb combo."},
+  {sno:39,name:"OPTIMAL WIDAL HB",price:350,volume:"2 ml Serum",vial:"Gold SST/EDTA",vialColour:"Gold / Lavender",colourHex:"#D4AF37,#967BB6",desc:"Wellness combo: liver/thyroid/widal."},
+  {sno:40,name:"CALCIUM (Serum)",price:250,volume:"2 ml Serum",vial:"Gold SST",vialColour:"Gold",colourHex:"#D4AF37",desc:"Bone, parathyroid & kidney function."},
+  {sno:41,name:"CHOLESTEROL TOTAL",price:150,volume:"2 ml Serum",vial:"Gold SST",vialColour:"Gold",colourHex:"#D4AF37",desc:"Total cholesterol level."},
+  {sno:42,name:"TRIGLYCERIDES",price:150,volume:"2 ml Fasting serum",vial:"Gold SST",vialColour:"Gold",colourHex:"#D4AF37",desc:"Triglyceride level – cardiac risk."},
+  {sno:43,name:"HDL CHOLESTEROL",price:150,volume:"2 ml Serum",vial:"Gold SST",vialColour:"Gold",colourHex:"#D4AF37",desc:"Good cholesterol level."},
+  {sno:44,name:"LDL CHOLESTEROL",price:150,volume:"2 ml Serum",vial:"Gold SST",vialColour:"Gold",colourHex:"#D4AF37",desc:"Bad cholesterol level."},
+  {sno:45,name:"VLDL CHOLESTEROL",price:150,volume:"2 ml Serum",vial:"Gold SST",vialColour:"Gold",colourHex:"#D4AF37",desc:"VLDL cholesterol level."},
+  {sno:46,name:"ALKALINE PHOSPHATASE",price:200,volume:"2 ml Serum",vial:"Gold SST",vialColour:"Gold",colourHex:"#D4AF37",desc:"Liver & bone enzyme."},
+  {sno:47,name:"SGOT (AST)",price:150,volume:"2 ml Serum",vial:"Gold SST",vialColour:"Gold",colourHex:"#D4AF37",desc:"Liver enzyme – liver injury marker."},
+  {sno:48,name:"SGPT (ALT)",price:150,volume:"2 ml Serum",vial:"Gold SST",vialColour:"Gold",colourHex:"#D4AF37",desc:"Liver enzyme – liver injury marker."},
+  {sno:49,name:"GAMMA GT",price:250,volume:"2 ml Serum",vial:"Gold SST",vialColour:"Gold",colourHex:"#D4AF37",desc:"Liver enzyme – alcohol, bile duct marker."},
+  {sno:50,name:"TOTAL PROTEIN",price:150,volume:"2 ml Serum",vial:"Gold SST",vialColour:"Gold",colourHex:"#D4AF37",desc:"Total protein – nutrition, liver."},
+  {sno:51,name:"ALBUMIN",price:150,volume:"2 ml Serum",vial:"Gold SST",vialColour:"Gold",colourHex:"#D4AF37",desc:"Albumin – liver, nutrition marker."},
+  {sno:52,name:"GLOBULIN",price:150,volume:"2 ml Serum",vial:"Gold SST",vialColour:"Gold",colourHex:"#D4AF37",desc:"Globulin – immunity marker."},
+  {sno:53,name:"SERUM IRON",price:250,volume:"2 ml Serum",vial:"Gold SST",vialColour:"Gold",colourHex:"#D4AF37",desc:"Iron level – anemia assessment."},
+  {sno:54,name:"TIBC",price:300,volume:"2 ml Serum",vial:"Gold SST",vialColour:"Gold",colourHex:"#D4AF37",desc:"Total iron binding capacity."},
+  {sno:55,name:"FERRITIN",price:600,volume:"2 ml Serum",vial:"Gold SST",vialColour:"Gold",colourHex:"#D4AF37",desc:"Iron storage protein."},
+  {sno:56,name:"VITAMIN B12",price:800,volume:"2 ml Serum",vial:"Gold SST",vialColour:"Gold",colourHex:"#D4AF37",desc:"B12 – nerve & blood health."},
+  {sno:57,name:"VITAMIN D3",price:1200,volume:"2 ml Serum",vial:"Gold SST",vialColour:"Gold",colourHex:"#D4AF37",desc:"Bone health & immunity."},
+  {sno:58,name:"FOLIC ACID",price:500,volume:"2 ml Serum",vial:"Gold SST",vialColour:"Gold",colourHex:"#D4AF37",desc:"Folate – pregnancy & anemia."},
+  {sno:59,name:"PHOSPHORUS",price:200,volume:"2 ml Serum",vial:"Gold SST",vialColour:"Gold",colourHex:"#D4AF37",desc:"Bone & kidney health."},
+  {sno:60,name:"MAGNESIUM",price:300,volume:"2 ml Serum",vial:"Gold SST",vialColour:"Gold",colourHex:"#D4AF37",desc:"Muscle & nerve function."},
+  {sno:61,name:"SODIUM",price:200,volume:"2 ml Serum",vial:"Gold SST",vialColour:"Gold",colourHex:"#D4AF37",desc:"Electrolyte – hydration balance."},
+  {sno:62,name:"POTASSIUM",price:200,volume:"2 ml Serum",vial:"Gold SST",vialColour:"Gold",colourHex:"#D4AF37",desc:"Electrolyte – heart & muscle."},
+  {sno:63,name:"CHLORIDE",price:200,volume:"2 ml Serum",vial:"Gold SST",vialColour:"Gold",colourHex:"#D4AF37",desc:"Electrolyte – acid-base balance."},
+  {sno:64,name:"AMYLASE",price:400,volume:"2 ml Serum",vial:"Gold SST",vialColour:"Gold",colourHex:"#D4AF37",desc:"Pancreatic enzyme."},
+  {sno:65,name:"LIPASE",price:400,volume:"2 ml Serum",vial:"Gold SST",vialColour:"Gold",colourHex:"#D4AF37",desc:"Pancreatic enzyme."}
 ];
 
 // ==================== STATE & CONFIG ====================
@@ -659,9 +575,7 @@ let currentBookingId = makeBookingId();
 const COLLECTION_FEE = 50;
 const LAB_NUMBER = "918709946177";
 const SITE_URL = "https://rajanpathlab.github.io/";
-const LAB_BANNER_LOCAL = "lab-banner.png";
-const LAB_BANNER_URL = "https://rajanpathlab.github.io/lab-banner.png";
-const SUPPORT_NUMBERS = "8709946177 | 9931002450";
+const SUPPORT_NUMBERS = "8709946177 | 8102788145";
 const UPI_ID = "8709946177@okbizaxis";
 const UPI_NAME = "Rajan Path Lab";
 const HISTORY_KEY = 'rpl_bookings_history';
@@ -893,7 +807,7 @@ function renderQR(containerId, amount, size){
   });
 }
 
-// ==================== BARCODE ====================
+// ==================== BARCODE RENDERER (hidden, no display value) ====================
 function renderBarcodeToSVG(svgId, codeVal, height){
   const el = document.getElementById(svgId);
   if(!el || typeof JsBarcode === 'undefined' || !codeVal) return;
@@ -923,10 +837,15 @@ function refreshPaymentCodes(grandTotal, due, paid){
 
   const lockLabel = document.getElementById('lockAmountLabel');
   if(lockLabel){
-    if(grandTotal <= 0) lockLabel.textContent = 'Waiting for tests...';
-    else if(due > 0 && paid > 0) lockLabel.textContent = '🔒 Due ₹' + due + ' (Bill: ₹' + grandTotal + ')';
-    else if(due > 0) lockLabel.textContent = '🔒 ₹' + grandTotal + ' — Locked';
-    else lockLabel.textContent = '✅ Fully Paid — ₹' + grandTotal;
+    if(grandTotal <= 0){
+      lockLabel.textContent = 'Waiting for tests...';
+    } else if(due > 0 && paid > 0){
+      lockLabel.textContent = '🔒 Due ₹' + due + ' (Bill: ₹' + grandTotal + ')';
+    } else if(due > 0){
+      lockLabel.textContent = '🔒 ₹' + grandTotal + ' — Locked';
+    } else {
+      lockLabel.textContent = '✅ Fully Paid — ₹' + grandTotal;
+    }
   }
   const qrNote = document.getElementById('qrAmountNote');
   if(qrNote){
@@ -937,7 +856,7 @@ function refreshPaymentCodes(grandTotal, due, paid){
   }
 }
 
-// ==================== MESSAGE TARGET ====================
+// ==================== MESSAGE TARGET LOGIC ====================
 function getPatientMobileDigits(){
   return document.getElementById('mobile').value.replace(/\D/g, '');
 }
@@ -1041,10 +960,10 @@ function confirmAndGenerateBill(){
   showBillModal(bill);
 }
 
-// ==================== ✅ PROFESSIONAL RECEIPT ====================
+// ==================== BILL MODAL (NO Bill No, NO Barcode text) ====================
 function showBillModal(bill){
   const testsRows = bill.tests.map((t, i) =>
-    `<tr><td>${i+1}</td><td>${t.name}${isFastingTest(t.name) ? ' <span style="color:#d97706;font-size:0.68rem;font-weight:700;">(Fasting)</span>' : ''}</td><td>${fmt(t.price)}</td></tr>`
+    `<tr><td>${i+1}</td><td>${t.name}${isFastingTest(t.name) ? ' <span style="color:#d97706;font-size:0.68rem;">(Fasting)</span>' : ''}</td><td>${fmt(t.price)}</td></tr>`
   ).join('');
 
   const customRow = bill.customTest
@@ -1064,99 +983,86 @@ function showBillModal(bill){
     : `<div class="t-row paid"><span>✅ Fully Paid</span><span>${fmt(bill.paid)}</span></div>`;
 
   const fastingNote = bill.fasting
-    ? `<div class="fasting-note">⚠️ Fasting Required for some tests — 8-10 hrs</div>`
+    ? `<div class="fasting-note">⚠️ Fasting Required for some tests</div>`
     : '';
 
   const addrLine = bill.address !== 'N/A' ? `📍 ${bill.address}<br>` : '';
   const mobileLine = bill.mobile !== 'N/A' ? `📱 ${bill.mobile}` : '📱 —';
 
+  // ❌ Bill No + Barcode text removed from bill UI
   const html = `
-    <!-- ✅ FULL LAB BANNER AT TOP -->
-    <div class="receipt-banner">
-      <img src="${LAB_BANNER_LOCAL}"
-           onerror="this.onerror=null; this.src='${LAB_BANNER_URL}';"
-           alt="Rajan Path Lab Banner">
+    <div class="bill-header">
+      <div>
+        <div class="lab-name">Rajan Path Lab</div>
+        <div class="lab-tagline">Solutions for a Healthier Life</div>
+        <div class="lab-tagline" style="margin-top:4px;">🧬 Accurate Diagnostics • Trusted Care</div>
+      </div>
+      <div class="lab-contact">
+        <b>📞 ${SUPPORT_NUMBERS}</b><br>
+        📱 9931002450<br>
+        🌐 ${SITE_URL.replace('https://','')}
+      </div>
     </div>
 
-    <!-- ✅ RECEIPT TITLE STRIP -->
-    <div class="receipt-title-strip">
-      <span>🧾 Patient Receipt / Invoice</span>
+    <div class="bill-title-bar">
+      <span>🧾 INVOICE / RECEIPT</span>
     </div>
 
-    <div class="receipt-body">
-
-      <!-- Patient + Booking Info -->
-      <div class="bill-info-grid">
-        <div class="bill-info-box">
-          <div class="box-title"><i class="fas fa-user"></i> Patient Details</div>
-          <div class="info-line">
-            <b style="font-size:0.92rem;">${bill.fullName}</b><br>
-            Age: <b>${bill.age}</b> ${bill.gender !== 'N/A' ? '| Gender: <b>' + bill.gender + '</b>' : ''}<br>
-            ${mobileLine}<br>
-            ${addrLine}
-          </div>
-        </div>
-        <div class="bill-info-box">
-          <div class="box-title"><i class="fas fa-file-invoice"></i> Booking Details</div>
-          <div class="info-line">
-            📅 <b>${bill.dateFormatted}</b><br>
-            👨‍⚕️ Referred By: <b>${bill.referredBy}</b><br>
-            🚚 Collection: <b>${bill.collectionType === 'home' ? 'Home (+₹50)' : 'Lab (Free)'}</b><br>
-            ${bill.fasting ? '⏰ <b style="color:#d97706;">Fasting Required</b><br>' : ''}
-            ${bill.hasPrescription ? '📎 <b>Prescription Attached</b>' : ''}
-          </div>
+    <div class="bill-info-grid">
+      <div class="bill-info-box">
+        <div class="box-title">👤 Patient Details</div>
+        <div class="info-line">
+          <b>${bill.fullName}</b><br>
+          Age: ${bill.age} ${bill.gender !== 'N/A' ? '| Gender: ' + bill.gender : ''}<br>
+          ${mobileLine}<br>
+          ${addrLine}
         </div>
       </div>
-
-      <!-- Tests Table -->
-      <table class="bill-table">
-        <thead>
-          <tr><th>#</th><th>Test Name</th><th>Price</th></tr>
-        </thead>
-        <tbody>
-          ${testsRows || '<tr><td colspan="3" style="text-align:center;color:#8ba9c9;">No tests</td></tr>'}
-          ${customRow}
-        </tbody>
-      </table>
-
-      <!-- Totals + QR -->
-      <div class="bill-bottom-grid">
-        <div class="bill-totals">
-          <div class="t-row"><span>Sub Total (Tests)</span><span>${fmt(bill.testTotal)}</span></div>
-          ${collectionRow}
-          ${discountRow}
-          <div class="t-row grand"><span>GRAND TOTAL</span><span>${fmt(bill.grandTotal)}</span></div>
-          <div class="t-row paid"><span>💳 ${bill.paymentMode} Paid</span><span>${fmt(bill.paid)}</span></div>
-          ${dueRow}
-        </div>
-        <div class="qr-block">
-          <div id="billQR"></div>
-          <div class="qr-cap">${bill.due > 0 ? 'Scan & Pay ' + fmt(bill.due) : 'Paid ✓'}</div>
-          <div class="qr-sub">${UPI_ID}</div>
+      <div class="bill-info-box">
+        <div class="box-title">📋 Booking Details</div>
+        <div class="info-line">
+          <b>📅 ${bill.dateFormatted}</b><br>
+          👨‍⚕️ Referred By: ${bill.referredBy}<br>
+          🚚 Collection: ${bill.collectionType === 'home' ? 'Home Collection (+₹50)' : 'Lab Collection (Free)'}<br>
+          ${bill.fasting ? '⏰ <b style="color:#d97706;">Fasting Required</b><br>' : ''}
+          ${bill.hasPrescription ? '📎 Prescription Attached<br>' : ''}
         </div>
       </div>
-
-      ${fastingNote}
-
-      <!-- Signature Row -->
-      <div class="signature-row">
-        <div class="sig-block">
-          <div class="sig-line">Patient Signature</div>
-        </div>
-        <div class="sig-block">
-          <div class="sig-line">Authorized Signatory</div>
-        </div>
-      </div>
-
     </div>
 
-    <!-- Footer -->
-    <div class="receipt-footer">
-      <div class="thanks">🙏 Thank You for Choosing Rajan Path Lab</div>
-      📲 Report Delivery: <b>${bill.reportRequest ? 'WhatsApp (Digital PDF)' : 'Physical Copy'}</b>
-      &nbsp;•&nbsp; 📞 For queries: <b>${SUPPORT_NUMBERS}</b><br>
-      🌐 ${SITE_URL.replace('https://','')}
-      <div class="small-note">This is a computer-generated invoice. Valid without signature.</div>
+    <table class="bill-table">
+      <thead>
+        <tr><th>#</th><th>Test Name</th><th>Price</th></tr>
+      </thead>
+      <tbody>
+        ${testsRows || '<tr><td colspan="3" style="text-align:center;color:#8ba9c9;">No tests</td></tr>'}
+        ${customRow}
+      </tbody>
+    </table>
+
+    <div class="bill-totals">
+      <div class="t-row"><span>Sub Total (Tests)</span><span>${fmt(bill.testTotal)}</span></div>
+      ${collectionRow}
+      ${discountRow}
+      <div class="t-row grand"><span>GRAND TOTAL</span><span>${fmt(bill.grandTotal)}</span></div>
+      <div class="t-row paid"><span>💳 ${bill.paymentMode} Paid</span><span>${fmt(bill.paid)}</span></div>
+      ${dueRow}
+    </div>
+
+    <div class="bill-codes">
+      <div class="qr-wrap">
+        <div id="billQR"></div>
+        <div class="qr-cap">${bill.due > 0 ? 'Pay Due: ' + fmt(bill.due) : 'Paid ✓'}</div>
+      </div>
+    </div>
+
+    ${fastingNote}
+
+    <div class="bill-footer">
+      <div class="thanks">🙏 Thank You for Choosing RPL</div>
+      📲 Report Delivery: ${bill.reportRequest ? 'WhatsApp (Digital PDF)' : 'Physical Copy'}<br>
+      📞 For queries: ${SUPPORT_NUMBERS}<br>
+      <small style="color:#8ba9c9;">This is a computer-generated invoice. Valid without signature.</small>
     </div>
   `;
 
@@ -1167,7 +1073,7 @@ function showBillModal(bill){
   setTimeout(function(){
     const qrAmount = bill.due > 0 ? bill.due : bill.grandTotal;
     renderQR('billQR', qrAmount, 130);
-  }, 80);
+  }, 60);
 }
 
 function closeBillModal(){
@@ -1182,14 +1088,13 @@ function printBill(){
     setTimeout(function(){
       document.body.classList.remove('printing-bill');
     }, 500);
-  }, 150);
+  }, 100);
 }
 
 // ==================== RECEIPT IMAGE GENERATOR ====================
 async function generateReceiptImage(bill){
   showBillModal(bill);
-  // Wait for banner image + QR to load/render
-  await new Promise(r => setTimeout(r, 1200));
+  await new Promise(r => setTimeout(r, 800));
 
   const el = document.getElementById('billContent');
   if(!el || typeof html2canvas === 'undefined') return null;
@@ -1252,7 +1157,11 @@ async function sendBillWhatsApp(){
     const file = new File([blob], `Receipt-${bill.id}.png`, { type: 'image/png' });
 
     if (navigator.canShare && navigator.canShare({ files: [file] })) {
-      await navigator.share({ files: [file], text: caption, title: 'Rajan Path Lab Receipt' });
+      await navigator.share({
+        files: [file],
+        text: caption,
+        title: 'Rajan Path Lab Receipt'
+      });
       return;
     }
 
@@ -1321,7 +1230,11 @@ async function sendWhatsApp(){
     const file = new File([blob], `Receipt-${bill.id}.png`, { type: 'image/png' });
 
     if (navigator.canShare && navigator.canShare({ files: [file] })) {
-      await navigator.share({ files: [file], text: caption, title: 'Rajan Path Lab Receipt' });
+      await navigator.share({
+        files: [file],
+        text: caption,
+        title: 'Rajan Path Lab Receipt'
+      });
       return;
     }
 
@@ -1361,7 +1274,7 @@ function sendSMS(){
   window.location.href = url;
 }
 
-// ==================== HISTORY ====================
+// ==================== HISTORY PANEL ====================
 function openHistory(){
   const list = document.getElementById('historyList');
   const hist = getHistory();
