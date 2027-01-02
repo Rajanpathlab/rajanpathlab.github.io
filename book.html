@@ -4,13 +4,22 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Rajan Path Lab - Universal Booking</title>
+
+<!-- ============ LAB PHOTO PREVIEW (WHATSAPP / FACEBOOK / OG) ============ -->
+<meta property="og:title" content="Rajan Path Lab - Booking & Digital Report">
+<meta property="og:description" content="Trusted Diagnostics • Accurate Results • Digital Reports">
+<meta property="og:image" content="https://rajanpathlab.github.io/lab-photo.jpg">
+<meta property="og:url" content="https://rajanpathlab.github.io/">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://rajanpathlab.github.io/lab-photo.jpg">
+
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;800&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
 <script src="https://cdn.jsdelivr.net/npm/qrcodejs@1.0.0/qrcode.min.js"></script>
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
 
-/* ============ FULL BACKGROUND COLOUR ============ */
 html,body{min-height:100%;}
 body{
   font-family:'Poppins',sans-serif;
@@ -83,8 +92,6 @@ input:focus,select:focus,textarea:focus{border-color:#0F5B8C;box-shadow:0 0 0 3p
 .radio-opt.selected{border-color:#0F5B8C;background:#eaf4fc}
 .new-booking-btn{width:100%;border:none;padding:14px;border-radius:50px;background:#e2edf7;color:#0F5B8C;font-size:0.95rem;font-weight:700;cursor:pointer;margin-top:12px;display:flex;align-items:center;justify-content:center;gap:10px;transition:0.2s}
 .new-booking-btn:hover{background:#c9e0f2}
-
-/* ============ MESSAGE TARGET HINT ============ */
 .target-hint{font-size:0.7rem;margin-top:6px;padding:5px 10px;border-radius:10px;background:#fff5e8;color:#c0392b;font-weight:600;display:inline-block;}
 
 @media (max-width:900px){
@@ -242,7 +249,7 @@ input:focus,select:focus,textarea:focus{border-color:#0F5B8C;box-shadow:0 0 0 3p
 
       <!-- ============ WHATSAPP BUTTON ============ -->
       <button type="button" class="whatsapp-btn" onclick="sendWhatsApp()">
-        <i class="fab fa-whatsapp fa-lg"></i> 📄 Send Booking & Report Request
+        <i class="fab fa-whatsapp fa-lg"></i> 📄 Send Booking & Lab Photo
       </button>
 
       <!-- ============ DIRECT SMS BUTTON ============ -->
@@ -265,33 +272,13 @@ input:focus,select:focus,textarea:focus{border-color:#0F5B8C;box-shadow:0 0 0 3p
 <script>
 // ==================== DOCTOR MASTER LIST (27 DOCTORS) ====================
 const doctorMasterList = [
-  "PRAWESH MEHTA",
-  "PARSHNATH MEHTA",
-  "DHARMENDRA MEHTA",
-  "JITENDRA KR MEHTA",
-  "CHHOTU GUPTA",
-  "SUNIL KUMAR",
-  "KIRAN VERMA",
-  "SUNIL ANAND",
-  "PANKAJ KUMAR (B.H.M.S)",
-  "ARUN KUMAR (B.A.M.S)",
-  "RAJESH KUMAR (B.A.M.S)",
-  "SELF",
-  "ALOK MEHTA",
-  "BITTU KUMAR",
-  "BALWANT PANDEY",
-  "RAMESHWAR PRASAD",
-  "R.L. RAM",
-  "RAJU VISHWAKARMA",
-  "SUDAMA PRAJAPATI",
-  "AJIJ ANSARI",
-  "MERAJ ALAM",
-  "S. SHARMA",
-  "MD MAZHAR HUSSAIN",
-  "VIKASH KR MEHTA",
-  "SAKENDRA KUMAR",
-  "SAPHIK ANSARI",
-  "DILIP KR RAM"
+  "PRAWESH MEHTA","PARSHNATH MEHTA","DHARMENDRA MEHTA","JITENDRA KR MEHTA",
+  "CHHOTU GUPTA","SUNIL KUMAR","KIRAN VERMA","SUNIL ANAND",
+  "PANKAJ KUMAR (B.H.M.S)","ARUN KUMAR (B.A.M.S)","RAJESH KUMAR (B.A.M.S)",
+  "SELF","ALOK MEHTA","BITTU KUMAR","BALWANT PANDEY","RAMESHWAR PRASAD",
+  "R.L. RAM","RAJU VISHWAKARMA","SUDAMA PRAJAPATI","AJIJ ANSARI","MERAJ ALAM",
+  "S. SHARMA","MD MAZHAR HUSSAIN","VIKASH KR MEHTA","SAKENDRA KUMAR",
+  "SAPHIK ANSARI","DILIP KR RAM"
 ];
 
 // ==================== TEST DATABASE (65 TESTS) ====================
@@ -363,19 +350,18 @@ const testsData = [
   {sno:65,name:"LIPASE",price:400,volume:"2 ml Serum",vial:"Gold SST",vialColour:"Gold",colourHex:"#D4AF37",desc:"Pancreatic enzyme."}
 ];
 
-// ==================== STATE ====================
+// ==================== STATE & CONFIG ====================
 let selectedTests = [];
 const COLLECTION_FEE = 50;
-const LAB_NUMBER = "918709946177";        // Fallback: Lab number
-const WHATSAPP_NUMBER = "918709946177";   // Legacy reference
-const SMS_NUMBER = "918709946177";        // Legacy reference
+const LAB_NUMBER = "918709946177";
 const SITE_URL = "https://rajanpathlab.github.io/";
+const LAB_PHOTO_URL = "https://rajanpathlab.github.io/lab-photo.jpg";
+const LAB_PHOTO_LOCAL = "lab-photo.jpg";
 const SUPPORT_NUMBERS = "8709946177 | 8102788145";
 
 // ==================== HELPERS ====================
 function fmt(n){ return '₹' + Number(n || 0).toLocaleString('en-IN'); }
 
-// ==================== FILL DOCTOR DROPDOWN ====================
 function fillDoctorDropdown(){
   const sel = document.getElementById('refbySelect');
   doctorMasterList.forEach(doc => {
@@ -454,7 +440,7 @@ function renderSelectedTests(){
   ).join('');
 }
 
-// ==================== COLLECTION TYPE ====================
+// ==================== COLLECTION & PAYMENT ====================
 const collectionGroup = document.getElementById('collectionGroup');
 collectionGroup.addEventListener('change', function(){
   collectionGroup.querySelectorAll('.radio-opt').forEach(opt => {
@@ -462,26 +448,23 @@ collectionGroup.addEventListener('change', function(){
   });
   calculateTotals();
 });
-
 function getCollectionType(){
   const el = document.querySelector('input[name="collection"]:checked');
   return el ? el.value : 'lab';
 }
 
-// ==================== PAYMENT MODE ====================
 const paymentGroup = document.getElementById('paymentGroup');
 paymentGroup.addEventListener('change', function(){
   paymentGroup.querySelectorAll('.radio-opt').forEach(opt => {
     opt.classList.toggle('selected', opt.querySelector('input').checked);
   });
 });
-
 function getPaymentMode(){
   const el = document.querySelector('input[name="payment"]:checked');
   return el ? el.value : 'Cash';
 }
 
-// ==================== CALCULATE TOTALS ====================
+// ==================== TOTALS ====================
 function calculateTotals(){
   const testTotal = selectedTests.reduce((s,t) => s + t.price, 0);
   const collectionType = getCollectionType();
@@ -496,16 +479,12 @@ function calculateTotals(){
   document.getElementById('grandTotalDisplay').value = fmt(grandTotal);
   document.getElementById('due').value = due > 0 ? due : 0;
 }
-
 document.getElementById('paid').addEventListener('input', calculateTotals);
 
 // ==================== LIVE TIME ====================
 function updateLiveTime(){
   const now = new Date();
-  const options = {
-    day:'2-digit', month:'short', year:'numeric',
-    hour:'2-digit', minute:'2-digit', second:'2-digit', hour12:true
-  };
+  const options = { day:'2-digit', month:'short', year:'numeric', hour:'2-digit', minute:'2-digit', second:'2-digit', hour12:true };
   const formatted = now.toLocaleString('en-IN', options);
   document.getElementById('datetimeDisplay').value = formatted;
   document.getElementById('liveTimeLabel').textContent = 'Live: ' + formatted;
@@ -527,7 +506,7 @@ window.addEventListener('load', function(){
   }
 });
 
-// ==================== GET REFERRAL (Doctor / Self / Custom) ====================
+// ==================== REFERRAL & DATE & ID ====================
 function getReferredBy(){
   const custom = document.getElementById('refbyOther').value.trim();
   if(custom) return custom;
@@ -535,7 +514,6 @@ function getReferredBy(){
   return selected || 'Self';
 }
 
-// ==================== FORMAT DATE (26 Dec 2026 | 05:25 PM) ====================
 function formatBookingDate(){
   const now = new Date();
   const day = String(now.getDate()).padStart(2,'0');
@@ -550,18 +528,12 @@ function formatBookingDate(){
   return `${day} ${month} ${year} | ${hh}:${m} ${ap}`;
 }
 
-// ==================== BOOKING ID ====================
 function makeBookingId(){
   const d = new Date();
-  return 'RPL-' + d.getFullYear()
-       + String(d.getMonth()+1).padStart(2,'0')
-       + String(d.getDate()).padStart(2,'0')
-       + '-' + String(Math.floor(1000 + Math.random()*9000));
+  return 'RPL-' + d.getFullYear() + String(d.getMonth()+1).padStart(2,'0') + String(d.getDate()).padStart(2,'0') + '-' + String(Math.floor(1000 + Math.random()*9000));
 }
 
 // ==================== MESSAGE TARGET LOGIC ====================
-// Agar patient ka mobile diya hai (10+ digits) -> message patient ko
-// Warna -> message lab ke number (8709946177) par
 function getPatientMobileDigits(){
   return document.getElementById('mobile').value.replace(/\D/g, '');
 }
@@ -597,7 +569,7 @@ function updateTargetHint(){
   }
 }
 
-// ==================== SHARED MESSAGE BUILDER ====================
+// ==================== MESSAGE BUILDER ====================
 function buildMessage(targetType){
   const target = targetType || getMessageTarget().type;
   const name = document.getElementById('name').value.trim();
@@ -636,16 +608,10 @@ function buildMessage(targetType){
   m += line + '\n';
   m += '🧪 SELECTED TESTS\n';
   if(selectedTests.length){
-    selectedTests.forEach((t, i) => {
-      m += `${i+1}. ${t.name}: ${fmt(t.price)}\n`;
-    });
+    selectedTests.forEach((t, i) => { m += `${i+1}. ${t.name}: ${fmt(t.price)}\n`; });
   }
-  if(customTest){
-    m += `${selectedTests.length + 1}. ${customTest}: (price on confirmation)\n`;
-  }
-  if(!selectedTests.length && !customTest){
-    m += 'No test selected\n';
-  }
+  if(customTest){ m += `${selectedTests.length + 1}. ${customTest}: (price on confirmation)\n`; }
+  if(!selectedTests.length && !customTest){ m += 'No test selected\n'; }
   m += line + '\n';
   m += '   💰 PAYMENT DETAILS\n';
   m += `   🧾 Test Total: ${fmt(testTotal)}\n`;
@@ -669,6 +635,7 @@ function buildMessage(targetType){
   m += '   📱 9931002450\n';
   m += '   💬 https://wa.me/918709946177\n';
   m += `   🌐 ${SITE_URL}\n`;
+  m += `   🖼️ Lab Photo: ${LAB_PHOTO_URL}\n`;
   m += line + '\n';
   m += '   🏥 RAJAN PATH LAB (RPL)\n';
   m += '   🙏 Thank You for Choosing RPL\n';
@@ -677,7 +644,7 @@ function buildMessage(targetType){
   return m;
 }
 
-// ==================== COMMON VALIDATION ====================
+// ==================== VALIDATION ====================
 function validateBooking(){
   const name = document.getElementById('name').value.trim();
   if(!name){ alert('❌ Patient ka naam zaroori hai.'); return false; }
@@ -687,12 +654,42 @@ function validateBooking(){
   return true;
 }
 
-// ==================== WHATSAPP ====================
-function sendWhatsApp(){
+// ==================== WHATSAPP (PHOTO + MESSAGE) ====================
+async function sendWhatsApp(){
   if(!validateBooking()) return;
   const target = getMessageTarget();
-  const m = buildMessage(target.type);
-  const url = `https://wa.me/${target.number}?text=${encodeURIComponent(m)}`;
+  const message = buildMessage(target.type);
+
+  // 1) Mobile par: Lab photo + message dono attach karke WhatsApp bhejo
+  try {
+    if (navigator.canShare && window.File) {
+      let blob = null;
+      try {
+        const res = await fetch(LAB_PHOTO_LOCAL, { cache: 'no-store' });
+        if (res.ok) blob = await res.blob();
+      } catch(e) {
+        try {
+          const res2 = await fetch(LAB_PHOTO_URL, { mode: 'cors' });
+          if (res2.ok) blob = await res2.blob();
+        } catch(e2) {}
+      }
+
+      if (blob) {
+        const file = new File([blob], 'rajan-path-lab.jpg', { type: blob.type || 'image/jpeg' });
+        const shareData = { files: [file], text: message, title: 'Rajan Path Lab Booking' };
+        if (navigator.canShare(shareData)) {
+          await navigator.share(shareData);
+          return;
+        }
+      }
+    }
+  } catch(err) {
+    // Agar user ne share cancel kiya to kuch mat karo
+    if (err && err.name === 'AbortError') return;
+  }
+
+  // 2) Fallback: Direct wa.me link (message ke andar Lab photo link preview aayega)
+  const url = `https://wa.me/${target.number}?text=${encodeURIComponent(message)}`;
   window.open(url, '_blank');
 }
 
@@ -710,13 +707,9 @@ function sendSMS(){
     : `sms:${target.number}?body=${encodeURIComponent(m)}`;
 
   window.location.href = url;
-
-  setTimeout(function(){
-    console.log('SMS app open hone par message pehle se filled milega.');
-  }, 800);
 }
 
-// ==================== RESET / NEW BOOKING ====================
+// ==================== RESET ====================
 function resetBooking(){
   if(!confirm('Nayi booking shuru karein? Current form clear ho jayega.')) return;
 
