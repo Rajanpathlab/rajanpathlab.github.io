@@ -83,6 +83,10 @@ input:focus,select:focus,textarea:focus{border-color:#0F5B8C;box-shadow:0 0 0 3p
 .radio-opt.selected{border-color:#0F5B8C;background:#eaf4fc}
 .new-booking-btn{width:100%;border:none;padding:14px;border-radius:50px;background:#e2edf7;color:#0F5B8C;font-size:0.95rem;font-weight:700;cursor:pointer;margin-top:12px;display:flex;align-items:center;justify-content:center;gap:10px;transition:0.2s}
 .new-booking-btn:hover{background:#c9e0f2}
+
+/* ============ MESSAGE TARGET HINT ============ */
+.target-hint{font-size:0.7rem;margin-top:6px;padding:5px 10px;border-radius:10px;background:#fff5e8;color:#c0392b;font-weight:600;display:inline-block;}
+
 @media (max-width:900px){
   .form-grid-2cols{grid-template-columns:1fr;gap:12px}
   .qr-float{float:none;width:100%;margin:0 0 15px 0;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap}
@@ -128,6 +132,7 @@ input:focus,select:focus,textarea:focus{border-color:#0F5B8C;box-shadow:0 0 0 3p
         <div class="form-group">
           <label>Mobile Number <span class="optional-badge">Optional</span></label>
           <input type="tel" id="mobile" placeholder="9876543210 (can be left empty)">
+          <div id="messageTargetHint" class="target-hint">📤 Message lab number <b>8709946177</b> par jayega</div>
         </div>
         <div class="form-group">
           <label>Address</label>
@@ -244,7 +249,7 @@ input:focus,select:focus,textarea:focus{border-color:#0F5B8C;box-shadow:0 0 0 3p
       <button type="button" class="sms-btn" onclick="sendSMS()">
         <i class="fas fa-comment-sms fa-lg"></i> 📩 Send Direct SMS Booking
       </button>
-      <div class="sms-note"><i class="fas fa-info-circle"></i> SMS app khulega — message pehle se ready hoga (Lab number: 8709946177)</div>
+      <div class="sms-note"><i class="fas fa-info-circle"></i> Agar mobile number diya hai to message patient ke number par jayega; warna lab (8709946177) par</div>
 
       <button type="button" class="new-booking-btn" onclick="resetBooking()">
         <i class="fas fa-plus-circle"></i> New Booking / Naya Patient
@@ -361,8 +366,9 @@ const testsData = [
 // ==================== STATE ====================
 let selectedTests = [];
 const COLLECTION_FEE = 50;
-const WHATSAPP_NUMBER = "918709946177";
-const SMS_NUMBER = "918709946177";          // Direct SMS target (Lab)
+const LAB_NUMBER = "918709946177";        // Fallback: Lab number
+const WHATSAPP_NUMBER = "918709946177";   // Legacy reference
+const SMS_NUMBER = "918709946177";        // Legacy reference
 const SITE_URL = "https://rajanpathlab.github.io/";
 const SUPPORT_NUMBERS = "8709946177 | 8102788145";
 
@@ -553,8 +559,47 @@ function makeBookingId(){
        + '-' + String(Math.floor(1000 + Math.random()*9000));
 }
 
+// ==================== MESSAGE TARGET LOGIC ====================
+// Agar patient ka mobile diya hai (10+ digits) -> message patient ko
+// Warna -> message lab ke number (8709946177) par
+function getPatientMobileDigits(){
+  return document.getElementById('mobile').value.replace(/\D/g, '');
+}
+
+function getMessageTarget(){
+  const digits = getPatientMobileDigits();
+  if(digits.length >= 10){
+    if(digits.length === 10) return { number: '91' + digits, type: 'patient' };
+    if(digits.length === 12 && digits.startsWith('91')) return { number: digits, type: 'patient' };
+    return { number: '91' + digits, type: 'patient' };
+  }
+  return { number: LAB_NUMBER, type: 'lab' };
+}
+
+function updateTargetHint(){
+  const raw = document.getElementById('mobile').value.trim();
+  const digits = getPatientMobileDigits();
+  const hint = document.getElementById('messageTargetHint');
+  if(!hint) return;
+  if(!raw){
+    hint.innerHTML = '📤 Message lab number <b>8709946177</b> par jayega';
+    hint.style.background = '#fff5e8';
+    hint.style.color = '#c0392b';
+  } else if(digits.length < 10){
+    hint.innerHTML = '⚠️ Mobile adhura hai (10 digits chahiye) — message lab number par jayega';
+    hint.style.background = '#fff5e8';
+    hint.style.color = '#c0392b';
+  } else {
+    const t = getMessageTarget();
+    hint.innerHTML = '✅ Message patient ke number <b>+' + t.number + '</b> par jayega';
+    hint.style.background = '#e8f5e9';
+    hint.style.color = '#2e7d32';
+  }
+}
+
 // ==================== SHARED MESSAGE BUILDER ====================
-function buildMessage(){
+function buildMessage(targetType){
+  const target = targetType || getMessageTarget().type;
   const name = document.getElementById('name').value.trim();
   const age = document.getElementById('age').value.trim() || 'N/A';
   const mobile = document.getElementById('mobile').value.trim() || 'N/A';
@@ -579,6 +624,7 @@ function buildMessage(){
   m += line + '\n';
   m += '📋 DIAGNOSTIC BOOKING CONFIRMATION\n';
   m += '📥 Digital Report Request Received\n';
+  m += `📤 Sending To: ${target === 'patient' ? 'Patient (Self)' : 'Lab (RPL)'}\n`;
   m += line + '\n';
   m += '🧾 BOOKING DETAILS\n';
   m += `🆔 ID: ${bookingId}\n`;
@@ -644,27 +690,27 @@ function validateBooking(){
 // ==================== WHATSAPP ====================
 function sendWhatsApp(){
   if(!validateBooking()) return;
-  const m = buildMessage();
-  const url = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(m)}`;
+  const target = getMessageTarget();
+  const m = buildMessage(target.type);
+  const url = `https://wa.me/${target.number}?text=${encodeURIComponent(m)}`;
   window.open(url, '_blank');
 }
 
 // ==================== DIRECT SMS ====================
 function sendSMS(){
   if(!validateBooking()) return;
-  const m = buildMessage();
+  const target = getMessageTarget();
+  const m = buildMessage(target.type);
 
   const isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent) ||
                 (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
 
   const url = isIOS
-    ? `sms:${SMS_NUMBER}&body=${encodeURIComponent(m)}`
-    : `sms:${SMS_NUMBER}?body=${encodeURIComponent(m)}`;
+    ? `sms:${target.number}&body=${encodeURIComponent(m)}`
+    : `sms:${target.number}?body=${encodeURIComponent(m)}`;
 
-  // Try direct navigation (opens native SMS app with pre-filled body)
   window.location.href = url;
 
-  // Fallback info
   setTimeout(function(){
     console.log('SMS app open hone par message pehle se filled milega.');
   }, 800);
@@ -692,6 +738,7 @@ function resetBooking(){
 
   calculateTotals();
   updateLiveTime();
+  updateTargetHint();
   window.scrollTo({ top: 0, behavior: 'smooth' });
 }
 
@@ -700,6 +747,8 @@ document.addEventListener('DOMContentLoaded', function(){
   fillDoctorDropdown();
   document.getElementById('selectedTestsList').innerHTML = '<small style="color:#8ba9c9;">Abhi koi test select nahi kiya.</small>';
   calculateTotals();
+  updateTargetHint();
+  document.getElementById('mobile').addEventListener('input', updateTargetHint);
 });
 </script>
 </body>
